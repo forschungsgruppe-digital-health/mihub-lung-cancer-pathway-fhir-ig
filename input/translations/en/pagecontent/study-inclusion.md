@@ -1,0 +1,1 @@
+Study inclusion is described as a sub-pathway of its own in the pathway model: [`lung-cancer-study-inclusion-pathway`](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-study-inclusion-pathway.bpmn), release v0.7.0-rc.3. This guide contains no profiles for it. This page only refers to the model.

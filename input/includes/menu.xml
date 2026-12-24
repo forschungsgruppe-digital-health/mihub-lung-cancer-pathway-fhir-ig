@@ -4,6 +4,23 @@
   <li><a href="index.html">Startseite</a></li>
   <li><a href="guidance.html">Umsetzungshinweise</a></li>
   <li class="dropdown">
+    <a data-toggle="dropdown" href="modules.html" class="dropdown-toggle">Module<b class="caret"></b></a>
+    <ul class="dropdown-menu">
+      <li><a href="modules.html">Übersicht</a></li>
+      <li><a href="module-base.html">Basis</a></li>
+      <li><a href="module-pathway.html">Pfadrahmen</a></li>
+      <li><a href="module-smoking.html">Raucheranamnese</a></li>
+      <li><a href="module-entry.html">Einstieg</a></li>
+      <li><a href="module-screening.html">Früherkennung</a></li>
+      <li><a href="module-diagnostic.html">Diagnostik</a></li>
+      <li><a href="module-planning.html">Behandlungsplanung</a></li>
+      <li><a href="module-treatment.html">Behandlung</a></li>
+      <li><a href="module-aftercare.html">Nachsorge</a></li>
+      <li><a href="module-palliative.html">Palliativversorgung</a></li>
+      <li><a href="study-inclusion.html">Studieneinschluss</a></li>
+    </ul>
+  </li>
+  <li class="dropdown">
     <a data-toggle="dropdown" href="artifacts.html" class="dropdown-toggle">Artefakte<b class="caret"></b></a>
     <ul class="dropdown-menu">
       <li><a href="profiles.html">Profile</a></li>

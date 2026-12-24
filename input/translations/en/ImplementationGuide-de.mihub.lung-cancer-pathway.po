@@ -48,3 +48,55 @@ msgstr "Changes"
 #: ImplementationGuide.definition.page.title
 msgid "Hinweise zur Übersetzung"
 msgstr "Translation information"
+
+#: ImplementationGuide.definition.page.title
+msgid "Module"
+msgstr "Modules"
+
+#: ImplementationGuide.definition.page.title
+msgid "Modul Basis"
+msgstr "Module Base"
+
+#: ImplementationGuide.definition.page.title
+msgid "Modul Pfadrahmen"
+msgstr "Module Pathway frame"
+
+#: ImplementationGuide.definition.page.title
+msgid "Modul Raucheranamnese"
+msgstr "Module Smoking history"
+
+#: ImplementationGuide.definition.page.title
+msgid "Modul Einstieg"
+msgstr "Module Initial entry"
+
+#: ImplementationGuide.definition.page.title
+msgid "Modul Früherkennung"
+msgstr "Module Early detection"
+
+#: ImplementationGuide.definition.page.title
+msgid "Modul Diagnostik"
+msgstr "Module Diagnostics"
+
+#: ImplementationGuide.definition.page.title
+msgid "Modul Behandlungsplanung"
+msgstr "Module Treatment planning"
+
+#: ImplementationGuide.definition.page.title
+msgid "Modul Behandlung"
+msgstr "Module Treatment"
+
+#: ImplementationGuide.definition.page.title
+msgid "Modul Nachsorge"
+msgstr "Module Aftercare"
+
+#: ImplementationGuide.definition.page.title
+msgid "Modul Palliativversorgung"
+msgstr "Module Palliative care"
+
+#: ImplementationGuide.definition.page.title
+msgid "Studieneinschluss"
+msgstr "Study inclusion"
+
+#: ImplementationGuide.description
+msgid "Entwurf eines FHIR-R4-Implementierungsleitfadens, der den Patientenpfad Lungenkrebs des Projekts MiHUB in FHIR-Artefakte überträgt. Nicht für den Einsatz in der Versorgung freigegeben."
+msgstr "Draft of a FHIR R4 implementation guide that transfers the lung cancer patient pathway of the MiHUB project into FHIR artifacts. Not approved for use in patient care."

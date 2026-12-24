@@ -1,0 +1,1 @@
+Der Studieneinschluss ist im Pfadmodell als eigener Teilpfad beschrieben: [`lung-cancer-study-inclusion-pathway`](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-study-inclusion-pathway.bpmn), Stand v0.7.0-rc.3. Dieser Leitfaden enthält dafür keine Profile. Die Seite verweist nur auf das Modell.
