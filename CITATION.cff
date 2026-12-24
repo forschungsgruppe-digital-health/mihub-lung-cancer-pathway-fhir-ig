@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this implementation guide, please cite it as below."
+title: "Lung Cancer Patient Pathway FHIR Implementation Guide"
+type: dataset
+# First author. Add further authors below, the senior author last.
+authors:
+  - given-names: Marcel
+    family-names: Susky
+    affiliation: "Forschungsgruppe Digital Health, Technische Universität Dresden"
+    orcid: "https://orcid.org/0000-0002-3906-0452"
+license: CC-BY-SA-4.0
+repository-code: "https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-fhir-ig"
+url: "https://mihub.digital/fhir/lung-cancer-pathway"
+version: "0.1.0" # x-release-please-version
+keywords:
+  - HL7 FHIR
+  - implementation guide
+  - MiHUB
+contact:
+  - name: "Forschungsgruppe Digital Health, Technische Universität Dresden"
+    email: "digital-health@tu-dresden.de"
