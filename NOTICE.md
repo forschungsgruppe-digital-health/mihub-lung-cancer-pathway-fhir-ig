@@ -8,7 +8,9 @@ The content of this guide is licensed under CC-BY-SA-4.0, see [LICENSE](LICENSE)
 
 The repository was created from **mihub-fhir-ig-template** v0.1.0 (CC BY 4.0). Scripts, workflows and the documents `docs/build.md`, `docs/conventions.md` and `docs/workflows.md` come from there. That template is derived in part from mii-kds-module-template v1.0.3 of the Medical Informatics Initiative (CC BY 4.0).
 
-TODO(MS): name the sources of the content of this guide and their licences.
+The division into modules follows the BPMN model of the lung cancer patient pathway, **mihub-lung-cancer-pathway** v0.7.0-rc.3 (https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway), models licensed under CC BY-SA 4.0. The guide refers to the models and does not contain them. The data elements come from **mihub-lung-cancer-pathway-data-elements** (https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements). [docs/source-versions.md](docs/source-versions.md) records the versions.
+
+TODO(MS): name further sources of the content of this guide and their licences when content is added.
 
 ## Not covered by the licence of this repository
 

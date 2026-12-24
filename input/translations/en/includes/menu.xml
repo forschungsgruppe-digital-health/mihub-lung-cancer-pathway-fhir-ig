@@ -3,6 +3,23 @@
   <li><a href="index.html">Home</a></li>
   <li><a href="guidance.html">Guidance</a></li>
   <li class="dropdown">
+    <a data-toggle="dropdown" href="modules.html" class="dropdown-toggle">Modules<b class="caret"></b></a>
+    <ul class="dropdown-menu">
+      <li><a href="modules.html">Overview</a></li>
+      <li><a href="module-base.html">Base</a></li>
+      <li><a href="module-pathway.html">Pathway frame</a></li>
+      <li><a href="module-smoking.html">Smoking history</a></li>
+      <li><a href="module-entry.html">Initial entry</a></li>
+      <li><a href="module-screening.html">Early detection</a></li>
+      <li><a href="module-diagnostic.html">Diagnostics</a></li>
+      <li><a href="module-planning.html">Treatment planning</a></li>
+      <li><a href="module-treatment.html">Treatment</a></li>
+      <li><a href="module-aftercare.html">Aftercare</a></li>
+      <li><a href="module-palliative.html">Palliative care</a></li>
+      <li><a href="study-inclusion.html">Study inclusion</a></li>
+    </ul>
+  </li>
+  <li class="dropdown">
     <a data-toggle="dropdown" href="artifacts.html" class="dropdown-toggle">Artifacts<b class="caret"></b></a>
     <ul class="dropdown-menu">
       <li><a href="profiles.html">Profiles</a></li>

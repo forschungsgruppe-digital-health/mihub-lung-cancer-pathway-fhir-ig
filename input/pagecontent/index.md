@@ -1,12 +1,17 @@
 Dies ist der **FHIR-Implementierungsleitfaden für den Patientenpfad Lungenkrebs** des Projekts MiHUB. Der Leitfaden ist ein Entwurf und nicht für den Einsatz in der Versorgung freigegeben.
 
-> [TODO: Zweck, Zielgruppe und Geltungsbereich des Leitfadens in drei bis fünf Sätzen.]
+Der Leitfaden überträgt den [Patientenpfad Lungenkrebs](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway), der im Projekt MiHUB als BPMN-Modell entsteht, in FHIR-R4-Artefakte. Die Datenelemente des Pfads stammen aus dem [Katalog der Datenelemente](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements). Der Leitfaden ist ein Referenzartefakt für Forschung, Lehre und Interoperabilität. Er ist nicht klinisch validiert.
+
+Diese Fassung enthält die Gliederung in [Module](modules.html) und noch keine fachlichen Profile.
+
+> [TODO: Zielgruppe und Geltungsbereich des Leitfadens beschreiben.]
 {: .ig-highlight .ig-highlight-grey}
 
 ### Aufbau
 
 | Seite | Inhalt |
 | --- | --- |
+| [Module](modules.html) | Gliederung nach den Teilpfaden des Patientenpfads |
 | [Umsetzungshinweise](guidance.html) | Regeln, die für alle Profile gelten |
 | [Profile](profiles.html), [Extensions](extensions.html), [Logische Modelle](logical-models.html) | Datenformat |
 | [Terminologien und Lizenzen](terminology.html) | ValueSets, CodeSystems und die Lizenzen der Herausgeber |
