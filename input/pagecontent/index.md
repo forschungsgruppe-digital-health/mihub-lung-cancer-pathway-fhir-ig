@@ -13,6 +13,7 @@ Diese Fassung enthält die Gliederung in [Module](modules.html), [logische Model
 | --- | --- |
 | [Module](modules.html) | Gliederung nach den Teilpfaden des Patientenpfads |
 | [Umsetzungshinweise](guidance.html) | Regeln, die für alle Profile gelten |
+| [Vorarbeiten und Abgrenzung](related-work.html) | verwandte Spezifikationen und Anknüpfungspunkte |
 | [Profile](profiles.html), [Extensions](extensions.html), [Logische Modelle](logical-models.html) | Datenformat |
 | [Terminologien und Lizenzen](terminology.html) | ValueSets, CodeSystems und die Lizenzen der Herausgeber |
 | [Schnittstellen](interfaces.html) | Akteure, CapabilityStatements, Operationen |

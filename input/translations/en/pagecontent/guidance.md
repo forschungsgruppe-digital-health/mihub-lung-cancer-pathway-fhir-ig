@@ -26,7 +26,9 @@ This guide derives from profiles of ISiK 6.0.0 only. A package becomes a depende
 | CPG-on-FHIR | 2.0.0 | mapped | [Module Pathway frame](module-pathway.html) |
 | CRMI | 2.0.0 | mapped | [Module Pathway frame](module-pathway.html) |
 | HL7 Europe Base and Core, Laboratory Report, European Patient Summary | 2.0.1, 2.1.0, 1.0.0-ballot | named | |
-| xShare Care Plan and xShare Yellow Button | 0.1.0, 0.2.0 | named | |
+| xShare Care Plan and xShare Yellow Button | 0.1.0, 0.3.0 | named | |
+
+The page [Related work and delimitation](related-work.html) describes how related specifications differ from this guide and where it can connect to them.
 
 ### Dependencies
 
