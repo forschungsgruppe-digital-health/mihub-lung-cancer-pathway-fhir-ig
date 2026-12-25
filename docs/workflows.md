@@ -14,7 +14,7 @@
 
 | Workflow | Purpose |
 | --- | --- |
-| `ig-build.yml` | calls `ci_build.yml` and `ci_validation.yml` at a pinned commit of the template |
+| `ig-build.yml` | calls `ci_build.yml` and `ci_validation.yml` at a pinned commit of the template, runs the negative examples and publishes main on GitHub Pages |
 | `release.yml` | Release Please. After a release it builds the package and attaches it to the GitHub release |
 | `pr-title.yml` | as above |
 

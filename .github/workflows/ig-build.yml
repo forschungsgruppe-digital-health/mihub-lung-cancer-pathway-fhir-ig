@@ -33,6 +33,37 @@ jobs:
     with:
       pre-sushi-command: bash scripts/prepare-build.sh
 
+  # The profiles must reject broken examples, see tests/negative/cases.json.
+  negative:
+    name: Negative examples
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ig-package
+          path: ${{ runner.temp }}/ig-package
+      - name: Run the validator on the negative examples
+        run: |
+          set -euo pipefail
+          source scripts/toolchain.env
+          jar="${RUNNER_TEMP}/validator_cli.jar"
+          curl --fail --location --silent --show-error \
+            "https://github.com/hapifhir/org.hl7.fhir.core/releases/download/${VALIDATOR_VERSION}/validator_cli.jar" --output "${jar}"
+          echo "${VALIDATOR_SHA256}  ${jar}" | sha256sum --check --quiet
+          node scripts/negative-examples.mjs --validator "${jar}" --package "${RUNNER_TEMP}/ig-package/package.tgz"
+
   # Publishes the rendered guide of main on GitHub Pages. The job does nothing
   # until Pages is switched on with the source "GitHub Actions" in the
   # repository settings. The page shows the continuous build, not a release.
