@@ -17,27 +17,22 @@ import { fileURLToPath } from "node:url";
 // Phase of the catalogue -> module of the guide. A phase that is missing here
 // is skipped and reported. TODO(MS): assign the phases "surveillance" and
 // "primarycare" to modules of the guide.
-export const PHASES = {
-  followup: {
-    module: "aftercare",
-    name: "MiHUB_LM_Aftercare_DataElements",
-    id: "mihub-lm-aftercare-data-elements",
-    title: "Datenelemente der Nachsorge",
-    titleEn: "Data elements of aftercare",
-    description: "Logisches Modell der Datenelemente der Nachsorge aus dem Katalog der Datenelemente Lungenkrebs. Alle Elemente sind Autorenentwürfe und nicht klinisch geprüft.",
-    descriptionEn: "Logical model of the data elements of aftercare from the catalogue of lung cancer data elements. All elements are author drafts and not clinically reviewed.",
-  },
-  palliative: {
-    module: "palliative",
-    name: "MiHUB_LM_Palliative_DataElements",
-    id: "mihub-lm-palliative-data-elements",
-    title: "Datenelemente der Palliativversorgung",
-    titleEn: "Data elements of palliative care",
-    description: "Logisches Modell der Datenelemente der Palliativversorgung aus dem Katalog der Datenelemente Lungenkrebs. Alle Elemente sind Autorenentwürfe und nicht klinisch geprüft.",
-    descriptionEn: "Logical model of the data elements of palliative care from the catalogue of lung cancer data elements. All elements are author drafts and not clinically reviewed.",
-  },
-};
+const model = (module, Module, de, en) => ({
+  module,
+  name: `MiHUB_LM_${Module}_DataElements`,
+  id: `mihub-lm-${module}-data-elements`,
+  title: `Datenelemente ${de}`,
+  titleEn: `Data elements of ${en}`,
+  description: `Logisches Modell der Datenelemente ${de} aus dem Katalog der Datenelemente Lungenkrebs. Alle Elemente sind Autorenentwürfe und nicht klinisch geprüft.`,
+  descriptionEn: `Logical model of the data elements of ${en} from the catalogue of lung cancer data elements. All elements are author drafts and not clinically reviewed.`,
+});
 
+export const PHASES = {
+  followup: model("aftercare", "Aftercare", "der Nachsorge", "aftercare"),
+  initialentry: model("entry", "Entry", "des Einstiegs", "the initial entry"),
+  palliative: model("palliative", "Palliative", "der Palliativversorgung", "palliative care"),
+  screening: model("screening", "Screening", "der Früherkennung", "early detection"),
+};
 // Data types of the catalogue that the generator accepts, and their FSH form.
 const TYPES = {
   boolean: "boolean",

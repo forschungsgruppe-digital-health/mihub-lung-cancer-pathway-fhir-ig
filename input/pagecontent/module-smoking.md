@@ -13,18 +13,20 @@ Das Modul **Raucheranamnese** (Kürzel `smoking`) ist ein Entwurf. Es enthält z
 | Artefakt | Art | Inhalt |
 | --- | --- | --- |
 | [Raucherstatus](StructureDefinition-mihub-pr-smoking-status.html) | Profil auf `ISiKRaucherStatus` (ISiK 6.0.0) | Raucherstatus mit LOINC 72166-2 und den Antworten des ValueSets von ISiK. Das Profil ändert die Vorgaben von ISiK nicht. |
-| [Packungsjahre](StructureDefinition-mihub-pr-smoking-pack-years.html) | Profil auf `Observation` | Berechnete Packungsjahre mit SNOMED CT 782516008 als Pflichtcode und LOINC 8664-5 als zusätzlichem Code. Der Wert ist eine Menge. |
+| [Packungsjahre](StructureDefinition-mihub-pr-smoking-pack-years.html) | Profil auf `Observation` | Berechnete Packungsjahre mit SNOMED CT 401201003 als Pflichtcode. Der Wert ist eine Menge. Das Profil folgt dem Datenelement `packYearsCalculated` des Katalogs. |
 | [Raucherstatus: ehemalige Raucherin](Observation-mihub-exa-smoking-status-former.html) | Beispiel | Synthetisch |
 | [Packungsjahre: 30](Observation-mihub-exa-smoking-pack-years-30.html) | Beispiel | Synthetisch |
+
+Die Datenelemente der Raucheranamnese stehen im logischen Modell [Datenelemente der Früherkennung](StructureDefinition-mihub-lm-screening-data-elements.html), weil der Katalog sie in der Phase `screening` führt.
 
 ISiK 6.0.0 enthält kein Profil für Packungsjahre. Deshalb definiert der Leitfaden dafür ein eigenes Profil.
 
 ### Offene Punkte
 
-> [TODO(MS): Einheit der Packungsjahre festlegen. UCUM kennt keine Einheit dafür. Bis zur Entscheidung trägt das Beispiel die Einheit als Freitext.]
+> [TODO(MS): Einheit der Packungsjahre festlegen. Der Katalog der Datenelemente schlägt die UCUM-Angabe `{PackYears}` vor und führt als offenen Punkt, ob es `{pack-years}` heißen soll. Das Beispiel nutzt `{PackYears}`.]
 {: .ig-highlight .ig-highlight-grey}
 
-> [TODO(MS): Festlegen, ob das Profil die Berechnung der Packungsjahre nach der Lungenkrebs-Früherkennungs-Verordnung vorschreibt und ob Rauchbeginn, Rauchende und Zigaretten je Tag eigene Elemente werden. Ein logisches Modell des Moduls fehlt noch.]
+> [TODO(MS): Festlegen, ob das Profil den Rechenweg der Packungsjahre abbildet. Der Katalog nennt drei Rechenwege und führt Konsumabschnitte, Zigaretten je Tag, Unterbrechungen und anrechenbare Raucherjahre als eigene Datenelemente. Dafür gibt es noch keine Profile.]
 {: .ig-highlight .ig-highlight-grey}
 
 Die Liste aller Artefakte steht unter [Artefakte](artifacts.html).

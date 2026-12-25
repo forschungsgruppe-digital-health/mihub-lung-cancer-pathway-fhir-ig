@@ -3,8 +3,8 @@
 The logical models under `input/fsh/logicals` are generated from the catalogue of data elements, repository [mihub-lung-cancer-pathway-data-elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements). Do not edit them by hand. Change the catalogue and generate again.
 
 ```bash
-git clone --branch v0.2.0-rc.1 https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements /tmp/data-elements
-node scripts/generate-logical-models.mjs --catalog /tmp/data-elements --source-version v0.2.0-rc.1
+git clone --branch v0.3.0-rc.1 https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements /tmp/data-elements
+node scripts/generate-logical-models.mjs --catalog /tmp/data-elements --source-version v0.3.0-rc.1
 ```
 
 The script refuses a checkout that is not at the named tag. Each generated file names the tag and the commit in its header. Record a new version in `docs/source-versions.md`.
@@ -25,15 +25,18 @@ Labels and definitions exist in German only. The titles and descriptions of the 
 
 ## Phases and modules
 
-| Phase of the catalogue | Elements in v0.2.0-rc.1 | Module of the guide | File |
+| Phase of the catalogue | Elements in v0.3.0-rc.1 | Module of the guide | File |
 | --- | --- | --- | --- |
 | `followup` | 34 | `aftercare` | `input/fsh/logicals/aftercare.fsh` |
+| `initialentry` | 12 | `entry` | `input/fsh/logicals/entry.fsh` |
 | `palliative` | 20 | `palliative` | `input/fsh/logicals/palliative.fsh` |
+| `screening` | 51 | `screening` | `input/fsh/logicals/screening.fsh` |
 | `surveillance` | 20 | open | none |
 | `primarycare` | 38 | open | none |
-| `screening` | 0 | `screening`, `smoking` | none |
 
-TODO(MS): assign the phases `surveillance` and `primarycare` to modules of the guide. The guide has no module for either of them. The catalogue has no elements for screening and smoking history yet, so the module `smoking` has profiles but no logical model.
+The catalogue keeps the elements of the smoking history in the phase `screening`. They are part of the model of the module `screening`. The profiles of the module `smoking` refer to them.
+
+TODO(MS): assign the phases `surveillance` and `primarycare` to modules of the guide. The guide has no module for either of them.
 
 ## Licence
 

@@ -1,9 +1,12 @@
 // Module smoking (Raucheranamnese). Draft.
 // Basis: ISiKRaucherStatus of de.gematik.isik 6.0.0 for the status. ISiK has no
 // profile for pack-years, so the guide defines its own Observation profile.
-// Codes were checked on 2026-12-25: LOINC 8664-5 and SNOMED CT 782516008 on
-// tx.fhir.org, SNOMED CT 782516008 as an active member of the Global Patient
-// Set release of 2025-07-01.
+// The pack-years profile follows the element packYearsCalculated of the
+// catalogue of data elements, v0.3.0-rc.1: SNOMED CT 401201003 "Cigarette
+// pack-years". 782516008 covers all tobacco and LOINC 8664-5 fits a
+// self-report only, so neither is used. 401201003 was checked on 2026-12-25 on
+// tx.fhir.org and as an active member of the Global Patient Set release of
+// 2025-07-01.
 
 Profile: MiHUB_PR_Smoking_Status
 Parent: https://gematik.de/fhir/isik/StructureDefinition/ISiKRaucherStatus
@@ -28,7 +31,7 @@ Description: "Berechneter Zigarettenkonsum einer Person in Packungsjahren. Gezä
 * insert Translation(^description, en, [["Calculated cigarette consumption of a person in pack-years. Only cigarettes are counted."]])
 * ^status = #draft
 * ^experimental = true
-* ^copyright = "This material includes SNOMED Clinical Terms® (SNOMED CT®) which is used by permission of SNOMED International. All rights reserved. SNOMED CT®, was originally created by The College of American Pathologists. SNOMED and SNOMED CT are registered trademarks of SNOMED International. Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license. This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc."
+* insert SnomedLicense
 * status MS
 * category 1..* MS
 * category = http://terminology.hl7.org/CodeSystem/observation-category#social-history
@@ -36,15 +39,15 @@ Description: "Berechneter Zigarettenkonsum einer Person in Packungsjahren. Gezä
 * code.coding ^slicing.discriminator.type = #pattern
 * code.coding ^slicing.discriminator.path = "$this"
 * code.coding ^slicing.rules = #open
-* code.coding contains snomed-ct 1..1 MS and loinc 0..1 MS
-* code.coding[snomed-ct] = $sct#782516008
-* code.coding[loinc] = $loinc#8664-5
+* code.coding contains snomed-ct 1..1 MS
+* code.coding[snomed-ct] = $sct#401201003
 * subject 1..1 MS
 * subject only Reference(Patient)
 * effective[x] 1..1 MS
 * effective[x] only dateTime
 * value[x] 1..1 MS
 * value[x] only Quantity
-// TODO(MS): fix the unit of the quantity. UCUM has no unit for pack-years.
-// Decide on an annotation unit and check it against the terminology server.
-// LOINC names {#}/a as example UCUM unit of 8664-5 (tx.fhir.org, LOINC 2.83).
+// TODO(MS): fix the unit of the quantity. The catalogue proposes the UCUM
+// annotation {PackYears} and records as open whether it should be
+// {pack-years} as in the draft of the MII module cardiology and in US Core
+// (issue I4 of packYearsCalculated). The example uses {PackYears}.

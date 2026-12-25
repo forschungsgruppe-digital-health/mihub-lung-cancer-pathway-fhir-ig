@@ -17,10 +17,8 @@ Usage: #example
 Title: "Packungsjahre: 30"
 Description: "Synthetisches Beispiel für 30 Packungsjahre."
 * status = #final
-* code.coding[snomed-ct] = $sct#782516008 "Number of calculated smoking pack years"
-* code.coding[loinc] = $loinc#8664-5 "Cigarettes smoked total (pack per year) - Reported"
+* code.coding[snomed-ct] = $sct#401201003 "Cigarette pack-years"
 * subject = Reference(mihub-exa-core-example-patient)
 * effectiveDateTime = "2026-11-02"
-// The unit is free text until the unit of the profile is decided, see the TODO(MS) in the profile.
-* valueQuantity.value = 30
-* valueQuantity.unit = "Packungsjahre"
+// The unit follows the catalogue of data elements. The profile does not fix it yet, see the TODO(MS) there.
+* valueQuantity = 30 '{PackYears}' "Packungsjahre"
