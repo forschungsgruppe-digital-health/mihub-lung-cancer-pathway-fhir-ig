@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { check, readGps, readSushiConfig, snomedCodes } from "./convention-check.mjs";
+import { actionOrderErrors, check, readGps, readSushiConfig, snomedCodes } from "./convention-check.mjs";
 
 const TEMPLATE = "https://github.com/forschungsgruppe-digital-health/ig-template-mihub/tree/v0.1.0";
 const NOTICE = "This material includes SNOMED Clinical Terms® (SNOMED CT®) ...";
@@ -148,6 +148,24 @@ test("C13 asks for the minimum of definitions", () => {
   assert.deepEqual(check(pd({})).errors, []);
   for (const key of ["version", "title", "description"]) assert.deepEqual(rules(pd({ [key]: undefined })), ["C13"], key);
   assert.deepEqual(rules(pd({ version: "0.0.9" })), ["C13"]);
+});
+
+test("C14 finds mistakes in the order of steps", () => {
+  const step = (id, ...next) => ({ id, relatedAction: next.map((actionId) => ({ actionId, relationship: "before-start" })) });
+  const errors = (...action) => actionOrderErrors({ action });
+  // Two branches that meet again are no cycle.
+  assert.deepEqual(errors(step("a", "b", "c"), step("b", "d"), step("c", "d"), step("d")), []);
+  assert.match(errors(step("a", "b"), step("b", "c"), step("c", "b")).join(), /cycle: b > c > b/);
+  assert.match(errors(step("a", "a")).join(), /cycle: a > a/);
+  assert.match(errors(step("a", "x")).join(), /unknown action "x"/);
+  assert.match(errors(step("a"), step("a")).join(), /more than once/);
+  assert.match(errors({ id: "group", action: [step("a", "b"), step("b", "a")] }).join(), /cycle/);
+  const after = { id: "b", relatedAction: [{ actionId: "a", relationship: "after-end" }] };
+  assert.deepEqual(errors(step("a", "b"), after), []);
+  assert.match(errors(after, { id: "a", relatedAction: [{ actionId: "b", relationship: "after-end" }] }).join(), /cycle/);
+  const f = "fsh-generated/resources/PlanDefinition-p.json";
+  const plan = { resourceType: "PlanDefinition", id: "mihub-pd-core-plan", url: "https://mihub.digital/fhir/demo/PlanDefinition/mihub-pd-core-plan", version: "0.1.0", title: "Plan", description: "Plan", action: [step("a", "b"), step("b", "a")] };
+  assert.deepEqual(rules(repo({ [f]: JSON.stringify(plan) })), ["C14"]);
 });
 
 test("generated-resource rules are reported as skipped without SUSHI output", () => {

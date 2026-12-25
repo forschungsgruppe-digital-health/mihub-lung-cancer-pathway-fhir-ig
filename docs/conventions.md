@@ -1,6 +1,6 @@
 # Conventions
 
-`node scripts/convention-check.mjs` checks the rules marked C1 to C13. Run SUSHI first.
+`node scripts/convention-check.mjs` checks the rules marked C1 to C14. Run SUSHI first.
 
 ## Identifiers (C8, C9)
 
@@ -40,6 +40,20 @@ Dependencies carry exact versions. `current`, `latest`, `dev` and `x` ranges fai
 Every artifact states its version algorithm (SemVer) through the extension `artifact-versionAlgorithm`. The RuleSets `Publisher` and `PublisherInstance` set it.
 
 Every PlanDefinition and ActivityDefinition carries `url`, `version`, `title` and `description` (C13). That is the minimum of the shareable profiles of CRMI. The guide does not depend on CRMI. `insert DefinitionVersion` sets the version, and Release Please raises it.
+
+## Order of the steps of a pathway (C14)
+
+`relatedAction` with the relationship `before-start` states the order of the steps. The ids of the steps are unique, every `actionId` names an existing step, and the order has no cycle. The FHIR validator 6.5.7 reports a repeated id, but accepts an unknown `actionId` and a cycle. Tested on 2026-12-25. Describe a repetition in the text of the step or as its timing, not as a way back.
+
+## Negative examples
+
+A profile that accepts everything passes the build. `tests/negative/cases.json` therefore holds one change per rule that turns a valid example into an invalid one, with the message the validator must report. Every profile needs at least one case and every invariant is named in a case. `scripts/negative-examples.test.mjs` checks both.
+
+```bash
+node scripts/negative-examples.mjs --validator validator_cli.jar --package output/package.tgz
+```
+
+The job `Negative examples` in `ig-build.yml` runs the same command.
 
 ## Language (C4, C7)
 
