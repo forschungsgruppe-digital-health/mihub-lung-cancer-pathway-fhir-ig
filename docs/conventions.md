@@ -65,6 +65,16 @@ node scripts/negative-examples.mjs --validator validator_cli.jar --package outpu
 
 The job `Negative examples` in `ig-build.yml` runs the same command.
 
+## Questionnaires
+
+A question names the data element it asks for through `insert ScreeningElement(<element>)`. `scripts/questionnaire.test.mjs` checks the names and that the questionnaire asks for every output of the steps it belongs to.
+
+`tests/questionnaire/smoking-cases.json` holds the cases for the calculation of duration and pack-years. The validator evaluates the expressions of the built package. The job `Negative examples` runs the same command.
+
+```bash
+node scripts/questionnaire-calculation.mjs --validator validator_cli.jar --package output/package.tgz
+```
+
 ## Language (C4, C7)
 
 German is the default language of the IG and the binding text. English is a complete translation.

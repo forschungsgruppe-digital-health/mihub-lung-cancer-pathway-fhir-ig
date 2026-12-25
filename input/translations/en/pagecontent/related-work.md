@@ -41,7 +41,7 @@ The column "Proposal" names the next useful step. It has not been implemented ye
 > **Point of contact:** a questionnaire for the risk profile as a `Questionnaire` whose answers become the [smoking history](module-smoking.html).
 {: .ig-highlight .ig-highlight-green}
 
-**Integration:** A questionnaire of this guide can derive from the profiles in SDC. The package is already loaded through ISiK 6.0.0 today.
+**Integration:** SDC is a dependency. The [questionnaire for the eligibility check](module-screening.html#questionnaire) follows two profiles of SDC.
 
 #### MII Imaging {#mii-imaging}
 
