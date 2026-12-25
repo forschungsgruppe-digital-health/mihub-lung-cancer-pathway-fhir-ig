@@ -20,12 +20,12 @@ concurrency:
 
 jobs:
   build:
-    uses: forschungsgruppe-digital-health/mihub-fhir-ig-template/.github/workflows/ci_build.yml@a8a3e971f566ef8970224527eca901e456d38af7 # v0.1.0
+    uses: forschungsgruppe-digital-health/mihub-fhir-ig-template/.github/workflows/ci_build.yml@a4ae7901188ad351d9b447c178b89bc72327ee46 # v0.1.0
     with:
       pre-sushi-command: bash scripts/prepare-build.sh
 
   validate:
     needs: build
-    uses: forschungsgruppe-digital-health/mihub-fhir-ig-template/.github/workflows/ci_validation.yml@a8a3e971f566ef8970224527eca901e456d38af7 # v0.1.0
+    uses: forschungsgruppe-digital-health/mihub-fhir-ig-template/.github/workflows/ci_validation.yml@a4ae7901188ad351d9b447c178b89bc72327ee46 # v0.1.0
     with:
       pre-sushi-command: bash scripts/prepare-build.sh
