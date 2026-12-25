@@ -1,6 +1,7 @@
 <!-- English menu. Source: input/includes/menu.xml. -->
 <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
   <li><a href="index.html">Home</a></li>
+  <li><a href="cpg.html">CPG preview</a></li>
   <li><a href="guidance.html">Guidance</a></li>
   <li class="dropdown">
     <a data-toggle="dropdown" href="modules.html" class="dropdown-toggle">Modules<b class="caret"></b></a>

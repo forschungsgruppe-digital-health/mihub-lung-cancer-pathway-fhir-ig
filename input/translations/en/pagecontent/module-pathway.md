@@ -12,16 +12,19 @@ The module **Pathway frame** (short name `pathway`) is a draft.
 
 | Artifact | Kind | Content |
 | --- | --- | --- |
-| [Pathway definition](StructureDefinition-mihub-pr-pathway-plan-definition.html) | Profile on `PlanDefinition` | Pathway or sub-pathway. Only `relatedAction` with the relationship `before-start` states the order of the steps. |
-| [Activity definition](StructureDefinition-mihub-pr-pathway-activity-definition.html) | Profile on `ActivityDefinition` | Single activity of the pathway |
-| [Pathway instance](StructureDefinition-mihub-pr-pathway-care-plan.html) | Profile on `CarePlan` | Pathway of a person |
-| [Pathway task](StructureDefinition-mihub-pr-pathway-task.html) | Profile on `Task` | Task in the pathway of a person |
-| [Pathway with two steps](PlanDefinition-mihub-pd-pathway-example.html) | Example | Synthetic, shows the structure only |
-| [Pathway instance](CarePlan-mihub-exa-pathway-care-plan.html) and [Pathway task](Task-mihub-exa-pathway-task.html) | Examples | Synthetic |
+| [Pathway definition](StructureDefinition-mihub-pr-pathway-pathway-definition.html) | Profile on `cpg-pathwaydefinition` | Pathway as the list of its sub-pathways |
+| [Workflow definition](StructureDefinition-mihub-pr-pathway-workflow-definition.html) | Profile on `cpg-workflowdefinition` | Order of the steps in `relatedAction` with the relationship `before-start` |
+| [Strategy definition](StructureDefinition-mihub-pr-pathway-strategy-definition.html) | Profile on `cpg-strategydefinition` | Sub-pathway as a group of its recommendations |
+| [Recommendation definition](StructureDefinition-mihub-pr-pathway-recommendation-definition.html) | Profile on `cpg-recommendationdefinition` | Single recommendation as a rule |
+| [Activity definition](StructureDefinition-mihub-pr-pathway-activity-definition.html) | Profile on `cpg-computableactivity` | Single activity of the pathway |
+| [Pathway instance](StructureDefinition-mihub-pr-pathway-care-plan.html) | Profile on `cpg-careplan` | Pathway of a person |
+| [Pathway task](StructureDefinition-mihub-pr-pathway-task.html) | Profile on `cpg-task` | Task in the pathway of a person |
+
+The definitions and examples are on the page [CPG preview](cpg.html).
 
 ### Relation to CPG-on-FHIR and CRMI
 
-The profiles are lean on purpose. They take over the required elements of the computable profiles of CPG-on-FHIR 2.0.0 and the minimum of the shareable profiles of CRMI 2.0.0. They do not derive from them, and the guide depends on neither package. The mapping is on the tab "Mappings" of the profiles. This decision is provisional.
+In this preview the profiles derive from CPG-on-FHIR 2.0.0. They also require the minimum of the shareable profiles of CRMI 2.0.0 without a dependency on CRMI. On `main` the profiles are lean and do not derive from CPG.
 
 > [TODO: Describe the pathway definitions of the sub-pathways and their activities once they exist.]
 {: .ig-highlight .ig-highlight-grey}

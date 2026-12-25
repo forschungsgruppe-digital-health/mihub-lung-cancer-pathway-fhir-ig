@@ -41,9 +41,7 @@ The package holds 6 profiles on PlanDefinition, 18 on ActivityDefinition, 14 on 
 
 Define lean R4 profiles of the guide for PlanDefinition, ActivityDefinition, CarePlan and Task. Take over the element choices of the CPG computable profiles where they fit. Document the relation to CPG as a mapping. Do not add `hl7.fhir.uv.cpg` as a dependency for now.
 
-Formal conformance is not required for now (decision of 2026-12-25). [Issue 5](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-fhir-ig/issues/5) keeps the question open. The recommendation becomes final after this open point:
-
-- read the narrative pages of CPG on the intended use of pathway, strategy and workflow definitions.
+Formal conformance is not required for now (decision of 2026-12-25). [Issue 5](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-fhir-ig/issues/5) keeps the question open.
 
 ## Decision and implementation
 
@@ -61,6 +59,20 @@ The maintainer decided on 2026-12-25: minimal and a mapping, provisional. The mo
 The mapping is in `input/fsh/mappings/pathway.fsh` and appears on the mapping tab of each profile.
 
 Test on 2026-12-25 with the FHIR validator 6.5.7 without a terminology server: the synthetic examples of the module conform to `cpg-computableplandefinition`, `cpg-computableactivity`, `cpg-careplan` and `cpg-task` 2.0.0 with 0 errors. The patient of the examples conforms to `cpg-patient`. A test with a German Patient profile is still missing.
+
+## Preview of formal conformance
+
+The maintainer asked for a preview on a separate branch on 2026-12-25. The branch `claude/cpg-preview` adds the dependency `hl7.fhir.uv.cpg` 2.0.0 and derives the profiles of the module `pathway` from CPG. The page `cpg.md` shows the result. The branch is not meant to be merged before a decision.
+
+| Finding | Consequence |
+| --- | --- |
+| `cpg-pathwaydefinition` allows neither `relatedAction` nor `selectionBehavior` | the overarching BPMN model becomes two PlanDefinitions, a pathway definition and a workflow definition that points to it with `cpg-partOf` |
+| `cpg-workflowdefinition` allows `relatedAction` but no `selectionBehavior` | exclusive gateways need `condition` with a computable expression. The preview states them as text |
+| the binding of `action.code` to the common processes of CPG has 16 codes | four of the eight sub-pathways get `guideline-based-care`. The study inclusion has no suitable code and carries text |
+| `cpg-collectinformationactivity` fixes `profile` to `cpg-questionnairetask`, which requires a questionnaire in `Task.input` | every activity that collects data needs a Questionnaire |
+| `cpg-patient` requires `name` only | the example patients of ISiK 6.0.0 `PatientinNormal` and `PatientinMusterfrau` meet the profile. The only error of the test concerns a German extension whose package was not loaded |
+
+The narrative pages on plan, common pathway and conformance were read in the repository `HL7/cqf-recommendations` on 2026-12-25, state of its main branch, which is newer than 2.0.0. They describe a pathway as a grouping of strategies and recommendations and leave the order of the work to the workflow. That confirms the first finding. They recommend the CRMI shareable profiles and do not require CRMI or CQL.
 
 ## Question that remains
 

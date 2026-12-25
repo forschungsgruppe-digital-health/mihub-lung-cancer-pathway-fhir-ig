@@ -12,16 +12,19 @@ Das Modul **Pfadrahmen** (Kürzel `pathway`) ist ein Entwurf.
 
 | Artefakt | Art | Inhalt |
 | --- | --- | --- |
-| [Pfaddefinition](StructureDefinition-mihub-pr-pathway-plan-definition.html) | Profil auf `PlanDefinition` | Pfad oder Teilpfad. Die Reihenfolge der Schritte steht nur in `relatedAction` mit der Beziehung `before-start`. |
-| [Aktivitätsdefinition](StructureDefinition-mihub-pr-pathway-activity-definition.html) | Profil auf `ActivityDefinition` | Einzelne Aktivität des Pfads |
-| [Pfadinstanz](StructureDefinition-mihub-pr-pathway-care-plan.html) | Profil auf `CarePlan` | Pfad einer Person |
-| [Pfadaufgabe](StructureDefinition-mihub-pr-pathway-task.html) | Profil auf `Task` | Aufgabe im Pfad einer Person |
-| [Pfad mit zwei Schritten](PlanDefinition-mihub-pd-pathway-example.html) | Beispiel | Synthetisch, zeigt nur die Struktur |
-| [Pfadinstanz](CarePlan-mihub-exa-pathway-care-plan.html) und [Pfadaufgabe](Task-mihub-exa-pathway-task.html) | Beispiele | Synthetisch |
+| [Pfaddefinition](StructureDefinition-mihub-pr-pathway-pathway-definition.html) | Profil auf `cpg-pathwaydefinition` | Pfad als Liste seiner Teilpfade |
+| [Ablaufdefinition](StructureDefinition-mihub-pr-pathway-workflow-definition.html) | Profil auf `cpg-workflowdefinition` | Reihenfolge der Schritte in `relatedAction` mit der Beziehung `before-start` |
+| [Strategiedefinition](StructureDefinition-mihub-pr-pathway-strategy-definition.html) | Profil auf `cpg-strategydefinition` | Teilpfad als Bündel seiner Empfehlungen |
+| [Empfehlungsdefinition](StructureDefinition-mihub-pr-pathway-recommendation-definition.html) | Profil auf `cpg-recommendationdefinition` | Einzelne Empfehlung als Regel |
+| [Aktivitätsdefinition](StructureDefinition-mihub-pr-pathway-activity-definition.html) | Profil auf `cpg-computableactivity` | Einzelne Aktivität des Pfads |
+| [Pfadinstanz](StructureDefinition-mihub-pr-pathway-care-plan.html) | Profil auf `cpg-careplan` | Pfad einer Person |
+| [Pfadaufgabe](StructureDefinition-mihub-pr-pathway-task.html) | Profil auf `cpg-task` | Aufgabe im Pfad einer Person |
+
+Die Definitionen und Beispiele stehen auf der Seite [CPG-Vorschau](cpg.html).
 
 ### Bezug zu CPG-on-FHIR und CRMI
 
-Die Profile sind bewusst schlank. Sie übernehmen die Pflichtangaben der berechenbaren Profile von CPG-on-FHIR 2.0.0 und die Mindestangaben der teilbaren Profile von CRMI 2.0.0. Sie leiten nicht von ihnen ab, und der Leitfaden hängt von keinem der beiden Pakete ab. Die Zuordnung steht im Reiter „Mappings“ der Profile. Diese Festlegung ist vorläufig.
+Die Profile leiten in dieser Vorschau von CPG-on-FHIR 2.0.0 ab. Zusätzlich verlangen sie die Mindestangaben der teilbaren Profile von CRMI 2.0.0, ohne von CRMI abzuhängen. Auf `main` sind die Profile schlank und leiten nicht von CPG ab.
 
 > [TODO: Pfaddefinitionen der Teilpfade und ihre Aktivitäten beschreiben, sobald sie vorliegen.]
 {: .ig-highlight .ig-highlight-grey}

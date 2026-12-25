@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1072 470" font-family="Verdana, Arial, sans-serif" font-size="12" role="img"><title>Sequence of the lung cancer patient pathway in the workflow definition</title>
+<defs><marker id="a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="#516b81"/></marker><marker id="b" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b3261e"/></marker></defs><rect width="1072" height="470" fill="#fff"/>
+<path d="M152 216C171.5 216 171.5 247 191 247" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M152 278C171.5 278 171.5 247 191 247" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M334 247C353.5 247 353.5 247 373 247" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M516 247C535.5 247 535.5 92 555 92" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M516 247C535.5 247 535.5 154 555 154" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M516 247C535.5 247 535.5 216 555 216" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M516 247C535.5 247 535.5 278 555 278" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M516 247C535.5 247 535.5 340 555 340" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M516 247C535.5 247 535.5 402 555 402" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M698 92C717.5 92 717.5 216 737 216" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M698 154C717.5 154 717.5 216 737 216" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M698 216C717.5 216 717.5 216 737 216" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M698 278C717.5 278 717.5 216 737 216" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M698 340C717.5 340 717.5 216 737 216" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M880 216C899.5 216 899.5 216 919 216" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M880 216C899.5 216 899.5 402 919 402" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M698 402C808.5 402 808.5 402 919 402" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M445 269V303H285V270" fill="none" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#b)"/>
+<path d="M991 194V46H263V224" fill="none" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#b)"/>
+<rect x="10" y="194" width="142" height="44" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/>
+<text x="81" y="213" text-anchor="middle" fill="#1a1a1a">Clarify suspicion</text>
+<text x="81" y="228" text-anchor="middle" fill="#1a1a1a">(outpatient)</text>
+<rect x="10" y="256" width="142" height="44" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/>
+<text x="81" y="275" text-anchor="middle" fill="#1a1a1a">Perform</text>
+<text x="81" y="290" text-anchor="middle" fill="#1a1a1a">screening</text>
+<rect x="192" y="225" width="142" height="44" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/>
+<text x="263" y="244" text-anchor="middle" fill="#1a1a1a">Perform</text>
+<text x="263" y="259" text-anchor="middle" fill="#1a1a1a">diagnostics</text>
+<rect x="374" y="225" width="142" height="44" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/>
+<text x="445" y="244" text-anchor="middle" fill="#1a1a1a">Plan</text>
+<text x="445" y="259" text-anchor="middle" fill="#1a1a1a">treatment</text>
+<rect x="556" y="70" width="142" height="44" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/>
+<text x="627" y="89" text-anchor="middle" fill="#1a1a1a">Perform</text>
+<text x="627" y="104" text-anchor="middle" fill="#1a1a1a">treatment</text>
+<rect x="556" y="132" width="142" height="44" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/>
+<text x="627" y="151" text-anchor="middle" fill="#1a1a1a">Involve</text>
+<text x="627" y="166" text-anchor="middle" fill="#1a1a1a">supportive care</text>
+<rect x="556" y="194" width="142" height="44" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/>
+<text x="627" y="213" text-anchor="middle" fill="#1a1a1a">Perform</text>
+<text x="627" y="228" text-anchor="middle" fill="#1a1a1a">rehabilitation</text>
+<rect x="556" y="256" width="142" height="44" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/>
+<text x="627" y="283" text-anchor="middle" fill="#1a1a1a">Study inclusion</text>
+<rect x="556" y="318" width="142" height="44" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/>
+<text x="627" y="337" text-anchor="middle" fill="#1a1a1a">Involve palliative</text>
+<text x="627" y="352" text-anchor="middle" fill="#1a1a1a">care early</text>
+<rect x="556" y="380" width="142" height="44" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/>
+<text x="627" y="399" text-anchor="middle" fill="#1a1a1a">Discharge without</text>
+<text x="627" y="414" text-anchor="middle" fill="#1a1a1a">tumour therapy</text>
+<rect x="738" y="194" width="142" height="44" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/>
+<text x="809" y="213" text-anchor="middle" fill="#1a1a1a">Discharge</text>
+<text x="809" y="228" text-anchor="middle" fill="#1a1a1a">consultation</text>
+<rect x="920" y="194" width="142" height="44" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/>
+<text x="991" y="213" text-anchor="middle" fill="#1a1a1a">Perform</text>
+<text x="991" y="228" text-anchor="middle" fill="#1a1a1a">aftercare</text>
+<rect x="920" y="380" width="142" height="44" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/>
+<text x="991" y="399" text-anchor="middle" fill="#1a1a1a">Perform</text>
+<text x="991" y="414" text-anchor="middle" fill="#1a1a1a">palliative care</text>
+<path d="M12 18H44" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/><text x="52" y="22" fill="#1a1a1a">part of the FHIR artifact (before-start)</text><path d="M400 18H432" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#b)"/><text x="440" y="22" fill="#1a1a1a">in the BPMN model, not representable this way</text></svg>

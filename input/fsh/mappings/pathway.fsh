@@ -1,24 +1,8 @@
-// Mappings of the lean profiles of the module pathway. Provisional, see
-// docs/analysis/A1 (CPG), A2 (European specifications) and A3 (CRMI). Paths were
-// read from the packages hl7.fhir.uv.cpg 2.0.0, hl7.fhir.uv.crmi 2.0.0 and
-// hl7.fhir.eu.hdr 1.0.0 on 2026-12-25. None of them is a dependency. Targets under
-// hl7.org use https, see scripts/generate-logical-models.mjs.
-Mapping: PlanDefinitionToCPG
-Source: MiHUB_PR_Pathway_PlanDefinition
-Target: "https://hl7.org/fhir/uv/cpg"
-Id: cpg
-Title: "CPG-on-FHIR 2.0.0"
-Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CPG ab."
-* -> "cpg-computableplandefinition"
-* type -> "cpg-computableplandefinition: PlanDefinition.type" "In CPG verpflichtend."
-* action -> "cpg-computableplandefinition: PlanDefinition.action" "In CPG verpflichtend."
-* action.title -> "cpg-workflowdefinition: PlanDefinition.action.title" "In cpg-pathwaydefinition, cpg-strategydefinition und cpg-workflowdefinition verpflichtend."
-* action.description -> "cpg-workflowdefinition: PlanDefinition.action.description" "In cpg-pathwaydefinition, cpg-strategydefinition und cpg-workflowdefinition verpflichtend, hier optional."
-* action.relatedAction -> "cpg-workflowdefinition: PlanDefinition.action.relatedAction" "In cpg-pathwaydefinition nicht erlaubt."
-* action.selectionBehavior -> "cpg-strategydefinition: PlanDefinition.action.selectionBehavior" "In cpg-pathwaydefinition und cpg-workflowdefinition nicht erlaubt."
-
+// Mappings of the profiles of the module pathway to CRMI and to the European
+// models. Provisional, see docs/analysis/A2 and A3. The profiles of this preview
+// derive from CPG, so the mapping to CPG of the branch main is not needed.
 Mapping: PlanDefinitionToCRMI
-Source: MiHUB_PR_Pathway_PlanDefinition
+Source: MiHUB_PR_Pathway_WorkflowDefinition
 Target: "https://hl7.org/fhir/uv/crmi"
 Id: crmi
 Title: "CRMI 2.0.0"
@@ -32,16 +16,6 @@ Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CRMI ab."
 * approvalDate -> "crmi-publishableplandefinition: PlanDefinition.approvalDate"
 * lastReviewDate -> "crmi-publishableplandefinition: PlanDefinition.lastReviewDate"
 * effectivePeriod -> "crmi-publishableplandefinition: PlanDefinition.effectivePeriod"
-
-Mapping: ActivityDefinitionToCPG
-Source: MiHUB_PR_Pathway_ActivityDefinition
-Target: "https://hl7.org/fhir/uv/cpg"
-Id: cpg
-Title: "CPG-on-FHIR 2.0.0"
-Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CPG ab."
-* -> "cpg-computableactivity"
-* kind -> "cpg-computableactivity: ActivityDefinition.kind" "In CPG verpflichtend."
-* code -> "cpg-computableactivity: ActivityDefinition.code"
 
 Mapping: ActivityDefinitionToCRMI
 Source: MiHUB_PR_Pathway_ActivityDefinition
@@ -59,20 +33,6 @@ Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CRMI ab."
 * approvalDate -> "crmi-publishableactivitydefinition: ActivityDefinition.approvalDate"
 * lastReviewDate -> "crmi-publishableactivitydefinition: ActivityDefinition.lastReviewDate"
 * effectivePeriod -> "crmi-publishableactivitydefinition: ActivityDefinition.effectivePeriod"
-
-Mapping: CarePlanToCPG
-Source: MiHUB_PR_Pathway_CarePlan
-Target: "https://hl7.org/fhir/uv/cpg"
-Id: cpg
-Title: "CPG-on-FHIR 2.0.0"
-Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CPG ab."
-* -> "cpg-careplan"
-* category -> "cpg-careplan: CarePlan.category" "In CPG verpflichtend."
-* title -> "cpg-careplan: CarePlan.title" "In CPG verpflichtend."
-* subject -> "cpg-careplan: CarePlan.subject" "CPG verweist auf cpg-patient."
-* activity.detail.kind -> "cpg-careplan: CarePlan.activity.detail.kind" "In CPG verpflichtend."
-* activity.detail.code -> "cpg-careplan: CarePlan.activity.detail.code" "In CPG verpflichtend."
-* activity.detail.description -> "cpg-careplan: CarePlan.activity.detail.description" "In CPG verpflichtend."
 
 Mapping: CarePlanToEuHdr
 Source: MiHUB_PR_Pathway_CarePlan
@@ -95,12 +55,3 @@ Description: "Vorläufige Zuordnung, nicht fachlich geprüft."
 * period -> "EHDSCarePlan.period"
 * activity -> "EHDSCarePlan.activity[x]"
 
-Mapping: TaskToCPG
-Source: MiHUB_PR_Pathway_Task
-Target: "https://hl7.org/fhir/uv/cpg"
-Id: cpg
-Title: "CPG-on-FHIR 2.0.0"
-Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CPG ab."
-* -> "cpg-task"
-* code -> "cpg-task: Task.code" "CPG bindet den Code erweiterbar an cpg-activity-type-vs."
-* for -> "cpg-task: Task.for" "CPG verweist auf cpg-patient."

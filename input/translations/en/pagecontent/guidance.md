@@ -11,7 +11,7 @@ Resources of this guide carry identifiers of the form `mihub-<kind>-<module>-<na
 
 ### Relation to other specifications
 
-This guide derives from profiles of ISiK 6.0.0 only. A package becomes a dependency only when a profile of this guide derives from one of its profiles. All other specifications are mapped or only named. The mappings are provisional and not clinically reviewed. They name the related place and claim no equivalence.
+In the CPG preview this guide derives from profiles of ISiK 6.0.0 and CPG-on-FHIR 2.0.0. A package becomes a dependency only when a profile of this guide derives from one of its profiles. All other specifications are mapped or only named. The mappings are provisional and not clinically reviewed. They name the related place and claim no equivalence.
 
 | Specification | Version | Relation | Where |
 | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ This guide derives from profiles of ISiK 6.0.0 only. A package becomes a depende
 | International Patient Summary | 2.0.1 | mapped | [Logical models](logical-models.html) |
 | MII core data set, module oncology | 2026.0.3 | mapped | [Logical models](logical-models.html) |
 | mCODE | 4.0.0 | mapped | [Logical models](logical-models.html) |
-| CPG-on-FHIR | 2.0.0 | mapped | [Module Pathway frame](module-pathway.html) |
+| CPG-on-FHIR | 2.0.0 | derived, in this preview only | [CPG preview](cpg.html), [Module Pathway frame](module-pathway.html) |
 | CRMI | 2.0.0 | mapped | [Module Pathway frame](module-pathway.html) |
 | HL7 Europe Base and Core, Laboratory Report, European Patient Summary | 2.0.1, 2.1.0, 1.0.0-ballot | named | |
 | xShare Care Plan and xShare Yellow Button | 0.1.0, 0.2.0 | named | |

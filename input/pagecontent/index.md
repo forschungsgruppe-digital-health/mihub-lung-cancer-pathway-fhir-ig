@@ -1,3 +1,6 @@
+> **Vorschau, nicht der Stand von `main`.** Dieser Build zeigt den Leitfaden mit formalem Bezug auf CPG-on-FHIR 2.0.0. Einstieg: [CPG-Vorschau](cpg.html).
+{: .ig-highlight .ig-highlight-grey}
+
 Dies ist der **FHIR-Implementierungsleitfaden für den Patientenpfad Lungenkrebs** des Projekts MiHUB. Der Leitfaden ist ein Entwurf und nicht für den Einsatz in der Versorgung freigegeben.
 
 Der Leitfaden überträgt den [Patientenpfad Lungenkrebs](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway), der im Projekt MiHUB als BPMN-Modell entsteht, in FHIR-R4-Artefakte. Die Datenelemente des Pfads stammen aus dem [Katalog der Datenelemente](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements). Der Leitfaden ist ein Referenzartefakt für Forschung, Lehre und Interoperabilität. Er ist nicht klinisch validiert.

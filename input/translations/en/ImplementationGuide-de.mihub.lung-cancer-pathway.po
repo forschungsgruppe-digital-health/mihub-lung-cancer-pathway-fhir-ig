@@ -14,6 +14,10 @@ msgid "Startseite"
 msgstr "Home"
 
 #: ImplementationGuide.definition.page.title
+msgid "CPG-Vorschau"
+msgstr "CPG preview"
+
+#: ImplementationGuide.definition.page.title
 msgid "Umsetzungshinweise"
 msgstr "Guidance"
 

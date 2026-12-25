@@ -1,12 +1,10 @@
-// Module pathway (Pfadrahmen). Draft. Lean profiles for the definition and the
-// execution of the pathway. Provisional decision of the maintainer of
-// 2026-12-25: no dependency on hl7.fhir.uv.cpg or hl7.fhir.uv.crmi. The profiles
-// take over the required elements of the computable profiles of CPG 2.0.0 and of
-// the shareable profiles of CRMI 2.0.0. input/fsh/mappings/pathway.fsh holds the
-// mapping, docs/analysis/A1 and A3 the reasons.
+// Module pathway (Pfadrahmen). PREVIEW of formal conformance to CPG-on-FHIR
+// 2.0.0, requested by the maintainer on 2026-12-25. The branch main holds lean
+// profiles without this dependency. This file shows what changes when every
+// profile derives from its counterpart in CPG. Nothing here is decided.
 
 // Minimum of the CRMI shareable profiles, and the R4 elements that record the
-// approval of an artifact.
+// approval of an artifact. Not required by CPG, kept from main.
 RuleSet: ShareableMinimum
 * url 1..1 MS
 * version 1..1 MS
@@ -17,80 +15,100 @@ RuleSet: ShareableMinimum
 * lastReviewDate MS
 * effectivePeriod MS
 
-Profile: MiHUB_PR_Pathway_PlanDefinition
-Parent: PlanDefinition
-Id: mihub-pr-pathway-plan-definition
-Title: "Pfaddefinition"
-Description: "Definition eines Patientenpfads oder Teilpfads als PlanDefinition. Die Reihenfolge der Schritte steht nur in relatedAction mit der Beziehung before-start."
+RuleSet: PreviewProfile
 * insert Publisher
-* insert Translation(^title, en, "Pathway definition")
-* insert Translation(^description, en, [["Definition of a patient pathway or sub-pathway as a PlanDefinition. Only relatedAction with the relationship before-start states the order of the steps."]])
 * ^status = #draft
 * ^experimental = true
+
+Profile: MiHUB_PR_Pathway_PathwayDefinition
+Parent: http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-pathwaydefinition
+Id: mihub-pr-pathway-pathway-definition
+Title: "Pfaddefinition (CPG)"
+Description: "Ein Patientenpfad als Liste seiner Teilpfade. CPG erlaubt hier keine Reihenfolge und keine Auswahl. Der Ablauf steht in der Ablaufdefinition."
+* insert PreviewProfile
+* insert Translation(^title, en, [["Pathway definition (CPG)"]])
+* insert Translation(^description, en, [["A patient pathway as the list of its sub-pathways. CPG allows neither an order nor a selection here. The workflow definition holds the sequence."]])
 * insert ShareableMinimum
-* type 1..1 MS
-* action 1..* MS
+* action.id 1..1
+
+Profile: MiHUB_PR_Pathway_WorkflowDefinition
+Parent: http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-workflowdefinition
+Id: mihub-pr-pathway-workflow-definition
+Title: "Ablaufdefinition (CPG)"
+Description: "Ablauf eines Patientenpfads. Die Reihenfolge der Schritte steht nur in relatedAction mit der Beziehung before-start."
+* insert PreviewProfile
+* insert Translation(^title, en, [["Workflow definition (CPG)"]])
+* insert Translation(^description, en, [["Sequence of a patient pathway. Only relatedAction with the relationship before-start states the order of the steps."]])
+* insert ShareableMinimum
 // The id addresses the action from relatedAction. The subset with before-start
 // as the only relationship follows ADR 0008 of workflow-on-fhir.
 * action.id 1..1
-* action.title 1..1 MS
-* action.description MS
+* action.condition MS
+* action.relatedAction MS
+* action.relatedAction.relationship = #before-start
+
+Profile: MiHUB_PR_Pathway_StrategyDefinition
+Parent: http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-strategydefinition
+Id: mihub-pr-pathway-strategy-definition
+Title: "Strategiedefinition (CPG)"
+Description: "Ein Teilpfad als Bündel seiner Empfehlungen. Jeder Schritt verweist auf eine Empfehlungsdefinition, sobald sie vorliegt."
+* insert PreviewProfile
+* insert Translation(^title, en, [["Strategy definition (CPG)"]])
+* insert Translation(^description, en, [["A sub-pathway as a group of its recommendations. Every step points to a recommendation definition as soon as it exists."]])
+* insert ShareableMinimum
+* action.id 1..1
 * action.condition MS
 * action.relatedAction MS
 * action.relatedAction.relationship = #before-start
 * action.selectionBehavior MS
+
+Profile: MiHUB_PR_Pathway_RecommendationDefinition
+Parent: http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-recommendationdefinition
+Id: mihub-pr-pathway-recommendation-definition
+Title: "Empfehlungsdefinition (CPG)"
+Description: "Eine einzelne Empfehlung als Regel aus Auslöser, Bedingung und Aktivität."
+* insert PreviewProfile
+* insert Translation(^title, en, [["Recommendation definition (CPG)"]])
+* insert Translation(^description, en, [["A single recommendation as a rule of trigger, condition and activity."]])
+* insert ShareableMinimum
+* action.title 1..1 MS
+* action.trigger MS
+* action.condition MS
 * action.definition[x] MS
 
 Profile: MiHUB_PR_Pathway_ActivityDefinition
-Parent: ActivityDefinition
+Parent: http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-computableactivity
 Id: mihub-pr-pathway-activity-definition
-Title: "Aktivitätsdefinition"
+Title: "Aktivitätsdefinition (CPG)"
 Description: "Definition einer einzelnen Aktivität des Patientenpfads als ActivityDefinition."
-* insert Publisher
-* insert Translation(^title, en, "Activity definition")
+* insert PreviewProfile
+* insert Translation(^title, en, [["Activity definition (CPG)"]])
 * insert Translation(^description, en, "Definition of a single activity of the patient pathway as an ActivityDefinition.")
-* ^status = #draft
-* ^experimental = true
 * insert ShareableMinimum
-* kind 1..1 MS
 * code MS
 
 Profile: MiHUB_PR_Pathway_CarePlan
-Parent: CarePlan
+Parent: http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-careplan
 Id: mihub-pr-pathway-care-plan
-Title: "Pfadinstanz"
+Title: "Pfadinstanz (CPG)"
 Description: "Patientenpfad einer Person als CarePlan. Die Schritte stehen als eigene Ressourcen, in der Regel als Task, unter activity.reference."
-* insert Publisher
-* insert Translation(^title, en, "Pathway instance")
+* insert PreviewProfile
+* insert Translation(^title, en, [["Pathway instance (CPG)"]])
 * insert Translation(^description, en, [["Patient pathway of a person as a CarePlan. The steps are resources of their own, usually Tasks, under activity.reference."]])
-* ^status = #draft
-* ^experimental = true
 * instantiatesCanonical MS
-* category 1..* MS
-* title 1..1 MS
-* subject MS
-* subject only Reference(Patient)
 * period MS
 * activity MS
 * activity.reference MS
-* activity.detail.kind 1..1
-* activity.detail.code 1..1
-* activity.detail.description 1..1
 
 Profile: MiHUB_PR_Pathway_Task
-Parent: Task
+Parent: http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-task
 Id: mihub-pr-pathway-task
-Title: "Pfadaufgabe"
+Title: "Pfadaufgabe (CPG)"
 Description: "Aufgabe innerhalb des Patientenpfads einer Person als Task."
-* insert Publisher
-* insert Translation(^title, en, "Pathway task")
+* insert PreviewProfile
+* insert Translation(^title, en, [["Pathway task (CPG)"]])
 * insert Translation(^description, en, "Task within the patient pathway of a person as a Task resource.")
-* ^status = #draft
-* ^experimental = true
 * instantiatesCanonical MS
 * basedOn MS
-* code MS
-* for MS
-* for only Reference(Patient)
 * executionPeriod MS
 * owner MS

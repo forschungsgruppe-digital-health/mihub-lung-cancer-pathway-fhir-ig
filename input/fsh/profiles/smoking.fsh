@@ -32,6 +32,11 @@ Description: "Zigarettenkonsum einer Person in Packungsjahren mit Angabe des Rec
 * ^status = #draft
 * ^experimental = true
 * ^copyright = "This material includes SNOMED Clinical Terms® (SNOMED CT®) which is used by permission of SNOMED International. All rights reserved. SNOMED CT®, was originally created by The College of American Pathologists. SNOMED and SNOMED CT are registered trademarks of SNOMED International. Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license. This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc."
+// Preview: the profile as a case feature definition of CPG. The feature belongs
+// to the recommendation that asks for the smoking history.
+* ^meta.profile[+] = "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-casefeaturedefinition"
+* ^extension[+].url = $cpg-caseFeatureOf
+* ^extension[=].valueCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/PlanDefinition/mihub-pd-screening-smoking-history"
 * status MS
 * category 1..* MS
 * category = http://terminology.hl7.org/CodeSystem/observation-category#social-history
