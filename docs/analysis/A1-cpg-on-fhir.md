@@ -1,6 +1,6 @@
 # A1 — CPG-on-FHIR
 
-- Status: first pass, preliminary
+- Status: second pass, recommendation unchanged, two open points
 - Date: 2026-12-25
 - Source: package `hl7.fhir.uv.cpg` 2.0.0 from https://packages.fhir.org (package date 2024-11-26, licence CC0-1.0), differentials of the StructureDefinitions. The narrative pages of the guide have not been read yet.
 
@@ -34,7 +34,7 @@ The package holds 6 profiles on PlanDefinition, 18 on ActivityDefinition, 14 on 
 
 1. The additional mandatory elements are few. Deriving from `cpg-computableplandefinition`, `cpg-computableactivity` and `cpg-task` would cost little in data.
 2. The pathway, strategy and workflow profiles restrict the structure of `action`. A pathway definition forbids `relatedAction` and `selectionBehavior`. The implementation plan of this guide maps BPMN gateways to `condition` or `selectionBehavior` and sequence flows to `relatedAction`. That fits a workflow definition for sequence flows and a strategy definition for selection. It does not fit a single profile. A BPMN sub-pathway would have to be split over two or three CPG layers.
-3. `cpg-careplan` and `cpg-task` narrow references to CPG profiles of Patient, Encounter, CareTeam, Condition and Location. A German guide derives these resources from the German base profiles or ISiK. An instance would have to conform to both profile families at once. This has not been tested.
+3. `cpg-careplan` and `cpg-task` narrow references to CPG profiles of Patient, Encounter, CareTeam, Condition and Location. A German guide derives these resources from the German base profiles or ISiK. An instance would have to conform to both profile families at once. The CPG profiles on that side are light: `cpg-patient` requires `name`, `cpg-encounter` requires `type`, `cpg-condition` requires `category` and `code`, `cpg-careteam` requires `status`, `name` and `subject`. They fix no values and add no required bindings. Conformance to both families therefore looks feasible. It has not been run through the validator yet.
 4. The CPG activity profiles fix `ActivityDefinition.profile` to CPG request profiles, for example `cpg-servicerequest`. The same conflict with German request profiles applies.
 
 ## Preliminary recommendation
@@ -44,7 +44,7 @@ Define lean R4 profiles of the guide for PlanDefinition, ActivityDefinition, Car
 The recommendation becomes final after these open points:
 
 - read the narrative pages of CPG on the intended use of pathway, strategy and workflow definitions,
-- test whether an instance can conform to `cpg-task` and to a German Patient profile at once,
+- run one instance through the validator against `cpg-task` and a German Patient profile at once,
 - compare with ADR 0008 of `workflow-on-fhir`, which names the subset the engine executes.
 
 ## Question to the maintainer
