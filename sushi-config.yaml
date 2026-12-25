@@ -12,7 +12,7 @@ name: MiHUBLungCancerPathway
 # German is the default language of the IG. The English title is in the .po
 # file under input/translations/en.
 title: "FHIR-Implementierungsleitfaden für den Patientenpfad Lungenkrebs"
-description: "Entwurf eines FHIR-R4-Implementierungsleitfadens, der den Patientenpfad Lungenkrebs des Projekts MiHUB in FHIR-Artefakte überträgt. Nicht für den Einsatz in der Versorgung freigegeben."
+description: "Entwurf eines FHIR-R4-Implementierungsleitfadens, der den Patientenpfad Lungenkrebs des Projekts MiHUB in FHIR-Artefakte überträgt. Mit KI erstellt, menschliches Review ausstehend. Nicht für den Einsatz in der Versorgung freigegeben."
 status: draft
 # SemVer. Release Please writes this line. Pre-releases use -alpha.N,
 # -ballot.N or -rc.N only.

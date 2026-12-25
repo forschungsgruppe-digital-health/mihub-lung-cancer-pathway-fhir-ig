@@ -7,6 +7,20 @@ Diese Fassung enthält die Gliederung in [Module](modules.html), [logische Model
 > [TODO: Zielgruppe und Geltungsbereich des Leitfadens beschreiben.]
 {: .ig-highlight .ig-highlight-grey}
 
+### KI-Erstellung und Stand der Prüfung {#ai-notice}
+
+Dieser Leitfaden wurde mit dem KI-Agenten Claude von Anthropic erstellt. Inhalte, Beispiele, Skripte, Texte und die englische Übersetzung sind weitgehend autonom entstanden. **Das Review durch Menschen steht aus.** Bis dahin ist der Leitfaden eine Arbeitsgrundlage der Forschungsgruppe. Er darf nicht produktiv und nicht in der Versorgung eingesetzt werden.
+
+| Prüfung | Stand |
+| --- | --- |
+| Automatische Prüfungen mit SUSHI, IG Publisher und eigenen Tests | bei jeder Änderung |
+| Technisches Review durch Menschen | steht aus |
+| Fachliches und klinisches Review | steht aus |
+| Review der englischen Übersetzung | steht aus |
+| Rechtliches Review des Haftungsausschlusses | steht aus |
+
+Einzelheiten stehen in der [Erklärung zur KI-Nutzung](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-fhir-ig/blob/main/AI_USAGE.md) und im [Haftungsausschluss](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-fhir-ig/blob/main/DISCLAIMER.md).
+
 ### Aufbau
 
 | Seite | Inhalt |

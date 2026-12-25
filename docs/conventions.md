@@ -55,6 +55,8 @@ German is the default language of the IG and the binding text. English is a comp
 
 `ig.ini` names `ig-template-mihub` by the URL of a release tag. The same URL is listed under `trustedTemplates` in `.github/fhir-settings.json`. No branch, no `#current`, no local copy.
 
+`input/includes/fragment-header.html` overrides the file of the same name in the template. It is an unchanged copy with the notice on AI generation and pending human review at the end. A new template version needs a new copy. Change the notice and the table on the start page when a review is finished.
+
 ## Terminology and licences (C10, C11)
 
 1. Check the licence of a code system before you use it. Record publisher, licence, source and what implementers need on the page `terminology.md`.
