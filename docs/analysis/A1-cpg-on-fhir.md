@@ -1,6 +1,6 @@
 # A1 — CPG-on-FHIR
 
-- Status: second pass, recommendation unchanged, two open points
+- Status: provisional decision of the maintainer of 2026-12-25: minimal and a mapping, one open point
 - Date: 2026-12-25
 - Source: package `hl7.fhir.uv.cpg` 2.0.0 from https://packages.fhir.org (package date 2024-11-26, licence CC0-1.0), differentials of the StructureDefinitions. The narrative pages of the guide have not been read yet.
 
@@ -41,12 +41,27 @@ The package holds 6 profiles on PlanDefinition, 18 on ActivityDefinition, 14 on 
 
 Define lean R4 profiles of the guide for PlanDefinition, ActivityDefinition, CarePlan and Task. Take over the element choices of the CPG computable profiles where they fit. Document the relation to CPG as a mapping. Do not add `hl7.fhir.uv.cpg` as a dependency for now.
 
-The recommendation becomes final after these open points:
+The recommendation becomes final after this open point:
 
-- read the narrative pages of CPG on the intended use of pathway, strategy and workflow definitions,
-- run one instance through the validator against `cpg-task` and a German Patient profile at once,
-- compare with ADR 0008 of `workflow-on-fhir`, which names the subset the engine executes.
+- read the narrative pages of CPG on the intended use of pathway, strategy and workflow definitions.
 
-## Question to the maintainer
+## Decision and implementation
 
-Is a mapping to CPG enough for D3.2, or do partners or reviewers expect formal conformance to the CPG profiles?
+The maintainer decided on 2026-12-25: minimal and a mapping, provisional. The module `pathway` holds four lean profiles.
+
+| Profile | Taken over from CPG | Not taken over |
+| --- | --- | --- |
+| `mihub-pr-pathway-plan-definition` | `type` and `action` required, as in `cpg-computableplandefinition`. `action.title` required, as in the pathway, strategy and workflow definitions | the split into pathway, strategy and workflow definitions, the CPG extensions |
+| `mihub-pr-pathway-activity-definition` | `kind` required, as in `cpg-computableactivity` | the fixed request profiles of the activity profiles |
+| `mihub-pr-pathway-care-plan` | `category`, `title` and in `activity.detail` the elements `kind`, `code` and `description` required, as in `cpg-careplan` | the references to CPG profiles |
+| `mihub-pr-pathway-task` | nothing, `cpg-task` adds no required element | the references to CPG profiles, the binding of `code` |
+
+`action.relatedAction.relationship` is fixed to `before-start` and `action.id` is required. Both follow the subset of ADR 0008 of `workflow-on-fhir` (concept, section 7.1), which is accepted there and not built yet.
+
+The mapping is in `input/fsh/mappings/pathway.fsh` and appears on the mapping tab of each profile.
+
+Test on 2026-12-25 with the FHIR validator 6.5.7 without a terminology server: the synthetic examples of the module conform to `cpg-computableplandefinition`, `cpg-computableactivity`, `cpg-careplan` and `cpg-task` 2.0.0 with 0 errors. The patient of the examples conforms to `cpg-patient`. A test with a German Patient profile is still missing.
+
+## Question that remains
+
+Do partners or reviewers of D3.2 expect formal conformance to the CPG profiles?

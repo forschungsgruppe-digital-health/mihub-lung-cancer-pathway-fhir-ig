@@ -1,6 +1,6 @@
 # A3 — CRMI
 
-- Status: first pass, preliminary
+- Status: provisional decision of the maintainer of 2026-12-25: minimal and a mapping
 - Date: 2026-12-25
 - Sources: package `hl7.fhir.uv.crmi` 2.0.0 from https://packages.fhir.org (package date 2026-07-02, licence CC0-1.0), differentials of the StructureDefinitions. Repository `kerndatensatz-meta` of the Medical Informatics Initiative at commit `c789175f8d083429d33b0a49e755424049ca5ffa` (2026-12-15, two commits after v2027.0.0), read only.
 
@@ -48,6 +48,18 @@ Phase 2, before version 1.0.0: decide on formal conformance to `crmi-shareable*`
 
 Open points: the narrative pages of CRMI have not been read. The difference between CRMI 2.0.0 and the 3.0.0 ballot has not been compared.
 
-## Question to the maintainer
+## Decision and implementation
 
-Should PlanDefinitions and ActivityDefinitions of version 1.0.0 formally claim the CRMI shareable profiles, or is the same minimum without the claim enough?
+The maintainer decided on 2026-12-25: minimal and a mapping, provisional. That is phase 1 of the recommendation.
+
+- The RuleSets `Publisher` and `PublisherInstance` add the extension `artifact-versionAlgorithm` with `semver` to every artifact.
+- The profiles for PlanDefinition and ActivityDefinition require `url`, `version`, `title`, `experimental` and `description`. `crmi-shareableactivitydefinition` requires `experimental` too, `crmi-shareableplandefinition` does not.
+- Rule C13 of the convention check enforces `url`, `version`, `title` and `description` and compares the version with the version of the guide.
+- `approvalDate`, `lastReviewDate` and `effectivePeriod` are must-support and record the acceptance.
+- The mapping is in `input/fsh/mappings/pathway.fsh`.
+
+Test on 2026-12-25 with the FHIR validator 6.5.7 without a terminology server: the examples conform to `crmi-shareableplandefinition` and `crmi-shareableactivitydefinition` 2.0.0 with 0 errors.
+
+## Question that remains
+
+Should PlanDefinitions and ActivityDefinitions of version 1.0.0 formally claim the CRMI shareable profiles? Decide before version 1.0.0.
