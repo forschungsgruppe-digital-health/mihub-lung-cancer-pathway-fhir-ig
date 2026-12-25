@@ -1,4 +1,5 @@
 Diese Seite beschreibt die Extensions des Leitfadens.
 
-> [TODO: Extensions beschreiben oder die Seite entfernen, wenn der Leitfaden keine definiert.]
-{: .ig-highlight .ig-highlight-grey}
+| Extension | Gehört an | Inhalt |
+| --- | --- | --- |
+| [Datenelement](StructureDefinition-mihub-ext-pathway-data-element.html) | Eingabe oder Ausgabe eines Schritts (`DataRequirement`) | Adresse und Bezeichnung des Datenelements im logischen Modell. Nur in der [CPG-Vorschau](cpg-data.html) |

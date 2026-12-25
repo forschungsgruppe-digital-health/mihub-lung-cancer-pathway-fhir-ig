@@ -13,7 +13,7 @@ Das Modul **Pfadrahmen** (Kürzel `pathway`) ist ein Entwurf.
 | Artefakt | Art | Inhalt |
 | --- | --- | --- |
 | [Pfaddefinition](StructureDefinition-mihub-pr-pathway-pathway-definition.html) | Profil auf `cpg-pathwaydefinition` | Pfad als Liste seiner Teilpfade |
-| [Ablaufdefinition](StructureDefinition-mihub-pr-pathway-workflow-definition.html) | Profil auf `cpg-workflowdefinition` | Reihenfolge der Schritte in `relatedAction` mit der Beziehung `before-start` |
+| [Ablaufdefinition](StructureDefinition-mihub-pr-pathway-workflow-definition.html) | Profil auf `cpg-workflowdefinition` | Reihenfolge der Schritte in `relatedAction` mit der Beziehung `before-start`, [Eingaben und Ausgaben](cpg-data.html) je Schritt |
 | [Strategiedefinition](StructureDefinition-mihub-pr-pathway-strategy-definition.html) | Profil auf `cpg-strategydefinition` | Teilpfad als Bündel seiner Empfehlungen |
 | [Empfehlungsdefinition](StructureDefinition-mihub-pr-pathway-recommendation-definition.html) | Profil auf `cpg-recommendationdefinition` | Einzelne Empfehlung als Regel |
 | [Aktivitätsdefinition](StructureDefinition-mihub-pr-pathway-activity-definition.html) | Profil auf `cpg-computableactivity` | Einzelne Aktivität des Pfads |

@@ -1,0 +1,1 @@
+Welche Datenelemente ein Schritt braucht und erzeugt, steht mit Namen auf der Seite [Eingaben und Ausgaben](cpg-data.html#früherkennung). Der erzeugte Text unten zeigt davon nur den Typ der Ressource.

@@ -18,6 +18,10 @@ msgid "CPG-Vorschau"
 msgstr "CPG preview"
 
 #: ImplementationGuide.definition.page.title
+msgid "Eingaben und Ausgaben"
+msgstr "Inputs and outputs"
+
+#: ImplementationGuide.definition.page.title
 msgid "Umsetzungshinweise"
 msgstr "Guidance"
 

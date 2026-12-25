@@ -35,10 +35,10 @@ Profile: MiHUB_PR_Pathway_WorkflowDefinition
 Parent: http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-workflowdefinition
 Id: mihub-pr-pathway-workflow-definition
 Title: "Ablaufdefinition (CPG)"
-Description: "Ablauf eines Patientenpfads. Die Reihenfolge der Schritte steht nur in relatedAction mit der Beziehung before-start."
+Description: "Ablauf eines Patientenpfads oder Teilpfads. Die Reihenfolge der Schritte steht nur in relatedAction mit der Beziehung before-start. Eingaben und Ausgaben verweisen auf Datenelemente der logischen Modelle."
 * insert PreviewProfile
 * insert Translation(^title, en, [["Workflow definition (CPG)"]])
-* insert Translation(^description, en, [["Sequence of a patient pathway. Only relatedAction with the relationship before-start states the order of the steps."]])
+* insert Translation(^description, en, [["Sequence of a patient pathway or sub-pathway. Only relatedAction with the relationship before-start states the order of the steps. Inputs and outputs point to data elements of the logical models."]])
 * insert ShareableMinimum
 // The id addresses the action from relatedAction. The subset with before-start
 // as the only relationship follows ADR 0008 of workflow-on-fhir.
@@ -46,6 +46,12 @@ Description: "Ablauf eines Patientenpfads. Die Reihenfolge der Schritte steht nu
 * action.condition MS
 * action.relatedAction MS
 * action.relatedAction.relationship = #before-start
+* action.definition[x] MS
+// Inputs and outputs are data elements of the logical models and nothing else.
+* action.input MS
+* action.input.extension contains MiHUB_EXT_Pathway_DataElement named dataElement 1..1 MS
+* action.output MS
+* action.output.extension contains MiHUB_EXT_Pathway_DataElement named dataElement 1..1 MS
 
 Profile: MiHUB_PR_Pathway_StrategyDefinition
 Parent: http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-strategydefinition

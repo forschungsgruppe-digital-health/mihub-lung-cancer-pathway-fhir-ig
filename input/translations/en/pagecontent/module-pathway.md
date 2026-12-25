@@ -13,7 +13,7 @@ The module **Pathway frame** (short name `pathway`) is a draft.
 | Artifact | Kind | Content |
 | --- | --- | --- |
 | [Pathway definition](StructureDefinition-mihub-pr-pathway-pathway-definition.html) | Profile on `cpg-pathwaydefinition` | Pathway as the list of its sub-pathways |
-| [Workflow definition](StructureDefinition-mihub-pr-pathway-workflow-definition.html) | Profile on `cpg-workflowdefinition` | Order of the steps in `relatedAction` with the relationship `before-start` |
+| [Workflow definition](StructureDefinition-mihub-pr-pathway-workflow-definition.html) | Profile on `cpg-workflowdefinition` | Order of the steps in `relatedAction` with the relationship `before-start`, [inputs and outputs](cpg-data.html) per step |
 | [Strategy definition](StructureDefinition-mihub-pr-pathway-strategy-definition.html) | Profile on `cpg-strategydefinition` | Sub-pathway as a group of its recommendations |
 | [Recommendation definition](StructureDefinition-mihub-pr-pathway-recommendation-definition.html) | Profile on `cpg-recommendationdefinition` | Single recommendation as a rule |
 | [Activity definition](StructureDefinition-mihub-pr-pathway-activity-definition.html) | Profile on `cpg-computableactivity` | Single activity of the pathway |

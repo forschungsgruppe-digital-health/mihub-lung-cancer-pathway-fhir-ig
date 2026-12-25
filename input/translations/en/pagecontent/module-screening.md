@@ -13,6 +13,7 @@ The module **Early detection** (short name `screening`) is a draft. It does not 
 | Artifact | Kind | Content |
 | --- | --- | --- |
 | [Data elements of early detection](StructureDefinition-MiHUBScreeningDataElements.html) | Logical model | 51 data elements of the phase `screening` from the [catalogue of lung cancer data elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements), version v0.3.0-rc.1. The model is generated from the catalogue and contains name, label, definition, data type and cardinality. Codes are not taken over yet. The labels and definitions of the elements are in German only. |
+| [Sequence of the screening](PlanDefinition-mihub-pd-screening-workflow.html) | Workflow definition | Steps of the BPMN model with activities, [inputs and outputs](cpg-data.html). Only in the [CPG preview](cpg.html) |
 
 All data elements are author drafts and not clinically reviewed.
 

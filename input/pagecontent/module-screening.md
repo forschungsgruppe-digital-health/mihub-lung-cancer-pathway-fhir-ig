@@ -13,6 +13,7 @@ Das Modul **Früherkennung** (Kürzel `screening`) ist ein Entwurf. Es enthält 
 | Artefakt | Art | Inhalt |
 | --- | --- | --- |
 | [Datenelemente der Früherkennung](StructureDefinition-MiHUBScreeningDataElements.html) | Logisches Modell | 51 Datenelemente der Phase `screening` aus dem [Katalog der Datenelemente Lungenkrebs](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements), Stand v0.3.0-rc.1. Das Modell wird aus dem Katalog erzeugt und enthält Name, Bezeichnung, Definition, Datentyp und Kardinalität. Codes sind noch nicht übernommen. |
+| [Ablauf der Früherkennung](PlanDefinition-mihub-pd-screening-workflow.html) | Ablaufdefinition | Schritte des BPMN-Modells mit Aktivitäten, [Eingaben und Ausgaben](cpg-data.html). Nur in der [CPG-Vorschau](cpg.html) |
 
 Alle Datenelemente sind Autorenentwürfe und nicht klinisch geprüft.
 

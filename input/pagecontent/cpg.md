@@ -3,15 +3,20 @@
 
 ### Vom Modell zur Aufgabe
 
-CPG zerlegt einen Pfad in Ebenen. Die Vorschau führt eine Kette vollständig vor, vom Patientenpfad bis zum Datenelement Packungsjahre.
+CPG trennt, was ein Pfad empfiehlt, von der Reihenfolge der Arbeit. Daraus entstehen zwei Stränge, die beide am Pfad beginnen und bei Aktivitäten enden.
+
+- **Inhalt:** Pfad, Strategie, Empfehlung, Aktivität. Die Vorschau führt diesen Strang an einem Beispiel vor, der Raucheranamnese.
+- **Ablauf:** Pfad, Ablauf, Aktivität. Die Vorschau zeigt den übergreifenden Ablauf und den Ablauf der Früherkennung mit allen Schritten. Nur hier stehen [Eingaben und Ausgaben](cpg-data.html), denn CPG verbietet sie im Pfad.
+
+Eigene Profile für Pfad, Strategie und Empfehlung schreibt die [Methodik von CPG 2.0.0](https://hl7.org/fhir/uv/cpg/STU2/methodology.html) vor. Für den Ablauf gibt es ein Profil, die Methodik geht aber nicht darauf ein.
 
 | Ebene in CPG | Frage | Artefakt der Vorschau | Quelle |
 | --- | --- | --- | --- |
 | Pfad | Welche Teilpfade gibt es? | [Patientenpfad Lungenkrebs](PlanDefinition-mihub-pd-pathway-lung-cancer.html) | BPMN, übergreifender Pfad |
-| Ablauf | In welcher Reihenfolge? | [Ablauf des Patientenpfads](PlanDefinition-mihub-pd-pathway-lung-cancer-workflow.html) | BPMN, übergreifender Pfad |
-| Strategie | Welche Schritte hat ein Teilpfad? | [Strategie Früherkennung](PlanDefinition-mihub-pd-screening-strategy.html) | BPMN, Früherkennung |
+| Ablauf | In welcher Reihenfolge? Mit welchen Daten? | [Ablauf des Patientenpfads](PlanDefinition-mihub-pd-pathway-lung-cancer-workflow.html), [Ablauf der Früherkennung](PlanDefinition-mihub-pd-screening-workflow.html) | BPMN, übergreifender Pfad und Früherkennung. Daten aus dem Katalog |
+| Strategie | Welche Empfehlungen gehören zu einem Teilpfad? | [Strategie Früherkennung](PlanDefinition-mihub-pd-screening-strategy.html) | Beispiel |
 | Empfehlung | Was ist wann zu tun? | [Raucheranamnese für die Zulässigkeitsprüfung erheben](PlanDefinition-mihub-pd-screening-smoking-history.html) | Beispiel |
-| Aktivität | Was genau wird ausgelöst? | [Aktivität Raucheranamnese erheben](ActivityDefinition-mihub-ad-smoking-collect-history.html) | Beispiel |
+| Aktivität | Was genau wird ausgelöst? | [27 Aktivitäten der Früherkennung](cpg-data.html#früherkennung), [Aktivität Raucheranamnese erheben](ActivityDefinition-mihub-ad-smoking-collect-history.html) | BPMN, Früherkennung und Beispiel |
 | Fragebogen | Womit wird erhoben? | [Fragebogen Raucheranamnese](Questionnaire-mihub-qst-smoking-history.html) | Profile des Moduls [Raucheranamnese](module-smoking.html) |
 | Fallmerkmal | Welche Angabe entsteht? | [Packungsjahre](StructureDefinition-mihub-pr-smoking-pack-years.html) | wie auf `main`, zusätzlich als Fallmerkmal gekennzeichnet |
 | Pfad einer Person | Was gilt für diese Person? | [Pfadinstanz](CarePlan-mihub-exa-pathway-care-plan.html) und [Pfadaufgabe](Task-mihub-exa-pathway-task.html) | synthetisch |
@@ -33,7 +38,8 @@ Die Seite der [Ablaufdefinition](PlanDefinition-mihub-pd-pathway-lung-cancer-wor
 | Pfaddefinition | ein Profil auf `PlanDefinition` | vier Profile: Pfad, Ablauf, Strategie, Empfehlung |
 | Aktivität, Pfadinstanz, Aufgabe | schlanke Profile mit Zuordnung zu CPG | abgeleitet von den Profilen aus CPG |
 | Bezug auf Personen | `Patient` | `Patient` nach CPG, verlangt zusätzlich nur einen Namen |
-| Prozesscodes | keine | jeder Schritt trägt einen Prozesscode aus CPG |
+| Prozesscodes | keine | Pfad und übergreifender Ablauf tragen Prozesscodes aus CPG |
+| Eingaben und Ausgaben | keine | Datenelemente der logischen Modelle je Schritt des Ablaufs |
 
 ### Was die Vorschau zeigt
 
@@ -41,13 +47,15 @@ Die Seite der [Ablaufdefinition](PlanDefinition-mihub-pd-pathway-lung-cancer-wor
 2. **Gateways lassen sich nur teilweise abbilden.** Eine Auswahl ist nur in der Strategie und der Empfehlung erlaubt. Bedingungen verlangen einen berechenbaren Ausdruck, zum Beispiel in CQL. Hier stehen sie als Text in der Beschreibung. Ob ein Schritt auf alle Vorgänger wartet oder nur auf einen, geht aus dem Artefakt nicht hervor.
 3. **Rücksprünge fehlen.** Weitere Diagnostik nach der Behandlungsplanung und der Weg von der Nachsorge zurück zur Diagnostik sind mit `before-start` nicht darstellbar. Das gilt auch für `main`.
 4. **Die Prozesscodes sind grob.** Für vier der acht Teilpfade passt nur der Sammelcode `guideline-based-care`. Für den Studieneinschluss passt keiner, dort steht Text.
-5. **Aktivitäten sind an CPG gebunden.** Jede Aktivitätsart schreibt ein Zielprofil aus CPG vor. Eine Aufgabe zur Datenerhebung braucht immer einen Fragebogen.
+5. **Die Aktivitätsarten von CPG decken den Ablauf nur zum Teil ab.** Eine Art passt für sechs der 27 Schritte der Früherkennung, nämlich für Aufträge und Mitteilungen. Die übrigen Aktivitäten haben keinen Code. Zur Datenerhebung verlangt CPG immer einen Fragebogen.
+6. **Eingaben und Ausgaben brauchen eine Extension.** FHIR R4 nennt je Eingabe und Ausgabe nur den Typ einer Ressource. Welches Datenelement gemeint ist, steht in der Extension [Datenelement](StructureDefinition-mihub-ext-pathway-data-element.html).
 
 ### Was fehlt
 
 - Bedingungen als Ausdruck und die zugehörige Bibliothek in CQL
 - Empfehlungsgrad und Evidenz. Dafür braucht es eine geprüfte Quelle und die Erlaubnis, sie zu nutzen
-- die übrigen sieben Teilpfade als Strategie
+- die übrigen sieben Teilpfade als Ablauf mit Aktivitäten
+- Strategien und Empfehlungen aus einer geprüften Quelle
 - Fall (`EpisodeOfCare`), Strategie einer Person (`RequestGroup`) und Kennzahlen
 
 > [TODO(MS): Entscheiden, ob D3.2 formale Konformität zu CPG braucht, siehe [Issue 5](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-fhir-ig/issues/5).]

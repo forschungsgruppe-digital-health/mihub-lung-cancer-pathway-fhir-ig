@@ -58,6 +58,8 @@ pages:
     title: Startseite
   cpg.md:
     title: CPG-Vorschau
+  cpg-data.md:
+    title: Eingaben und Ausgaben
   guidance.md:
     title: Umsetzungshinweise
   modules.md:
