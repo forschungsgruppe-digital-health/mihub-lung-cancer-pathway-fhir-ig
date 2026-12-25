@@ -63,6 +63,9 @@ jobs:
             "https://github.com/hapifhir/org.hl7.fhir.core/releases/download/${VALIDATOR_VERSION}/validator_cli.jar" --output "${jar}"
           echo "${VALIDATOR_SHA256}  ${jar}" | sha256sum --check --quiet
           node scripts/negative-examples.mjs --validator "${jar}" --package "${RUNNER_TEMP}/ig-package/package.tgz"
+      # The calculation of the questionnaire, see tests/questionnaire/smoking-cases.json.
+      - name: Test the calculation of the questionnaire
+        run: node scripts/questionnaire-calculation.mjs --validator "${RUNNER_TEMP}/validator_cli.jar" --package "${RUNNER_TEMP}/ig-package/package.tgz"
 
   # Publishes the rendered guide of main on GitHub Pages. The job does nothing
   # until Pages is switched on with the source "GitHub Actions" in the
