@@ -2,8 +2,8 @@
 // Source: mihub-lung-cancer-pathway-data-elements v0.3.0-rc.1, commit 5c05afc8b5c3899be120d4ac244cdd7b4b61ae27
 // https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements (CC BY 4.0)
 // Phase of the catalogue: primarycare. Elements: 38. Codes are not taken over.
-Logical: MiHUB_LM_PrimaryCare_DataElements
-Id: mihub-lm-primarycare-data-elements
+Logical: MiHUBPrimaryCareDataElements
+Id: MiHUBPrimaryCareDataElements
 Title: "Datenelemente der hausärztlichen Versorgung"
 Description: "Logisches Modell der Datenelemente der hausärztlichen Versorgung aus dem Katalog der Datenelemente Lungenkrebs. Alle Elemente sind Autorenentwürfe und nicht klinisch geprüft."
 * insert Publisher

@@ -7,12 +7,26 @@ This page describes rules that apply to all profiles of this guide.
 
 ### Identifiers
 
-Resources of this guide carry identifiers of the form `mihub-<kind>-<module>-<name>`. Names of resources, identifiers and elements are English. Titles and descriptions are German and have an English translation.
+Resources of this guide carry identifiers of the form `mihub-<kind>-<module>-<name>`. Logical models carry identifiers of the form `MiHUB<Module><Name>` without separators, like the models of the EHDS and of HL7 Europe. Names of resources, identifiers and elements are English. Titles and descriptions are German and have an English translation.
 
 ### Relation to other specifications
 
-> [TODO: Name the dependencies (for example German base profiles, ISiK, MII core data set) and say what is derived from and what is only mapped.]
-{: .ig-highlight .ig-highlight-grey}
+This guide derives from profiles of ISiK 6.0.0 only. A package becomes a dependency only when a profile of this guide derives from one of its profiles. All other specifications are mapped or only named. The mappings are provisional and not clinically reviewed. They name the related place and claim no equivalence.
+
+| Specification | Version | Relation | Where |
+| --- | --- | --- | --- |
+| ISiK (gematik) | 6.0.0 | derived | [Smoking status](StructureDefinition-mihub-pr-smoking-status.html) |
+| [Logical models of the EHDS (Xt-EHR)](http://www.xt-ehr.eu/fhir/models/) | 1.0.0 | mapped | [Logical models](logical-models.html), [Pathway instance](StructureDefinition-mihub-pr-pathway-care-plan.html) |
+| HL7 Europe Hospital Discharge Report | 1.0.0 | mapped | [Pathway instance](StructureDefinition-mihub-pr-pathway-care-plan.html) |
+| HL7 Europe Imaging Report | 1.0.0-ballot | mapped | [Logical models](logical-models.html) |
+| HL7 Europe Common Cancer Model | 1.0.0-ballot | mapped | [Logical models](logical-models.html) |
+| International Patient Summary | 2.0.1 | mapped | [Logical models](logical-models.html) |
+| MII core data set, module oncology | 2026.0.3 | mapped | [Logical models](logical-models.html) |
+| mCODE | 4.0.0 | mapped | [Logical models](logical-models.html) |
+| CPG-on-FHIR | 2.0.0 | mapped | [Module Pathway frame](module-pathway.html) |
+| CRMI | 2.0.0 | mapped | [Module Pathway frame](module-pathway.html) |
+| HL7 Europe Base and Core, Laboratory Report, European Patient Summary | 2.0.1, 2.1.0, 1.0.0-ballot | named | |
+| xShare Care Plan and xShare Yellow Button | 0.1.0, 0.2.0 | named | |
 
 ### Dependencies
 

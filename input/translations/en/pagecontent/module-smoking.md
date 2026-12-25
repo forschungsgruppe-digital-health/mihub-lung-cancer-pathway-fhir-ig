@@ -13,11 +13,11 @@ The module **Smoking history** (short name `smoking`) is a draft. It contains tw
 | Artifact | Kind | Content |
 | --- | --- | --- |
 | [Smoking status](StructureDefinition-mihub-pr-smoking-status.html) | Profile on `ISiKRaucherStatus` (ISiK 6.0.0) | Smoking status with LOINC 72166-2 and the answers of the value set of ISiK. The profile does not change the rules of ISiK. |
-| [Pack-years](StructureDefinition-mihub-pr-smoking-pack-years.html) | Profile on `Observation` | Pack-years with SNOMED CT 401201003 as the required code and LOINC 8664-5 as an additional code for reported values. The value is a quantity with the UCUM unit `{#}/a`, which LOINC names as example for 8664-5. The profile follows the data element `packYearsCalculated` of the catalogue. |
+| [Pack-years](StructureDefinition-mihub-pr-smoking-pack-years.html) | Profile on `Observation` | Pack-years with SNOMED CT 401201003 as the required code and LOINC 8664-5 as an additional code for reported values. The value is a quantity with the UCUM annotation `{PackYears}` as unit, because UCUM has no unit for pack-years. The profile follows the data element `packYearsCalculated` of the catalogue. |
 | [Smoking status: former smoker](Observation-mihub-exa-smoking-status-former.html) | Example | Synthetic |
 | [Pack-years: 30](Observation-mihub-exa-smoking-pack-years-30.html) | Example | Synthetic |
 
-The data elements of the smoking history are part of the logical model [Data elements of early detection](StructureDefinition-mihub-lm-screening-data-elements.html), because the catalogue keeps them in the phase `screening`.
+The data elements of the smoking history are part of the logical model [Data elements of early detection](StructureDefinition-MiHUBScreeningDataElements.html), because the catalogue keeps them in the phase `screening`.
 
 ISiK 6.0.0 has no profile for pack-years. The guide therefore defines its own profile for them.
 

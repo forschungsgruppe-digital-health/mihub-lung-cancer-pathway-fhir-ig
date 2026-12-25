@@ -12,7 +12,7 @@ Das Modul **Hausärztliche Versorgung** (Kürzel `primarycare`) ist ein Entwurf.
 
 | Artefakt | Art | Inhalt |
 | --- | --- | --- |
-| [Datenelemente der hausärztlichen Versorgung](StructureDefinition-mihub-lm-primarycare-data-elements.html) | Logisches Modell | 38 Datenelemente der Phase `primarycare` aus dem Katalog, Stand v0.3.0-rc.1. Das Modell wird aus dem Katalog erzeugt und enthält Name, Bezeichnung, Definition, Datentyp und Kardinalität. Codes sind noch nicht übernommen. |
+| [Datenelemente der hausärztlichen Versorgung](StructureDefinition-MiHUBPrimaryCareDataElements.html) | Logisches Modell | 38 Datenelemente der Phase `primarycare` aus dem Katalog, Stand v0.3.0-rc.1. Das Modell wird aus dem Katalog erzeugt und enthält Name, Bezeichnung, Definition, Datentyp und Kardinalität. Codes sind noch nicht übernommen. |
 
 Alle Datenelemente sind Autorenentwürfe und nicht klinisch geprüft.
 
