@@ -11,12 +11,13 @@ This file records which version of each source the guide is built on. Change it 
 
 Both are release candidates. No model has a final release yet. The guide does not copy files from these repositories. It refers to them. `mappings/bpmn-tasks.csv` and the workflow definitions take over ids, names, participants and order of the tasks from the models. The logical models take over the data elements of the catalogue.
 
-The workflow definitions cite these sources:
+The workflow definitions and the questionnaire use these sources:
 
 | Source | Version | Read |
 | --- | --- | --- |
 | [Lungenkrebs-Früherkennungs-Verordnung (LuKrFrühErkV)](https://www.gesetze-im-internet.de/lukrfr_herkv/BJNR0A20A0024.html) | as published on the page | 2026-12-25 |
 | [Krebsfrüherkennungs-Richtlinie (KFE-RL) of the G-BA](https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf) | 2025-12-18, in force since 2026-03-12 | 2026-12-25 |
+| [Tragende Gründe of the G-BA on the screening](https://www.g-ba.de/downloads/40-268-11634/2025-06-18_KFE-RL_Einf-Lungenkrebsfrueherkennung-Niedrigdosis-CT-Raucher_TrG.pdf) | decision of 2025-06-18 | 2026-12-25, sections on the duration of smoking |
 | [S3-Leitlinie Lungenkarzinom](https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom) | 5.1 (long version offered on the page on 2026-12-25) | not read. The numbers of the recommendations come from the BPMN model and the catalogue |
 
 ## Tools
@@ -25,13 +26,13 @@ The versions of SUSHI, IG Publisher, validator and the publisher template are pi
 
 ## Packages
 
-`sushi-config.yaml` has one dependency, `de.gematik.isik` 6.0.0, since 2026-12-25. A package becomes a dependency only when a profile of the guide derives from one of its profiles. The table lists the candidates and the latest final R4 version in the FHIR registry (https://packages.fhir.org, read 2026-12-25).
+`sushi-config.yaml` has two dependencies since 2026-12-25, `de.gematik.isik` 6.0.0 and `hl7.fhir.uv.sdc` 4.0.0. A package becomes a dependency only when a profile of the guide derives from one of its profiles or an artifact of the guide conforms to one. The table lists the candidates and the latest final R4 version in the FHIR registry (https://packages.fhir.org, read 2026-12-25).
 
 | Package | Latest final version | Planned use | Remark |
 | --- | --- | --- | --- |
 | `de.basisprofil.r4` | 1.6.0 | base profiles | |
 | `de.gematik.isik` | 6.0.0 | `ISiKRaucherStatus` for the module `smoking` | ships no snapshots, see `docs/build.md`. Loads modules of the MII core data set as transitive dependencies |
-| `hl7.fhir.uv.sdc` | 4.0.0 | questionnaire of the risk profile | accepted as a dependency on 2026-12-25, added together with the questionnaire, see [ADR 0002](adr/0002-structure-of-the-pathway-definitions.md) |
+| `hl7.fhir.uv.sdc` | 4.0.0 | `mihub-qst-screening-eligibility` | profiles `sdc-questionnaire-behave` and `sdc-questionnaire-pop-exp`. ISiK 6.0.0 depends on the same version. The validator 6.5.7 cannot load `sdc-questionnaireresponse`, so the example does not name it |
 | `de.medizininformatikinitiative.kerndatensatz.base` | 2027.0.0 | open | 2027.0.0 needs packages that are served by the terminology server of the BfArM only. Until the maintainer has accepted its conditions, the version to use is 2026.0.1 |
 | `de.medizininformatikinitiative.kerndatensatz.onkologie` | 2026.0.3 | mapping now, base profiles for the oncology modules later | see analysis A2 |
 | `hl7.fhir.uv.cpg` | 2.0.0 | mapping, no dependency | see analysis A1 |

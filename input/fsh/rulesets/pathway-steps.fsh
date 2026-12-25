@@ -107,3 +107,9 @@ RuleSet: StepActivity(module, Module, id, name, title, titleEn, pathway, pathway
 * description = "Aktivität im Teilpfad {pathway}. Ausführend im BPMN-Modell: {actor}."
 * kind = #Task
 * code.text = {title}
+
+// Questionnaire that collects the data of an activity.
+RuleSet: CollectWith(questionnaire, label)
+* relatedArtifact[+].type = #depends-on
+* relatedArtifact[=].label = {label}
+* relatedArtifact[=].resource = "https://mihub.digital/fhir/lung-cancer-pathway/Questionnaire/{questionnaire}"
