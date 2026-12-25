@@ -31,12 +31,17 @@ export function applyCase(example, { set = {}, remove = [] }) {
   return out;
 }
 
+// The validator cannot look up some codes without a terminology server, for
+// example the language code of a translation. It reports them as errors and
+// names the reason. The build with a terminology server checks these codes.
+const NO_SERVER = "No server available";
+
 /** Issues by file name from the output of the validator: a Bundle, or one OperationOutcome. */
 export function issuesByFile(output) {
   const outcomes = output.resourceType === "Bundle" ? output.entry.map((e) => e.resource) : [output];
   return new Map(outcomes.map((o) => {
     const file = o.extension?.find((e) => e.url.endsWith("/operationoutcome-file"))?.valueString ?? "";
-    return [path.basename(file), (o.issue ?? []).map((i) => ({ severity: i.severity, text: i.details?.text ?? i.diagnostics ?? "" }))];
+    return [path.basename(file), (o.issue ?? []).map((i) => ({ severity: i.severity, text: i.details?.text ?? i.diagnostics ?? "" })).filter((i) => !i.text.includes(NO_SERVER))];
   }));
 }
 

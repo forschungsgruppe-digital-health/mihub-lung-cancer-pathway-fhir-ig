@@ -20,6 +20,9 @@ test("issuesByFile reads one outcome and a bundle", () => {
   assert.deepEqual(issuesByFile(outcome("a.json")).get("a.json"), [{ severity: "error", text: "t" }]);
   const both = issuesByFile({ resourceType: "Bundle", entry: [{ resource: outcome("a.json") }, { resource: outcome("b.json") }] });
   assert.deepEqual([...both.keys()], ["a.json", "b.json"]);
+  const offline = outcome("c.json");
+  offline.issue.push({ severity: "error", details: { text: "'en' was not found [No server available]" } });
+  assert.deepEqual(issuesByFile(offline).get("c.json"), [{ severity: "error", text: "t" }]);
 });
 
 test("judge accepts the expected issue and nothing else", () => {
