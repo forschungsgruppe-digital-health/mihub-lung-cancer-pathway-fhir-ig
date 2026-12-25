@@ -1,0 +1,10 @@
+# Architecture decisions
+
+Decisions that apply to this guide only. Decisions on the build, the identifiers and the licences come from [mihub-fhir-ig-template](https://github.com/forschungsgruppe-digital-health/mihub-fhir-ig-template/tree/main/docs/adr).
+
+Each record states context, decision and consequences. An accepted record is not rewritten. A later record supersedes it.
+
+| No. | Decision |
+| --- | --- |
+| [0001](0001-scope-of-the-first-validated-draft.md) | Scope of the first validated draft |
+| [0002](0002-structure-of-the-pathway-definitions.md) | Structure of the pathway definitions |

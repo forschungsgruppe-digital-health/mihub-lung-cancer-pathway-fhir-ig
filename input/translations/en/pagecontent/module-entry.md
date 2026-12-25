@@ -1,4 +1,4 @@
-The module **Initial entry** (short name `entry`) is a draft. It does not contain profiles yet.
+The module **Initial entry** (short name `entry`) is a draft. It contains the sequence of the sub-pathway with its activities. Profiles for the data elements are still missing.
 
 | | |
 | --- | --- |
@@ -12,11 +12,21 @@ The module **Initial entry** (short name `entry`) is a draft. It does not contai
 
 | Artifact | Kind | Content |
 | --- | --- | --- |
+| [Sequence of the initial entry](PlanDefinition-mihub-pd-entry-workflow.html) | Workflow definition | All 23 tasks of the BPMN model as steps. Every step points to its activity definition. |
 | [Data elements of the initial entry](StructureDefinition-MiHUBEntryDataElements.html) | Logical model | 12 data elements of the phase `initialentry` from the [catalogue of lung cancer data elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements), version v0.3.0-rc.1. The model is generated from the catalogue and contains name, label, definition, data type and cardinality. Codes are not taken over yet. The labels and definitions of the elements are in German only. |
 
 All data elements are author drafts and not clinically reviewed.
 
-> [TODO: Describe the profiles, value sets and examples of the module Initial entry once they exist.]
-{: .ig-highlight .ig-highlight-grey}
+### Sequence
+
+Steps, participants and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. Inputs and outputs are data elements of the catalogue. Their labels are in German only. A test compares the sequence with the model on every change. The authors assigned the direction of the data, the conditions and the sources. A clinical review is pending.
+
+{% include steps-entry-en.md %}
+
+### Open points
+
+- The catalogue also names the date of the X-ray at the task "Order the chest X-ray". Here it is only at the step that takes the X-ray.
+- The catalogue has no document of its own for the feedback to the practice and for the recommendation to pulmonology or a centre.
+- The way through the emergency department ends in the model without a further task.
 
 The list of all artifacts is under [Artifacts](artifacts.html).

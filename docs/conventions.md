@@ -45,6 +45,16 @@ Every PlanDefinition and ActivityDefinition carries `url`, `version`, `title` an
 
 `relatedAction` with the relationship `before-start` states the order of the steps. The ids of the steps are unique, every `actionId` names an existing step, and the order has no cycle. The FHIR validator 6.5.7 reports a repeated id, but accepts an unknown `actionId` and a cycle. Tested on 2026-12-25. Describe a repetition in the text of the step or as its timing, not as a way back.
 
+## Pathway definitions and BPMN models
+
+`mappings/bpmn-tasks.csv` lists the tasks of the implemented BPMN models with name, participant and following tasks. `scripts/extract-bpmn-tasks.mjs` writes it from a checkout of the models. Do not edit it by hand.
+
+`scripts/bpmn-coverage.test.mjs` compares the workflow definitions with it. Every task is in exactly one step, title and participant of the step match the task, and the steps have the order of the tasks. A way back of a model is listed in the test and described in the text of the step.
+
+`scripts/pathway-data-elements.test.mjs` checks that every input and output is an element of a logical model.
+
+State the steps with the RuleSets in `input/fsh/rulesets/pathway-steps.fsh`. The tests read these calls. After a change run `node scripts/pathway-steps.mjs`. It writes the tables of the module pages to `input/includes/steps-*.md`.
+
 ## Negative examples
 
 A profile that accepts everything passes the build. `tests/negative/cases.json` therefore holds one change per rule that turns a valid example into an invalid one, with the message the validator must report. Every profile needs at least one case and every invariant is named in a case. `scripts/negative-examples.test.mjs` checks both.

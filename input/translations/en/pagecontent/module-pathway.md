@@ -12,18 +12,38 @@ The module **Pathway frame** (short name `pathway`) is a draft.
 
 | Artifact | Kind | Content |
 | --- | --- | --- |
-| [Pathway definition](StructureDefinition-mihub-pr-pathway-plan-definition.html) | Profile on `PlanDefinition` | Pathway or sub-pathway. Only `relatedAction` with the relationship `before-start` states the order of the steps. |
+| [Pathway definition](StructureDefinition-mihub-pr-pathway-pathway-definition.html) | Profile on `PlanDefinition` | Pathway as the list of its sub-pathways, without an order |
+| [Workflow definition](StructureDefinition-mihub-pr-pathway-workflow-definition.html) | Profile on `PlanDefinition` | Steps of a pathway or sub-pathway with order, participants, time limits, inputs, outputs and sources |
 | [Activity definition](StructureDefinition-mihub-pr-pathway-activity-definition.html) | Profile on `ActivityDefinition` | Single activity of the pathway |
+| [Data element](StructureDefinition-mihub-ext-pathway-data-element.html) | Extension on `DataRequirement` | Reference of an input or output to an element of the logical models |
 | [Pathway instance](StructureDefinition-mihub-pr-pathway-care-plan.html) | Profile on `CarePlan` | Pathway of a person |
 | [Pathway task](StructureDefinition-mihub-pr-pathway-task.html) | Profile on `Task` | Task in the pathway of a person |
-| [Pathway with two steps](PlanDefinition-mihub-pd-pathway-example.html) | Example | Synthetic, shows the structure only |
-| [Pathway instance](CarePlan-mihub-exa-pathway-care-plan.html) and [Pathway task](Task-mihub-exa-pathway-task.html) | Examples | Synthetic |
+| [Lung cancer patient pathway](PlanDefinition-mihub-pd-pathway-lung-cancer.html) | Pathway definition | The eight sub-pathways. Initial entry and screening are specified. |
+| [Sequence of the patient pathway](PlanDefinition-mihub-pd-pathway-lung-cancer-workflow.html) | Workflow definition | The 13 tasks of the overarching model as steps |
+| [Pathway instance](CarePlan-mihub-exa-pathway-care-plan.html) and [Pathway task](Task-mihub-exa-pathway-task.html) | Examples | Synthetic, a person in the screening |
+
+### Structure
+
+The pathway, its sequence and its activities are separate artifacts. The separation follows CPG-on-FHIR.
+
+1. The **pathway definition** names the sub-pathways and points to their sequence.
+2. The **workflow definition** holds the steps. In `action.documentation` every step carries the id of its task in the BPMN model and, where known, the legal basis or the guideline.
+3. The **activity definition** describes what is to be done in a step. In the pathway of a person it becomes a [pathway task](StructureDefinition-mihub-pr-pathway-task.html).
+
+Only `relatedAction` with the relationship `before-start` states the order. Conditions and ways back are text in the description of the step and not machine-readable.
+
+### Overarching sequence
+
+Steps, participants and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. Inputs and outputs are data elements of the catalogue. They appear only where the model names a matching data object. Their labels are in German only. A test compares the sequence with the model on every change. The authors assigned the direction of the data, the conditions and the sources. A clinical review is pending. The model names only the care network as the participant, so the participants are missing.
+
+{% include steps-pathway-en.md %}
+
+The waiting time for the diagnostic work-up of less than two weeks is a time limit in the sequence. It comes from the model.
+
+The following data objects of the model have no data element in the catalogue: treatment plan, structured care plan, recommendations of the molecular tumour board and patient information material. For the follow-up plan the data element only states whether a plan exists.
 
 ### Relation to CPG-on-FHIR and CRMI
 
-The profiles are lean on purpose. They take over the required elements of the computable profiles of CPG-on-FHIR 2.0.0 and the minimum of the shareable profiles of CRMI 2.0.0. They do not derive from them, and the guide depends on neither package. The mapping is on the tab "Mappings" of the profiles. This decision is provisional.
-
-> [TODO: Describe the pathway definitions of the sub-pathways and their activities once they exist.]
-{: .ig-highlight .ig-highlight-grey}
+The profiles are lean on purpose. They take over the separation and most required elements of CPG-on-FHIR 2.0.0 and the minimum of the shareable profiles of CRMI 2.0.0. They do not derive from them, and the guide depends on neither package. The mapping is on the tab "Mappings" of the profiles. This decision is provisional.
 
 The list of all artifacts is under [Artifacts](artifacts.html).

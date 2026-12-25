@@ -2,7 +2,7 @@ This is the **Lung Cancer Patient Pathway FHIR Implementation Guide** of the MiH
 
 The guide transfers the [lung cancer patient pathway](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway), which the MiHUB project develops as a BPMN model, into FHIR R4 artifacts. The data elements of the pathway come from the [catalogue of data elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements). The guide is a reference artifact for research, education and interoperability. It has not been clinically validated.
 
-This version contains the division into [modules](modules.html), [logical models](logical-models.html) from the catalogue of data elements and first profiles in the modules [Smoking history](module-smoking.html) and [Pathway frame](module-pathway.html). The other modules contain no profiles yet.
+This version contains the division into [modules](modules.html), [logical models](logical-models.html) from the catalogue of data elements and first profiles in the modules [Smoking history](module-smoking.html) and [Pathway frame](module-pathway.html). The full sequence is available for the sub-pathways [Initial entry](module-entry.html) and [Early detection](module-screening.html). The other sub-pathways are not specified yet.
 
 > [TODO: Describe the audience and the scope of the guide.]
 {: .ig-highlight .ig-highlight-grey}
