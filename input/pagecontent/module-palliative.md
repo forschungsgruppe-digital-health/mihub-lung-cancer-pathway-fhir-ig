@@ -10,7 +10,13 @@ Das Modul **Palliativversorgung** (Kürzel `palliative`) ist ein Entwurf. Es ent
 
 ### Artefakte
 
-> [TODO: Logische Modelle, Profile, ValueSets und Beispiele des Moduls Palliativversorgung beschreiben, sobald sie vorliegen.]
+| Artefakt | Art | Inhalt |
+| --- | --- | --- |
+| [Datenelemente der Palliativversorgung](StructureDefinition-mihub-lm-palliative-data-elements.html) | Logisches Modell | 20 Datenelemente der Phase `palliative` aus dem [Katalog der Datenelemente Lungenkrebs](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements), Stand v0.2.0-rc.1. Das Modell wird aus dem Katalog erzeugt und enthält Name, Bezeichnung, Definition, Datentyp und Kardinalität. Codes sind noch nicht übernommen. |
+
+Alle Datenelemente sind Autorenentwürfe und nicht klinisch geprüft.
+
+> [TODO: Profile, ValueSets und Beispiele des Moduls Palliativversorgung beschreiben, sobald sie vorliegen.]
 {: .ig-highlight .ig-highlight-grey}
 
 Die Liste aller Artefakte steht unter [Artefakte](artifacts.html).
