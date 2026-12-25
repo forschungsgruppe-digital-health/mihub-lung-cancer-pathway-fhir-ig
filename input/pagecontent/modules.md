@@ -12,6 +12,7 @@ Der Leitfaden ist in Module gegliedert. Die Module folgen den Teilpfaden des [BP
 | [Behandlung](module-treatment.html) | `treatment` | `lung-cancer-treatment-pathway` | Entwurf |
 | [Nachsorge](module-aftercare.html) | `aftercare` | `lung-cancer-aftercare-pathway` | Entwurf. Der Nachsorgeplan ist diesem Modul vorläufig zugeordnet |
 | [Palliativversorgung](module-palliative.html) | `palliative` | `lung-cancer-palliative-care-pathway` | Entwurf |
+| [Hausärztliche Versorgung](module-primarycare.html) | `primarycare` | – | Entwurf |
 
 „Verbindlich“ bedeutet den Standards-Status `trial-use`. Alles andere bleibt `draft`. Ein Modul wird erst verbindlich, wenn seine fachliche Grundlage abgenommen ist.
 

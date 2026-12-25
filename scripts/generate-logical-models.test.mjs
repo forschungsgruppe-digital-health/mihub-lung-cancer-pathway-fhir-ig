@@ -19,10 +19,10 @@ test("readElements drops the markers of the header", () => {
 });
 
 test("generate writes one model per mapped phase and reports the others", () => {
-  const csv = [HEADER, "a.v1;followup;B;bName;Def b;dateTime;0..*", 'c.v1;followup;"A ""x""";aName;"Def; a";Reference;1..1', "d.v1;palliative;P;pName;Def p;boolean;0..1", "e.v1;primarycare;Q;qName;Def q;string;0..1"].join("\n");
+  const csv = [HEADER, "a.v1;followup;B;bName;Def b;dateTime;0..*", 'c.v1;followup;"A ""x""";aName;"Def; a";Reference;1..1', "d.v1;palliative;P;pName;Def p;boolean;0..1", "e.v1;otherphase;Q;qName;Def q;string;0..1"].join("\n");
   const { files, skipped } = generate(csv, SOURCE);
   assert.deepEqual(Object.keys(files).sort(), ["aftercare.fsh", "palliative.fsh"]);
-  assert.deepEqual(skipped, { primarycare: 1 });
+  assert.deepEqual(skipped, { otherphase: 1 });
   const fsh = files["aftercare.fsh"];
   assert.match(fsh, /^\/\/ GENERATED/);
   assert.match(fsh, /v1\.2\.3, commit a{40}/);

@@ -73,6 +73,8 @@ pages:
     title: "Modul Nachsorge"
   module-palliative.md:
     title: "Modul Palliativversorgung"
+  module-primarycare.md:
+    title: "Modul Hausärztliche Versorgung"
   study-inclusion.md:
     title: Studieneinschluss
   profiles.md:

@@ -94,6 +94,10 @@ msgid "Modul Palliativversorgung"
 msgstr "Module Palliative care"
 
 #: ImplementationGuide.definition.page.title
+msgid "Modul Hausärztliche Versorgung"
+msgstr "Module Primary care"
+
+#: ImplementationGuide.definition.page.title
 msgid "Studieneinschluss"
 msgstr "Study inclusion"
 

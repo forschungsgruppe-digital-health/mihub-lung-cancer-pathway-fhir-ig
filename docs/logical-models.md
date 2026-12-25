@@ -31,12 +31,12 @@ Labels and definitions exist in German only. The titles and descriptions of the 
 | `initialentry` | 12 | `entry` | `input/fsh/logicals/entry.fsh` |
 | `palliative` | 20 | `palliative` | `input/fsh/logicals/palliative.fsh` |
 | `screening` | 51 | `screening` | `input/fsh/logicals/screening.fsh` |
-| `surveillance` | 20 | open | none |
-| `primarycare` | 38 | open | none |
+| `surveillance` | 20 | `treatment`, for the time being | `input/fsh/logicals/treatment.fsh` |
+| `primarycare` | 38 | `primarycare` | `input/fsh/logicals/primarycare.fsh` |
 
 The catalogue keeps the elements of the smoking history in the phase `screening`. They are part of the model of the module `screening`. The profiles of the module `smoking` refer to them.
 
-TODO(MS): assign the phases `surveillance` and `primarycare` to modules of the guide. The guide has no module for either of them.
+The maintainer decided on 2026-12-25 to assign the two phases by best fit. `primarycare` has a module of its own, because its elements serve the general practice along the whole pathway. `surveillance` is the monitoring during systemic therapy. It fits neither early detection nor primary care and belongs to the module `treatment` for the time being.
 
 ## Licence
 

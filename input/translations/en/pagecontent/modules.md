@@ -12,6 +12,7 @@ The guide is divided into modules. The modules follow the sub-pathways of the [B
 | [Treatment](module-treatment.html) | `treatment` | `lung-cancer-treatment-pathway` | draft |
 | [Aftercare](module-aftercare.html) | `aftercare` | `lung-cancer-aftercare-pathway` | draft. The aftercare plan is assigned to this module for the time being |
 | [Palliative care](module-palliative.html) | `palliative` | `lung-cancer-palliative-care-pathway` | draft |
+| [Primary care](module-primarycare.html) | `primarycare` | – | draft |
 
 "For trial use" means the standards status `trial-use`. Everything else stays `draft`. A module moves to trial use only when its clinical basis has been accepted.
 

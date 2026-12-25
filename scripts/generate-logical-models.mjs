@@ -15,8 +15,8 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 // Phase of the catalogue -> module of the guide. A phase that is missing here
-// is skipped and reported. TODO(MS): assign the phases "surveillance" and
-// "primarycare" to modules of the guide.
+// is skipped and reported. The phase "surveillance" is the monitoring during
+// systemic therapy and belongs to the module treatment for the time being.
 const model = (module, Module, de, en) => ({
   module,
   name: `MiHUB_LM_${Module}_DataElements`,
@@ -31,7 +31,9 @@ export const PHASES = {
   followup: model("aftercare", "Aftercare", "der Nachsorge", "aftercare"),
   initialentry: model("entry", "Entry", "des Einstiegs", "the initial entry"),
   palliative: model("palliative", "Palliative", "der Palliativversorgung", "palliative care"),
+  primarycare: model("primarycare", "PrimaryCare", "der hausärztlichen Versorgung", "primary care"),
   screening: model("screening", "Screening", "der Früherkennung", "early detection"),
+  surveillance: model("treatment", "Treatment", "der Verlaufskontrolle unter Therapie", "monitoring during therapy"),
 };
 // Data types of the catalogue that the generator accepts, and their FSH form.
 const TYPES = {

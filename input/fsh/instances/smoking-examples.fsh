@@ -18,7 +18,7 @@ Title: "Packungsjahre: 30"
 Description: "Synthetisches Beispiel für 30 Packungsjahre."
 * status = #final
 * code.coding[snomed-ct] = $sct#401201003 "Cigarette pack-years"
+* code.coding[loinc] = $loinc#8664-5
 * subject = Reference(mihub-exa-core-example-patient)
 * effectiveDateTime = "2026-11-02"
-// The unit follows the catalogue of data elements. The profile does not fix it yet, see the TODO(MS) there.
-* valueQuantity = 30 '{PackYears}' "Packungsjahre"
+* valueQuantity = 30 '{#}/a' "Packungsjahre"
