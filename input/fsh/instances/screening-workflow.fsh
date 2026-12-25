@@ -4,6 +4,8 @@
 // participants count as order. Inputs and outputs are data elements of the
 // catalogue v0.3.0-rc.1, assigned by its trigger, role and data flow columns.
 // The assignment is provisional and not reviewed. No clinical statement.
+// Two titles hold one section sign instead of two. The IG Publisher takes the
+// text between two of them for a conformance statement and drops the signs.
 
 Instance: mihub-pd-screening-workflow
 InstanceOf: MiHUB_PR_Pathway_WorkflowDefinition
@@ -144,7 +146,7 @@ Description: "Vorschau. Die Schritte des BPMN-Modells der Früherkennung als Abl
 * insert DataInput(Screening, lastQualifyingChestCtDate, Procedure, [["Datum der letzten geeigneten Thorax-CT"]])
 * insert DataOutput(Screening, eligibilityCheckResult, Observation, [["Ergebnis der Zulässigkeitsprüfung"]])
 * action[+].id = "indication"
-* action[=].title = "Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und §4 Abs.2)"
+* action[=].title = "Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und 4 Abs.2)"
 * action[=].description = "Ausführend im Modell: Radiologie, Erstbefunder."
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-screening-indication"
 * action[=].relatedAction[+].actionId = "ct-consent"
@@ -165,7 +167,7 @@ Description: "Vorschau. Die Schritte des BPMN-Modells der Früherkennung als Abl
 * action[=].relatedAction[=].relationship = #before-start
 * insert DataOutput(Screening, ldctInformedConsent, Procedure, [["Aufklärung und Einwilligung in die CT"]])
 * action[+].id = "ldct"
-* action[=].title = "Niedrigdosis-CT durchführen (§4, §5)"
+* action[=].title = "Niedrigdosis-CT durchführen (§4 und 5)"
 * action[=].description = "Ausführend im Modell: Radiologie, Erstbefunder. Folgt, wenn die versicherte Person die Teilnahme bestätigt."
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-screening-ldct"
 * action[=].relatedAction[+].actionId = "first-reading"
@@ -385,9 +387,9 @@ Description: "Vorschau. Aktivität eines Schritts im BPMN-Modell der Früherkenn
 Instance: mihub-ad-screening-indication
 InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
 Usage: #definition
-Title: "Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und §4 Abs.2)"
+Title: "Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und 4 Abs.2)"
 Description: "Vorschau. Aktivität eines Schritts im BPMN-Modell der Früherkennung. Ausführend im Modell: Radiologie, Erstbefunder."
-* insert StepActivity(indication, Indication, [["Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und §4 Abs.2)"]], [["Establish the justifying indication and check prior examinations (sections 3 and 4 (2))"]], [[Radiologie, Erstbefunder]], [[Radiology, first reader]], Task)
+* insert StepActivity(indication, Indication, [["Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und 4 Abs.2)"]], [["Establish the justifying indication and check prior examinations (sections 3 and 4 (2))"]], [[Radiologie, Erstbefunder]], [[Radiology, first reader]], Task)
 
 Instance: mihub-ad-screening-ct-consent
 InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
@@ -399,9 +401,9 @@ Description: "Vorschau. Aktivität eines Schritts im BPMN-Modell der Früherkenn
 Instance: mihub-ad-screening-ldct
 InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
 Usage: #definition
-Title: "Niedrigdosis-CT durchführen (§4, §5)"
+Title: "Niedrigdosis-CT durchführen (§4 und 5)"
 Description: "Vorschau. Aktivität eines Schritts im BPMN-Modell der Früherkennung. Ausführend im Modell: Radiologie, Erstbefunder."
-* insert StepActivity(ldct, Ldct, [["Niedrigdosis-CT durchführen (§4, §5)"]], [["Perform the low-dose CT (sections 4 and 5)"]], [[Radiologie, Erstbefunder]], [[Radiology, first reader]], ServiceRequest)
+* insert StepActivity(ldct, Ldct, [["Niedrigdosis-CT durchführen (§4 und 5)"]], [["Perform the low-dose CT (sections 4 and 5)"]], [[Radiologie, Erstbefunder]], [[Radiology, first reader]], ServiceRequest)
 * code = $cpg-activity#order-service
 
 Instance: mihub-ad-screening-first-reading
