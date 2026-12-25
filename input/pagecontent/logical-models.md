@@ -13,7 +13,7 @@ Die Modelle werden aus dem [Katalog der Datenelemente Lungenkrebs](https://githu
 
 ### Zuordnung zu anderen Spezifikationen
 
-Die Modelle nennen je Datenelement die verwandte Stelle in europäischen Spezifikationen und in Onkologie-Profilen. Die Zuordnung steht im Reiter „Mappings“ jedes Modells. Sie ist vorläufig, nicht fachlich geprüft und behauptet keine Gleichheit.
+Die Modelle nennen je Datenelement die verwandte Stelle in europäischen Spezifikationen, in Onkologie-Profilen und in Modulen des MII-Kerndatensatzes. Die Zuordnung steht im Reiter „Mappings“ jedes Modells. Sie ist vorläufig, nicht fachlich geprüft und behauptet keine Gleichheit.
 
 | Spezifikation | Zugeordnete Datenelemente von 175 | Quelle der Zuordnung |
 | --- | --- | --- |
@@ -22,5 +22,10 @@ Die Modelle nennen je Datenelement die verwandte Stelle in europäischen Spezifi
 | HL7 Europe Common Cancer Model | 15 | dieser Leitfaden |
 | International Patient Summary | 16 | Katalog der Datenelemente |
 | MII Onkologie | 27 | Katalog der Datenelemente |
+| MII Bildgebung | 35 | Katalog der Datenelemente |
+| MII Symptom | 2 | Katalog der Datenelemente |
+| MII Patient-Reported Outcomes | 11 | Katalog der Datenelemente |
+| MII Lungenfunktion | 3 | Katalog der Datenelemente |
+| MII Dokument | 11 | Katalog der Datenelemente |
 | mCODE | 15 | Katalog der Datenelemente |
 

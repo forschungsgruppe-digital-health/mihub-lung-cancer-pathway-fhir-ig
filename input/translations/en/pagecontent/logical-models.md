@@ -13,7 +13,7 @@ The models are generated from the [catalogue of lung cancer data elements](https
 
 ### Mapping to other specifications
 
-The models name the related place in European specifications and in oncology profiles for each data element. The mapping is on the tab "Mappings" of each model. It is provisional, not clinically reviewed and claims no equivalence.
+The models name the related place in European specifications, in oncology profiles and in modules of the MII core data set for each data element. The mapping is on the tab "Mappings" of each model. It is provisional, not clinically reviewed and claims no equivalence.
 
 | Specification | Mapped data elements of 175 | Source of the mapping |
 | --- | --- | --- |
@@ -21,6 +21,11 @@ The models name the related place in European specifications and in oncology pro
 | HL7 Europe Imaging Report | 17 | catalogue of data elements |
 | HL7 Europe Common Cancer Model | 15 | this guide |
 | International Patient Summary | 16 | catalogue of data elements |
-| MII oncology | 27 | catalogue of data elements |
+| MII Oncology | 27 | catalogue of data elements |
+| MII Imaging | 35 | catalogue of data elements |
+| MII Symptom | 2 | catalogue of data elements |
+| MII Patient-Reported Outcomes | 11 | catalogue of data elements |
+| MII Lung Function | 3 | catalogue of data elements |
+| MII Document | 11 | catalogue of data elements |
 | mCODE | 15 | catalogue of data elements |
 

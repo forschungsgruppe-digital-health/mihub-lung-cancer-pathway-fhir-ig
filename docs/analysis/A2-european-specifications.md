@@ -65,6 +65,13 @@ The maintainer decided on 2026-12-25: European specifications as a mapping, onco
 | International Patient Summary 2.0.1 | 16 | catalogue of data elements |
 | MII core data set, module oncology 2026.0.3 | 27 | catalogue of data elements |
 | mCODE 4.0.0 | 15 | catalogue of data elements |
+| MII core data set, module imaging 2027.0.0 | 35 | catalogue of data elements |
+| MII core data set, module symptom 2027.0.0 | 2 | catalogue of data elements |
+| MII core data set, module patient-reported outcomes 2026.7.0 | 11 | catalogue of data elements |
+| MII core data set, module lung function 2027.0.0 | 3 | catalogue of data elements |
+| MII core data set, module document 2027.0.1 | 11 | catalogue of data elements |
+
+The maintainer added the last five modules on 2026-12-25, after the review of related guides on the page `related-work.md`. They account for 85 entries on 60 data elements. The catalogue was written against earlier versions of the modules imaging, symptom, lung function and document. The profiles and paths were therefore checked against the snapshots of the versions in the table. All of them exist there.
 
 `docs/logical-models.md` describes how the mappings are generated. The profile `mihub-pr-pathway-care-plan` is mapped to `carePlan-eu-hdr` 1.0.0 and to `EHDSCarePlan`. Its example conforms to `carePlan-eu-hdr` in the validator (6.5.7, no terminology server, 2026-12-25).
 

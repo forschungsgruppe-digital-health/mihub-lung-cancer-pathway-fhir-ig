@@ -26,6 +26,11 @@ The versions of SUSHI, IG Publisher, validator and the publisher template are pi
 | `hl7.fhir.uv.sdc` | 4.0.0 | questionnaire of the risk profile | |
 | `de.medizininformatikinitiative.kerndatensatz.base` | 2027.0.0 | open | 2027.0.0 needs packages that are served by the terminology server of the BfArM only. Until the maintainer has accepted its conditions, the version to use is 2026.0.1 |
 | `de.medizininformatikinitiative.kerndatensatz.onkologie` | 2026.0.3 | mapping now, base profiles for the oncology modules later | see analysis A2 |
+| `de.medizininformatikinitiative.kerndatensatz.bildgebung` | 2027.0.0 | mapping, no dependency | as a dependency it needs `kerndatensatz.base` 2027.0.0, see above |
+| `de.medizininformatikinitiative.kerndatensatz.symptom` | 2027.0.0 | mapping, no dependency | as a dependency it needs `hl7.fhir.uv.crmi` 3.0.0-ballot |
+| `de.medizininformatikinitiative.kerndatensatz.pros` | 2026.7.0 | mapping, no dependency | as a dependency it needs `de.gematik.isik` 5.1.1 |
+| `de.medizininformatikinitiative.kerndatensatz.lungenfunktion` | 2027.0.0 | mapping, no dependency | as a dependency it needs `kerndatensatz.base` 2027.0.0, see above |
+| `de.medizininformatikinitiative.kerndatensatz.dokument` | 2027.0.1 | mapping, no dependency | as a dependency it needs `kerndatensatz.base` 2027.0.0, see above |
 | `hl7.fhir.uv.cpg` | 2.0.0 | mapping, no dependency | see analysis A1 |
 | `hl7.fhir.uv.crmi` | 2.0.0 | mapping, no dependency | see analysis A3 |
 | `xtehr.eu.ehds.models` | 1.0.0 | mapping, no dependency | R5 logical models, see analysis A2 |

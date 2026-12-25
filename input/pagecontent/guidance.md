@@ -22,6 +22,11 @@ Dieser Leitfaden leitet nur von Profilen aus ISiK 6.0.0 ab. Ein Paket wird erst 
 | HL7 Europe Common Cancer Model | 1.0.0-ballot | zugeordnet | [Logische Modelle](logical-models.html) |
 | International Patient Summary | 2.0.1 | zugeordnet | [Logische Modelle](logical-models.html) |
 | MII-Kerndatensatz, Modul Onkologie | 2026.0.3 | zugeordnet | [Logische Modelle](logical-models.html) |
+| MII-Kerndatensatz, Modul Bildgebung | 2027.0.0 | zugeordnet | [Logische Modelle](logical-models.html) |
+| MII-Kerndatensatz, Modul Symptom | 2027.0.0 | zugeordnet | [Logische Modelle](logical-models.html) |
+| MII-Kerndatensatz, Modul Patient-Reported Outcomes | 2026.7.0 | zugeordnet | [Logische Modelle](logical-models.html) |
+| MII-Kerndatensatz, Modul Lungenfunktion | 2027.0.0 | zugeordnet | [Logische Modelle](logical-models.html) |
+| MII-Kerndatensatz, Modul Dokument | 2027.0.1 | zugeordnet | [Logische Modelle](logical-models.html) |
 | mCODE | 4.0.0 | zugeordnet | [Logische Modelle](logical-models.html) |
 | CPG-on-FHIR | 2.0.0 | zugeordnet | [Modul Pfadrahmen](module-pathway.html) |
 | CRMI | 2.0.0 | zugeordnet | [Modul Pfadrahmen](module-pathway.html) |

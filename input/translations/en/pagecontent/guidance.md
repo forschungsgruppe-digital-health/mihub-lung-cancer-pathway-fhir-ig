@@ -21,7 +21,12 @@ This guide derives from profiles of ISiK 6.0.0 only. A package becomes a depende
 | HL7 Europe Imaging Report | 1.0.0-ballot | mapped | [Logical models](logical-models.html) |
 | HL7 Europe Common Cancer Model | 1.0.0-ballot | mapped | [Logical models](logical-models.html) |
 | International Patient Summary | 2.0.1 | mapped | [Logical models](logical-models.html) |
-| MII core data set, module oncology | 2026.0.3 | mapped | [Logical models](logical-models.html) |
+| MII core data set, module Oncology | 2026.0.3 | mapped | [Logical models](logical-models.html) |
+| MII core data set, module Imaging | 2027.0.0 | mapped | [Logical models](logical-models.html) |
+| MII core data set, module Symptom | 2027.0.0 | mapped | [Logical models](logical-models.html) |
+| MII core data set, module Patient-Reported Outcomes | 2026.7.0 | mapped | [Logical models](logical-models.html) |
+| MII core data set, module Lung Function | 2027.0.0 | mapped | [Logical models](logical-models.html) |
+| MII core data set, module Document | 2027.0.1 | mapped | [Logical models](logical-models.html) |
 | mCODE | 4.0.0 | mapped | [Logical models](logical-models.html) |
 | CPG-on-FHIR | 2.0.0 | mapped | [Module Pathway frame](module-pathway.html) |
 | CRMI | 2.0.0 | mapped | [Module Pathway frame](module-pathway.html) |

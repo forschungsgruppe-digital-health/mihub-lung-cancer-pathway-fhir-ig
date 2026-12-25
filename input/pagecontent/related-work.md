@@ -14,21 +14,21 @@ Welche Spezifikationen der Leitfaden heute ableitet oder zuordnet, steht in den 
 
 ### Übersicht {#overview}
 
-Die Spalte „Vorschlag“ nennt den nächsten sinnvollen Schritt. Er ist noch nicht umgesetzt.
+Die Spalte „Einbindung“ nennt den heutigen Stand. Ist ein weiterer Schritt sinnvoll, steht er dort als Vorschlag und ist noch nicht umgesetzt.
 
-| Spezifikation | Version | Teil des Leitfadens | Vorschlag |
+| Spezifikation | Version | Teil des Leitfadens | Einbindung |
 | --- | --- | --- | --- |
-| [Structured Data Capture](#sdc) | 4.0.0 | [Früherkennung](module-screening.html) | ableiten |
-| [MII Bildgebung](#mii-imaging) | 2027.0.0 | [Früherkennung](module-screening.html), [Nachsorge](module-aftercare.html) | zuordnen |
-| [MII Symptom](#mii-symptom) | 2027.0.0 | [Einstieg](module-entry.html), [Früherkennung](module-screening.html), [Nachsorge](module-aftercare.html) | zuordnen |
-| [MII Patient-Reported Outcomes](#mii-pro) | 2026.7.0 | [Palliativversorgung](module-palliative.html), [Behandlung](module-treatment.html), [Nachsorge](module-aftercare.html) | zuordnen |
-| [MII Lungenfunktion](#mii-lung-function) | 2027.0.0 | [Nachsorge](module-aftercare.html), [Behandlungsplanung](module-planning.html) | zuordnen |
-| [MII Dokument](#mii-document) | 2027.0.1 | alle Module mit Berichten und Einwilligungen | zuordnen |
-| [MII Molekulares Tumorboard, Pathologie, Molekulargenetik](#mii-molecular) | 2026.0.1, 2026.0.2, 2026.0.4 | [Diagnostik](module-diagnostic.html), [Behandlungsplanung](module-planning.html) | zuordnen, sobald der Katalog Datenelemente dafür enthält |
-| [Therapieziele Onkologie](#therapy-goals) | 1.0.0-ballot | [Behandlungsplanung](module-planning.html), [Behandlung](module-treatment.html) | nach dem ersten Release prüfen |
-| [nNGM-Form](#nngm) | 1.1.0 | [Diagnostik](module-diagnostic.html) | einordnen |
-| [Advance Care Planning (PZP)](#pzp) | 1.0.0 | [Palliativversorgung](module-palliative.html) | einordnen, Muster |
-| [Lung Cancer IG aus Litauen](#lt-lung) | 0.0.1 | [Früherkennung](module-screening.html) | einordnen, Muster |
+| [Structured Data Capture](#sdc) | 4.0.0 | [Früherkennung](module-screening.html) | Vorschlag: ableiten |
+| [MII Bildgebung](#mii-imaging) | 2027.0.0 | [Früherkennung](module-screening.html), [Nachsorge](module-aftercare.html) | zugeordnet |
+| [MII Symptom](#mii-symptom) | 2027.0.0 | [Einstieg](module-entry.html), [Früherkennung](module-screening.html), [Nachsorge](module-aftercare.html) | zugeordnet |
+| [MII Patient-Reported Outcomes](#mii-pro) | 2026.7.0 | [Palliativversorgung](module-palliative.html), [Behandlung](module-treatment.html), [Nachsorge](module-aftercare.html) | zugeordnet |
+| [MII Lungenfunktion](#mii-lung-function) | 2027.0.0 | [Nachsorge](module-aftercare.html), [Behandlungsplanung](module-planning.html) | zugeordnet |
+| [MII Dokument](#mii-document) | 2027.0.1 | alle Module mit Berichten und Einwilligungen | zugeordnet |
+| [MII Molekulares Tumorboard, Pathologie, Molekulargenetik](#mii-molecular) | 2026.0.1, 2026.0.2, 2026.0.4 | [Diagnostik](module-diagnostic.html), [Behandlungsplanung](module-planning.html) | Vorschlag: zuordnen, sobald der Katalog Datenelemente dafür enthält |
+| [Therapieziele Onkologie](#therapy-goals) | 1.0.0-ballot | [Behandlungsplanung](module-planning.html), [Behandlung](module-treatment.html) | Vorschlag: nach dem ersten Release prüfen |
+| [nNGM-Form](#nngm) | 1.1.0 | [Diagnostik](module-diagnostic.html) | eingeordnet |
+| [Advance Care Planning (PZP)](#pzp) | 1.0.0 | [Palliativversorgung](module-palliative.html) | eingeordnet, Muster |
+| [Lung Cancer IG aus Litauen](#lt-lung) | 0.0.1 | [Früherkennung](module-screening.html) | eingeordnet, Muster |
 
 ### Einordnung je Spezifikation {#details}
 
@@ -49,10 +49,10 @@ Die Spalte „Vorschlag“ nennt den nächsten sinnvollen Schritt. Er ist noch n
 
 **Abgrenzung:** Das Modul beschreibt die Radiologie allgemein. Regeln der Lungenkrebs-Früherkennung wie Befundkategorie, Kontrollintervall und Zweitbefundung beschreibt dieser Leitfaden.
 
-> **Anknüpfungspunkt:** 35 Datenelemente sind im Katalog zugeordnet, vor allem in der Früherkennung. Beispiele sind Rundherdgröße, Volumenverdopplungszeit, CT-Dosisindex und strukturierter Befundbericht.
+> **Anknüpfungspunkt:** 35 Datenelemente sind zugeordnet, vor allem in der Früherkennung. Beispiele sind Rundherdgröße, Volumenverdopplungszeit, CT-Dosisindex und strukturierter Befundbericht.
 {: .ig-highlight .ig-highlight-green}
 
-**Einbindung:** Eine Zuordnung genügt vorerst. Eine Ableitung lädt den Basisdatensatz 2027.0.0 und damit Pakete, die nur der Terminologieserver des BfArM bereitstellt.
+**Einbindung:** Zugeordnet, siehe [Logische Modelle](logical-models.html). Eine Ableitung lädt den Basisdatensatz 2027.0.0 und damit Pakete, die nur der Terminologieserver des BfArM bereitstellt.
 
 #### MII Symptom {#mii-symptom}
 
@@ -60,10 +60,10 @@ Die Spalte „Vorschlag“ nennt den nächsten sinnvollen Schritt. Er ist noch n
 
 **Abgrenzung:** Das Modul beschreibt, wie ein Symptom dokumentiert wird. Welche Rolle Symptome beim Einstieg in den Pfad und in der Früherkennung spielen, beschreibt dieser Leitfaden.
 
-> **Anknüpfungspunkt:** Symptomatik vor der Früherkennung und Verlaufsanamnese in der Nachsorge sind im Katalog zugeordnet. Das Datenelement „Symptome bei Erstvorstellung“ im Einstieg passt ebenfalls, hat aber noch keine Zuordnung.
+> **Anknüpfungspunkt:** Symptomatik vor der Früherkennung und Verlaufsanamnese in der Nachsorge sind zugeordnet. Das Datenelement „Symptome bei Erstvorstellung“ im Einstieg passt ebenfalls, hat aber noch keine Zuordnung.
 {: .ig-highlight .ig-highlight-green}
 
-**Einbindung:** Eine Zuordnung genügt vorerst. Eine Ableitung lädt mit CRMI 3.0.0-ballot ein Paket, das noch nicht final ist.
+**Einbindung:** Zugeordnet, siehe [Logische Modelle](logical-models.html). Eine Ableitung lädt mit CRMI 3.0.0-ballot ein Paket, das noch nicht final ist.
 
 #### MII Patient-Reported Outcomes (PRO) {#mii-pro}
 
@@ -71,10 +71,10 @@ Die Spalte „Vorschlag“ nennt den nächsten sinnvollen Schritt. Er ist noch n
 
 **Abgrenzung:** Das Modul liefert Instrumente. Wann ein Instrument im Pfad eingesetzt wird, beschreibt dieser Leitfaden. Das Lungenmodul EORTC QLQ-LC13 und das palliative Instrument IPOS enthält das Modul nicht.
 
-> **Anknüpfungspunkt:** elf Datenelemente im Katalog, zum Beispiel Distress-Thermometer, Tumorschmerz-Intensität, Angstscore nach HADS, PHQ-9 und Lebensqualität.
+> **Anknüpfungspunkt:** Elf Datenelemente sind zugeordnet, zum Beispiel Distress-Thermometer, Tumorschmerz-Intensität, Angstscore nach HADS, PHQ-9 und Lebensqualität.
 {: .ig-highlight .ig-highlight-green}
 
-**Einbindung:** Eine Zuordnung genügt vorerst. Das Modul baut auf ISiK 5.1.1 und SDC 3.0.0 auf, dieser Leitfaden auf ISiK 6.0.0. Die Nutzungsrechte der einzelnen Instrumente sind gesondert zu klären.
+**Einbindung:** Zugeordnet, siehe [Logische Modelle](logical-models.html). Das Modul baut auf ISiK 5.1.1 und SDC 3.0.0 auf, dieser Leitfaden auf ISiK 6.0.0. Die Nutzungsrechte der einzelnen Instrumente sind gesondert zu klären.
 
 #### MII Lungenfunktion {#mii-lung-function}
 
@@ -82,10 +82,10 @@ Die Spalte „Vorschlag“ nennt den nächsten sinnvollen Schritt. Er ist noch n
 
 **Abgrenzung:** Das Modul beschreibt Messungen. Die Bewertung der Operabilität gehört zur Behandlungsplanung in diesem Leitfaden.
 
-> **Anknüpfungspunkt:** FEV1, Diffusionskapazität und Lungenfunktionsprüfung in der Nachsorge, später dieselben Werte in der Behandlungsplanung.
+> **Anknüpfungspunkt:** FEV1, Diffusionskapazität und Lungenfunktionsprüfung in der Nachsorge sind zugeordnet. Später kommen dieselben Werte in der Behandlungsplanung infrage.
 {: .ig-highlight .ig-highlight-green}
 
-**Einbindung:** Eine Zuordnung genügt vorerst. Für eine Ableitung gilt dasselbe wie beim Modul Bildgebung. Der Katalog nennt noch frühere Adressen der Profile.
+**Einbindung:** Zugeordnet, siehe [Logische Modelle](logical-models.html). Für eine Ableitung gilt dasselbe wie beim Modul Bildgebung. Der Katalog nennt noch frühere Adressen der Profile, die Zuordnung nennt die aktuellen.
 
 #### MII Dokument {#mii-document}
 
@@ -93,10 +93,10 @@ Die Spalte „Vorschlag“ nennt den nächsten sinnvollen Schritt. Er ist noch n
 
 **Abgrenzung:** Das Modul beschreibt die Datei und ihre Art. Den Aufbau eines Berichts, zum Beispiel des Berichts der zuweisenden Praxis, beschreibt dieser Leitfaden.
 
-> **Anknüpfungspunkt:** elf Datenelemente im Katalog, darunter Bericht der zuweisenden Praxis, Einwilligung in die CT, strukturierter Befundbericht, Tumorboardbeschluss und Patientenverfügung.
+> **Anknüpfungspunkt:** Elf Datenelemente sind zugeordnet, darunter Bericht der zuweisenden Praxis, Einwilligung in die CT, strukturierter Befundbericht, Tumorboardbeschluss und Patientenverfügung.
 {: .ig-highlight .ig-highlight-green}
 
-**Einbindung:** Eine Zuordnung genügt vorerst. Das Modul baut ebenfalls auf ISiK 6.0.0 auf. Für eine Ableitung gilt dasselbe wie beim Modul Bildgebung.
+**Einbindung:** Zugeordnet, siehe [Logische Modelle](logical-models.html). Das Modul baut ebenfalls auf ISiK 6.0.0 auf. Für eine Ableitung gilt dasselbe wie beim Modul Bildgebung.
 
 #### MII Molekulares Tumorboard, Pathologie und Molekulargenetik {#mii-molecular}
 
@@ -155,7 +155,7 @@ Die Spalte „Vorschlag“ nennt den nächsten sinnvollen Schritt. Er ist noch n
 
 ### Bereits berücksichtigte Spezifikationen {#in-use}
 
-Diese Spezifikationen sind heute schon abgeleitet, zugeordnet oder genannt. Die Art des Bezugs steht in den [Umsetzungshinweisen](guidance.html).
+Neben den oben zugeordneten Modulen sind auch diese Spezifikationen heute schon abgeleitet, zugeordnet oder genannt. Die Art des Bezugs steht in den [Umsetzungshinweisen](guidance.html).
 
 | Spezifikation | Abgrenzung | Anknüpfungspunkt |
 | --- | --- | --- |

@@ -29,10 +29,12 @@ The script also writes `input/fsh/mappings/<module>.fsh`. SUSHI turns the entrie
 
 | Source | Specifications |
 | --- | --- |
-| `catalog/mappings.csv` of the catalogue | HL7 Europe Imaging Report, International Patient Summary, MII oncology, mCODE. All other rows of the file are ignored |
+| `catalog/mappings.csv` of the catalogue | HL7 Europe Imaging Report, International Patient Summary, mCODE and six modules of the MII core data set: oncology, imaging, symptom, patient-reported outcomes, lung function, document. All other rows of the file are ignored |
 | `mappings/european-models.csv` of this repository | EHDS logical models, HL7 Europe Common Cancer Model |
 
 The script keeps the name of the profile and the element paths. It drops codes, values and remarks of the catalogue, because they can contain licensed content. It fails when a row names an element that does not exist.
+
+The catalogue names the profiles of the module lung function by their address in the ballot version. The final version 2027.0.0 uses another address with the same profile names. The script accepts the old address as `formerBase` and writes the current one. Remove `formerBase` once the catalogue names the current address.
 
 The mappings are provisional and not clinically reviewed. An entry names the related place and claims no equivalence. Change the first source in the catalogue and the second one here, then generate again. `docs/analysis/A2-european-specifications.md` holds the reasons for the selection.
 
