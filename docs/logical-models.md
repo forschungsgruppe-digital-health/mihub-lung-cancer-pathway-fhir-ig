@@ -42,8 +42,6 @@ The maintainer decided on 2026-12-25 to assign the two phases by best fit. `prim
 
 The catalogue is licensed under CC BY 4.0. `NOTICE.md` names it as a source. All elements have the status `AuthorDraft` in the catalogue and are not clinically reviewed.
 
-## Known warnings
+## Identifiers
 
-The IG Publisher reports the warning `eld-20` for every element of a logical model. The path of an element starts with the id of the model, and the ids of this guide contain hyphens (`mihub-lm-<module>-<name>`, rule C8). The warning says that code generators may fail on such paths.
-
-TODO(MS): decide whether logical models get an id without hyphens as an exception to rule C8.
+The models are named `MiHUB<Module>DataElements`. Id, name and the root of the element paths are the same word without hyphens. The maintainer decided on 2026-12-25 to follow the models of the EHDS, of HL7 Europe and of xShare here. `docs/conventions.md` holds the comparison and rule C8 checks the names.

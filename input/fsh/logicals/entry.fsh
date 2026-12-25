@@ -2,8 +2,8 @@
 // Source: mihub-lung-cancer-pathway-data-elements v0.3.0-rc.1, commit 5c05afc8b5c3899be120d4ac244cdd7b4b61ae27
 // https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements (CC BY 4.0)
 // Phase of the catalogue: initialentry. Elements: 12. Codes are not taken over.
-Logical: MiHUB_LM_Entry_DataElements
-Id: mihub-lm-entry-data-elements
+Logical: MiHUBEntryDataElements
+Id: MiHUBEntryDataElements
 Title: "Datenelemente des Einstiegs"
 Description: "Logisches Modell der Datenelemente des Einstiegs aus dem Katalog der Datenelemente Lungenkrebs. Alle Elemente sind Autorenentwürfe und nicht klinisch geprüft."
 * insert Publisher

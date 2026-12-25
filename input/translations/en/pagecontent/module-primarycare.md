@@ -12,7 +12,7 @@ The module **Primary care** (short name `primarycare`) is a draft. It does not c
 
 | Artifact | Kind | Content |
 | --- | --- | --- |
-| [Data elements of primary care](StructureDefinition-mihub-lm-primarycare-data-elements.html) | Logical model | 38 data elements of the phase `primarycare` from the catalogue, version v0.3.0-rc.1. The model is generated from the catalogue and contains name, label, definition, data type and cardinality. Codes are not taken over yet. The labels and definitions of the elements are in German only. |
+| [Data elements of primary care](StructureDefinition-MiHUBPrimaryCareDataElements.html) | Logical model | 38 data elements of the phase `primarycare` from the catalogue, version v0.3.0-rc.1. The model is generated from the catalogue and contains name, label, definition, data type and cardinality. Codes are not taken over yet. The labels and definitions of the elements are in German only. |
 
 All data elements are author drafts and not clinically reviewed.
 

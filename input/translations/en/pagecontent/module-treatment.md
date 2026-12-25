@@ -12,7 +12,7 @@ The module **Treatment** (short name `treatment`) is a draft. It does not contai
 
 | Artifact | Kind | Content |
 | --- | --- | --- |
-| [Data elements of monitoring during therapy](StructureDefinition-mihub-lm-treatment-data-elements.html) | Logical model | 20 data elements of the phase `surveillance` from the [catalogue of lung cancer data elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements), version v0.3.0-rc.1. The model is generated from the catalogue and contains name, label, definition, data type and cardinality. Codes are not taken over yet. The labels and definitions of the elements are in German only. |
+| [Data elements of monitoring during therapy](StructureDefinition-MiHUBTreatmentDataElements.html) | Logical model | 20 data elements of the phase `surveillance` from the [catalogue of lung cancer data elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements), version v0.3.0-rc.1. The model is generated from the catalogue and contains name, label, definition, data type and cardinality. Codes are not taken over yet. The labels and definitions of the elements are in German only. |
 
 All data elements are author drafts and not clinically reviewed. The phase `surveillance` of the catalogue describes the monitoring during systemic therapy. It is assigned to this module for the time being. The catalogue has no data elements for surgery, radiotherapy and systemic therapy themselves yet.
 

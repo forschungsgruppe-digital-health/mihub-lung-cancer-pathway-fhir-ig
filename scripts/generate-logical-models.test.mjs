@@ -26,7 +26,7 @@ test("generate writes one model per mapped phase and reports the others", () => 
   const fsh = files["aftercare.fsh"];
   assert.match(fsh, /^\/\/ GENERATED/);
   assert.match(fsh, /v1\.2\.3, commit a{40}/);
-  assert.match(fsh, /Id: mihub-lm-aftercare-data-elements/);
+  assert.match(fsh, /^Logical: MiHUBAftercareDataElements\nId: MiHUBAftercareDataElements$/m);
   assert.ok(fsh.indexOf("* aName") < fsh.indexOf("* bName"), "elements are sorted by name");
   assert.match(fsh, /\* aName 1\.\.1 Reference\(Resource\) "A \\"x\\"" "Def; a"/);
   assert.match(fsh, /\* bName 0\.\.\* dateTime "B" "Def b"/);

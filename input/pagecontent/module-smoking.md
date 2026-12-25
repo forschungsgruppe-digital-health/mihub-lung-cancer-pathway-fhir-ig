@@ -13,11 +13,11 @@ Das Modul **Raucheranamnese** (Kürzel `smoking`) ist ein Entwurf. Es enthält z
 | Artefakt | Art | Inhalt |
 | --- | --- | --- |
 | [Raucherstatus](StructureDefinition-mihub-pr-smoking-status.html) | Profil auf `ISiKRaucherStatus` (ISiK 6.0.0) | Raucherstatus mit LOINC 72166-2 und den Antworten des ValueSets von ISiK. Das Profil ändert die Vorgaben von ISiK nicht. |
-| [Packungsjahre](StructureDefinition-mihub-pr-smoking-pack-years.html) | Profil auf `Observation` | Packungsjahre mit SNOMED CT 401201003 als Pflichtcode und LOINC 8664-5 als zusätzlichem Code für berichtete Werte. Der Wert ist eine Menge mit der UCUM-Einheit `{#}/a`, die LOINC als Beispiel für 8664-5 nennt. Das Profil folgt dem Datenelement `packYearsCalculated` des Katalogs. |
+| [Packungsjahre](StructureDefinition-mihub-pr-smoking-pack-years.html) | Profil auf `Observation` | Packungsjahre mit SNOMED CT 401201003 als Pflichtcode und LOINC 8664-5 als zusätzlichem Code für berichtete Werte. Der Wert ist eine Menge mit der UCUM-Annotation `{PackYears}` als Einheit, weil UCUM keine Einheit für Packungsjahre hat. Das Profil folgt dem Datenelement `packYearsCalculated` des Katalogs. |
 | [Raucherstatus: ehemalige Raucherin](Observation-mihub-exa-smoking-status-former.html) | Beispiel | Synthetisch |
 | [Packungsjahre: 30](Observation-mihub-exa-smoking-pack-years-30.html) | Beispiel | Synthetisch |
 
-Die Datenelemente der Raucheranamnese stehen im logischen Modell [Datenelemente der Früherkennung](StructureDefinition-mihub-lm-screening-data-elements.html), weil der Katalog sie in der Phase `screening` führt.
+Die Datenelemente der Raucheranamnese stehen im logischen Modell [Datenelemente der Früherkennung](StructureDefinition-MiHUBScreeningDataElements.html), weil der Katalog sie in der Phase `screening` führt.
 
 ISiK 6.0.0 enthält kein Profil für Packungsjahre. Deshalb definiert der Leitfaden dafür ein eigenes Profil.
 

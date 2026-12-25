@@ -17,10 +17,10 @@ import { fileURLToPath } from "node:url";
 // Phase of the catalogue -> module of the guide. A phase that is missing here
 // is skipped and reported. The phase "surveillance" is the monitoring during
 // systemic therapy and belongs to the module treatment for the time being.
+// Id and name are the same word without hyphens, rule C8 of docs/conventions.md.
 const model = (module, Module, de, en) => ({
   module,
-  name: `MiHUB_LM_${Module}_DataElements`,
-  id: `mihub-lm-${module}-data-elements`,
+  id: `MiHUB${Module}DataElements`,
   title: `Datenelemente ${de}`,
   titleEn: `Data elements of ${en}`,
   description: `Logisches Modell der Datenelemente ${de} aus dem Katalog der Datenelemente Lungenkrebs. Alle Elemente sind Autorenentwürfe und nicht klinisch geprüft.`,
@@ -99,7 +99,7 @@ export function renderModel(phase, elements, source) {
     `// Source: mihub-lung-cancer-pathway-data-elements ${source.version}, commit ${source.commit}`,
     "// https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements (CC BY 4.0)",
     `// Phase of the catalogue: ${phase}. Elements: ${elements.length}. Codes are not taken over.`,
-    `Logical: ${m.name}`,
+    `Logical: ${m.id}`,
     `Id: ${m.id}`,
     `Title: "${fshString(m.title)}"`,
     `Description: "${fshString(m.description)}"`,
