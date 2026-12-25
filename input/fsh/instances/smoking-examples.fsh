@@ -21,4 +21,4 @@ Description: "Synthetisches Beispiel für 30 Packungsjahre."
 * code.coding[loinc] = $loinc#8664-5
 * subject = Reference(mihub-exa-core-example-patient)
 * effectiveDateTime = "2026-11-02"
-* valueQuantity = 30 '{#}/a' "Packungsjahre"
+* valueQuantity = 30 '{PackYears}' "Packungsjahre"

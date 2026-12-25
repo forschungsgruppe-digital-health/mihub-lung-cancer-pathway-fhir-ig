@@ -50,11 +50,11 @@ Description: "Berechneter Zigarettenkonsum einer Person in Packungsjahren. Gezä
 * effective[x] only dateTime
 * value[x] 1..1 MS
 * value[x] only Quantity
-// Unit: decision of the maintainer of 2026-12-25 to follow LOINC. LOINC 2.83
-// names {#}/a as example UCUM unit of 8664-5 (property EXAMPLE_UCUM_UNITS,
-// read on tx.fhir.org on 2026-12-25). The catalogue of data elements proposes
-// {PackYears} instead, issue I4 of packYearsCalculated.
+// Unit: UCUM has no unit for pack-years. The maintainer decided on 2026-12-25
+// for the annotation {PackYears}, as the catalogue of data elements proposes it
+// (issue I4 of packYearsCalculated). LOINC names {#}/a as example unit of
+// 8664-5. That is a rate per year and does not fit a cumulative amount.
 * valueQuantity.system 1..1
 * valueQuantity.system = $ucum
 * valueQuantity.code 1..1
-* valueQuantity.code = #{#}/a
+* valueQuantity.code = #{PackYears}
