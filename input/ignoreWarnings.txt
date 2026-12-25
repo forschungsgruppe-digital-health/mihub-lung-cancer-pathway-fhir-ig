@@ -3,3 +3,17 @@
 # The IG Publisher reports an error when this file is missing.
 # Add a message only after you have confirmed that it is not a real problem.
 # Say why in a comment above the message.
+
+# The IG Publisher does not look up addresses outside of FHIR packages. The
+# addresses are the BPMN models and the sources of the steps. All of them were
+# opened on 2026-12-25.
+%'https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-initial-entry-pathway.bpmn' löst nicht auf%
+%'https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-overarching-pathway.bpmn' löst nicht auf%
+%'https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-screening-pathway.bpmn' löst nicht auf%
+%'https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf' löst nicht auf%
+%'https://www.gesetze-im-internet.de/lukrfr_herkv/__2.html' löst nicht auf%
+%'https://www.gesetze-im-internet.de/lukrfr_herkv/__3.html' löst nicht auf%
+%'https://www.gesetze-im-internet.de/lukrfr_herkv/__4.html' löst nicht auf%
+%'https://www.gesetze-im-internet.de/lukrfr_herkv/__5.html' löst nicht auf%
+%'https://www.gesetze-im-internet.de/lukrfr_herkv/__7.html' löst nicht auf%
+%'https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom' löst nicht auf%
