@@ -54,6 +54,8 @@ Description: "Berechneter Zigarettenkonsum einer Person in Packungsjahren. Gezä
 // for the annotation {PackYears}, as the catalogue of data elements proposes it
 // (issue I4 of packYearsCalculated). LOINC names {#}/a as example unit of
 // 8664-5. That is a rate per year and does not fit a cumulative amount.
+// The validator warns that {PackYears} cannot be converted to {#}/a. That
+// warning is expected when an instance carries LOINC 8664-5.
 * valueQuantity.system 1..1
 * valueQuantity.system = $ucum
 * valueQuantity.code 1..1

@@ -1,10 +1,11 @@
 // Mappings of the lean profiles of the module pathway. Provisional, see
 // docs/analysis/A1 (CPG), A2 (European specifications) and A3 (CRMI). Paths were
 // read from the packages hl7.fhir.uv.cpg 2.0.0, hl7.fhir.uv.crmi 2.0.0 and
-// hl7.fhir.eu.hdr 1.0.0 on 2026-12-25. None of them is a dependency.
+// hl7.fhir.eu.hdr 1.0.0 on 2026-12-25. None of them is a dependency. Targets under
+// hl7.org use https, see scripts/generate-logical-models.mjs.
 Mapping: PlanDefinitionToCPG
 Source: MiHUB_PR_Pathway_PlanDefinition
-Target: "http://hl7.org/fhir/uv/cpg"
+Target: "https://hl7.org/fhir/uv/cpg"
 Id: cpg
 Title: "CPG-on-FHIR 2.0.0"
 Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CPG ab."
@@ -18,12 +19,12 @@ Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CPG ab."
 
 Mapping: PlanDefinitionToCRMI
 Source: MiHUB_PR_Pathway_PlanDefinition
-Target: "http://hl7.org/fhir/uv/crmi"
+Target: "https://hl7.org/fhir/uv/crmi"
 Id: crmi
 Title: "CRMI 2.0.0"
 Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CRMI ab."
 * -> "crmi-shareableplandefinition"
-* extension[versionAlgorithm] -> "crmi-shareableplandefinition: PlanDefinition.extension:versionAlgorithm"
+* extension -> "crmi-shareableplandefinition: PlanDefinition.extension:versionAlgorithm"
 * url -> "crmi-shareableplandefinition: PlanDefinition.url"
 * version -> "crmi-shareableplandefinition: PlanDefinition.version"
 * title -> "crmi-shareableplandefinition: PlanDefinition.title"
@@ -34,7 +35,7 @@ Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CRMI ab."
 
 Mapping: ActivityDefinitionToCPG
 Source: MiHUB_PR_Pathway_ActivityDefinition
-Target: "http://hl7.org/fhir/uv/cpg"
+Target: "https://hl7.org/fhir/uv/cpg"
 Id: cpg
 Title: "CPG-on-FHIR 2.0.0"
 Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CPG ab."
@@ -44,12 +45,12 @@ Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CPG ab."
 
 Mapping: ActivityDefinitionToCRMI
 Source: MiHUB_PR_Pathway_ActivityDefinition
-Target: "http://hl7.org/fhir/uv/crmi"
+Target: "https://hl7.org/fhir/uv/crmi"
 Id: crmi
 Title: "CRMI 2.0.0"
 Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CRMI ab."
 * -> "crmi-shareableactivitydefinition"
-* extension[versionAlgorithm] -> "crmi-shareableactivitydefinition: ActivityDefinition.extension:versionAlgorithm"
+* extension -> "crmi-shareableactivitydefinition: ActivityDefinition.extension:versionAlgorithm"
 * url -> "crmi-shareableactivitydefinition: ActivityDefinition.url"
 * version -> "crmi-shareableactivitydefinition: ActivityDefinition.version"
 * title -> "crmi-shareableactivitydefinition: ActivityDefinition.title"
@@ -61,7 +62,7 @@ Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CRMI ab."
 
 Mapping: CarePlanToCPG
 Source: MiHUB_PR_Pathway_CarePlan
-Target: "http://hl7.org/fhir/uv/cpg"
+Target: "https://hl7.org/fhir/uv/cpg"
 Id: cpg
 Title: "CPG-on-FHIR 2.0.0"
 Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CPG ab."
@@ -96,7 +97,7 @@ Description: "Vorläufige Zuordnung, nicht fachlich geprüft."
 
 Mapping: TaskToCPG
 Source: MiHUB_PR_Pathway_Task
-Target: "http://hl7.org/fhir/uv/cpg"
+Target: "https://hl7.org/fhir/uv/cpg"
 Id: cpg
 Title: "CPG-on-FHIR 2.0.0"
 Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CPG ab."

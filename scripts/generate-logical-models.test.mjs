@@ -58,7 +58,7 @@ test("generate writes the mappings of the chosen specifications", () => {
   const { mappings } = generate(csv, SOURCE, [catalog, own]);
   assert.deepEqual(Object.keys(mappings), ["aftercare.fsh"]);
   const fsh = mappings["aftercare.fsh"];
-  assert.match(fsh, /Mapping: MiHUBAftercareDataElementsToMCODE\nSource: MiHUBAftercareDataElements\nTarget: "http:\/\/hl7\.org\/fhir\/us\/mcode"/);
+  assert.match(fsh, /Mapping: MiHUBAftercareDataElementsToMCODE\nSource: MiHUBAftercareDataElements\nTarget: "https:\/\/hl7\.org\/fhir\/us\/mcode"/);
   assert.match(fsh, /\* aName -> "mcode-x: Observation\.valueInteger"\n\* aName -> "mcode-y"/);
   assert.match(fsh, /\* aName -> "EHDSCarePlan"\n\* bName -> "EHDSPatient\.name"/);
   assert.doesNotMatch(fsh, /Observation\.code/);

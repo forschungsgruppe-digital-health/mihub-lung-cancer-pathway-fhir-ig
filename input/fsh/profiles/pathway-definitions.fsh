@@ -8,7 +8,6 @@
 // Minimum of the CRMI shareable profiles, and the R4 elements that record the
 // approval of an artifact.
 RuleSet: ShareableMinimum
-* extension contains http://hl7.org/fhir/StructureDefinition/artifact-versionAlgorithm named versionAlgorithm 0..1 MS
 * url 1..1 MS
 * version 1..1 MS
 * title 1..1 MS

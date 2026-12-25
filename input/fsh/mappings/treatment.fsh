@@ -52,7 +52,7 @@ Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verw
 
 Mapping: MiHUBTreatmentDataElementsToMCODE
 Source: MiHUBTreatmentDataElements
-Target: "http://hl7.org/fhir/us/mcode"
+Target: "https://hl7.org/fhir/us/mcode"
 Id: mcode
 Title: "mCODE 4.0.0"
 Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit."

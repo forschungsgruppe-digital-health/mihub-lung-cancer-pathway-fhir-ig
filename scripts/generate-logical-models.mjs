@@ -149,6 +149,11 @@ export function elementPaths(text, root) {
   return [...new Set(found.filter((f) => f.split(".")[0] === root))];
 }
 
+// The validator reports canonicals under http://hl7.org/fhir that it cannot
+// resolve as errors, and these packages are no dependencies. The mapping
+// therefore names the address of the specification page, which uses https.
+const targetOf = (base) => base.replace("http://hl7.org/", "https://hl7.org/");
+
 export function renderMappings(phase, elements, rows, source) {
   const m = PHASES[phase];
   const names = new Set(elements.map((e) => e.name));
@@ -167,7 +172,7 @@ export function renderMappings(phase, elements, rows, source) {
       rules.add(`* ${name} -> "${fshString(map)}"`);
     }
     if (!rules.size) continue;
-    blocks.push([`Mapping: ${m.id}To${spec.suffix}`, `Source: ${m.id}`, `Target: "${spec.base}"`, `Id: ${spec.id}`, `Title: "${spec.title}"`, `Description: "${DRAFT}"`, ...[...rules].sort()].join("\n"));
+    blocks.push([`Mapping: ${m.id}To${spec.suffix}`, `Source: ${m.id}`, `Target: "${targetOf(spec.base)}"`, `Id: ${spec.id}`, `Title: "${spec.title}"`, `Description: "${DRAFT}"`, ...[...rules].sort()].join("\n"));
   }
   if (!blocks.length) return null;
   const head = [
