@@ -25,9 +25,10 @@ The versions of SUSHI, IG Publisher, validator and the publisher template are pi
 | `de.gematik.isik` | 6.0.0 | `ISiKRaucherStatus` for the module `smoking` | ships no snapshots, see `docs/build.md`. Loads modules of the MII core data set as transitive dependencies |
 | `hl7.fhir.uv.sdc` | 4.0.0 | questionnaire of the risk profile | |
 | `de.medizininformatikinitiative.kerndatensatz.base` | 2027.0.0 | open | 2027.0.0 needs packages that are served by the terminology server of the BfArM only. Until the maintainer has accepted its conditions, the version to use is 2026.0.1 |
-| `de.medizininformatikinitiative.kerndatensatz.onkologie` | 2026.0.3 | open | |
-| `hl7.fhir.uv.cpg` | 2.0.0 | subject of analysis A1 | |
-| `hl7.fhir.uv.crmi` | 2.0.0 | subject of analysis A3 | |
+| `de.medizininformatikinitiative.kerndatensatz.onkologie` | 2026.0.3 | mapping now, base profiles for the oncology modules later | see analysis A2 |
+| `hl7.fhir.uv.cpg` | 2.0.0 | mapping, no dependency | see analysis A1 |
+| `hl7.fhir.uv.crmi` | 2.0.0 | mapping, no dependency | see analysis A3 |
+| `xtehr.eu.ehds.models` | 1.0.0 | mapping, no dependency | R5 logical models, see analysis A2 |
 
 Modules of the MII core data set are allowed as package dependencies. No file is copied from their repositories.
 

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseCsv, readElements, generate, renderModel } from "./generate-logical-models.mjs";
+import { elementPaths, parseCsv, readElements, generate, renderModel } from "./generate-logical-models.mjs";
 
 const HEADER = "id*;phase*;label_de*;name*;definition_de*;datatype*;cardinality*";
 const SOURCE = { version: "v1.2.3", commit: "a".repeat(40) };
@@ -39,4 +39,28 @@ test("renderModel refuses unknown types, cardinalities, names and duplicates", (
   assert.throws(() => renderModel("followup", [{ ...e, name: "a-name" }], SOURCE), /not a valid element name/);
   assert.throws(() => renderModel("followup", [e, e], SOURCE), /occurs twice/);
   assert.throws(() => renderModel("followup", [{ ...e, definition_de: "" }], SOURCE), /missing/);
+});
+
+test("elementPaths keeps paths and drops codes, values and links", () => {
+  const text = "Observation.component:Tumor_Verlauf.valueCodeableConcept = R; Observation.code (SNOMED 1234567 (alt), Observation.method); Observation.value[x] https://example.org/Observation.focus; Procedure.bodySite";
+  assert.deepEqual(elementPaths(text, "Observation"), ["Observation.component:Tumor_Verlauf.valueCodeableConcept", "Observation.code", "Observation.value[x]"]);
+  assert.deepEqual(elementPaths("EHDSPatient.name", "EHDSPatient"), ["EHDSPatient.name"]);
+  assert.deepEqual(elementPaths("no path", "Observation"), []);
+});
+
+test("generate writes the mappings of the chosen specifications", () => {
+  const csv = [HEADER, "a.v1;followup;A;aName;Def a;string;0..1", "b.v1;followup;B;bName;Def b;string;0..1", "c.v1;palliative;C;cName;Def c;string;0..1"].join("\n");
+  const catalog = ["id;name;phase;position;standard;profile_or_url;resource;path;notes",
+    "a.v1;aName;followup;1;mcode;http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-x;Observation (X);Observation.valueInteger = 1;n",
+    "a.v1;aName;followup;2;mcode;http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-y;Extension;-;n",
+    "a.v1;aName;followup;3;fhir-r4-base;http://hl7.org/fhir/StructureDefinition/Observation;Observation;Observation.code;n"].join("\n");
+  const own = ["phase;name;profile_or_url;path", "followup;bName;http://www.xt-ehr.eu/fhir/models/StructureDefinition/EHDSPatient;EHDSPatient.name", "followup;aName;http://www.xt-ehr.eu/fhir/models/StructureDefinition/EHDSCarePlan;EHDSCarePlan"].join("\n");
+  const { mappings } = generate(csv, SOURCE, [catalog, own]);
+  assert.deepEqual(Object.keys(mappings), ["aftercare.fsh"]);
+  const fsh = mappings["aftercare.fsh"];
+  assert.match(fsh, /Mapping: MiHUBAftercareDataElementsToMCODE\nSource: MiHUBAftercareDataElements\nTarget: "http:\/\/hl7\.org\/fhir\/us\/mcode"/);
+  assert.match(fsh, /\* aName -> "mcode-x: Observation\.valueInteger"\n\* aName -> "mcode-y"/);
+  assert.match(fsh, /\* aName -> "EHDSCarePlan"\n\* bName -> "EHDSPatient\.name"/);
+  assert.doesNotMatch(fsh, /Observation\.code/);
+  assert.throws(() => generate(csv, SOURCE, [own.replace("bName", "xName")]), /no such element/);
 });

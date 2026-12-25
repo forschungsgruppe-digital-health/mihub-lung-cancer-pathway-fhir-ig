@@ -19,9 +19,22 @@ The script refuses a checkout that is not at the named tag. Each generated file 
 | `datatype` | type. `Reference` becomes `Reference(Resource)` |
 | `cardinality` | cardinality |
 
-Codes, units, mappings to other standards, guideline references and the care process are not taken over. Codes come later, after each code system has passed the checks of `docs/conventions.md`. SNOMED CT codes of the catalogue must be members of the Global Patient Set first.
+Codes, units, guideline references and the care process are not taken over. The next section describes the mappings. Codes come later, after each code system has passed the checks of `docs/conventions.md`. SNOMED CT codes of the catalogue must be members of the Global Patient Set first.
 
 Labels and definitions exist in German only. The titles and descriptions of the models are translated in the script.
+
+## Mappings to other specifications
+
+The script also writes `input/fsh/mappings/<module>.fsh`. SUSHI turns the entries into `mapping` elements of the logical models. Two sources feed them.
+
+| Source | Specifications |
+| --- | --- |
+| `catalog/mappings.csv` of the catalogue | HL7 Europe Imaging Report, International Patient Summary, MII oncology, mCODE. All other rows of the file are ignored |
+| `mappings/european-models.csv` of this repository | EHDS logical models, HL7 Europe Common Cancer Model |
+
+The script keeps the name of the profile and the element paths. It drops codes, values and remarks of the catalogue, because they can contain licensed content. It fails when a row names an element that does not exist.
+
+The mappings are provisional and not clinically reviewed. An entry names the related place and claims no equivalence. Change the first source in the catalogue and the second one here, then generate again. `docs/analysis/A2-european-specifications.md` holds the reasons for the selection.
 
 ## Phases and modules
 
