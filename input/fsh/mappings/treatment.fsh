@@ -50,6 +50,24 @@ Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verw
 * systemicTherapyRegimen -> "mii-pr-onko-systemische-therapie-medikation: MedicationStatement.medicationCodeableConcept"
 * systemicTherapyRegimen -> "mii-pr-onko-systemische-therapie: Procedure.usedCode, Procedure.extension:Intention, Procedure.performedPeriod.start, Procedure.code.coding:systemische_therapie_art"
 
+Mapping: MiHUBTreatmentDataElementsToMIIBildgebung
+Source: MiHUBTreatmentDataElements
+Target: "https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung"
+Id: mii-bildgebung
+Title: "MII-Kerndatensatz, Modul Bildgebung 2027.0.0"
+Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit."
+* brainMriUnderTherapy -> "mii-pr-bildgebung-bildgebungsstudie: ImagingStudy.started"
+* restagingImagingDate -> "mii-pr-bildgebung-bildgebungsstudie: ImagingStudy.started"
+
+Mapping: MiHUBTreatmentDataElementsToMIIPRO
+Source: MiHUBTreatmentDataElements
+Target: "https://www.medizininformatik-initiative.de/fhir/ext/modul-pro"
+Id: mii-pro
+Title: "MII-Kerndatensatz, Modul PRO 2026.7.0"
+Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit."
+* patientReportedSymptomWeb -> "mii-pr-pro-questionnaire-response: QuestionnaireResponse.item"
+* qolEortcQlqC30 -> "mii-pr-pro-score-instance: Observation.valueQuantity, Observation.code, Observation.derivedFrom, Observation.method"
+
 Mapping: MiHUBTreatmentDataElementsToMCODE
 Source: MiHUBTreatmentDataElements
 Target: "https://hl7.org/fhir/us/mcode"

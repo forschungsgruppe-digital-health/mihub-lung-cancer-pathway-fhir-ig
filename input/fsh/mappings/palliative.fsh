@@ -43,6 +43,27 @@ Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verw
 * functionalStatus -> "mii-pr-onko-allgemeiner-leistungszustand-ecog: Observation.valueCodeableConcept.coding:obds"
 * functionalStatus -> "mii-pr-onko-allgemeiner-leistungszustand-karnofsky: Observation.valueCodeableConcept.coding:obds"
 
+Mapping: MiHUBPalliativeDataElementsToMIIPRO
+Source: MiHUBPalliativeDataElements
+Target: "https://www.medizininformatik-initiative.de/fhir/ext/modul-pro"
+Id: mii-pro
+Title: "MII-Kerndatensatz, Modul PRO 2026.7.0"
+Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit."
+* anxietyHadsScore -> "mii-pr-pro-score-instance: Observation.code, Observation.valueQuantity, Observation.method, Observation.derivedFrom"
+* painIntensityNrs -> "mii-pr-pro-score-instance: Observation.code, Observation.valueQuantity, Observation.performer"
+* phq9DepressionScore -> "mii-pr-pro-observation-phq-9: Observation.code, Observation.valueQuantity, Observation.method, Observation.derivedFrom"
+* qualityOfLifeScore -> "mii-pr-pro-score-instance: Observation.valueQuantity, Observation.code, Observation.derivedFrom, Observation.method"
+* symptomAssessmentInstrument -> "mii-pr-pro-questionnaire-response: QuestionnaireResponse.questionnaire"
+
+Mapping: MiHUBPalliativeDataElementsToMIIDokument
+Source: MiHUBPalliativeDataElements
+Target: "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument"
+Id: mii-dokument
+Title: "MII-Kerndatensatz, Modul Dokument 2027.0.1"
+Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit."
+* advanceDirectiveDocument -> "mii-pr-dokument-dokument: DocumentReference.type.coding, DocumentReference.content.attachment"
+* treatmentDecisionDocumentation -> "mii-pr-dokument-dokument: DocumentReference.type.coding, DocumentReference.category.coding"
+
 Mapping: MiHUBPalliativeDataElementsToMCODE
 Source: MiHUBPalliativeDataElements
 Target: "https://hl7.org/fhir/us/mcode"

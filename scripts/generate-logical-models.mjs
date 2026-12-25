@@ -8,8 +8,8 @@
 // FSH file per mapped phase to input/fsh/logicals. It takes name, label,
 // definition, data type and cardinality of each element. It takes no codes.
 // Codes need a check of their licence first, see docs/logical-models.md.
-// It also writes the mappings to European specifications and oncology profiles
-// to input/fsh/mappings. Their sources are catalog/mappings.csv of the checkout
+// It also writes the mappings to European specifications, oncology profiles and
+// modules of the MII core data set to input/fsh/mappings. Their sources are catalog/mappings.csv of the checkout
 // and mappings/european-models.csv of this repository.
 // The generated files are not edited by hand. Change the catalogue instead.
 import fs from "node:fs";
@@ -40,6 +40,7 @@ export const PHASES = {
 };
 // Specifications that get a mapping in the logical models. A row belongs to the
 // specification whose base its profile URL starts with. Other rows are ignored.
+// "formerBase" is an address that the catalogue still uses for the same profiles.
 const DRAFT = "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit.";
 export const SPECIFICATIONS = [
   { id: "ehds", suffix: "EHDS", base: "http://www.xt-ehr.eu/fhir/models", title: "Logische Modelle des EHDS (Xt-EHR) 1.0.0" },
@@ -47,6 +48,11 @@ export const SPECIFICATIONS = [
   { id: "eu-ccm", suffix: "EuCancerCommon", base: "http://hl7.eu/fhir/cancer-common", title: "HL7 Europe Common Cancer Model 1.0.0-ballot" },
   { id: "ips", suffix: "IPS", base: "http://hl7.org/fhir/uv/ips", title: "International Patient Summary 2.0.1" },
   { id: "mii-onko", suffix: "MIIOnkologie", base: "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko", title: "MII-Kerndatensatz, Modul Onkologie 2026.0.3" },
+  { id: "mii-bildgebung", suffix: "MIIBildgebung", base: "https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung", title: "MII-Kerndatensatz, Modul Bildgebung 2027.0.0" },
+  { id: "mii-symptom", suffix: "MIISymptom", base: "https://www.medizininformatik-initiative.de/fhir/modul-symptom", title: "MII-Kerndatensatz, Modul Symptom 2027.0.0" },
+  { id: "mii-pro", suffix: "MIIPRO", base: "https://www.medizininformatik-initiative.de/fhir/ext/modul-pro", title: "MII-Kerndatensatz, Modul PRO 2026.7.0" },
+  { id: "mii-lungenfunktion", suffix: "MIILungenfunktion", base: "https://www.medizininformatik-initiative.de/fhir/modul-lungenfunktion", formerBase: "https://www.medizininformatik-initiative.de/fhir/ext/modul-lungenfunktion", title: "MII-Kerndatensatz, Modul Lungenfunktion 2027.0.0" },
+  { id: "mii-dokument", suffix: "MIIDokument", base: "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument", title: "MII-Kerndatensatz, Modul Dokument 2027.0.1" },
   { id: "mcode", suffix: "MCODE", base: "http://hl7.org/fhir/us/mcode", title: "mCODE 4.0.0" },
 ];
 
@@ -160,9 +166,10 @@ export function renderMappings(phase, elements, rows, source) {
   const byId = Object.fromEntries(elements.map((e) => [e.id, e.name]));
   const blocks = [];
   for (const spec of SPECIFICATIONS) {
+    const prefixes = [spec.base, spec.formerBase].filter(Boolean).map((base) => `${base}/StructureDefinition/`);
     const rules = new Set();
     for (const row of rows) {
-      if (row.phase !== phase || !row.profile_or_url.startsWith(`${spec.base}/StructureDefinition/`)) continue;
+      if (row.phase !== phase || !prefixes.some((prefix) => row.profile_or_url.startsWith(prefix))) continue;
       const name = row.id ? byId[row.id] : row.name;
       if (!names.has(name)) throw new Error(`mapping of "${row.name}": no such element in phase ${phase}`);
       const target = row.profile_or_url.split("/").pop();

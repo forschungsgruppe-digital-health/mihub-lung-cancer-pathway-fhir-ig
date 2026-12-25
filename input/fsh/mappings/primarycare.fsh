@@ -80,6 +80,32 @@ Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verw
 * tumorHistology -> "mii-pr-onko-histologie-icdo3: Observation.valueCodeableConcept, Observation.code, Observation.specimen, Observation.focus"
 * tumorLocalisation -> "mii-pr-onko-diagnose-primaertumor: Condition.bodySite.coding:icd-o-3, Condition.bodySite.coding:primaertumorSeitenlokalisation"
 
+Mapping: MiHUBPrimaryCareDataElementsToMIIBildgebung
+Source: MiHUBPrimaryCareDataElements
+Target: "https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung"
+Id: mii-bildgebung
+Title: "MII-Kerndatensatz, Modul Bildgebung 2027.0.0"
+Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit."
+* diagnosticReportDocument -> "mii-pr-bildgebung-radiologischer-befund: DiagnosticReport.conclusion, DiagnosticReport.conclusionCode, DiagnosticReport.presentedForm, DiagnosticReport.imagingStudy"
+
+Mapping: MiHUBPrimaryCareDataElementsToMIIPRO
+Source: MiHUBPrimaryCareDataElements
+Target: "https://www.medizininformatik-initiative.de/fhir/ext/modul-pro"
+Id: mii-pro
+Title: "MII-Kerndatensatz, Modul PRO 2026.7.0"
+Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit."
+* standardizedAssessmentScore -> "mii-pr-pro-observation-bdi-ii: Observation.code, Observation.valueQuantity, Observation.derivedFrom"
+* standardizedAssessmentScore -> "mii-pr-pro-score-instance: Observation.code, Observation.value[x], Observation.method, Observation.derivedFrom"
+
+Mapping: MiHUBPrimaryCareDataElementsToMIIDokument
+Source: MiHUBPrimaryCareDataElements
+Target: "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument"
+Id: mii-dokument
+Title: "MII-Kerndatensatz, Modul Dokument 2027.0.1"
+Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit."
+* diagnosticReportDocument -> "mii-pr-dokument-dokument: DocumentReference.type.coding:KDL, DocumentReference.type.coding:XDS, DocumentReference.category.coding:XDS, DocumentReference.content.attachment, DocumentReference.description"
+* tumorBoardDecision -> "mii-pr-dokument-dokument: DocumentReference.type.coding:KDL, DocumentReference.content.attachment"
+
 Mapping: MiHUBPrimaryCareDataElementsToMCODE
 Source: MiHUBPrimaryCareDataElements
 Target: "https://hl7.org/fhir/us/mcode"

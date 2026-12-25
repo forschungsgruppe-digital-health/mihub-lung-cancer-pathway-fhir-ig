@@ -104,6 +104,89 @@ Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verw
 * screeningCaseConference -> "mii-pr-onko-tumorkonferenz: CarePlan.created, CarePlan.category, CarePlan.supportingInfo, CarePlan.activity.reference, CarePlan.description, CarePlan.note"
 * workupOutcome -> "mii-pr-onko-diagnose-primaertumor: Condition.code, Condition.verificationStatus, Condition.extension:Feststellungsdatum, Condition.recordedDate, Condition.evidence.detail"
 
+Mapping: MiHUBScreeningDataElementsToMIIBildgebung
+Source: MiHUBScreeningDataElements
+Target: "https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung"
+Id: mii-bildgebung
+Title: "MII-Kerndatensatz, Modul Bildgebung 2027.0.0"
+Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit."
+* cadAnalysisReport -> "mii-pr-bildgebung-bildgebungsstudie: ImagingStudy.series.instance.sopClass"
+* cadAnalysisReport -> "mii-pr-bildgebung-radiologische-beobachtung: Observation.value[x]"
+* cadAnalysisReport -> "mii-pr-bildgebung-radiologische-messung: Observation.value[x]"
+* cadAnalysisReport -> "mii-pr-bildgebung-radiologischer-befund: DiagnosticReport.result"
+* clarificationReferral -> "mii-pr-bildgebung-anforderung-bildgebung: ServiceRequest.code, ServiceRequest.category, ServiceRequest.reasonReference, ServiceRequest.performer"
+* coronaryArteryCalcification -> "mii-pr-bildgebung-radiologische-beobachtung: Observation.code.coding:sct, Observation.value[x], Observation.component, Observation.bodySite, Observation.category.coding:loinc, Observation.partOf, Observation.derivedFrom"
+* coronaryArteryCalcification -> "mii-pr-bildgebung-radiologische-messung: Observation.code.coding:sct, Observation.valueQuantity, Observation.method.coding:sct, Observation.category.coding:sct"
+* ctdiVol -> "mii-ex-bildgebung-modalitaet-ct: ImagingStudy.series.extension:modalitaetCT.extension:CTDIvol"
+* emphysemaSeverity -> "mii-pr-bildgebung-radiologische-beobachtung: Observation.code.coding:sct, Observation.value[x], Observation.component, Observation.bodySite, Observation.category.coding:loinc"
+* incidentalFinding -> "mii-pr-bildgebung-behandlungsempfehlung: CarePlan.description, CarePlan.supportingInfo, CarePlan.activity, CarePlan.addresses"
+* incidentalFinding -> "mii-pr-bildgebung-radiologische-beobachtung: Observation.code.coding:sct, Observation.value[x], Observation.bodySite, Observation.interpretation, Observation.note"
+* justifyingIndication -> "mii-pr-bildgebung-bildgebungsprozedur: Procedure.basedOn, Procedure.performed[x]"
+* lastQualifyingChestCtDate -> "mii-pr-bildgebung-bildgebungsprozedur: Procedure.performed[x]"
+* lastQualifyingChestCtDate -> "mii-pr-bildgebung-bildgebungsstudie: ImagingStudy.started"
+* lastQualifyingChestCtDate -> "mii-pr-bildgebung-radiologischer-befund: DiagnosticReport.effective[x]"
+* ldctExamination -> "mii-pr-bildgebung-bildgebungsprozedur: Procedure.performed[x]"
+* ldctExamination -> "mii-pr-bildgebung-bildgebungsstudie: ImagingStudy.started"
+* ldctReferral -> "mii-pr-bildgebung-anforderung-bildgebung: ServiceRequest.code.coding:loinc, ServiceRequest.category.coding:sct, ServiceRequest.supportingInfo, ServiceRequest.performer"
+* lungRadsCategory -> "mii-pr-bildgebung-radiologische-beobachtung: Observation.valueCodeableConcept, Observation.component"
+* lungRadsCategory -> "mii-pr-bildgebung-radiologischer-befund: DiagnosticReport.result, DiagnosticReport.conclusionCode"
+* noduleMalignancyProbability -> "mii-pr-bildgebung-radiologische-beobachtung: Observation.code, Observation.valueQuantity, Observation.method, Observation.derivedFrom"
+* noduleSizeMeasurement -> "mii-pr-bildgebung-radiologische-beobachtung: Observation.code, Observation.valueQuantity, Observation.method, Observation.component, Observation.bodySite"
+* noduleSizeMeasurement -> "mii-pr-bildgebung-radiologische-messung: Observation.code, Observation.valueQuantity, Observation.method.coding:sct, Observation.component, Observation.bodySite, Observation.derivedFrom"
+* noduleVolumeDoublingTime -> "mii-pr-bildgebung-radiologische-beobachtung: Observation.code, Observation.value[x], Observation.derivedFrom, Observation.method, Observation.device"
+* noduleVolumeDoublingTime -> "mii-pr-bildgebung-radiologische-messung: Observation.valueQuantity, Observation.method, Observation.derivedFrom, Observation.device, Observation.code"
+* priorScreeningImagesAvailability -> "mii-pr-bildgebung-bildgebungsstudie: ImagingStudy.started"
+* priorScreeningImagesAvailability -> "mii-pr-bildgebung-radiologischer-befund: DiagnosticReport.imagingStudy"
+* pulmonaryNoduleFinding -> "mii-pr-bildgebung-koerperstruktur: BodyStructure.identifier, BodyStructure.morphology, BodyStructure.location, BodyStructure.locationQualifier"
+* pulmonaryNoduleFinding -> "mii-pr-bildgebung-radiologische-beobachtung: Observation.code.coding:sct, Observation.value[x], Observation.bodySite"
+* pulmonaryNoduleFinding -> "mii-pr-bildgebung-radiologische-beobachtung: Observation.code.coding:sct, Observation.value[x], Observation.bodySite, Observation.hasMember, Observation.derivedFrom, Observation.extension:SeriesUID, Observation.identifier"
+* readerAssessmentCategory -> "mii-pr-bildgebung-radiologische-beobachtung: Observation.valueCodeableConcept, Observation.performer, Observation.partOf"
+* readerAssessmentCategory -> "mii-pr-bildgebung-radiologischer-befund: DiagnosticReport.conclusionCode, DiagnosticReport.resultsInterpreter"
+* recommendedControlInterval -> "mii-pr-bildgebung-anforderung-bildgebung: ServiceRequest.occurrence[x]"
+* recommendedControlInterval -> "mii-pr-bildgebung-behandlungsempfehlung: CarePlan.activity.detail.scheduled[x]"
+* recommendedManagement -> "mii-pr-bildgebung-anforderung-bildgebung: ServiceRequest.code.coding:loinc, ServiceRequest.category.coding:sct, ServiceRequest.reasonReference, ServiceRequest.occurrence[x]"
+* recommendedManagement -> "mii-pr-bildgebung-behandlungsempfehlung: CarePlan.activity.detail.code, CarePlan.activity.detail.description, CarePlan.activity.reference, CarePlan.supportingInfo, CarePlan.intent, CarePlan.status"
+* screeningExaminationType -> "mii-pr-bildgebung-bildgebungsprozedur: Procedure.extension:durchfuehrungsabsicht"
+* screeningReadingEvent -> "mii-pr-bildgebung-geraet: Device.version.value"
+* screeningReadingEvent -> "mii-pr-bildgebung-radiologische-befundungsprozedur: Procedure.performed[x]"
+* screeningReadingEvent -> "mii-pr-bildgebung-radiologische-befundungsprozedur: Procedure.performed[x], Procedure.performer, Procedure.usedReference"
+* screeningResultCategory -> "mii-pr-bildgebung-radiologische-beobachtung: Observation.code, Observation.value[x], Observation.effective[x], Observation.method, Observation.hasMember"
+* screeningResultCategory -> "mii-pr-bildgebung-radiologischer-befund: DiagnosticReport.conclusionCode.coding, DiagnosticReport.conclusion"
+* secondReadingRequest -> "mii-pr-bildgebung-anforderung-bildgebung: ServiceRequest.requester, ServiceRequest.performer, ServiceRequest.reasonReference, ServiceRequest.supportingInfo"
+* structuredScreeningReport -> "mii-pr-bildgebung-radiologischer-befund: DiagnosticReport.code.coding, DiagnosticReport.category, DiagnosticReport.result, DiagnosticReport.imagingStudy, DiagnosticReport.conclusion, DiagnosticReport.presentedForm"
+* structuredScreeningReport -> "mii-pr-bildgebung-semistrukt-befundbericht: Composition.type, Composition.section:diagRep, Composition.author, Composition.title"
+
+Mapping: MiHUBScreeningDataElementsToMIISymptom
+Source: MiHUBScreeningDataElements
+Target: "https://www.medizininformatik-initiative.de/fhir/modul-symptom"
+Id: mii-symptom
+Title: "MII-Kerndatensatz, Modul Symptom 2027.0.0"
+Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit."
+* symptomAndLungCancerCareStatus -> "finding-condition: Condition.code"
+* symptomAndLungCancerCareStatus -> "finding-observation: Observation.value[x]"
+
+Mapping: MiHUBScreeningDataElementsToMIIPRO
+Source: MiHUBScreeningDataElements
+Target: "https://www.medizininformatik-initiative.de/fhir/ext/modul-pro"
+Id: mii-pro
+Title: "MII-Kerndatensatz, Modul PRO 2026.7.0"
+Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit."
+* decisionAidResponse -> "mii-pr-pro-questionnaire-response: QuestionnaireResponse.item.answer.value[x]"
+* participantExperienceFeedback -> "mii-pr-pro-questionnaire-response: QuestionnaireResponse.questionnaire, QuestionnaireResponse.authored, QuestionnaireResponse.author, QuestionnaireResponse.subject, QuestionnaireResponse.item.answer.value[x]"
+
+Mapping: MiHUBScreeningDataElementsToMIIDokument
+Source: MiHUBScreeningDataElements
+Target: "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument"
+Id: mii-dokument
+Title: "MII-Kerndatensatz, Modul Dokument 2027.0.1"
+Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit."
+* eligibilityReport -> "mii-pr-dokument-dokument: DocumentReference.type, DocumentReference.category, DocumentReference.date, DocumentReference.author, DocumentReference.content.attachment"
+* ldctInformedConsent -> "mii-pr-dokument-dokument: DocumentReference.type.coding:KDL, DocumentReference.type.coding:LNC, DocumentReference.content.attachment"
+* patientInformationLeafletProvided -> "mii-pr-dokument-dokument: DocumentReference.type.coding:KDL, DocumentReference.content.attachment"
+* resultTransmissionConsentReferrer -> "mii-pr-dokument-dokument: DocumentReference.type.coding:KDL, DocumentReference.type.coding:LNC, DocumentReference.content.attachment"
+* screeningCaseConference -> "mii-pr-dokument-dokument: DocumentReference.type.coding:KDL, DocumentReference.date, DocumentReference.content.attachment, DocumentReference.context.related"
+* structuredScreeningReport -> "mii-pr-dokument-dokument: DocumentReference.type.coding, DocumentReference.category, DocumentReference.content.attachment"
+
 Mapping: MiHUBScreeningDataElementsToMCODE
 Source: MiHUBScreeningDataElements
 Target: "https://hl7.org/fhir/us/mcode"

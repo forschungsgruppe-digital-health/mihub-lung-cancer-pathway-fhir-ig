@@ -71,6 +71,55 @@ Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verw
 * recurrenceOrSecondPrimary -> "mii-pr-onko-diagnose-primaertumor: Condition.code.coding:icd10-gm, Condition.bodySite.coding:icd-o-3, Condition.extension:Feststellungsdatum, Condition.extension:occurredFollowing"
 * recurrenceOrSecondPrimary -> "mii-pr-onko-verlauf: Observation.component:Tumor_Verlauf, Observation.valueCodeableConcept, Observation.focus"
 
+Mapping: MiHUBAftercareDataElementsToMIIBildgebung
+Source: MiHUBAftercareDataElements
+Target: "https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung"
+Id: mii-bildgebung
+Title: "MII-Kerndatensatz, Modul Bildgebung 2027.0.0"
+Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit."
+* abdominalUltrasoundFollowUp -> "mii-pr-bildgebung-bildgebungsstudie: ImagingStudy.started"
+* brainMriFinding -> "mii-pr-bildgebung-radiologischer-befund: DiagnosticReport.conclusionCode"
+* brainMriHighRisk -> "mii-pr-bildgebung-bildgebungsstudie: ImagingStudy.started"
+* chestXRayFollowUp -> "mii-pr-bildgebung-bildgebungsstudie: ImagingStudy.started"
+* ctAbdomenFollowUp -> "mii-pr-bildgebung-bildgebungsstudie: ImagingStudy.started"
+* ctThoraxFinding -> "mii-pr-bildgebung-radiologischer-befund: DiagnosticReport.conclusionCode"
+* ctThoraxScan -> "mii-pr-bildgebung-bildgebungsstudie: ImagingStudy.started"
+* petCtFollowUp -> "mii-pr-bildgebung-bildgebungsstudie: ImagingStudy.started"
+
+Mapping: MiHUBAftercareDataElementsToMIISymptom
+Source: MiHUBAftercareDataElements
+Target: "https://www.medizininformatik-initiative.de/fhir/modul-symptom"
+Id: mii-symptom
+Title: "MII-Kerndatensatz, Modul Symptom 2027.0.0"
+Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit."
+* followUpHistoryFinding -> "finding-observation: Observation.code, Observation.valueCodeableConcept"
+
+Mapping: MiHUBAftercareDataElementsToMIIPRO
+Source: MiHUBAftercareDataElements
+Target: "https://www.medizininformatik-initiative.de/fhir/ext/modul-pro"
+Id: mii-pro
+Title: "MII-Kerndatensatz, Modul PRO 2026.7.0"
+Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit."
+* distressThermometerScore -> "mii-pr-pro-score-instance: Observation.valueQuantity, Observation.code, Observation.derivedFrom"
+
+Mapping: MiHUBAftercareDataElementsToMIILungenfunktion
+Source: MiHUBAftercareDataElements
+Target: "https://www.medizininformatik-initiative.de/fhir/modul-lungenfunktion"
+Id: mii-lungenfunktion
+Title: "MII-Kerndatensatz, Modul Lungenfunktion 2027.0.0"
+Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit."
+* dlcoPercentPredicted -> "mii-pr-lungenfunktion-dlco: Observation.component:percentPredicted.valueQuantity, Observation.code.coding:loinc"
+* fev1PercentPredicted -> "mii-pr-lungenfunktion-fev: Observation.component:percentPredicted.valueQuantity, Observation.code.coding:loinc"
+* pulmonaryFunctionTest -> "mii-pr-lungenfunktion-spirometrie-messung: Procedure.performed[x]"
+
+Mapping: MiHUBAftercareDataElementsToMIIDokument
+Source: MiHUBAftercareDataElements
+Target: "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument"
+Id: mii-dokument
+Title: "MII-Kerndatensatz, Modul Dokument 2027.0.1"
+Description: "Vorläufige Zuordnung, nicht fachlich geprüft. Sie nennt die verwandte Stelle und behauptet keine Gleichheit."
+* survivorshipCarePlan -> "mii-pr-dokument-dokument: DocumentReference.type.coding:LNC, DocumentReference.type.coding:KDL, DocumentReference.content.attachment"
+
 Mapping: MiHUBAftercareDataElementsToMCODE
 Source: MiHUBAftercareDataElements
 Target: "https://hl7.org/fhir/us/mcode"
