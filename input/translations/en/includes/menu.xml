@@ -35,6 +35,7 @@
   <li class="dropdown">
     <a data-toggle="dropdown" href="downloads.html" class="dropdown-toggle">More<b class="caret"></b></a>
     <ul class="dropdown-menu">
+      <li><a href="related-work.html">Related work and delimitation</a></li>
       <li><a href="security-and-privacy.html">Security and privacy</a></li>
       <li><a href="downloads.html">Downloads</a></li>
       <li><a href="changes.html">Changes</a></li>

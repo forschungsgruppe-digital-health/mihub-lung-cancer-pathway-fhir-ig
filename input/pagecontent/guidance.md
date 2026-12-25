@@ -26,7 +26,9 @@ Dieser Leitfaden leitet nur von Profilen aus ISiK 6.0.0 ab. Ein Paket wird erst 
 | CPG-on-FHIR | 2.0.0 | zugeordnet | [Modul Pfadrahmen](module-pathway.html) |
 | CRMI | 2.0.0 | zugeordnet | [Modul Pfadrahmen](module-pathway.html) |
 | HL7 Europe Base and Core, Laboratory Report, European Patient Summary | 2.0.1, 2.1.0, 1.0.0-ballot | genannt | |
-| xShare Care Plan und xShare Yellow Button | 0.1.0, 0.2.0 | genannt | |
+| xShare Care Plan und xShare Yellow Button | 0.1.0, 0.3.0 | genannt | |
+
+Die Seite [Vorarbeiten und Abgrenzung](related-work.html) beschreibt, worin sich verwandte Spezifikationen von diesem Leitfaden unterscheiden und wo er an sie anknüpfen kann.
 
 ### Abhängigkeiten
 

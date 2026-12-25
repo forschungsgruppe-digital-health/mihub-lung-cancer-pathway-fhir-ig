@@ -18,6 +18,10 @@ msgid "Umsetzungshinweise"
 msgstr "Guidance"
 
 #: ImplementationGuide.definition.page.title
+msgid "Vorarbeiten und Abgrenzung"
+msgstr "Related work and delimitation"
+
+#: ImplementationGuide.definition.page.title
 msgid "Profile"
 msgstr "Profiles"
 

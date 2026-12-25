@@ -51,6 +51,8 @@ pages:
     title: Startseite
   guidance.md:
     title: Umsetzungshinweise
+  related-work.md:
+    title: Vorarbeiten und Abgrenzung
   modules.md:
     title: Module
   module-base.md:
