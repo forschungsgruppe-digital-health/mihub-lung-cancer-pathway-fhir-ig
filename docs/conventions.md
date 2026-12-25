@@ -75,6 +75,13 @@ A question names the data element it asks for through `insert ScreeningElement(<
 node scripts/questionnaire-calculation.mjs --validator validator_cli.jar --package output/package.tgz
 ```
 
+## Data profiles
+
+- A profile follows one data element of the catalogue or a few that belong together. Definition, cardinality and target resource come from the catalogue. The table on the module page names element, profile and example.
+- The code is the standard code that the catalogue names, when it is in the allowlist. Otherwise it is a code of `MiHUB_CS_Screening_DataElement`, which is the name of the element. The profile fixes a pattern, so an instance can carry a standard code as well.
+- A binding is `required` only when the catalogue calls the list of values complete or the choice belongs to the structure of the profile.
+- Steps of a workflow name the profile of each input and output.
+
 ## Language (C4, C7)
 
 German is the default language of the IG and the binding text. English is a complete translation.

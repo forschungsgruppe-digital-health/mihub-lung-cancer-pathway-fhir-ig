@@ -34,6 +34,7 @@ The versions of SUSHI, IG Publisher, validator and the publisher template are pi
 | `de.gematik.isik` | 6.0.0 | `ISiKRaucherStatus` for the module `smoking` | ships no snapshots, see `docs/build.md`. Loads modules of the MII core data set as transitive dependencies |
 | `hl7.fhir.uv.sdc` | 4.0.0 | `mihub-qst-screening-eligibility` | profiles `sdc-questionnaire-behave` and `sdc-questionnaire-pop-exp`. ISiK 6.0.0 depends on the same version. The validator 6.5.7 cannot load `sdc-questionnaireresponse`, so the example does not name it |
 | `de.medizininformatikinitiative.kerndatensatz.base` | 2027.0.0 | open | 2027.0.0 needs packages that are served by the terminology server of the BfArM only. Until the maintainer has accepted its conditions, the version to use is 2026.0.1 |
+| `de.medizininformatikinitiative.kerndatensatz.bildgebung` | 2027.0.0 | base profiles for the examination, the findings and the recommendation of the screening | the maintainer decided on 2026-12-25 to wait for 2027.0.0 and not to use 2026.0.0. It needs `bfarm.terminologien.icdo3` 2019.0.0 and `kbv.all.terminology.allergyintolerance` 1.0.0, which https://packages.fhir.org and https://packages2.fhir.org did not serve on that day |
 | `de.medizininformatikinitiative.kerndatensatz.onkologie` | 2026.0.3 | mapping now, base profiles for the oncology modules later | see analysis A2 |
 | `hl7.fhir.uv.cpg` | 2.0.0 | mapping, no dependency | see analysis A1 |
 | `hl7.fhir.uv.crmi` | 2.0.0 | mapping, no dependency | see analysis A3 |
