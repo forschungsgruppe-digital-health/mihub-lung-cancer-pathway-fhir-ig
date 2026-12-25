@@ -13,7 +13,7 @@ Die Modelle werden aus dem [Katalog der Datenelemente Lungenkrebs](https://githu
 
 ### Zuordnung zu anderen Spezifikationen
 
-Die Modelle nennen je Datenelement die verwandte Stelle in europäischen Spezifikationen, in Onkologie-Profilen und in Modulen des MII-Kerndatensatzes. Die Zuordnung steht im Reiter „Mappings“ jedes Modells. Sie ist vorläufig, nicht fachlich geprüft und behauptet keine Gleichheit.
+Die Modelle nennen je Datenelement die verwandte Stelle in europäischen Spezifikationen, in Onkologie-Profilen und in Modulen des MII-Kerndatensatzes. Die Zuordnung steht im Reiter „Mappings“ jedes Modells. Über die Kontrollkästchen oberhalb der Tabelle lassen sich einzelne Spezifikationen ausblenden. Sie ist vorläufig, nicht fachlich geprüft und behauptet keine Gleichheit.
 
 | Spezifikation | Zugeordnete Datenelemente von 175 | Quelle der Zuordnung |
 | --- | --- | --- |
