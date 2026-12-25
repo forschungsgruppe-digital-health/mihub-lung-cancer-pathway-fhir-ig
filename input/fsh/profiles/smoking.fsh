@@ -4,9 +4,9 @@
 // The pack-years profile follows the element packYearsCalculated of the
 // catalogue of data elements, v0.3.0-rc.1: SNOMED CT 401201003 "Cigarette
 // pack-years". 782516008 covers all tobacco and is not used. LOINC 8664-5 is
-// an optional additional code. 401201003 was checked on 2026-12-25 on
-// tx.fhir.org and as an active member of the Global Patient Set release of
-// 2025-07-01.
+// an optional additional code. 401201003 and 230056004 were checked on
+// 2026-12-25 on tx.fhir.org and as active members of the Global Patient Set
+// release of 2025-07-01.
 
 Profile: MiHUB_PR_Smoking_Status
 Parent: https://gematik.de/fhir/isik/StructureDefinition/ISiKRaucherStatus
@@ -25,10 +25,10 @@ Profile: MiHUB_PR_Smoking_PackYears
 Parent: Observation
 Id: mihub-pr-smoking-pack-years
 Title: "Packungsjahre"
-Description: "Berechneter Zigarettenkonsum einer Person in Packungsjahren. Gezählt werden nur Zigaretten."
+Description: "Zigarettenkonsum einer Person in Packungsjahren mit Angabe des Rechenwegs. Gezählt werden nur Zigaretten."
 * insert Publisher
 * insert Translation(^title, en, "Pack-years")
-* insert Translation(^description, en, [["Calculated cigarette consumption of a person in pack-years. Only cigarettes are counted."]])
+* insert Translation(^description, en, [["Cigarette consumption of a person in pack-years with the method of calculation. Only cigarettes are counted."]])
 * ^status = #draft
 * ^experimental = true
 * ^copyright = "This material includes SNOMED Clinical Terms® (SNOMED CT®) which is used by permission of SNOMED International. All rights reserved. SNOMED CT®, was originally created by The College of American Pathologists. SNOMED and SNOMED CT are registered trademarks of SNOMED International. Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license. This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc."
@@ -60,3 +60,59 @@ Description: "Berechneter Zigarettenkonsum einer Person in Packungsjahren. Gezä
 * valueQuantity.system = $ucum
 * valueQuantity.code 1..1
 * valueQuantity.code = #{PackYears}
+// Method, author and source of the value, as the catalogue describes them for
+// packYearsCalculated. The maintainer decided on 2026-12-25 that the profile
+// represents the method.
+* method 1..1 MS
+* method from MiHUB_VS_Smoking_PackYearsMethod (extensible)
+* performer MS
+* performer only Reference(Patient or Practitioner or PractitionerRole)
+* derivedFrom MS
+* derivedFrom only Reference(MiHUB_PR_Smoking_ConsumptionPeriod)
+* obeys mihub-pack-years-1
+
+// A warning and not an error: without an interruption the average over the whole
+// time gives the same sum, so a value without periods is not wrong.
+Invariant: mihub-pack-years-1
+Description: "Ein jahrweise berechneter Wert verweist auf die Konsumabschnitte, aus denen er berechnet ist."
+* severity = #warning
+* expression = "method.coding.where(system = 'https://mihub.digital/fhir/lung-cancer-pathway/CodeSystem/mihub-cs-smoking-pack-years-method' and code = 'yearly').exists() implies derivedFrom.exists()"
+
+// One period of the elements cigaretteConsumptionPeriod, cigarettesPerDayInPeriod
+// and smokingInterruptionPeriod of the catalogue. A complete interruption is a
+// period with the value 0, so it needs no code of its own. The catalogue found no
+// exact code for "cigarettes per day in a period" and names 230056004 as the
+// concept. It is the parent of 401201003.
+Profile: MiHUB_PR_Smoking_ConsumptionPeriod
+Parent: Observation
+Id: mihub-pr-smoking-consumption-period
+Title: "Konsumabschnitt Zigaretten"
+Description: "Zeitraum, in dem eine Person annähernd gleich viele Zigaretten geraucht hat, mit der durchschnittlichen Zahl der Zigaretten pro Tag. Der Wert 0 beschreibt eine vollständige Rauchunterbrechung."
+* insert Publisher
+* insert Translation(^title, en, "Cigarette consumption period")
+* insert Translation(^description, en, [["Period in which a person smoked roughly the same number of cigarettes, with the average number of cigarettes per day. The value 0 describes a complete interruption of smoking."]])
+* ^status = #draft
+* ^experimental = true
+* ^copyright = "This material includes SNOMED Clinical Terms® (SNOMED CT®) which is used by permission of SNOMED International. All rights reserved. SNOMED CT®, was originally created by The College of American Pathologists. SNOMED and SNOMED CT are registered trademarks of SNOMED International. Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license."
+* status MS
+* category 1..* MS
+* category = http://terminology.hl7.org/CodeSystem/observation-category#social-history
+* code MS
+* code = $sct#230056004
+* subject 1..1 MS
+* subject only Reference(Patient)
+* effective[x] 1..1 MS
+* effective[x] only Period
+* effectivePeriod.start 1..1 MS
+* effectivePeriod.end MS
+* effectivePeriod.end ^short = "Ende des Abschnitts. Fehlt es, dauert der Abschnitt an"
+* insert Translation(effectivePeriod.end ^short, en, "End of the period. Without it the period is ongoing")
+* performer MS
+* performer only Reference(Patient or Practitioner or PractitionerRole)
+* value[x] 1..1 MS
+* value[x] only Quantity
+* valueQuantity.value 1..1 MS
+* valueQuantity.system 1..1
+* valueQuantity.system = $ucum
+* valueQuantity.code 1..1
+* valueQuantity.code = #/d
