@@ -46,7 +46,7 @@ Phase 1: no dependency on CRMI. Add the version algorithm extension to all artif
 
 Phase 2, before version 1.0.0: decide on formal conformance to `crmi-shareable*` for PlanDefinition and ActivityDefinition. The final version of CRMI at that time decides, because the MII already builds on a ballot of 3.0.0 and this guide allows final packages only.
 
-Open points: the narrative pages of CRMI have not been read. The difference between CRMI 2.0.0 and the 3.0.0 ballot has not been compared.
+Open points: the narrative pages of CRMI have not been read. The difference between CRMI 2.0.0 and the 3.0.0 ballot has not been compared. [Issue 5](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-fhir-ig/issues/5) keeps both points and the question of formal conformance.
 
 ## Decision and implementation
 

@@ -72,6 +72,6 @@ All target profiles and paths were checked against the published packages on 202
 
 ## Open points
 
-- Review of the mappings by clinical partners.
+- Review of the mappings. The maintainer does it later as part of work package 4 (decision of 2026-12-25).
 - xShare Care Plan: map the aftercare plan once its profile exists and xShare has published a package.
 - Test whether one instance can conform to a German base profile and to the matching EU base profile.

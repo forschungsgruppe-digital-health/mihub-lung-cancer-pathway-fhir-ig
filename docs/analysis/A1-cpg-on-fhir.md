@@ -41,7 +41,7 @@ The package holds 6 profiles on PlanDefinition, 18 on ActivityDefinition, 14 on 
 
 Define lean R4 profiles of the guide for PlanDefinition, ActivityDefinition, CarePlan and Task. Take over the element choices of the CPG computable profiles where they fit. Document the relation to CPG as a mapping. Do not add `hl7.fhir.uv.cpg` as a dependency for now.
 
-The recommendation becomes final after this open point:
+Formal conformance is not required for now (decision of 2026-12-25). [Issue 5](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-fhir-ig/issues/5) keeps the question open. The recommendation becomes final after this open point:
 
 - read the narrative pages of CPG on the intended use of pathway, strategy and workflow definitions.
 
