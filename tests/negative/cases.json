@@ -84,10 +84,10 @@
     "expect": { "severity": "error", "text": "action.output.extension" }
   },
   {
-    "name": "workflow definition with a deadline as a range",
+    "name": "workflow definition with a participant without a name",
     "base": "PlanDefinition-mihub-pd-screening-workflow",
-    "set": { "action.0.relatedAction.0.offsetRange": {"high": {"value": 14, "unit": "d"}} },
-    "expect": { "severity": "error", "text": "allows for the type Duration but found type Range" }
+    "set": { "action.0.participant.0.role": {"coding": [{"display": "Praxis"}]} },
+    "expect": { "severity": "error", "text": "participant.role.text" }
   },
   {
     "name": "activity definition without a kind",
