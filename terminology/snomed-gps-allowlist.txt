@@ -19,3 +19,4 @@
 # TODO(MS): the licence does not allow distributing a modified version of the
 # GPS. Have the legal office confirm that a list of single codes is fine.
 401201003 # Cigarette pack-years. GPS release 2025-07-01, checked 2026-12-25
+230056004 # Cigarette consumption. GPS release 2025-07-01, checked 2026-12-25
