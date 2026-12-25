@@ -1,0 +1,50 @@
+// Module smoking (Raucheranamnese). Draft.
+// Basis: ISiKRaucherStatus of de.gematik.isik 6.0.0 for the status. ISiK has no
+// profile for pack-years, so the guide defines its own Observation profile.
+// Codes were checked on 2026-12-25: LOINC 8664-5 and SNOMED CT 782516008 on
+// tx.fhir.org, SNOMED CT 782516008 as an active member of the Global Patient
+// Set release of 2025-07-01.
+
+Profile: MiHUB_PR_Smoking_Status
+Parent: https://gematik.de/fhir/isik/StructureDefinition/ISiKRaucherStatus
+Id: mihub-pr-smoking-status
+Title: "Raucherstatus"
+Description: "Raucherstatus einer Person. Das Profil übernimmt ISiKRaucherStatus aus ISiK 6.0.0 unverändert und dient als Bezugspunkt für die Raucheranamnese dieses Leitfadens."
+* insert Publisher
+* insert Translation(^title, en, "Smoking status")
+* insert Translation(^description, en, [["Smoking status of a person. The profile takes over ISiKRaucherStatus of ISiK 6.0.0 unchanged and serves as the anchor for the smoking history of this guide."]])
+* ^status = #draft
+* ^experimental = true
+// ISiKRaucherStatus fixes codes of SNOMED CT and LOINC. Both notices apply.
+* ^copyright = "This material includes SNOMED Clinical Terms® (SNOMED CT®) which is used by permission of SNOMED International. All rights reserved. SNOMED CT®, was originally created by The College of American Pathologists. SNOMED and SNOMED CT are registered trademarks of SNOMED International. Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license. This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc."
+
+Profile: MiHUB_PR_Smoking_PackYears
+Parent: Observation
+Id: mihub-pr-smoking-pack-years
+Title: "Packungsjahre"
+Description: "Berechneter Zigarettenkonsum einer Person in Packungsjahren. Gezählt werden nur Zigaretten."
+* insert Publisher
+* insert Translation(^title, en, "Pack-years")
+* insert Translation(^description, en, [["Calculated cigarette consumption of a person in pack-years. Only cigarettes are counted."]])
+* ^status = #draft
+* ^experimental = true
+* ^copyright = "This material includes SNOMED Clinical Terms® (SNOMED CT®) which is used by permission of SNOMED International. All rights reserved. SNOMED CT®, was originally created by The College of American Pathologists. SNOMED and SNOMED CT are registered trademarks of SNOMED International. Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license. This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc."
+* status MS
+* category 1..* MS
+* category = http://terminology.hl7.org/CodeSystem/observation-category#social-history
+* code MS
+* code.coding ^slicing.discriminator.type = #pattern
+* code.coding ^slicing.discriminator.path = "$this"
+* code.coding ^slicing.rules = #open
+* code.coding contains snomed-ct 1..1 MS and loinc 0..1 MS
+* code.coding[snomed-ct] = $sct#782516008
+* code.coding[loinc] = $loinc#8664-5
+* subject 1..1 MS
+* subject only Reference(Patient)
+* effective[x] 1..1 MS
+* effective[x] only dateTime
+* value[x] 1..1 MS
+* value[x] only Quantity
+// TODO(MS): fix the unit of the quantity. UCUM has no unit for pack-years.
+// Decide on an annotation unit and check it against the terminology server.
+// LOINC names {#}/a as example UCUM unit of 8664-5 (tx.fhir.org, LOINC 2.83).

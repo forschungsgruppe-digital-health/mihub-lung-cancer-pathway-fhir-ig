@@ -23,6 +23,9 @@ jobs:
     uses: forschungsgruppe-digital-health/mihub-fhir-ig-template/.github/workflows/ci_build.yml@a4ae7901188ad351d9b447c178b89bc72327ee46 # v0.1.0
     with:
       pre-sushi-command: bash scripts/prepare-build.sh
+      # One known error comes from a dependency of de.gematik.isik 6.0.0, see
+      # "Known QA errors" in docs/build.md. Set this back to 0 when it is gone.
+      max-qa-errors: 1
 
   validate:
     needs: build

@@ -18,3 +18,4 @@
 # uses.
 # TODO(MS): the licence does not allow distributing a modified version of the
 # GPS. Have the legal office confirm that a list of single codes is fine.
+782516008 # Number of calculated smoking pack years. GPS release 2025-07-01, checked 2026-12-25

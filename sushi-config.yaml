@@ -27,13 +27,13 @@ publisher:
 jurisdiction: urn:iso:std:iso:3166#DE "Germany"
 
 # Dependencies carry exact versions. No "current", "latest" or "dev".
-# Verified against the FHIR registry on 2026-12-24:
-#   de.basisprofil.r4: 1.6.0
-#   de.gematik.isik: 6.0.0        ships no snapshots, see docs/build.md
-#   hl7.fhir.uv.sdc: 4.0.0
-# Modules of the MII core data set are allowed as package dependencies. Do not
-# copy files from their repositories. See docs/adr/0001.
-dependencies: {}
+# A package is listed only when a profile of the guide derives from it.
+# docs/source-versions.md records source and date of each version.
+#   de.gematik.isik 6.0.0: parent of mihub-pr-smoking-status. Ships no
+#   snapshots, see docs/build.md. Loads modules of the MII core data set as
+#   transitive dependencies. No file is copied from their repositories.
+dependencies:
+  de.gematik.isik: 6.0.0
 
 parameters:
   # German is the default language. English is a complete translation.

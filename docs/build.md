@@ -33,7 +33,11 @@ Today the list has one entry: `de.ihe-d.terminology` 3.0.1 ships a packed `.git`
 
 `de.gematik.isik` 6.0.0 ships its StructureDefinitions without snapshots. SUSHI cannot derive from them. In GitHub Actions the step `Install dependencies and generate missing snapshots` of `ci_build.yml` runs [Gefyra/fhir-pkg-tool](https://github.com/Gefyra/fhir-pkg-tool), which writes the snapshots into the package cache. For a local build run the same tool once before `build-local.sh`. Its README describes the download of the binary.
 
-TODO(MS): this path has been tested in GitHub Actions only after the first run of the self-test. A profile that derives from `ISiKRaucherStatus` is the planned first test.
+Tested on 2026-12-25 with the profile `mihub-pr-smoking-status`, which derives from `ISiKRaucherStatus`. Locally the tool v0.5.1 was built from source with Maven and run as `java -jar fhir-pkg-tool.jar --sushi-deps-file sushi-config.yaml`. It wrote 182 snapshots and SUSHI finished without errors.
+
+## Known QA errors
+
+`de.gematik.isik` 6.0.0 depends on `hl7.fhir.uv.subscriptions-backport.r4` 1.1.0. That package declares FHIR 4.0.0. The IG Publisher 3.0.11 reports one error for it: "This IG is for FHIR version 4.0.1, while the package 'hl7.fhir.uv.subscriptions-backport.r4#1.1.0' is for FHIR version 4.0.0". The guide cannot remove it. `ig-build.yml` therefore allows one error with `max-qa-errors: 1`. `scripts/build-local.sh` still ends with exit code 1 on this error. Found on 2026-12-25.
 
 ## Packages from the BfArM server
 

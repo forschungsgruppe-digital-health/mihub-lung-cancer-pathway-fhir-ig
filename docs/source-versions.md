@@ -17,7 +17,7 @@ The versions of SUSHI, IG Publisher, validator and the publisher template are pi
 
 ## Packages
 
-`sushi-config.yaml` has no dependency yet. A package becomes a dependency only when a profile of the guide derives from one of its profiles. The table lists the candidates and the latest final R4 version in the FHIR registry (https://packages.fhir.org, read 2026-12-25).
+`sushi-config.yaml` has one dependency, `de.gematik.isik` 6.0.0, since 2026-12-25. A package becomes a dependency only when a profile of the guide derives from one of its profiles. The table lists the candidates and the latest final R4 version in the FHIR registry (https://packages.fhir.org, read 2026-12-25).
 
 | Package | Latest final version | Planned use | Remark |
 | --- | --- | --- | --- |
@@ -33,4 +33,22 @@ Modules of the MII core data set are allowed as package dependencies. No file is
 
 ## Dependency tree
 
-No dependency yet. Record the tree here when the first dependency is added.
+Resolved on 2026-12-25 from https://packages.fhir.org for `de.gematik.isik` 6.0.0. The guide uses `ISiKRaucherStatus` only. The other packages are loaded because ISiK depends on them.
+
+| Package | Version |
+| --- | --- |
+| `de.gematik.isik` | 6.0.0 |
+| `de.basisprofil.r4` | 1.6.0 |
+| `de.ihe-d.terminology` | 3.0.1 |
+| `de.gematik.terminology` | 1.0.6 |
+| `de.gematik.ti` | 1.3.1 |
+| `de.fhir.medication` | 1.0.7 |
+| `dvmd.kdl.r4` | 2025.0.1 |
+| `hl7.fhir.uv.sdc` | 4.0.0 |
+| `hl7.fhir.uv.subscriptions-backport.r4` | 1.1.0 |
+| `hl7.fhir.uv.extensions.r4` | 5.2.0 |
+| `hl7.fhir.uv.tools.r4` | 1.1.2 |
+| `hl7.fhir.r4.examples` | 4.0.1 |
+| `hl7.terminology.r4` | 7.1.0 |
+| `de.medizininformatikinitiative.kerndatensatz.base` | 2026.0.0 |
+| `de.medizininformatikinitiative.kerndatensatz.meta` | 2026.0.0 |
