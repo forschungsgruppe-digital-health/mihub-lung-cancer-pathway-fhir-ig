@@ -1,0 +1,86 @@
+[
+  {
+    "name": "patient without a name",
+    "base": "Patient-mihub-exa-core-example-patient",
+    "remove": ["name"],
+    "expect": { "severity": "error", "text": "Patient.name: minimum required = 1" }
+  },
+  {
+    "name": "pack-years without a method",
+    "base": "Observation-mihub-exa-smoking-pack-years-30",
+    "remove": ["method"],
+    "expect": { "severity": "error", "text": "Observation.method: minimum required = 1" }
+  },
+  {
+    "name": "pack-years with the unit per year",
+    "base": "Observation-mihub-exa-smoking-pack-years-30",
+    "set": { "valueQuantity.code": "a" },
+    "expect": { "severity": "error", "text": "fixed to '{PackYears}'" }
+  },
+  {
+    "name": "pack-years with the LOINC code only",
+    "base": "Observation-mihub-exa-smoking-pack-years-30",
+    "set": { "code.coding": [{ "system": "http://loinc.org", "code": "8664-5" }] },
+    "expect": { "severity": "error", "text": "Observation.code.coding:snomed-ct" }
+  },
+  {
+    "name": "pack-years without a time",
+    "base": "Observation-mihub-exa-smoking-pack-years-30",
+    "remove": ["effectiveDateTime"],
+    "expect": { "severity": "error", "text": "Observation.effective[x]: minimum required = 1" }
+  },
+  {
+    "name": "pack-years calculated by year without the periods (mihub-pack-years-1)",
+    "base": "Observation-mihub-exa-smoking-pack-years-30",
+    "remove": ["derivedFrom"],
+    "expect": { "severity": "warning", "text": "mihub-pack-years-1" }
+  },
+  {
+    "name": "consumption period without a start",
+    "base": "Observation-mihub-exa-smoking-consumption-1990-2004",
+    "remove": ["effectivePeriod.start"],
+    "expect": { "severity": "error", "text": "start: minimum required = 1" }
+  },
+  {
+    "name": "consumption period with cigarettes per week",
+    "base": "Observation-mihub-exa-smoking-consumption-1990-2004",
+    "set": { "valueQuantity.code": "/wk" },
+    "expect": { "severity": "error", "text": "fixed to '/d'" }
+  },
+  {
+    "name": "smoking status without a value",
+    "base": "Observation-mihub-exa-smoking-status-former",
+    "remove": ["valueCodeableConcept"],
+    "expect": { "severity": "error", "text": "Observation.value[x]" }
+  },
+  {
+    "name": "pathway definition without a type",
+    "base": "PlanDefinition-mihub-pd-pathway-example",
+    "remove": ["type"],
+    "expect": { "severity": "error", "text": "PlanDefinition.type: minimum required = 1" }
+  },
+  {
+    "name": "pathway definition with another relationship than before-start",
+    "base": "PlanDefinition-mihub-pd-pathway-example",
+    "set": { "action.0.relatedAction.0.relationship": "after-end" },
+    "expect": { "severity": "error", "text": "fixed to 'before-start'" }
+  },
+  {
+    "name": "activity definition without a kind",
+    "base": "ActivityDefinition-mihub-ad-pathway-example-consultation",
+    "remove": ["kind"],
+    "expect": { "severity": "error", "text": "ActivityDefinition.kind: minimum required = 1" }
+  },
+  {
+    "name": "pathway instance without a category",
+    "base": "CarePlan-mihub-exa-pathway-care-plan",
+    "remove": ["category"],
+    "expect": { "severity": "error", "text": "CarePlan.category: minimum required = 1" }
+  },
+  {
+    "name": "pathway task for a group instead of a patient",
+    "base": "Task-mihub-exa-pathway-task",
+    "set": { "contained": [{ "resourceType": "Group", "id": "group", "type": "person", "actual": true }], "for": { "reference": "#group" } },
+    "expect": { "severity": "error", "text": "Invalid Resource target type. Found Group" }
+  }
+]
