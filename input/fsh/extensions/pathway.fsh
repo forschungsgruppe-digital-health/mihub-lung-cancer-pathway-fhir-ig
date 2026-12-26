@@ -4,10 +4,10 @@
 Extension: MiHUB_EXT_Pathway_DataElement
 Id: mihub-ext-pathway-data-element
 Title: "Datenelement"
-Description: "Datenelement eines logischen Modells dieses Leitfadens, das ein Schritt des Pfads braucht oder erzeugt."
+Description: "Datenelement eines logischen Modells dieses Leitfadens, das ein Schritt des Pfads braucht oder erzeugt. Fordert der Schritt eine Untersuchung oder Leistung nur an, ist der Typ der Angabe `ServiceRequest`."
 * insert Publisher
 * insert Translation(^title, en, "Data element")
-* insert Translation(^description, en, "Data element of a logical model of this guide that a step of the pathway needs or produces.")
+* insert Translation(^description, en, [["Data element of a logical model of this guide that a step of the pathway needs or produces. If the step only asks for an examination or a service, the type of the entry is `ServiceRequest`."]])
 * ^status = #draft
 * ^experimental = true
 * ^context.type = #element

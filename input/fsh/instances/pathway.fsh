@@ -1,10 +1,12 @@
 // Module pathway: the pathway as a list of its sub-pathways, and its sequence.
 // Steps, participants and order come from the BPMN model
 // lung-cancer-overarching-pathway, v0.7.0-rc.3 (CC BY-SA 4.0). Message flows
-// between the participants count as order. Inputs and outputs are the data
-// elements that the catalogue v0.3.0-rc.1 assigns to the task, to the event or
-// gateway before it, or that match a data object of the model. The direction
-// is an assignment of the authors. No clinical review yet.
+// between the participants count as order. Inputs and outputs are data
+// elements of the catalogue. mappings/catalogue-steps.csv holds its references
+// to the model, mappings/step-data-elements.csv the basis of all other entries.
+// The direction is a proposal of the AI, see docs/analysis/A4-inputs-and-outputs.md.
+// scripts/step-sources.mjs writes the lines with the guidelines and regulations.
+// No clinical review yet.
 // The model names only the care network as the participant, so the steps of the
 // overarching sequence have none. The waiting time of less than two weeks is a
 // timer event of the model.

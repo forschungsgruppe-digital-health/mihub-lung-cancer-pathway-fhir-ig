@@ -1,7 +1,7 @@
-// Methods of the element packYearsCalculated of the catalogue of data elements,
-// v0.3.0-rc.1. The catalogue found no standard code for them and keeps them as
-// text. The guide defines codes, so that a system can tell a value calculated
-// by the rule of the regulation from an estimate.
+// Methods of the element packYearsCalculated of the catalogue of data elements.
+// The catalogue found no standard code for them and keeps them as text. The guide
+// defines codes, so that a system can tell a value calculated by the rule of the
+// regulation from an estimate.
 CodeSystem: MiHUB_CS_Smoking_PackYearsMethod
 Id: mihub-cs-smoking-pack-years-method
 Title: "Rechenweg der Packungsjahre"

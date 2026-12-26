@@ -1,7 +1,8 @@
 // Module screening: data of the eligibility check, from the first question to the
 // report of the referring practice. Draft. Definitions, cardinalities and target
-// resources follow the catalogue of data elements v0.3.0-rc.1. Pack-years,
-// smoking status and consumption periods have profiles in the module smoking.
+// resources follow the catalogue of data elements, see docs/source-versions.md.
+// Pack-years, smoking status and consumption periods have profiles in the
+// module smoking.
 // No profile of ISiK 6.0.0 is the parent: ISiKLebensZustand demands a LOINC code
 // that the catalogue leaves open, ISiKProzedur a code of SNOMED CT or OPS.
 

@@ -1,9 +1,9 @@
 // Codes for the data elements of the eligibility check. The catalogue of data
-// elements v0.3.0-rc.1 found no standard code for the first two. For the others it
-// names codes of SNOMED CT that are not in the Global Patient Set release of
-// 2025-07-01. The code is the name of the element in the catalogue, so the guide
-// adds no identifier of its own. A standard code can be added to an instance
-// at any time, because the profiles fix a pattern and not the whole concept.
+// elements found no standard code for the first two. For the others it names codes
+// of SNOMED CT that are not in the Global Patient Set release of 2025-07-01. The
+// code is the name of the element in the catalogue, so the guide adds no identifier
+// of its own. A standard code can be added to an instance at any time, because the
+// profiles fix a pattern and not the whole concept.
 
 CodeSystem: MiHUB_CS_Screening_DataElement
 Id: mihub-cs-screening-data-element

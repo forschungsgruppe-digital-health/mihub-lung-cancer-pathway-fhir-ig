@@ -2,9 +2,10 @@
 // Steps, participants and order come from the BPMN model
 // lung-cancer-palliative-care-pathway, v0.7.0-rc.3 (CC BY-SA 4.0). Message flows
 // between the participants count as order. Inputs and outputs are data
-// elements of the catalogue v0.3.0-rc.1 whose name matches the task or a data
-// object of the model. The catalogue itself assigns no element to a task of
-// this model. The assignment and the direction are a proposal of the authors.
+// elements of the catalogue. mappings/catalogue-steps.csv holds its references
+// to the model, mappings/step-data-elements.csv the basis of all other entries.
+// The direction is a proposal of the AI, see docs/analysis/A4-inputs-and-outputs.md.
+// scripts/step-sources.mjs writes the lines with the guidelines and regulations.
 // The model is an unfinished draft without acceptance. No clinical review yet.
 
 Instance: mihub-pd-palliative-workflow

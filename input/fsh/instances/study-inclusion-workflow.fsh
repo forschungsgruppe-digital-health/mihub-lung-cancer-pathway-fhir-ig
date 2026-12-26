@@ -1,8 +1,11 @@
 // Study inclusion: workflow of the sub-pathway. The steps have no activity.
 // Steps, participants and order come from the BPMN model
 // lung-cancer-study-inclusion-pathway, v0.7.0-rc.3 (CC BY-SA 4.0). Message flows
-// between the participants count as order. The model holds no data
-// elements of the catalogue.
+// between the participants count as order. Inputs and outputs are data
+// elements of other phases of the catalogue, which has none for this model.
+// mappings/step-data-elements.csv holds the basis. The direction is a proposal
+// of the AI, see docs/analysis/A4-inputs-and-outputs.md. The model names no
+// guideline and no regulation.
 // The model describes the MASTER programme at two sites. No clinical review yet.
 
 Instance: mihub-pd-study-inclusion-workflow
