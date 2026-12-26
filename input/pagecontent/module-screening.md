@@ -20,11 +20,23 @@ Alle Datenelemente sind Autorenentwürfe und nicht klinisch geprüft.
 
 ### Ablauf
 
-Schritte, Beteiligte und Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Eingaben und Ausgaben sind Datenelemente des Katalogs. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Die Richtung der Daten, die Bedingungen und die Quellen haben die Autoren zugeordnet. Eine fachliche Prüfung steht aus.
+Schritte, Beteiligte und Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Eingaben und Ausgaben sind Datenelemente des Katalogs. Wie sie zugeordnet sind, steht auf der Seite [Pfadrahmen](module-pathway.html#eingaben-und-ausgaben). Die Bedingungen und die Richtung der Daten hat die KI vorgeschlagen. Eine fachliche Prüfung steht aus.
 
 {% include steps-screening-de.md %}
 
 Zwei Fristen sind maschinenlesbar. Der Schritt der Niedrigdosis-CT wiederholt sich alle 12 Monate (KFE-RL, § 38 Abs. 1). Zwischen der CT und der Rückmeldung liegen höchstens 14 Tage. Das ist eine Soll-Vorschrift (KFE-RL, Paragraf 42 Abs. 2).
+
+### Leitlinien und Rechtsgrundlagen
+
+Die Tabelle nennt je Schritt die Stellen, die das BPMN-Modell angibt, und weitere, die der Abgleich mit der Quelle vorschlägt. Fassungen und Vorgehen stehen auf der Seite [Pfadrahmen](module-pathway.html#leitlinien-und-rechtsgrundlagen). Eine fachliche Prüfung steht aus.
+
+{% include sources-screening-de.md %}
+
+Beim Abgleich ist aufgefallen:
+
+- Das Modell nennt nur die LuKrFrühErkV. Die Stellen der KFE-RL und der S3-Leitlinie sind Vorschläge.
+- Die S3-Leitlinie beschreibt das Risiko über Zigaretten pro Tag: mindestens 15 über 25 Jahre oder mindestens 10 über 30 Jahre (5.2). Die Verordnung fasst das zu 25 Jahren und 15 Packungsjahren zusammen. In diesem Leitfaden gilt die Verordnung.
+- Die S3-Leitlinie empfiehlt, die medizinische Eignung nach der ersten CT erneut zu prüfen, bis zum Alter von 70 Jahren alle 5 Jahre und danach mindestens alle 3 Jahre (5.6). Das Modell hat dafür keinen Schritt.
 
 ### Erhebungsbogen
 
@@ -79,13 +91,14 @@ Die Profile decken die Angaben von der Zulässigkeitsprüfung bis zum Bericht ab
 - Der Stichtag und der Umgang mit angebrochenen Jahren sind in der Verordnung nicht geregelt. Der Bogen rechnet bis zum Monat vor der Prüfung.
 - LOINC bietet für die Antworten zum Raucherstatus keine deutsche Übersetzung. Die Anzeige ist deshalb englisch.
 - Andere Tabak- und Nikotinprodukte sind Freitext, bis die SNOMED-CT-Codes des Katalogs gegen das Global Patient Set geprüft sind.
+- Der Bogen fragt nicht nach der Einwilligung in zentrale Speicherung, Registerabgleich und Forschung. Der Katalog nennt sie beim Aufklärungsgespräch und bei der Aufklärung zur CT.
 - Aus den Antworten des Bogens entstehen die Ressourcen nicht automatisch. Eine Extraktion nach SDC fehlt.
 - Sieben Angaben tragen nur Codes dieses Leitfadens. Für zwei gibt es keinen Standardcode. Für fünf nennt der Katalog Codes aus SNOMED CT, die nicht in der geprüften Ausgabe des Global Patient Set stehen oder nur einen Teil abdecken.
 - Der Bericht trägt den LOINC-Code 75492-9. Welcher Code der KDL gilt, ist offen.
 - Profile fehlen für die Einladung, die Überweisung, die letzte geeignete CT und andere Tabak- und Nikotinprodukte.
-- Sieben Datenelemente haben im Katalog keine Stelle im Modell: Entscheidungshilfe der Versicherteninformation, Einwilligung in zentrale Speicherung, Registerabgleich und Forschung, Teilnahme an der Früherkennung (Episode), interdisziplinäre Fallkonferenz, invasive Abklärungsmaßnahme, Ergebnis der Abklärung und Rückmeldung der Teilnehmenden.
+- Drei Datenelemente haben keinen Schritt in den Modellen: die Antworten zur Entscheidungshilfe, die interdisziplinäre Fallkonferenz und die Rückmeldung der Teilnehmenden. Die invasive Abklärung und ihr Ergebnis stehen im Ablauf der [Diagnostik](module-diagnostic.html).
 - Der Strukturierte Befundbericht ist eine Eingabe der Rückmeldung. Keine Aufgabe des Modells erstellt ihn.
-- Für die Bilddaten hat der Katalog kein Datenelement. Die Befundungen haben deshalb keine Eingabe.
+- Für die Bilddaten hat der Katalog kein Datenelement. Bei den Befundungen steht ersatzweise die Niedrigdosis-CT als Eingabe.
 - Für „Termin und Ergebnis dokumentieren“ nennt der Katalog kein Datenelement.
 
 Die Liste aller Artefakte steht unter [Artefakte](artifacts.html).

@@ -20,15 +20,28 @@ Alle Datenelemente sind Autorenentwürfe und nicht klinisch geprüft.
 
 ### Ablauf
 
-Schritte, Beteiligte und Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Eingaben und Ausgaben stammen aus der Nachsorge und der hausärztlichen Versorgung. Der Katalog ordnet sie keiner Aufgabe dieses Modells zu. Die Zuordnung, die Richtung der Daten, die Bedingungen und die Quellen sind ein Vorschlag, den die KI erstellt hat. Eine fachliche Prüfung steht aus.
+Schritte, Beteiligte und Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Eingaben und Ausgaben sind Datenelemente des Katalogs. Wie sie zugeordnet sind, steht auf der Seite [Pfadrahmen](module-pathway.html#eingaben-und-ausgaben). Die Bedingungen und die Richtung der Daten hat die KI vorgeschlagen. Eine fachliche Prüfung steht aus.
 
 {% include steps-aftercare-de.md %}
+
+### Leitlinien und Rechtsgrundlagen
+
+Die Tabelle nennt je Schritt die Stellen, die das BPMN-Modell angibt, und weitere, die der Abgleich mit der Quelle vorschlägt. Fassungen und Vorgehen stehen auf der Seite [Pfadrahmen](module-pathway.html#leitlinien-und-rechtsgrundlagen). Eine fachliche Prüfung steht aus.
+
+{% include sources-aftercare-de.md %}
+
+Beim Abgleich ist aufgefallen:
+
+- Das Schema des Modells stimmt mit Tabelle 12 der Onkopedia-Leitlinie zum nicht-kleinzelligen Karzinom überein. Für das kleinzellige Karzinom hat das Modell kein Schema. Onkopedia nennt eines in Tabelle 9 der [Leitlinie SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html).
+- Die S3-Leitlinie sieht die körperliche Untersuchung bei jedem Termin vor (16.7). Im Modell ist sie eine individuelle Entscheidung.
+- Die S3-Leitlinie empfiehlt nach 5 Jahren die Aufnahme in ein Screeningprogramm (16.7). Das Modell hat dafür nur ein Endereignis.
 
 ### Offene Punkte
 
 - Das Modell nennt für die Termine zwei Schemata, eines aus der S3-Leitlinie und eines aus Onkopedia. Der Ablauf verweist auf den Nachsorgeplan und enthält kein Intervall.
 - Zum Nachsorgeplan sagt das Datenelement des Katalogs nur, ob ein Plan vorliegt. Ein Profil für den Plan fehlt noch.
 - Die Symptomabklärung und die Anforderungen und Verordnungen sind im Modell Unterprozesse. Ihre Aufgaben stehen als eigene Schritte im Ablauf.
-- Der Übergang in die Versorgung Langzeitüberlebender ist im Modell ein Endereignis ohne Aufgabe.
+- Der Übergang in die Versorgung Langzeitüberlebender ist im Modell ein Endereignis ohne Aufgabe. Die Ausgänge der Verzweigung davor („Weiterbehandlung notwendig?“) wirken vertauscht.
+- Ob ein Rezidiv oder eine Neubildung vorliegt, fragt das Modell nur bei unauffälliger Bildgebung.
 
 Die Liste aller Artefakte steht unter [Artefakte](artifacts.html).

@@ -20,11 +20,23 @@ All data elements are author drafts and not clinically reviewed.
 
 ### Sequence
 
-Steps, participants and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. Inputs and outputs are data elements of the catalogue. Their labels are in German only. A test compares the sequence with the model on every change. The authors assigned the direction of the data, the conditions and the sources. A clinical review is pending.
+Steps, participants and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. A test compares the sequence with the model on every change. Inputs and outputs are data elements of the catalogue. Their labels are in German only. The page [Pathway frame](module-pathway.html#inputs-and-outputs) describes how they are assigned. The conditions and the direction of the data are a proposal made by the AI. A clinical review is pending.
 
 {% include steps-screening-en.md %}
 
 Two time limits are machine-readable. The step of the low-dose CT repeats every 12 months (KFE-RL, section 38 (1)). At most 14 days lie between the CT and the feedback. This is a target and no hard limit (KFE-RL, section 42 (2)).
+
+### Guidelines and regulations
+
+For each step the table names the places that the BPMN model states and further ones that the comparison with the source proposes. The page [Pathway frame](module-pathway.html#guidelines-and-regulations) names the versions and the method. A clinical review is pending.
+
+{% include sources-screening-en.md %}
+
+Findings of the comparison:
+
+- The model names the LuKrFrühErkV only. The places of the KFE-RL and of the S3 guideline are proposals.
+- The S3 guideline describes the risk by cigarettes per day: at least 15 over 25 years or at least 10 over 30 years (5.2). The regulation summarises this as 25 years and 15 pack-years. In this guide the regulation applies.
+- The S3 guideline recommends to check the medical suitability again after the first CT, every 5 years up to the age of 70 and at least every 3 years after that (5.6). The model has no step for it.
 
 ### Questionnaire
 
@@ -79,13 +91,14 @@ The profiles cover the information from the eligibility check to the report. The
 - The regulation does not settle the reference date and the treatment of incomplete years. The questionnaire counts up to the month before the check.
 - LOINC has no German translation for the answers on the smoking status. The display is therefore in English.
 - Other tobacco and nicotine products are free text until the SNOMED CT codes of the catalogue are checked against the Global Patient Set.
+- The questionnaire does not ask for the consent to central storage, registry matching and research. The catalogue names it at the information consultation and at the consultation before the CT.
 - The answers of the questionnaire are not turned into resources automatically. An extraction with SDC is missing.
 - Seven items carry only codes of this guide. Two have no standard code. For five the catalogue names codes of SNOMED CT that are not in the checked release of the Global Patient Set or cover only a part.
 - The report carries the LOINC code 75492-9. Which code of the KDL applies is open.
 - Profiles are missing for the invitation, the referral, the last suitable CT and other tobacco and nicotine products.
-- Seven data elements have no place in the model according to the catalogue: decision aid of the patient information, consent to central storage, registry matching and research, participation in the screening (episode), interdisciplinary case conference, invasive work-up procedure, result of the work-up and feedback of the participants.
+- Three data elements have no step in the models: the answers to the decision aid, the interdisciplinary case conference and the feedback of the participants. The invasive work-up and its result are in the sequence of the [diagnostic work-up](module-diagnostic.html).
 - The structured report of the findings is an input of the feedback. No task of the model writes it.
-- The catalogue has no data element for the images. The readings therefore have no input.
+- The catalogue has no data element for the images. The readings name the low-dose CT as their input instead.
 - The catalogue names no data element for "Document the appointment and the result".
 
 The list of all artifacts is under [Artifacts](artifacts.html).

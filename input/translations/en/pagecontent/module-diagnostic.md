@@ -17,14 +17,25 @@ The module **Diagnostics** (short name `diagnostic`) is a draft. It contains the
 
 ### Sequence
 
-Steps, participants and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. A test compares the sequence with the model on every change. The catalogue has no data elements of its own for this sub-pathway. Inputs and outputs come from the initial entry, the smoking history and primary care. The catalogue assigns them to no task of this model. The assignment, the direction of the data, the conditions and the sources are a proposal made by the AI. A clinical review is pending. The labels of the data are in German only.
+Steps, participants and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. A test compares the sequence with the model on every change. The catalogue has no data elements of its own for this sub-pathway. Inputs and outputs come from other phases of the catalogue, above all from primary care. Their labels are in German only. The page [Pathway frame](module-pathway.html#inputs-and-outputs) describes how they are assigned. The conditions and the direction of the data are a proposal made by the AI. A clinical review is pending.
 
 {% include steps-diagnostic-en.md %}
+
+### Guidelines and regulations
+
+For each step the table names the places that the BPMN model states and further ones that the comparison with the source proposes. The page [Pathway frame](module-pathway.html#guidelines-and-regulations) names the versions and the method. A clinical review is pending.
+
+{% include sources-diagnostic-en.md %}
+
+Findings of the comparison:
+
+- The model names sources only for the medical history, the basic laboratory tests and the CT. All places on staging, tissue sampling, pathology and tumour board are proposals.
+- The model has no step for mediastinoscopy, thoracoscopy and surgical biopsy after an unclear result (6.19, 6.26, 6.27).
 
 ### Open points
 
 - Three tasks are named only "...?" in the model. Two of them carry the question whether a CT control or the transition to screening follows. The sequence lists them as open tasks.
-- The catalogue needs data elements for imaging, tissue sampling, pathology and staging.
+- For imaging and tissue sampling the sequence uses data elements of other phases, for example the PET-CT of the aftercare. Whether the diagnostic work-up needs data elements of its own is open. The catalogue has no data element for the molecular status and for the consent consultations.
 - According to the model the lung tumour board before the staging exists in the region of Cottbus only. Whether the guide should separate regional sequences is open.
 - The referring facility and the general practice have no sequence of their own in the model.
 

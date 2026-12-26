@@ -27,7 +27,7 @@ The module **Pathway frame** (short name `pathway`) is a draft.
 The pathway, its sequence and its activities are separate artifacts. The separation follows CPG-on-FHIR.
 
 1. The **pathway definition** names the sub-pathways and points to their sequence.
-2. The **workflow definition** holds the steps. In `action.documentation` every step carries the id of its task in the BPMN model and, where known, the legal basis or the guideline.
+2. The **workflow definition** holds the steps. In `action.documentation` every step carries the id of its task in the BPMN model and, where known, the legal basis or the guideline. Inputs and outputs are in `action.input` and `action.output`.
 3. The **activity definition** describes what is to be done in a step. In the pathway of a person it becomes a [pathway task](StructureDefinition-mihub-pr-pathway-task.html).
 
 Only `relatedAction` with the relationship `before-start` states the order. Conditions and ways back are text in the description of the step and not machine-readable.
@@ -49,13 +49,53 @@ The frame covers all sub-pathways of the pathway model. Their sequences are draf
 
 ### Overarching sequence
 
-Steps, participants and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. Inputs and outputs are data elements of the catalogue. They appear only where the model names a matching data object. Their labels are in German only. A test compares the sequence with the model on every change. The authors assigned the direction of the data, the conditions and the sources. A clinical review is pending. The model names only the care network as the participant, so the participants are missing.
+Steps and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. A test compares the sequence with the model on every change. The model names only the care network as the participant, so the participants are missing. The labels of the data elements are in German only. The conditions and the direction of the data are a proposal made by the AI. A clinical review is pending.
 
 {% include steps-pathway-en.md %}
 
 The waiting time for the diagnostic work-up of less than two weeks is a time limit in the sequence. It comes from the model.
 
-The following data objects of the model have no data element in the catalogue: treatment plan, structured care plan, recommendations of the molecular tumour board and patient information material. For the follow-up plan the data element only states whether a plan exists.
+### Inputs and outputs
+
+Inputs and outputs are data elements of the catalogue. The assignment has three sources:
+
+1. **Catalogue**: For 165 of the 175 data elements it names tasks, gateways or events of the BPMN models. An element at a gateway or an event belongs to the step next to it.
+2. **BPMN model**: Data objects and messages of the model add what the catalogue does not name.
+3. **Proposal**: Where the next step needs information that neither source names, the guide proposes it. These entries carry an asterisk in the tables.
+
+The catalogue does not say whether a step needs or produces a data element. This direction is a proposal made by the AI. Where a step asks for an examination or a service, its output is the request (`ServiceRequest`).
+
+164 of the 175 data elements occur in a sequence. Eleven have no step:
+
+- Master data: gender, year of birth, name, contact data, responsible general practice and co-treating providers
+- Screening: answers to the decision aid, feedback of the participants, interdisciplinary case conference
+- Treatment: structured follow-up plan in stage IV
+- Aftercare: transition to a screening programme, only an end event in the model
+
+The other way round, some data objects of the models have no data element in the catalogue, for example the molecular status, the lung function before the treatment, the structured care plan, the patient information material and the documents of the study inclusion. For the follow-up plan the data element only states whether a plan exists.
+
+### Guidelines and regulations
+
+For each step the pages of the sub-pathways name the guidelines and regulations. Every place that a BPMN model states was compared with the source. Places that turned out to fit during the comparison were added. They have a column of their own and carry a note at `action.documentation` in the sequence. The AI prepared both. A clinical review is pending.
+
+These versions were used, read on 26 December 2026:
+
+| Source | Version |
+| --- | --- |
+| [S3 guideline on lung cancer](https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom), AWMF 020-007OL | version 5.1, July 2026 |
+| [S3 guideline on palliative care](https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin), AWMF 128-001OL | version 3.1, December 2026 |
+| [Onkopedia, non-small cell lung carcinoma](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html) | April 2025 |
+| [Regulation on the early detection of lung cancer (LuKrFrühErkV)](https://www.gesetze-im-internet.de/lukrfr_herkv/BJNR0A20A0024.html) | 15 May 2024 |
+| [Directive on the early detection of cancer (KFE-RL)](https://www.g-ba.de/richtlinien/17/), section D. III | 18 December 2025, in force since 12 March 2026 |
+
+The tables name numbers only and do not replace the guideline. Many recommendations apply under conditions only, for example for a stage, a histology or a molecular finding.
+
+{% include sources-pathway-en.md %}
+
+Findings of the comparison:
+
+- Version 5.1 of the S3 guideline on lung cancer suspends chapter 6.7 on the operability and chapter 15 on rehabilitation, because they are outdated. The model says so.
+- The model names version 3.0 of the S3 guideline on palliative care. The current one is version 3.1.
 
 ### Relation to CPG-on-FHIR and CRMI
 
