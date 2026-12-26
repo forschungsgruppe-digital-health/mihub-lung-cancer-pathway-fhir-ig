@@ -1,4 +1,4 @@
-Diese Seite führt die Beispiele des Leitfadens auf. Sie beschreiben eine einzige synthetische Person, die [Person der Beispiele](Patient-mihub-exa-base-patient.html), und passen zueinander.
+Diese Seite führt die Beispiele des Leitfadens auf. Sie beschreiben zwei synthetische Personen und passen je Person zueinander. Die [Person der Beispiele](Patient-mihub-exa-base-patient.html) nimmt ohne Beschwerden an der Früherkennung teil. Die [Person der Beispiele des Einstiegs](Patient-mihub-exa-entry-patient.html) stellt sich mit Husten in einer Praxis vor.
 
 **Nur synthetische Daten.** Beispiele enthalten nie echte oder realistisch wirkende Patientendaten.
 {:.bg-warning}
@@ -20,6 +20,24 @@ Diese Seite führt die Beispiele des Leitfadens auf. Sie beschreiben eine einzig
 | [2008 bis 2017 mit 30 Zigaretten pro Tag](Observation-mihub-exa-smoking-consumption-2008-2017.html) | [Konsumabschnitt Zigaretten](StructureDefinition-mihub-pr-smoking-consumption-period.html) |
 | [30 Packungsjahre, jahrweise berechnet](Observation-mihub-exa-smoking-pack-years-30.html) | [Packungsjahre](StructureDefinition-mihub-pr-smoking-pack-years.html) |
 | [25 Packungsjahre, Selbstschätzung](Observation-mihub-exa-smoking-pack-years-self-estimate.html) | [Packungsjahre](StructureDefinition-mihub-pr-smoking-pack-years.html) |
+
+### Einstieg
+
+| Beispiel | Profil |
+| --- | --- |
+| [Symptome, Vorstellung in der Praxis](Observation-mihub-exa-entry-route.html) | [Zugangsweg in den Lungenkrebs-Pfad](StructureDefinition-mihub-pr-entry-route.html) |
+| [Husten](Observation-mihub-exa-entry-symptom-cough.html) | [Symptom bei der Erstvorstellung](StructureDefinition-mihub-pr-entry-presenting-symptom.html) |
+| [Untersuchung ohne auffälligen Befund](Observation-mihub-exa-entry-clinical-evaluation.html) | [Klinische Erstevaluation](StructureDefinition-mihub-pr-entry-clinical-evaluation.html) |
+| [ECOG-Status Grad 1](Observation-mihub-exa-entry-ecog-1.html) | [ECOG-Status bei der Erstvorstellung](StructureDefinition-mihub-pr-entry-ecog-status.html) |
+| [Familienanamnese unbekannt](Observation-mihub-exa-entry-family-history-unknown.html) | [Aussage zur Familienanamnese](StructureDefinition-mihub-pr-entry-family-history.html) |
+| [Vater mit Lungenkarzinom](FamilyMemberHistory-mihub-exa-entry-family-member-father.html) | [Krebserkrankung in der Familie](StructureDefinition-mihub-pr-entry-family-member-cancer.html) |
+| [Zwei Abschnitte des Berufslebens](Observation-mihub-exa-entry-occupational-history.html) | [Arbeitsanamnese](StructureDefinition-mihub-pr-entry-occupational-history.html) |
+| [Asbest von 1982 bis 1990](Observation-mihub-exa-entry-carcinogen-asbestos.html) | [Berufliche Belastung mit einem Lungenkarzinogen](StructureDefinition-mihub-pr-entry-carcinogen-exposure.html) |
+| [Laborbefund mit Blutbild und LDH](DiagnosticReport-mihub-exa-entry-laboratory-report.html) | [Basislabor bei Erstdiagnostik](StructureDefinition-mihub-pr-entry-laboratory-report.html) |
+| [Blutbild als Laborgruppe](Observation-mihub-exa-entry-laboratory-blood-count.html) | `ISiKLaboruntersuchung` aus ISiK 6.0.0 |
+| [Hämoglobin als Einzelwert des Blutbilds](Observation-mihub-exa-entry-laboratory-haemoglobin.html) | `ISiKLaboruntersuchung` aus ISiK 6.0.0 |
+| [LDH als einzelner Wert](Observation-mihub-exa-entry-laboratory-ldh.html) | `ISiKLaboruntersuchung` aus ISiK 6.0.0 |
+| [Überweisung zur weiteren Abklärung](Observation-mihub-exa-entry-outcome-referral.html) | [Ergebnis der ambulanten Verdachtsabklärung](StructureDefinition-mihub-pr-entry-outcome.html) |
 
 ### Früherkennung
 

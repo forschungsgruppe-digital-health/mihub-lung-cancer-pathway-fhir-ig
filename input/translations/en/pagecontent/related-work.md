@@ -159,7 +159,7 @@ Besides the modules mapped above, this guide already derives from, maps to or na
 
 | Specification | Delimitation | Point of contact |
 | --- | --- | --- |
-| ISiK 6.0.0 | describes interfaces in the hospital, no care pathway | smoking status |
+| ISiK 6.0.0 | describes interfaces in the hospital, no care pathway | smoking status, basic laboratory tests |
 | MII Oncology 2026.0.3 | describes the documentation of cancer according to the German basic data set for oncology, no process | diagnosis, treatment and course |
 | mCODE 4.0.0 | builds on profiles for the USA | international counterpart of the cancer data |
 | Logical models of the EHDS (Xt-EHR) 1.0.0 | data models in FHIR R5, no profiles | European data categories |

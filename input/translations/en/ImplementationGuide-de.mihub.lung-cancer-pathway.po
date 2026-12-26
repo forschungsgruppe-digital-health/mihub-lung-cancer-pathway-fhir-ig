@@ -124,8 +124,8 @@ msgid "Person der Beispiele"
 msgstr "Person of the examples"
 
 #: ImplementationGuide.definition.resource.description
-msgid "Synthetische Person, auf die sich alle Beispiele beziehen."
-msgstr "Synthetic person that all examples refer to."
+msgid "Synthetische Person, auf die sich die Beispiele beziehen. Nur der Einstieg hat eine eigene Beispielperson."
+msgstr "Synthetic person that the examples refer to. Only the initial entry has a person of its own."
 
 #: ImplementationGuide.definition.resource.name
 msgid "Beispiel: Pfadinstanz"
@@ -279,6 +279,118 @@ msgstr "Report before the low-dose CT"
 msgid "Synthetisches Beispiel für den Bericht vor der Niedrigdosis-CT."
 msgstr "Synthetic example of the report before the low-dose CT."
 
+#: ImplementationGuide.definition.resource.name
+msgid "Zugangsweg: Symptome, Vorstellung in der Praxis"
+msgstr "Entry route: symptoms, presentation in a practice"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für den Weg, auf dem der Verdacht entstanden ist."
+msgstr "Synthetic example of the way in which the suspicion arose."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Symptom: Husten"
+msgstr "Symptom: cough"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für ein Symptom mit dem Beginn der Beschwerden als Text."
+msgstr "Synthetic example of a symptom with the onset as text."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Klinische Erstevaluation: unauffällig"
+msgstr "Initial clinical evaluation: no abnormality"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für eine Untersuchung ohne auffälligen Befund."
+msgstr "Synthetic example of an examination without an abnormal finding."
+
+#: ImplementationGuide.definition.resource.name
+msgid "ECOG-Status: Grad 1"
+msgstr "ECOG status: grade 1"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für den Allgemeinzustand bei der Erstvorstellung."
+msgstr "Synthetic example of the general condition at the first presentation."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Familienanamnese: unbekannt"
+msgstr "Family history: unknown"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für eine Aussage zur ganzen Familie bei der Erstvorstellung. Eine Woche später liegt eine Angabe zum Vater vor."
+msgstr "Synthetic example of a statement on the whole family at the first presentation. A week later a statement on the father is available."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Krebserkrankung in der Familie: Vater mit Lungenkarzinom"
+msgstr "Cancer in the family: father with lung cancer"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für die Erkrankung einer verwandten Person ohne Namen und Geburtsdatum."
+msgstr "Synthetic example of the disease of a relative without name and date of birth."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Arbeitsanamnese: zwei Abschnitte"
+msgstr "Occupational history: two parts"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für zwei Abschnitte des Berufslebens als Text."
+msgstr "Synthetic example of two parts of the working life as text."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Berufliche Belastung: Asbest"
+msgstr "Occupational exposure: asbestos"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für einen Arbeitsstoff mit Zeitraum und Nummer der Berufskrankheit."
+msgstr "Synthetic example of an agent at work with period and number of the occupational disease."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Basislabor: Blutbild und LDH"
+msgstr "Basic laboratory tests: blood count and LDH"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für einen Laborbefund mit dem Blutbild als Laborgruppe und der LDH als einzelnem Wert."
+msgstr "Synthetic example of a laboratory report with the blood count as a group of laboratory tests and LDH as one single value."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Laborgruppe: Blutbild"
+msgstr "Group of laboratory tests: blood count"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für eine Laborgruppe nach ISiK 6.0.0. Von den Einzelwerten ist nur der Hämoglobinwert als Beispiel angelegt."
+msgstr "Synthetic example of a group of laboratory tests according to ISiK 6.0.0. Of the single values, only the haemoglobin value is given as an example."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Einzelwert: Hämoglobin"
+msgstr "Single value: haemoglobin"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für einen Einzelwert des Blutbilds nach ISiK 6.0.0."
+msgstr "Synthetic example of a single value of the blood count according to ISiK 6.0.0."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Einzelwert: LDH"
+msgstr "Single value: LDH"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für eine Untersuchung nach ISiK 6.0.0, die zu keiner Laborgruppe gehört."
+msgstr "Synthetic example of a test according to ISiK 6.0.0 that belongs to no group."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Ergebnis der Abklärung: Überweisung"
+msgstr "Outcome of the work-up: referral"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel: Die Praxis überweist die Person zur weiteren Abklärung."
+msgstr "Synthetic example: the practice refers the person for the further work-up."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Person der Beispiele des Einstiegs"
+msgstr "Person of the examples of the initial entry"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetische Person mit Husten, bei der ein Verdacht auf Lungenkarzinom abgeklärt wird."
+msgstr "Synthetic person with a cough whose suspicion of lung cancer is worked up."
+
 # Written by scripts/ig-translations.mjs. Do not edit below this line.
 
 #: ImplementationGuide.definition.resource.name
@@ -366,6 +478,10 @@ msgid "Anamnese durchführen"
 msgstr "Take the history"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Angaben des Einstiegs ohne Standardcode"
+msgstr "Items of the initial entry without a standard code"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Angaben zur Zulässigkeitsprüfung der Früherkennung"
 msgstr "Items of the eligibility check of the screening"
 
@@ -380,6 +496,10 @@ msgstr "Offer of palliative care counselling and palliative care"
 #: ImplementationGuide.definition.resource.name
 msgid "Anrechenbare Rauchdauer"
 msgstr "Creditable smoking duration"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Arbeitsanamnese"
+msgstr "Occupational history"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Arztpraxis kontaktieren"
@@ -398,8 +518,20 @@ msgid "Aus Kontrolle entlassen"
 msgstr "Discharge from follow-up"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Aussage zur Familienanamnese"
+msgstr "Statement on the family history"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Aussagen zur Familienanamnese"
+msgstr "Statements on the family history"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Auswahl der Art der Information"
 msgstr "Selection of the kind of information"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Auswahl der Laborgruppen des Basislabors"
+msgstr "Selection of the groups of the basic laboratory tests"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Auswahl der Rechenwege für Packungsjahre"
@@ -426,12 +558,28 @@ msgid "Auswahl zum Ergebnis der Zulässigkeitsprüfung"
 msgstr "Selection for the result of the eligibility check"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Auswahl zum Ergebnis der ambulanten Abklärung"
+msgstr "Selection for the outcome of the outpatient work-up"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Auswahl zum Zugangsweg"
+msgstr "Selection for the entry route"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Auswahl zur Familienanamnese"
+msgstr "Selection for the family history"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Auswahl zur Teilnahmeentscheidung"
 msgstr "Selection for the decision on participation"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Auswahl zur medizinischen Eignung"
 msgstr "Selection for medical suitability"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Basislabor bei Erstdiagnostik"
+msgstr "Basic laboratory tests at the first work-up"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Basislabor veranlassen"
@@ -496,6 +644,10 @@ msgstr "Write the report (section 2 (1) no. 3)"
 #: ImplementationGuide.definition.resource.name
 msgid "Bericht lesen und Zulässigkeit prüfen"
 msgstr "Read the report and check the eligibility"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Berufliche Belastung mit einem Lungenkarzinogen"
+msgstr "Occupational exposure to a lung carcinogen"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Bestätigungsdiagnostik anfordern"
@@ -586,6 +738,10 @@ msgid "Dokumente bei hausärztlicher Praxis anfordern"
 msgstr "Request documents from the general practice"
 
 #: ImplementationGuide.definition.resource.name
+msgid "ECOG-Status bei der Erstvorstellung"
+msgstr "ECOG status at the first presentation"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Einweisung in Klinik"
 msgstr "Admission to the hospital"
 
@@ -618,8 +774,16 @@ msgid "Ergebnis der Zulässigkeitsprüfung"
 msgstr "Result of the eligibility check"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Ergebnis der ambulanten Verdachtsabklärung"
+msgstr "Outcome of the outpatient work-up"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Ergebnis je Voraussetzung der Früherkennung"
 msgstr "Result for each condition of the screening"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Ergebnisse der ambulanten Verdachtsabklärung"
+msgstr "Outcomes of the outpatient work-up"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Erhebungsbogen zur Zulässigkeitsprüfung der Früherkennung"
@@ -694,6 +858,10 @@ msgid "Klinische Abklärung einleiten"
 msgstr "Initiate the clinical work-up"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Klinische Erstevaluation"
+msgstr "Initial clinical evaluation"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Komorbiditäten abklären und behandeln"
 msgstr "Work up and treat the comorbidities"
 
@@ -712,6 +880,10 @@ msgstr "Treat the complication or toxicity"
 #: ImplementationGuide.definition.resource.name
 msgid "Konsumabschnitt Zigaretten"
 msgstr "Cigarette consumption period"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Krebserkrankung in der Familie"
+msgstr "Cancer in the family"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Körperliche Untersuchung durchführen"
@@ -954,6 +1126,10 @@ msgid "Studieneinschluss durchführen"
 msgstr "Perform the inclusion in the study"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Symptom bei der Erstvorstellung"
+msgstr "Symptom at the first presentation"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Symptom- und Bedürfniserhebung"
 msgstr "Assessment of symptoms and needs"
 
@@ -1076,6 +1252,14 @@ msgstr "Perform the targeted therapy"
 #: ImplementationGuide.definition.resource.name
 msgid "Zufallsbefund beim Hausarzt vorstellen"
 msgstr "Present the incidental finding to the general practitioner"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Zugangsweg in den Lungenkrebs-Pfad"
+msgstr "Route into the lung cancer pathway"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Zugangswege in den Lungenkrebs-Pfad"
+msgstr "Routes into the lung cancer pathway"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Zulässigkeitsvoraussetzungen prüfen (§2)"

@@ -52,11 +52,13 @@ test("no input or output bypasses the RuleSets", () => {
   assert.equal(uses.length, instances.match(/^\* insert Data(Input|Output|Request)\(/gm).length);
 });
 
-test("an element has the same type at every step, except for a request", () => {
+test("an element has the same types at every step, except for a request", () => {
+  const found = new Map();
+  for (const u of uses.filter((x) => !x.request)) found.set(place(u), { element: u.element, types: [...(found.get(place(u))?.types ?? []), u.type] });
   const types = new Map();
-  for (const u of uses.filter((x) => !x.request)) {
-    assert.equal(u.type, types.get(u.element) ?? u.type, place(u));
-    types.set(u.element, u.type);
+  for (const [at, f] of found) {
+    assert.deepEqual(f.types, types.get(f.element) ?? f.types, at);
+    types.set(f.element, f.types);
   }
 });
 

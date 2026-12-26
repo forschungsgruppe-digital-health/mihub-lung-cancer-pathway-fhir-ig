@@ -1,4 +1,4 @@
-This page lists the examples of the guide. They describe one synthetic person, the [person of the examples](Patient-mihub-exa-base-patient.html), and fit together.
+This page lists the examples of the guide. They describe two synthetic persons and fit together for each person. The [person of the examples](Patient-mihub-exa-base-patient.html) takes part in the screening and has no symptoms. The [person of the examples of the initial entry](Patient-mihub-exa-entry-patient.html) presents in a practice with a cough.
 
 **Synthetic data only.** Examples never contain real or realistic patient data.
 {:.bg-warning}
@@ -20,6 +20,24 @@ This page lists the examples of the guide. They describe one synthetic person, t
 | [2008 to 2017 with 30 cigarettes per day](Observation-mihub-exa-smoking-consumption-2008-2017.html) | [Cigarette consumption period](StructureDefinition-mihub-pr-smoking-consumption-period.html) |
 | [30 pack-years, calculated year by year](Observation-mihub-exa-smoking-pack-years-30.html) | [Pack-years](StructureDefinition-mihub-pr-smoking-pack-years.html) |
 | [25 pack-years, self-estimate](Observation-mihub-exa-smoking-pack-years-self-estimate.html) | [Pack-years](StructureDefinition-mihub-pr-smoking-pack-years.html) |
+
+### Initial entry
+
+| Example | Profile |
+| --- | --- |
+| [Symptoms, presentation in a practice](Observation-mihub-exa-entry-route.html) | [Route into the lung cancer pathway](StructureDefinition-mihub-pr-entry-route.html) |
+| [Cough](Observation-mihub-exa-entry-symptom-cough.html) | [Symptom at the first presentation](StructureDefinition-mihub-pr-entry-presenting-symptom.html) |
+| [Examination without an abnormal finding](Observation-mihub-exa-entry-clinical-evaluation.html) | [Initial clinical evaluation](StructureDefinition-mihub-pr-entry-clinical-evaluation.html) |
+| [ECOG status grade 1](Observation-mihub-exa-entry-ecog-1.html) | [ECOG status at the first presentation](StructureDefinition-mihub-pr-entry-ecog-status.html) |
+| [Family history unknown](Observation-mihub-exa-entry-family-history-unknown.html) | [Statement on the family history](StructureDefinition-mihub-pr-entry-family-history.html) |
+| [Father with lung cancer](FamilyMemberHistory-mihub-exa-entry-family-member-father.html) | [Cancer in the family](StructureDefinition-mihub-pr-entry-family-member-cancer.html) |
+| [Two parts of the working life](Observation-mihub-exa-entry-occupational-history.html) | [Occupational history](StructureDefinition-mihub-pr-entry-occupational-history.html) |
+| [Asbestos from 1982 to 1990](Observation-mihub-exa-entry-carcinogen-asbestos.html) | [Occupational exposure to a lung carcinogen](StructureDefinition-mihub-pr-entry-carcinogen-exposure.html) |
+| [Laboratory report with blood count and LDH](DiagnosticReport-mihub-exa-entry-laboratory-report.html) | [Basic laboratory tests at the first work-up](StructureDefinition-mihub-pr-entry-laboratory-report.html) |
+| [Blood count as a group of laboratory tests](Observation-mihub-exa-entry-laboratory-blood-count.html) | `ISiKLaboruntersuchung` of ISiK 6.0.0 |
+| [Haemoglobin as a single value of the blood count](Observation-mihub-exa-entry-laboratory-haemoglobin.html) | `ISiKLaboruntersuchung` of ISiK 6.0.0 |
+| [LDH as one single value](Observation-mihub-exa-entry-laboratory-ldh.html) | `ISiKLaboruntersuchung` of ISiK 6.0.0 |
+| [Referral for the further work-up](Observation-mihub-exa-entry-outcome-referral.html) | [Outcome of the outpatient work-up](StructureDefinition-mihub-pr-entry-outcome.html) |
 
 ### Early detection
 

@@ -159,7 +159,7 @@ Neben den oben zugeordneten Modulen sind auch diese Spezifikationen heute schon 
 
 | Spezifikation | Abgrenzung | Anknüpfungspunkt |
 | --- | --- | --- |
-| ISiK 6.0.0 | beschreibt Schnittstellen im Krankenhaus, keinen Behandlungspfad | Raucherstatus |
+| ISiK 6.0.0 | beschreibt Schnittstellen im Krankenhaus, keinen Behandlungspfad | Raucherstatus, Basislabor |
 | MII Onkologie 2026.0.3 | beschreibt die Dokumentation von Krebserkrankungen nach dem onkologischen Basisdatensatz, keinen Ablauf | Diagnose, Behandlung und Verlauf |
 | mCODE 4.0.0 | baut auf Profilen für die USA auf | internationale Entsprechung der Krebsdaten |
 | Logische Modelle des EHDS (Xt-EHR) 1.0.0 | Datenmodelle in FHIR R5, keine Profile | europäische Datenkategorien |

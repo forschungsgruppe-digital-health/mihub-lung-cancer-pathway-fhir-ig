@@ -16,10 +16,10 @@ Diese Codesysteme kommen in den Artefakten dieser Fassung vor:
 | SNOMED CT | SNOMED International | Affiliate-Lizenz. Deutschland ist Mitglied, die Lizenz vergibt das BfArM als nationales Release Center. Global Patient Set: [snomed.org/gps](https://www.snomed.org/gps), Creative Commons Attribution-NoDerivatives 4.0, Bezug nach Registrierung. Geprüft gegen die Ausgabe vom 01.07.2025 (Paket vom 15.10.2025) | Affiliate-Lizenz für SNOMED CT |
 | LOINC | Regenstrief Institute, Inc. und LOINC Committee | kostenfrei unter der [LOINC License](https://loinc.org/kb/license) | Annahme der LOINC License. Der Hinweis unten muss mitgeführt werden |
 | UCUM (Einheiten) | Regenstrief Institute, Inc. | kostenfrei unter der [UCUM Copyright Notice and License](https://ucum.org/license), Version 1.2. Abgeleitete Werke sind nicht erlaubt | nichts für die Verwendung von Einheiten. Wer UCUM als Ganzes weitergibt, muss den Hinweis des Herausgebers mitführen |
-| Codesysteme von HL7 (Kategorie, Art der Definition, Rolle, Geltungsbereich der Einwilligung) | Health Level Seven International | [CC0](https://terminology.hl7.org/license) | nichts |
+| Codesysteme von HL7 (Kategorie, Art der Definition, Rolle, Geltungsbereich der Einwilligung, Verwandtschaft, Art der Kennung) | Health Level Seven International | [CC0](https://terminology.hl7.org/license) | nichts |
 | Eigene Codesysteme | MiHUB | `CC-BY-SA-4.0` | Namensnennung nach der Lizenz |
 
-SNOMED CT steht für Konsumabschnitte, Packungsjahre, Rauchdauer und Tabakentwöhnung. LOINC steht für den Raucherstatus, berichtete Packungsjahre, die Einwilligung und den Bericht.
+SNOMED CT steht für Konsumabschnitte, Packungsjahre, Rauchdauer und Tabakentwöhnung. LOINC steht für den Raucherstatus, berichtete Packungsjahre, die Einwilligung und den Bericht. Im Einstieg steht LOINC für Symptome, ECOG-Status, Familien- und Arbeitsanamnese, berufliche Belastung und das Basislabor.
 
 ### Vorgesehen, noch nicht verwendet
 

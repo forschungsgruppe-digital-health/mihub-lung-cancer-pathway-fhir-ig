@@ -48,10 +48,15 @@ Description: "Ablauf des Teilpfads Diagnostik von der Akuteinweisung oder Überw
 * insert Actor(practitioner, [[Notaufnahme]], [[Emergency department]])
 * insert Before(emergency-has-ct)
 * insert DataOutput(Entry, ecogPerformanceStatusInitialEntry, Observation, [["ECOG-Status bei erstem Verdacht"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Entry_EcogStatus)
 * insert DataOutput(Screening, packYearsCalculated, Observation, [["Packungsjahre"]])
 * action[=].output[=].profile = Canonical(MiHUB_PR_Smoking_PackYears)
 * insert DataOutput(Entry, familyHistoryOfCancer, FamilyMemberHistory, [["Familienanamnese bösartiger Erkrankungen"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Entry_FamilyMemberCancer)
+* insert DataOutput(Entry, familyHistoryOfCancer, Observation, [["Familienanamnese bösartiger Erkrankungen"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Entry_FamilyHistory)
 * insert DataOutput(Entry, occupationalHistory, Observation, [["Arbeitsanamnese"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Entry_OccupationalHistory)
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-history-examination"
 * insert Step(basic-laboratory, [["Basislabor veranlassen"]], [["Order the basic laboratory tests"]])
 * insert Note([["Parallel zu Anamnese und körperlicher Untersuchung."]], [["In parallel with the history and the physical examination."]])
@@ -60,6 +65,7 @@ Description: "Ablauf des Teilpfads Diagnostik von der Akuteinweisung oder Überw
 * insert Actor(practitioner, [[Notaufnahme]], [[Emergency department]])
 * insert Before(emergency-has-ct)
 * insert DataOutput(Entry, baselineLaboratoryPanel, DiagnosticReport, [["Basislabor bei Erstdiagnostik"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Entry_LaboratoryReport)
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-basic-laboratory"
 * insert Branching(emergency-has-ct, exactly-one, [["Hat Patient:in CT-Befund/-Bild dabei?"]], [["Does the patient bring a CT report or images?"]])
 * insert BpmnGateway(lung-cancer-diagnostic-pathway, Gateway_0bcg2t5)

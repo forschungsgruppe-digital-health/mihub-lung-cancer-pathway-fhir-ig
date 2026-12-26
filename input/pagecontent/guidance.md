@@ -17,7 +17,7 @@ Dieser Leitfaden leitet nur von Profilen aus ISiK 6.0.0 ab. Der Erhebungsbogen f
 
 | Spezifikation | Version | Bezug | Wo |
 | --- | --- | --- | --- |
-| ISiK (gematik) | 6.0.0 | abgeleitet | [Raucherstatus](StructureDefinition-mihub-pr-smoking-status.html) |
+| ISiK (gematik) | 6.0.0 | abgeleitet | [Raucherstatus](StructureDefinition-mihub-pr-smoking-status.html), [Basislabor](StructureDefinition-mihub-pr-entry-laboratory-report.html) |
 | [SDC (HL7)](https://hl7.org/fhir/uv/sdc/) | 4.0.0 | verwendet | [Erhebungsbogen zur Zulässigkeitsprüfung](Questionnaire-mihub-qst-screening-eligibility.html) |
 | [Logische Modelle des EHDS (Xt-EHR)](http://www.xt-ehr.eu/fhir/models/) | 1.0.0 | zugeordnet | [Logische Modelle](logical-models.html), [Pfadinstanz](StructureDefinition-mihub-pr-pathway-care-plan.html) |
 | HL7 Europe Hospital Discharge Report | 1.0.0 | zugeordnet | [Pfadinstanz](StructureDefinition-mihub-pr-pathway-care-plan.html) |
