@@ -77,15 +77,17 @@ export function logicalModelErrors(json) {
   return out;
 }
 
-/** Problems of the order of steps in a PlanDefinition. Empty when it is sound. */
+/** Problems of the order of steps and branches in a PlanDefinition. Empty when it is sound. */
 export function actionOrderErrors(plan) {
   const out = []; const next = new Map(); const related = [];
-  const visit = (actions) => {
+  const visit = (actions, parent) => {
     for (const a of actions ?? []) {
       if (a.id && next.has(a.id)) out.push(`action id "${a.id}" is used more than once`);
       else if (a.id) next.set(a.id, []);
+      // A branch follows its branching.
+      if (a.id) next.get(parent)?.push(a.id);
       for (const r of a.relatedAction ?? []) related.push([a.id, r]);
-      visit(a.action);
+      visit(a.action, a.id);
     }
   };
   visit(plan.action);

@@ -410,6 +410,10 @@ msgid "Auswahl der Voraussetzungen"
 msgstr "Selection of the requirements"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Auswahl der Zweige"
+msgstr "Selection of the branches"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Auswahl zu Symptomen und Behandlung"
 msgstr "Selection for symptoms and treatment"
 
@@ -500,6 +504,10 @@ msgstr "Request the confirmatory diagnostics"
 #: ImplementationGuide.definition.resource.name
 msgid "Betreuung mit 24-Stunden-Bereitschaft"
 msgstr "Care with a 24-hour on-call service"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Beziehungen im Ablauf"
+msgstr "Relationships in a sequence"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Bildgebende Staging-Untersuchungen, Nuklearmedizin"

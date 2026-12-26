@@ -193,6 +193,9 @@ test("C14 finds mistakes in the order of steps", () => {
   assert.match(errors(step("a", "x")).join(), /unknown action "x"/);
   assert.match(errors(step("a"), step("a")).join(), /more than once/);
   assert.match(errors({ id: "group", action: [step("a", "b"), step("b", "a")] }).join(), /cycle/);
+  const branching = (target) => [step("a", "q"), { id: "q", action: [step("q-yes", target), step("q-no")] }, step("b")];
+  assert.deepEqual(errors(...branching("b")), []);
+  assert.match(errors(...branching("a")).join(), /cycle: a > q > q-yes > a/);
   const after = { id: "b", relatedAction: [{ actionId: "a", relationship: "after-end" }] };
   assert.deepEqual(errors(step("a", "b"), after), []);
   assert.match(errors(after, { id: "a", relatedAction: [{ actionId: "b", relationship: "after-end" }] }).join(), /cycle/);
