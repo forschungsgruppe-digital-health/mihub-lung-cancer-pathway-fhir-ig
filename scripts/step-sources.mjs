@@ -116,6 +116,12 @@ export function withSources(fsh, rows) {
   return out.join("\n");
 }
 
+/** Section of a regulation in words. The IG Publisher drops two section signs in one cell, because it reads the text between them as a conformance statement. */
+const inWords = {
+  de: (place) => place.replace("§", "Paragraf"),
+  en: (place) => place.replace("§", "section").replace(/ Abs\. (\d+) und (\d+)/, " ($1) and ($2)").replace(/ Abs\. (\d+)/, " ($1)").replace("Satz", "sentence").replace("Nr.", "no."),
+};
+
 /** Places of one origin in a cell of the table, one line per source. */
 function cell(rows, lang) {
   const text = TEXT[lang];
@@ -123,7 +129,7 @@ function cell(rows, lang) {
   return Object.entries(SOURCES).flatMap(([id, source]) => {
     const own = rows.filter((r) => r.source === id); if (!own.length) return [];
     const places = ["chapter", "table", "section"].flatMap((kind) => { const found = ofKind(own, kind); return found.length ? [`${text[kind]} ${found.map(mark).join(", ")}`] : []; });
-    const recommendations = ofKind(own, "recommendation").map(mark); const others = ofKind(own, "other").map((r) => text[r.place] ?? r.place);
+    const recommendations = ofKind(own, "recommendation").map(mark); const others = ofKind(own, "other").map((r) => text[r.place] ?? inWords[lang](r.place));
     return [`${source.name[lang]}: ${[...recommendations, ...places, ...others].join(", ")}`];
   }).join("<br/>");
 }

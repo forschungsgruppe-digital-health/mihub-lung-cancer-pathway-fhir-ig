@@ -8,7 +8,7 @@ import { combined, differences, expressions, response } from "./questionnaire-ca
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
-const elements = new Map([...read("input/fsh/logicals/screening.fsh").matchAll(/^\* (\w+) \d+\.\.[\d*]+ \S+ "((?:[^"\\]|\\.)*)"/gm)].map((m) => [m[1], m[2]]));
+const elements = new Set([...read("input/fsh/logicals/screening.fsh").matchAll(/^\* (\w+) \d+\.\.[\d*]+ /gm)].map((m) => m[1]));
 const asked = new Set([...read("input/fsh/instances/screening-questionnaire.fsh").matchAll(/^\s*\* insert ScreeningElement\((\w+)\)$/gm)].map((m) => m[1]));
 
 test("every question refers to a data element of the logical model", () => {
@@ -16,14 +16,19 @@ test("every question refers to a data element of the logical model", () => {
   assert.deepEqual([...asked].filter((e) => !elements.has(e)), []);
 });
 
+// The episode is a record of the system and no answer. The consent to the use of the
+// data is an open point of the page module-screening.md.
+const notAsked = ["screeningEpisode", "screeningDataUseConsent"];
+
 test("the questionnaire asks for every output of the steps it belongs to", () => {
   const { steps } = readWorkflows(readInstances()).find((p) => p.id === "mihub-pd-screening-workflow");
-  const labels = [...asked].map((e) => elements.get(e));
+  const missing = new Set();
   for (const id of ["eligibility", "counselling", "smoking-cessation", "result-consent"]) {
     const { outputs } = steps.find((s) => s.id === id);
     assert.ok(outputs.length > 0, id);
-    assert.deepEqual(outputs.filter((o) => !labels.includes(o)), [], id);
+    for (const { element } of outputs) if (!asked.has(element.split(".")[1])) missing.add(element.split(".")[1]);
   }
+  assert.deepEqual([...missing], notAsked);
 });
 
 const calculated = (expression) => [{ url: "http://x/sdc-questionnaire-calculatedExpression", valueExpression: { expression } }];

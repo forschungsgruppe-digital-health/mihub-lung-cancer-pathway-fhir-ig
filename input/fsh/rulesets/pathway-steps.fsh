@@ -61,7 +61,7 @@ RuleSet: SourceS3Palliative(place)
 * action[=].documentation[source][=].url = "https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin"
 
 RuleSet: SourceOnkopediaNsclc(place)
-* action[=].documentation[source][+].citation = "Onkopedia-Leitlinie Lungenkarzinom, nicht-kleinzellig (NSCLC), Stand Januar 2025, {place}"
+* action[=].documentation[source][+].citation = "Onkopedia-Leitlinie Lungenkarzinom, nicht-kleinzellig (NSCLC), Stand April 2025, {place}"
 * action[=].documentation[source][=].url = "https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html"
 
 // Marks the last source as a proposal of the comparison.

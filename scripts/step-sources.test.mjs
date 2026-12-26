@@ -35,6 +35,10 @@ test("a citation holds one section sign at most", () => {
   for (const r of rows) for (const line of sourceCalls([r])) assert.ok(line.split("§").length <= 2, line);
 });
 
+test("a cell of the tables holds one section sign at most", () => {
+  for (const [file, text] of sourceTables(readInstances())) for (const cell of text.split("|")) assert.ok(cell.split("§").length <= 2, `${file}: ${cell}`);
+});
+
 test("the workflow definitions and the tables are up to date", () => {
   const tables = sourceTables(readInstances());
   for (const [file, text] of [...workflowFiles(), ...tables]) assert.equal(read(file), text, `${file}: run node scripts/step-sources.mjs`);
