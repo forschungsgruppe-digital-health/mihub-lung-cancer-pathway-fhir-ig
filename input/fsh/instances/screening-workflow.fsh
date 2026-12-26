@@ -57,6 +57,7 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * insert DataOutput(Screening, lastQualifyingChestCtDate, Procedure, [["Datum der letzten geeigneten Thorax-CT"]])
 * insert DataOutput(Screening, eligibilityCheckResult, Observation, [["Ergebnis der Zulässigkeitsprüfung"]])
 * action[=].output[=].profile = Canonical(MiHUB_PR_Screening_EligibilityResult)
+* insert DataOutput(Screening, screeningEpisode, EpisodeOfCare, [["Teilnahme an der Früherkennung (Episode)"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-screening-eligibility"
 * insert Step(counselling, [["Aufklärungsgespräch (§2 Abs.1 Nr.4)"]], [["Information consultation (section 2 (1) no. 4)"]])
 * insert Note([["Bedingung: Die Voraussetzungen sind erfüllt. Parallel zur Aufklärung über Rauchentwöhnung."]], [["Condition: the conditions for participation are met. In parallel with the information about smoking cessation."]])
@@ -75,6 +76,7 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * action[=].output[=].profile = Canonical(MiHUB_PR_Screening_Information)
 * insert DataOutput(Screening, participationDecision, Observation, [["Teilnahmeentscheidung"]])
 * action[=].output[=].profile = Canonical(MiHUB_PR_Screening_ParticipationDecision)
+* insert DataOutput(Screening, screeningDataUseConsent, Consent, [["Einwilligung in zentrale Speicherung, Registerabgleich und Forschung"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-screening-counselling"
 * insert Step(smoking-cessation, [["Über Rauchentwöhnungsprogramm aufklären"]], [["Inform about a smoking cessation programme"]])
 * insert Note([["Bedingung: Die Voraussetzungen sind erfüllt. Parallel zum Aufklärungsgespräch."]], [["Condition: the conditions for participation are met. In parallel with the information consultation."]])
@@ -173,6 +175,7 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * insert DataInput(Screening, eligibilityCheckResult, Observation, [["Ergebnis der Zulässigkeitsprüfung"]])
 * action[=].input[=].profile = Canonical(MiHUB_PR_Screening_EligibilityResult)
 * insert DataOutput(Screening, ldctInformedConsent, Procedure, [["Aufklärung und Einwilligung in die CT"]])
+* insert DataOutput(Screening, screeningDataUseConsent, Consent, [["Einwilligung in zentrale Speicherung, Registerabgleich und Forschung"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-screening-ct-consent"
 * insert Step(ldct, [["Niedrigdosis-CT durchführen (§4, 5)"]], [["Perform the low-dose CT (sections 4 and 5)"]])
 * insert Note([["Bedingung: Die versicherte Person bestätigt die Teilnahme. Andernfalls folgt die Rückmeldung. Grundsätzlich alle 12 Monate, nach einem kontrollbedürftigen Befund auch früher. Das Ergebnis soll innerhalb von 14 Tagen übermittelt werden."]], [["Condition: the insured person confirms the participation. Otherwise the feedback follows. As a rule every 12 months, after a finding that needs a control also earlier. The result should be transmitted within 14 days."]])
@@ -198,6 +201,7 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * insert SourceLuKrFruehErkV(5, [[5 Abs. 1]])
 * insert Actor(practitioner, [[Erstbefunder (Radiologe)]], [[First reader (radiologist)]])
 * insert Before(first-reading-cad)
+* insert DataInput(Screening, ldctExamination, Procedure, [["Niedrigdosis-CT zur Früherkennung"]])
 * insert DataOutput(Screening, screeningReadingEvent, Procedure, [["Befundungsvorgang"]])
 * insert DataOutput(Screening, pulmonaryNoduleFinding, Observation, [["Lungenrundherd (Einzelbefund)"]])
 * insert DataOutput(Screening, coronaryArteryCalcification, Observation, [["Koronarkalk (visuelle Einschätzung)"]])
@@ -232,6 +236,8 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * insert SourceLuKrFruehErkV(5, [[5 Abs. 2]])
 * insert Actor(practitioner, [[Zweitbefunder (Radiologe)]], [[Second reader (radiologist)]])
 * insert Before(second-reading-cad)
+* insert DataInput(Screening, ldctExamination, Procedure, [["Niedrigdosis-CT zur Früherkennung"]])
+* insert DataInput(Screening, secondReadingRequest, ServiceRequest, [["Veranlassung der Zweitbefundung"]])
 * insert DataOutput(Screening, screeningReadingEvent, Procedure, [["Befundungsvorgang"]])
 * insert DataOutput(Screening, pulmonaryNoduleFinding, Observation, [["Lungenrundherd (Einzelbefund)"]])
 * insert DataOutput(Screening, incidentalFinding, Observation, [["Klinisch relevanter Nebenbefund"]])
@@ -259,6 +265,7 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * insert Before(recommend-interval)
 * insert Before(initiate-workup)
 * insert Before(quality-data)
+* insert DataInput(Screening, readerAssessmentCategory, DiagnosticReport, [["Befundkategorie je Befunder:in"]])
 * insert DataOutput(Screening, lungRadsCategory, Observation, [["Lung-RADS-Kategorie"]])
 * insert DataOutput(Screening, noduleMalignancyProbability, Observation, [["Malignitätswahrscheinlichkeit des Rundherds"]])
 * insert DataOutput(Screening, screeningResultCategory, Observation, [["Abschließendes Ergebnis der Früherkennung"]])

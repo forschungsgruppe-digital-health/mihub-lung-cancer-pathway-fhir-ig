@@ -81,8 +81,12 @@ RuleSet: BeforeWithin(id, comparator, value, unit, code)
 // Input or output of a step.
 //   * insert DataInput(Screening, ldctReferral, ServiceRequest, [["Überweisung zur Niedrigdosis-CT"]])
 // The element and its label exist in the logical model of the module. The type
-// is the first FHIR resource that catalog/mappings.csv of the catalogue
-// v0.3.0-rc.1 names for the element.
+// is that of the profile of this guide for the element, where one exists, and
+// else the first FHIR resource that catalog/mappings.csv of the catalogue names.
+// mappings/catalogue-steps.csv holds the steps that the catalogue names for an
+// element. An input or output without such an entry has a row with its basis in
+// mappings/step-data-elements.csv. docs/analysis/A4-inputs-and-outputs.md holds
+// the method.
 RuleSet: DataInput(module, element, type, label)
 * action[=].input[+].type = #{type}
 * action[=].input[=].extension[dataElement].extension[element].valueUri = "https://mihub.digital/fhir/lung-cancer-pathway/StructureDefinition/MiHUB{module}DataElements#MiHUB{module}DataElements.{element}"
@@ -92,6 +96,15 @@ RuleSet: DataOutput(module, element, type, label)
 * action[=].output[+].type = #{type}
 * action[=].output[=].extension[dataElement].extension[element].valueUri = "https://mihub.digital/fhir/lung-cancer-pathway/StructureDefinition/MiHUB{module}DataElements#MiHUB{module}DataElements.{element}"
 * action[=].output[=].extension[dataElement].extension[label].valueString = {label}
+
+// Request for the data of an element. The step asks for the examination or
+// service and does not perform it, so the type is ServiceRequest and not that of
+// the result. The direction is output for the step that asks and input for the
+// step that performs.
+RuleSet: DataRequest(direction, module, element, label)
+* action[=].{direction}[+].type = #ServiceRequest
+* action[=].{direction}[=].extension[dataElement].extension[element].valueUri = "https://mihub.digital/fhir/lung-cancer-pathway/StructureDefinition/MiHUB{module}DataElements#MiHUB{module}DataElements.{element}"
+* action[=].{direction}[=].extension[dataElement].extension[label].valueString = {label}
 
 // Activity of a step. Every step becomes a Task. What it issues, for example a
 // referral, is an output of the step.

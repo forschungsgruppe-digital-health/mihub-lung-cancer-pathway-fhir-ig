@@ -39,6 +39,15 @@ Description: "Ablauf des Teilpfads Einstieg von den ersten Symptomen oder dem Zu
 * insert DataOutput(Entry, familyHistoryOfCancer, FamilyMemberHistory, [["Familienanamnese bösartiger Erkrankungen"]])
 * insert DataOutput(Entry, occupationalHistory, Observation, [["Arbeitsanamnese"]])
 * insert DataOutput(Entry, occupationalCarcinogenExposure, Observation, [["Berufliche Belastung mit Lungenkarzinogenen"]])
+* insert DataOutput(PrimaryCare, historyTakingPrimaryCare, Observation, [["Hausärztliche Anamnese"]])
+* insert DataOutput(Aftercare, smokingStatus, Observation, [["Rauchstatus"]])
+* insert DataOutput(PrimaryCare, bodyMassIndex, Observation, [["Body-Mass-Index (BMI)"]])
+* insert DataOutput(PrimaryCare, comorbidity, Condition, [["Komorbiditäten / weitere Diagnosen"]])
+* insert DataOutput(PrimaryCare, riskFactorAndAlert, AllergyIntolerance, [["Risikofaktoren / Warnhinweise"]])
+* insert DataOutput(PrimaryCare, immunizationStatus, Immunization, [["Impfstatus"]])
+* insert DataOutput(PrimaryCare, mentalHealthStatus, Observation, [["Mentale und psychische Situation"]])
+* insert DataOutput(PrimaryCare, socialSituation, Observation, [["Soziale Situation"]])
+* insert DataOutput(PrimaryCare, ongoingSupportiveServices, ServiceRequest, [["Laufende Therapien und Anbindungen (Physio, Ergo, Pflegedienst, SAPV …)"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-entry-history-examination"
 * insert Step(basic-laboratory, [["Basislabor veranlassen"]], [["Order the basic laboratory tests"]])
 * insert BpmnTask(lung-cancer-initial-entry-pathway, Activity_0k0i0gr)
@@ -46,22 +55,27 @@ Description: "Ablauf des Teilpfads Einstieg von den ersten Symptomen oder dem Zu
 * insert Actor(practitioner, [[Überweisende / Allgemeinmedizin / Pulmologie/ Niedergelassene]], [[Referring practice / general practice / pulmonology / office-based physicians]])
 * insert Before(order-chest-xray)
 * insert DataOutput(Entry, baselineLaboratoryPanel, DiagnosticReport, [["Basislabor bei Erstdiagnostik"]])
+* insert DataOutput(PrimaryCare, laboratoryResultsReport, DiagnosticReport, [["Laborbefund (inkl. Auffälligkeiten)"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-entry-basic-laboratory"
 * insert Step(order-chest-xray, [["Röntgen-Thorax veranlassen"]], [["Order the chest X-ray"]])
 * insert BpmnTask(lung-cancer-initial-entry-pathway, Activity_0wyhje1)
 * insert SourceS3([[Empfehlung 6.3]])
 * insert Actor(practitioner, [[Überweisende / Allgemeinmedizin / Pulmologie/ Niedergelassene]], [[Referring practice / general practice / pulmonology / office-based physicians]])
 * insert Before(present-referral)
+* insert DataOutput(PrimaryCare, referralOrder, ServiceRequest, [["Überweisung"]])
+* insert DataRequest(output, Entry, chestXRayInitialEntry, [["Röntgen-Thorax in zwei Ebenen bei erstem Verdacht"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-entry-order-chest-xray"
 * insert Step(present-referral, [["Überweisung in der Radiologie vorlegen"]], [["Present the referral to radiology"]])
 * insert BpmnTask(lung-cancer-initial-entry-pathway, Activity_1ttprm0)
 * insert Actor(patient, [[Patient:in]], [[Patient]])
 * insert Before(indication)
+* insert DataInput(PrimaryCare, referralOrder, ServiceRequest, [["Überweisung"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-entry-present-referral"
 * insert Step(indication, [["Rechtfertigende Indikation (§83 StrlSchG) stellen"]], [["Establish the justifying indication (section 83 of the Radiation Protection Act)"]])
 * insert BpmnTask(lung-cancer-initial-entry-pathway, Activity_1xo270x)
 * insert Actor(practitioner, [[Radiologie]], [[Radiology]])
 * insert Before(chest-xray)
+* insert DataInput(PrimaryCare, referralOrder, ServiceRequest, [["Überweisung"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-entry-indication"
 * insert Step(chest-xray, [["Röntgen Thorax durchführen"]], [["Perform the chest X-ray"]])
 * insert BpmnTask(lung-cancer-initial-entry-pathway, Activity_1sb446l)
@@ -76,6 +90,7 @@ Description: "Ablauf des Teilpfads Einstieg von den ersten Symptomen oder dem Zu
 * insert Before(ct-thorax)
 * insert Before(normal-xray)
 * insert DataOutput(Entry, initialChestImagingFinding, Observation, [["Ergebnis der ersten Thorax-Bildgebung"]])
+* insert DataOutput(PrimaryCare, diagnosticReportDocument, DocumentReference, [["Befundbericht Diagnostik (Bildgebung, Endoskopie, Biopsie)"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-entry-report-xray"
 * insert Step(normal-xray, [["Rückmeldung „unauffällig“ an Hausarzt übermitteln (Röntgen)"]], [["Send the feedback “no abnormality” to the general practitioner (X-ray)"]])
 * insert Note([["Bedingung: Der Röntgenbefund ist nicht auffällig."]], [["Condition: the X-ray shows no abnormality."]])
@@ -94,6 +109,7 @@ Description: "Ablauf des Teilpfads Einstieg von den ersten Symptomen oder dem Zu
 * insert DataInput(Entry, initialChestImagingFinding, Observation, [["Ergebnis der ersten Thorax-Bildgebung"]])
 * insert DataOutput(Entry, ctThoraxInitialEntry, Procedure, [["CT des Thorax bei erstem Verdacht"]])
 * insert DataOutput(Entry, initialChestImagingFinding, Observation, [["Ergebnis der ersten Thorax-Bildgebung"]])
+* insert DataOutput(PrimaryCare, tumorLocalisation, Condition, [["Tumorlokalisation"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-entry-ct-thorax"
 * insert Step(normal-ct, [["Rückmeldung „unauffällig“ an Hausarzt übermitteln (CT)"]], [["Send the feedback “no abnormality” to the general practitioner (CT)"]])
 * insert Note([["Bedingung: Die CT zeigt keinen Rundherd."]], [["Condition: the CT shows no nodule."]])
@@ -123,6 +139,7 @@ Description: "Ablauf des Teilpfads Einstieg von den ersten Symptomen oder dem Zu
 * insert DataInput(Entry, initialChestImagingFinding, Observation, [["Ergebnis der ersten Thorax-Bildgebung"]])
 * insert DataOutput(Screening, pulmonaryNoduleFinding, Observation, [["Lungenrundherd (Einzelbefund)"]])
 * insert DataOutput(Screening, noduleMalignancyProbability, Observation, [["Malignitätswahrscheinlichkeit des Rundherds"]])
+* insert DataOutput(Screening, noduleSizeMeasurement, Observation, [["Rundherdgröße"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-entry-assess-nodule"
 * insert Step(discuss-nodule, [["Befund mit Pat. besprechen"]], [["Discuss the finding with the patient"]])
 * insert Note([["Erlaubt der Allgemeinzustand keine Abklärung, wünscht die Person keine oder ist der Rundherd kleiner als 5 mm, folgt die Besprechung in der Praxis."]], [["If the general condition does not allow a work-up, if the person does not want one or if the nodule is smaller than 5 mm, the discussion in the practice follows."]])
@@ -132,6 +149,8 @@ Description: "Ablauf des Teilpfads Einstieg von den ersten Symptomen oder dem Zu
 * insert Before(ct-follow-up)
 * insert Before(plan-pathology)
 * insert Before(discuss-findings)
+* insert DataInput(Screening, pulmonaryNoduleFinding, Observation, [["Lungenrundherd (Einzelbefund)"]])
+* insert DataInput(Screening, noduleMalignancyProbability, Observation, [["Malignitätswahrscheinlichkeit des Rundherds"]])
 * insert DataOutput(Entry, initialEntryOutcome, Observation, [["Ergebnis der ambulanten Verdachtsabklärung"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-entry-discuss-nodule"
 * insert Step(ct-follow-up, [["CT-Verlaufskontrollen (3/6-12 bzw. 18-24 Monate) veranlassen"]], [["Order CT follow-ups (3/6-12 or 18-24 months)"]])

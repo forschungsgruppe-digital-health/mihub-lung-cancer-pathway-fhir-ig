@@ -101,7 +101,10 @@ Description: "Ablauf des Teilpfads Behandlungsplanung von der gesicherten Diagno
 * insert Before(molecular-tumour-board)
 * insert DataInput(PrimaryCare, cancerDiagnosis, Condition, [["Krebsdiagnose(n)"]])
 * insert DataInput(PrimaryCare, tnmStage, Observation, [["TNM-Stadium / UICC-Stadiengruppe"]])
+* insert DataInput(PrimaryCare, comorbidity, Condition, [["Komorbiditäten / weitere Diagnosen"]])
 * insert DataOutput(PrimaryCare, tumorBoardDecision, CarePlan, [["Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung)"]])
+* insert DataOutput(PrimaryCare, treatmentIntent, Procedure, [["Therapieintention"]])
+* insert DataOutput(Aftercare, curativeRecurrencePotential, Observation, [["Kuratives Potenzial bei Rezidiv / Zweitkarzinom"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-planning-tumour-board"
 * insert Step(molecular-tumour-board, [["Molekulares Tumorboard"]], [["Molecular tumour board"]])
 * insert Note([["Bedingung: Metastasen sind vorhanden."]], [["Condition: there are metastases."]])
@@ -126,6 +129,7 @@ Description: "Ablauf des Teilpfads Behandlungsplanung von der gesicherten Diagno
 * insert BpmnTask(lung-cancer-treatment-planning-pathway, Activity_0yxhtc6)
 * insert Actor(patient, [[Patient:in]], [[Patient]])
 * insert Before(treatment-decision)
+* insert DataOutput(PrimaryCare, patientGoalsAndPreferences, Goal, [["Zielsetzungen und Wünsche der Patient:in"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-planning-discuss-with-practice"
 * insert Step(treatment-decision, [["Behandlungsentscheidung treffen"]], [["Make the treatment decision"]])
 * insert BpmnTask(lung-cancer-treatment-planning-pathway, Activity_0az48so)

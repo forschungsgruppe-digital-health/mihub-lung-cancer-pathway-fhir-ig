@@ -35,6 +35,13 @@ Description: "Ablauf des Teilpfads Palliativversorgung von der gesicherten, nich
 * insert DataOutput(Palliative, phq9DepressionScore, Observation, [["PHQ-9 Depressionsscore"]])
 * insert DataOutput(Palliative, spiritualNeedsAssessment, Procedure, [["Spiritueller Bedarf erfasst"]])
 * insert DataOutput(Palliative, qualityOfLifeScore, Observation, [["Lebensqualität (Selbsteinschätzung) in der Palliativversorgung"]])
+* insert DataOutput(Treatment, patientReportedSymptomWeb, QuestionnaireResponse, [["Web-basierte Selbsteinschätzung von Symptomen (PROM)"]])
+* insert DataOutput(PrimaryCare, mentalHealthStatus, Observation, [["Mentale und psychische Situation"]])
+* insert DataOutput(PrimaryCare, socialSituation, Observation, [["Soziale Situation"]])
+* insert DataOutput(PrimaryCare, standardizedAssessmentScore, Observation, [["Standardisiertes Assessment (Score)"]])
+* insert DataOutput(Palliative, wishToDie, Observation, [["Todeswunsch"]])
+* insert DataOutput(Palliative, caregiverBurden, Observation, [["Belastungserfassung Angehörige (Instrument)"]])
+* insert DataOutput(Palliative, caregiverBurdenScore, Observation, [["Belastungsscore Angehörige (Zarit / HPS)"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-palliative-needs-assessment"
 * insert Step(classify-complexity, [["Komplexität einstufen"]], [["Classify the complexity"]])
 * insert Note([["Grundlage sind laut Modell Bedürfnisse und Belastungen, Funktionsstatus und Krankheitsphase."]], [["According to the model the basis is needs and burdens, the functional status and the phase of the illness."]])
@@ -49,6 +56,7 @@ Description: "Ablauf des Teilpfads Palliativversorgung von der gesicherten, nich
 * insert DataInput(Palliative, caregiverBurden, Observation, [["Belastungserfassung Angehörige (Instrument)"]])
 * insert DataInput(Palliative, functionalStatus, Observation, [["Funktionsstatus (AKPS / ECOG)"]])
 * insert DataInput(Palliative, illnessPhase, Observation, [["Krankheitsphase"]])
+* insert DataInput(Palliative, caregiverBurdenScore, Observation, [["Belastungsscore Angehörige (Zarit / HPS)"]])
 * insert DataOutput(Palliative, complexityLevel, Observation, [["Komplexität der Versorgungssituation"]])
 * insert DataOutput(Palliative, palliativeCareTier, Observation, [["Stufe der Palliativversorgung"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-palliative-classify-complexity"
@@ -94,6 +102,7 @@ Description: "Ablauf des Teilpfads Palliativversorgung von der gesicherten, nich
 * insert Before(diagnose-dying-phase)
 * insert DataOutput(Palliative, advanceCarePlanning, Procedure, [["Vorausschauende Versorgungsplanung (Advance Care Planning)"]])
 * insert DataOutput(Palliative, advanceDirectiveDocument, Consent, [["Patientenverfügung / Vorsorgevollmacht"]])
+* insert DataOutput(PrimaryCare, patientGoalsAndPreferences, Goal, [["Zielsetzungen und Wünsche der Patient:in"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-palliative-advance-care-planning"
 * insert Step(coordination, [["Behandlungskoordination"]], [["Coordination of the care"]])
 * insert Note([["Teil der palliativmedizinischen Basisversorgung. Das Modell lässt eine Auswahl der Maßnahmen zu. Rücksprung: Sind weitere Angebote der Palliativversorgung nicht angezeigt, folgt die erneute Symptom- und Bedürfniserhebung."]], [["Part of the basic palliative care. The model allows a selection of the measures. Return: if no further offers of palliative care are indicated, the assessment of symptoms and needs follows again."]])
@@ -111,6 +120,7 @@ Description: "Ablauf des Teilpfads Palliativversorgung von der gesicherten, nich
 * insert Actor(practitioner, [[Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit)]], [[Primary treating team (general practice / oncology) with basic palliative care training, additional qualification or palliative care as main occupation]])
 * insert DataInput(Palliative, complexityLevel, Observation, [["Komplexität der Versorgungssituation"]])
 * insert DataInput(Palliative, palliativeCareTier, Observation, [["Stufe der Palliativversorgung"]])
+* insert DataInput(PrimaryCare, patientGoalsAndPreferences, Goal, [["Zielsetzungen und Wünsche der Patient:in"]])
 * insert DataOutput(Palliative, treatmentDecisionDocumentation, DocumentReference, [["Dokumentation der Entscheidungen und Maßnahmen zur Behandlung"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-palliative-facilitate-goals"
 * insert Step(support-team, [["Unterstützung der Primärbehandelnden"]], [["Support for the primary treating team"]])
