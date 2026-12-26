@@ -40,6 +40,7 @@ Beim Abgleich ist aufgefallen:
 
 - Aus der Basisversorgung, der Beratung und der Sterbephase kann das Modell einzelne Maßnahmen auswählen. Diese Auswahl steht nur als Text im Ablauf.
 - Die Person und ihre Angehörigen haben im Modell keine eigene Rolle.
+- Die Sterbephase stellt das Modell nur auf dem Weg mit hoher Komplexität fest. Bei mittlerer Komplexität oder ohne allgemeine und spezialisierte Palliativversorgung folgt nur die erneute Einschätzung.
 - Das Angebot in den ersten zwei Monaten steht als Text, weil das Modell keinen Schritt für die Diagnose hat, ab dem die Frist läuft.
 
 Die Liste aller Artefakte steht unter [Artefakte](artifacts.html).
