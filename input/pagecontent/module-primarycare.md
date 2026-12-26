@@ -3,7 +3,7 @@ Das Modul **Hausärztliche Versorgung** (Kürzel `primarycare`) ist ein Entwurf.
 | | |
 | --- | --- |
 | Kürzel in Kennungen | `primarycare`, zum Beispiel `mihub-pr-primarycare-<name>` |
-| Quelle | Phase `primarycare` des [Katalogs der Datenelemente Lungenkrebs](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements), Stand v0.3.0-rc.1. Kein eigenes BPMN-Modell |
+| Quelle | Phase `primarycare` des [Katalogs der Datenelemente Lungenkrebs](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements). Den Stand nennt die Seite [Logische Modelle](logical-models.html). Kein eigenes BPMN-Modell |
 | Umfang | Angaben, die die hausärztliche Praxis entlang des gesamten Pfads braucht oder liefert, zum Beispiel Stammdaten, Begleiterkrankungen, Medikationsplan, Tumorstatus und Empfehlungen an die Praxis. |
 | Status der Artefakte | `draft` |
 | Geplanter Status in Version 1.0.0 | Entwurf |
@@ -12,7 +12,7 @@ Das Modul **Hausärztliche Versorgung** (Kürzel `primarycare`) ist ein Entwurf.
 
 | Artefakt | Art | Inhalt |
 | --- | --- | --- |
-| [Datenelemente der hausärztlichen Versorgung](StructureDefinition-MiHUBPrimaryCareDataElements.html) | Logisches Modell | 38 Datenelemente der Phase `primarycare` aus dem Katalog, Stand v0.3.0-rc.1. Das Modell wird aus dem Katalog erzeugt und enthält Name, Bezeichnung, Definition, Datentyp und Kardinalität. Codes sind noch nicht übernommen. |
+| [Datenelemente der hausärztlichen Versorgung](StructureDefinition-MiHUBPrimaryCareDataElements.html) | Logisches Modell | 38 Datenelemente der Phase `primarycare` aus dem Katalog. Den Stand nennt die Seite [Logische Modelle](logical-models.html). Das Modell wird aus dem Katalog erzeugt und enthält Name, Bezeichnung, Definition, Datentyp und Kardinalität. Codes sind noch nicht übernommen. |
 
 Alle Datenelemente sind Autorenentwürfe und nicht klinisch geprüft.
 

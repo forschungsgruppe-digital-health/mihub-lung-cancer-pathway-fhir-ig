@@ -65,16 +65,19 @@ test("generate writes the mappings of the chosen specifications", () => {
   assert.throws(() => generate(csv, SOURCE, [own.replace("bName", "xName")]), /no such element/);
 });
 
-test("generate maps rows with a former address to the current address of the module", () => {
+test("generate writes the mappings to the modules of the MII core data set with their remarks", () => {
   const csv = [HEADER, "a.v1;followup;A;aName;Def a;string;0..1"].join("\n");
   const mii = "https://www.medizininformatik-initiative.de/fhir";
   const row = (url) => `a.v1;aName;followup;1;mii;${url};Observation;Observation.component:percentPredicted.valueQuantity = LOINC 1;n`;
   const catalog = ["id;name;phase;position;standard;profile_or_url;resource;path;notes",
-    row(`${mii}/ext/modul-lungenfunktion/StructureDefinition/mii-pr-x`),
+    row(`${mii}/modul-lungenfunktion/StructureDefinition/mii-pr-x`),
     row(`${mii}/ext/modul-pro/StructureDefinition/mii-pr-y`),
     row(`${mii}/core/modul-prozedur/StructureDefinition/Procedure`)].join("\n");
-  const fsh = generate(csv, SOURCE, [catalog]).mappings["aftercare.fsh"];
+  const remark = `phase;name;profile_or_url;comment\nfollowup;aName;${mii}/ext/modul-pro/StructureDefinition/mii-pr-y;"Nur für ""A""."\n`;
+  const fsh = generate(csv, SOURCE, [catalog], remark).mappings["aftercare.fsh"];
   assert.match(fsh, /Target: "https:\/\/www\.medizininformatik-initiative\.de\/fhir\/modul-lungenfunktion"/);
-  assert.match(fsh, /\* aName -> "mii-pr-x: Observation\.component:percentPredicted\.valueQuantity"/);
+  assert.match(fsh, /\* aName -> "mii-pr-x: Observation\.component:percentPredicted\.valueQuantity"$/m);
+  assert.match(fsh, /\* aName -> "mii-pr-y: Observation\.component:percentPredicted\.valueQuantity" "Nur für \\"A\\"\."$/m);
   assert.deepEqual(fsh.match(/^Id: .*$/gm), ["Id: mii-pro", "Id: mii-lungenfunktion"]);
+  assert.throws(() => generate(csv, SOURCE, [catalog], remark.replace("mii-pr-y", "mii-pr-z")), /remark without a mapping/);
 });

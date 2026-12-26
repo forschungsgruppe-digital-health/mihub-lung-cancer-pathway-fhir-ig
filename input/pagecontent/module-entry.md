@@ -13,7 +13,7 @@ Das Modul **Einstieg** (Kürzel `entry`) ist ein Entwurf. Es enthält den Ablauf
 | Artefakt | Art | Inhalt |
 | --- | --- | --- |
 | [Ablauf des Einstiegs](PlanDefinition-mihub-pd-entry-workflow.html) | Ablaufdefinition | Alle 23 Aufgaben des BPMN-Modells als Schritte. Jeder Schritt verweist auf seine Aktivitätsdefinition. |
-| [Datenelemente des Einstiegs](StructureDefinition-MiHUBEntryDataElements.html) | Logisches Modell | 12 Datenelemente der Phase `initialentry` aus dem [Katalog der Datenelemente Lungenkrebs](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements), Stand v0.3.0-rc.1. Das Modell wird aus dem Katalog erzeugt und enthält Name, Bezeichnung, Definition, Datentyp und Kardinalität. Codes sind noch nicht übernommen. |
+| [Datenelemente des Einstiegs](StructureDefinition-MiHUBEntryDataElements.html) | Logisches Modell | 12 Datenelemente der Phase `initialentry` aus dem [Katalog der Datenelemente Lungenkrebs](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements). Den Stand nennt die Seite [Logische Modelle](logical-models.html). Das Modell wird aus dem Katalog erzeugt und enthält Name, Bezeichnung, Definition, Datentyp und Kardinalität. Codes sind noch nicht übernommen. |
 
 Alle Datenelemente sind Autorenentwürfe und nicht klinisch geprüft.
 

@@ -1,6 +1,6 @@
 Diese Seite ordnet Spezifikationen ein, die mit dem Patientenpfad Lungenkrebs verwandt sind. Sie nennt je Spezifikation die Vorarbeit, die Abgrenzung zu diesem Leitfaden und einen möglichen Anknüpfungspunkt. Der Anknüpfungspunkt ist grün hervorgehoben.
 
-Die Einordnung ist ein Autorenentwurf und nicht fachlich geprüft. Versionen und Inhalte wurden am 25. Dezember 2026 an den veröffentlichten Paketen und Quellen gelesen. Angaben zu Datenelementen beziehen sich auf den [Katalog der Datenelemente](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements) in der Version v0.3.0-rc.1.
+Die Einordnung ist ein Autorenentwurf und nicht fachlich geprüft. Versionen und Inhalte wurden am 25. Dezember 2026 an den veröffentlichten Paketen und Quellen gelesen. Angaben zu Datenelementen beziehen sich auf den [Katalog der Datenelemente](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements) in dem Stand, den die Seite [Logische Modelle](logical-models.html) nennt.
 
 ### Stufen der Einbindung {#levels}
 
@@ -49,7 +49,7 @@ Die Spalte „Einbindung“ nennt den heutigen Stand. Ist ein weiterer Schritt s
 
 **Abgrenzung:** Das Modul beschreibt die Radiologie allgemein. Regeln der Lungenkrebs-Früherkennung wie Befundkategorie, Kontrollintervall und Zweitbefundung beschreibt dieser Leitfaden.
 
-> **Anknüpfungspunkt:** 35 Datenelemente sind zugeordnet, vor allem in der Früherkennung. Beispiele sind Rundherdgröße, Volumenverdopplungszeit, CT-Dosisindex und strukturierter Befundbericht.
+> **Anknüpfungspunkt:** 36 Datenelemente sind zugeordnet, vor allem in der Früherkennung. Beispiele sind Rundherdgröße, Volumenverdopplungszeit, CT-Dosisindex und strukturierter Befundbericht. Aus dem Einstieg kommt das Ergebnis der ersten Thorax-Bildgebung dazu.
 {: .ig-highlight .ig-highlight-green}
 
 **Einbindung:** Zugeordnet, siehe [Logische Modelle](logical-models.html). Eine Ableitung lädt den Basisdatensatz 2027.0.0 und damit Pakete, die nur der Terminologieserver des BfArM bereitstellt.
@@ -60,7 +60,7 @@ Die Spalte „Einbindung“ nennt den heutigen Stand. Ist ein weiterer Schritt s
 
 **Abgrenzung:** Das Modul beschreibt, wie ein Symptom dokumentiert wird. Welche Rolle Symptome beim Einstieg in den Pfad und in der Früherkennung spielen, beschreibt dieser Leitfaden.
 
-> **Anknüpfungspunkt:** Symptomatik vor der Früherkennung und Verlaufsanamnese in der Nachsorge sind zugeordnet. Das Datenelement „Symptome bei Erstvorstellung“ im Einstieg passt ebenfalls, hat aber noch keine Zuordnung.
+> **Anknüpfungspunkt:** Vier Datenelemente sind zugeordnet: Symptome bei Erstvorstellung im Einstieg, Symptomfreiheit vor der Früherkennung, Anamnese in der Nachsorge und Funktionsstatus in der Palliativversorgung.
 {: .ig-highlight .ig-highlight-green}
 
 **Einbindung:** Zugeordnet, siehe [Logische Modelle](logical-models.html). Eine Ableitung lädt mit CRMI 3.0.0-ballot ein Paket, das noch nicht final ist.
@@ -85,7 +85,7 @@ Die Spalte „Einbindung“ nennt den heutigen Stand. Ist ein weiterer Schritt s
 > **Anknüpfungspunkt:** FEV1, Diffusionskapazität und Lungenfunktionsprüfung in der Nachsorge sind zugeordnet. Später kommen dieselben Werte in der Behandlungsplanung infrage.
 {: .ig-highlight .ig-highlight-green}
 
-**Einbindung:** Zugeordnet, siehe [Logische Modelle](logical-models.html). Für eine Ableitung gilt dasselbe wie beim Modul Bildgebung. Der Katalog nennt noch frühere Adressen der Profile, die Zuordnung nennt die aktuellen.
+**Einbindung:** Zugeordnet, siehe [Logische Modelle](logical-models.html). Für eine Ableitung gilt dasselbe wie beim Modul Bildgebung.
 
 #### MII Dokument {#mii-document}
 

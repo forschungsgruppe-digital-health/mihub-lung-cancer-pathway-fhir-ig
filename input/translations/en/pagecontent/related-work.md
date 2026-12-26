@@ -1,6 +1,6 @@
 This page places specifications that are related to the lung cancer patient pathway. For each specification it names the existing work, the delimitation from this guide and a possible point of contact. The point of contact is highlighted in green.
 
-The assessment is an author draft and not clinically reviewed. Versions and content were read from the published packages and sources on 25 December 2026. Statements on data elements refer to version v0.3.0-rc.1 of the [catalogue of data elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements).
+The assessment is an author draft and not clinically reviewed. Versions and content were read from the published packages and sources on 25 December 2026. Statements on data elements refer to the state of the [catalogue of data elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements) that the page [Logical models](logical-models.html) names.
 
 ### Levels of integration {#levels}
 
@@ -49,7 +49,7 @@ The column "Integration" names the state of today. Where a further step is usefu
 
 **Delimitation:** The module describes radiology in general. This guide describes the rules of early detection of lung cancer, such as the category of the finding, the control interval and the second reading.
 
-> **Point of contact:** 35 data elements are mapped, most of them in early detection. Examples are nodule size, volume doubling time, CT dose index and the structured report.
+> **Point of contact:** 36 data elements are mapped, most of them in early detection. Examples are nodule size, volume doubling time, CT dose index and the structured report. The result of the first chest imaging is added from the initial entry.
 {: .ig-highlight .ig-highlight-green}
 
 **Integration:** Mapped, see [Logical models](logical-models.html). Deriving would load the base data set 2027.0.0 and with it packages that only the terminology server of the BfArM provides.
@@ -60,7 +60,7 @@ The column "Integration" names the state of today. Where a further step is usefu
 
 **Delimitation:** The module describes how a symptom is documented. This guide describes the role of symptoms at the entry into the pathway and in early detection.
 
-> **Point of contact:** symptoms before early detection and the interim history in aftercare are mapped. The data element "Symptoms at first presentation" at the initial entry fits as well, but has no mapping yet.
+> **Point of contact:** four data elements are mapped: symptoms at first presentation at the initial entry, absence of symptoms before early detection, the interim history in aftercare and the functional status in palliative care.
 {: .ig-highlight .ig-highlight-green}
 
 **Integration:** Mapped, see [Logical models](logical-models.html). Deriving would load CRMI 3.0.0-ballot, a package that is not final yet.
@@ -85,7 +85,7 @@ The column "Integration" names the state of today. Where a further step is usefu
 > **Point of contact:** FEV1, diffusing capacity and the lung function test in aftercare are mapped. The same values can follow later in treatment planning.
 {: .ig-highlight .ig-highlight-green}
 
-**Integration:** Mapped, see [Logical models](logical-models.html). For deriving, the same applies as for the module Imaging. The catalogue still names earlier addresses of the profiles, the mapping names the current ones.
+**Integration:** Mapped, see [Logical models](logical-models.html). For deriving, the same applies as for the module Imaging.
 
 #### MII Document {#mii-document}
 

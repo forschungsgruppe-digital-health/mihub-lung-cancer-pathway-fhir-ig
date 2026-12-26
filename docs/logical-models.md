@@ -3,11 +3,14 @@
 The logical models under `input/fsh/logicals` are generated from the catalogue of data elements, repository [mihub-lung-cancer-pathway-data-elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements). Do not edit them by hand. Change the catalogue and generate again.
 
 ```bash
-git clone --branch v0.3.0-rc.1 https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements /tmp/data-elements
-node scripts/generate-logical-models.mjs --catalog /tmp/data-elements --source-version v0.3.0-rc.1
+git clone --branch dev https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements /tmp/data-elements
+git -C /tmp/data-elements reset --hard 5a1c64c128417afecfe3d8ef355b8d533964b5bf
+node scripts/generate-logical-models.mjs --catalog /tmp/data-elements --source-version dev
 ```
 
-The script refuses a checkout that is not at the named tag. Each generated file names the tag and the commit in its header. Record a new version in `docs/source-versions.md`.
+The script refuses a checkout that is not at the named tag or branch. Each generated file names it together with the commit in its header. Record a new version in `docs/source-versions.md` and on the page `logical-models.md`.
+
+The commit is not a release. It follows v0.3.0-rc.1 and has two things that the release does not have: corrected references to the guidelines, and the assignment of the data elements to the tasks of the pathway models, which the maintainer approved on 2026-12-25. Names, labels, data types and cardinalities are the same in both. Move to the next release of the catalogue before the first release of this guide.
 
 ## What is taken over
 
@@ -25,22 +28,23 @@ Labels and definitions exist in German only. The titles and descriptions of the 
 
 ## Mappings to other specifications
 
-The script also writes `input/fsh/mappings/<module>.fsh`. SUSHI turns the entries into `mapping` elements of the logical models. Two sources feed them.
+The script also writes `input/fsh/mappings/<module>.fsh`. SUSHI turns the entries into `mapping` elements of the logical models. Two sources feed them, and a third file limits them.
 
 | Source | Specifications |
 | --- | --- |
 | `catalog/mappings.csv` of the catalogue | HL7 Europe Imaging Report, International Patient Summary, mCODE and six modules of the MII core data set: oncology, imaging, symptom, patient-reported outcomes, lung function, document. All other rows of the file are ignored |
 | `mappings/european-models.csv` of this repository | EHDS logical models, HL7 Europe Common Cancer Model |
+| `mappings/mapping-remarks.csv` of this repository | no mappings of its own, only remarks on entries of the other two |
 
 The script keeps the name of the profile and the element paths. It drops codes, values and remarks of the catalogue, because they can contain licensed content. It fails when a row names an element that does not exist.
 
-The catalogue names the profiles of the module lung function by their address in the ballot version. The final version 2027.0.0 uses another address with the same profile names. The script accepts the old address as `formerBase` and writes the current one. Remove `formerBase` once the catalogue names the current address.
+Some entries hold only for a part of the data element or only under a condition. The profile of a radiology report, for example, has no room for an endoscopy. `mappings/mapping-remarks.csv` says so for each entry concerned, and the script writes the remark into `mapping.comment`. The remarks summarise the notes of the catalogue and the content of the profiles in own words. They cover the five modules of the MII core data set besides oncology. The script fails when a remark matches no mapping.
 
-The mappings are provisional and not clinically reviewed. An entry names the related place and claims no equivalence. Change the first source in the catalogue and the second one here, then generate again. `docs/analysis/A2-european-specifications.md` holds the reasons for the selection.
+The mappings are provisional and not clinically reviewed. An entry names the related place and claims no equivalence. Change the first source in the catalogue and the other two here, then generate again. `docs/analysis/A2-european-specifications.md` holds the reasons for the selection.
 
 ## Phases and modules
 
-| Phase of the catalogue | Elements in v0.3.0-rc.1 | Module of the guide | File |
+| Phase of the catalogue | Elements | Module of the guide | File |
 | --- | --- | --- | --- |
 | `followup` | 34 | `aftercare` | `input/fsh/logicals/aftercare.fsh` |
 | `initialentry` | 12 | `entry` | `input/fsh/logicals/entry.fsh` |

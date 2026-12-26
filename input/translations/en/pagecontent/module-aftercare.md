@@ -14,7 +14,7 @@ The module **Aftercare** (short name `aftercare`) is a draft. It contains the se
 | Artifact | Kind | Content |
 | --- | --- | --- |
 | [Sequence of the aftercare](PlanDefinition-mihub-pd-aftercare-workflow.html) | Workflow definition | All 25 tasks of the BPMN model as steps. Every step points to its activity definition. |
-| [Data elements of aftercare](StructureDefinition-MiHUBAftercareDataElements.html) | Logical model | 34 data elements of the phase `followup` from the [catalogue of lung cancer data elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements), version v0.3.0-rc.1. The model is generated from the catalogue and contains name, label, definition, data type and cardinality. Codes are not taken over yet. The labels and definitions of the elements are in German only. |
+| [Data elements of aftercare](StructureDefinition-MiHUBAftercareDataElements.html) | Logical model | 34 data elements of the phase `followup` from the [catalogue of lung cancer data elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements). The page [Logical models](logical-models.html) names its state. The model is generated from the catalogue and contains name, label, definition, data type and cardinality. Codes are not taken over yet. The labels and definitions of the elements are in German only. |
 
 All data elements are author drafts and not clinically reviewed.
 

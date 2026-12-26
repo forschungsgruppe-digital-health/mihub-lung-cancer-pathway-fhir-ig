@@ -7,9 +7,9 @@ This file records which version of each source the guide is built on. Change it 
 | Source | Version | Commit | Date of the commit | Licence |
 | --- | --- | --- | --- | --- |
 | [mihub-lung-cancer-pathway](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway) | v0.7.0-rc.3 | `288f678b7931006513eeee8de14090d0edfc09ff` | 2026-12-15 | models CC BY-SA 4.0, documentation CC BY 4.0 |
-| [mihub-lung-cancer-pathway-data-elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements) | v0.3.0-rc.1 | `5c05afc8b5c3899be120d4ac244cdd7b4b61ae27` | 2026-12-25 | content CC BY 4.0, scripts Apache 2.0, third-party content under the terms of its owners |
+| [mihub-lung-cancer-pathway-data-elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements) | branch `dev`, after v0.3.0-rc.1 | `5a1c64c128417afecfe3d8ef355b8d533964b5bf` | 2026-12-26 | content CC BY 4.0, scripts Apache 2.0, third-party content under the terms of its owners |
 
-Both are release candidates. No model has a final release yet. The guide does not copy files from these repositories. It refers to them. `mappings/bpmn-tasks.csv` and the workflow definitions take over ids, names, participants and order of the tasks from the models. The logical models take over the data elements of the catalogue.
+The models are at a release candidate. The catalogue is at a commit after its release candidate that has not been released yet, see `docs/logical-models.md`. No model has a final release yet. The guide does not copy files from these repositories. It refers to them. `mappings/bpmn-tasks.csv` and the workflow definitions take over ids, names, participants and order of the tasks from the models. The logical models take over the data elements of the catalogue.
 
 The workflow definitions and the questionnaire use these sources:
 
