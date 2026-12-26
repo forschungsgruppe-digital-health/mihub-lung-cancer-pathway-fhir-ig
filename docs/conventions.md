@@ -1,6 +1,6 @@
 # Conventions
 
-`node scripts/convention-check.mjs` checks the rules marked C1 to C13. Run SUSHI first.
+`node scripts/convention-check.mjs` checks the rules marked C1 to C14. Run SUSHI first.
 
 ## Identifiers (C8, C9)
 
@@ -40,6 +40,47 @@ Dependencies carry exact versions. `current`, `latest`, `dev` and `x` ranges fai
 Every artifact states its version algorithm (SemVer) through the extension `artifact-versionAlgorithm`. The RuleSets `Publisher` and `PublisherInstance` set it.
 
 Every PlanDefinition and ActivityDefinition carries `url`, `version`, `title` and `description` (C13). That is the minimum of the shareable profiles of CRMI. The guide does not depend on CRMI. `insert DefinitionVersion` sets the version, and Release Please raises it.
+
+## Order of the steps of a pathway (C14)
+
+`relatedAction` with the relationship `before-start` states the order of the steps. The ids of the steps are unique, every `actionId` names an existing step, and the order has no cycle. The FHIR validator 6.5.7 reports a repeated id, but accepts an unknown `actionId` and a cycle. Tested on 2026-12-25. Describe a repetition in the text of the step or as its timing, not as a way back.
+
+## Pathway definitions and BPMN models
+
+`mappings/bpmn-tasks.csv` lists the tasks of the implemented BPMN models with name, participant and following tasks. `scripts/extract-bpmn-tasks.mjs` writes it from a checkout of the models. Do not edit it by hand.
+
+`scripts/bpmn-coverage.test.mjs` compares the workflow definitions with it. Every task is in exactly one step, title and participant of the step match the task, and the steps have the order of the tasks. A way back of a model is listed in the test and described in the text of the step.
+
+`scripts/pathway-data-elements.test.mjs` checks that every input and output is an element of a logical model.
+
+State the steps with the RuleSets in `input/fsh/rulesets/pathway-steps.fsh`. The tests read these calls. After a change run `node scripts/pathway-steps.mjs`. It writes the tables of the module pages to `input/includes/steps-*.md`.
+
+## Negative examples
+
+A profile that accepts everything passes the build. `tests/negative/cases.json` therefore holds one change per rule that turns a valid example into an invalid one, with the message the validator must report. Every profile needs at least one case and every invariant is named in a case. `scripts/negative-examples.test.mjs` checks both.
+
+```bash
+node scripts/negative-examples.mjs --validator validator_cli.jar --package output/package.tgz
+```
+
+The job `Negative examples` in `ig-build.yml` runs the same command.
+
+## Questionnaires
+
+A question names the data element it asks for through `insert ScreeningElement(<element>)`. `scripts/questionnaire.test.mjs` checks the names and that the questionnaire asks for every output of the steps it belongs to.
+
+`tests/questionnaire/smoking-cases.json` holds the cases for the calculation of duration and pack-years. The validator evaluates the expressions of the built package. The job `Negative examples` runs the same command.
+
+```bash
+node scripts/questionnaire-calculation.mjs --validator validator_cli.jar --package output/package.tgz
+```
+
+## Data profiles
+
+- A profile follows one data element of the catalogue or a few that belong together. Definition, cardinality and target resource come from the catalogue. The table on the module page names element, profile and example.
+- The code is the standard code that the catalogue names, when it is in the allowlist. Otherwise it is a code of `MiHUB_CS_Screening_DataElement`, which is the name of the element. The profile fixes a pattern, so an instance can carry a standard code as well.
+- A binding is `required` only when the catalogue calls the list of values complete or the choice belongs to the structure of the profile.
+- Steps of a workflow name the profile of each input and output.
 
 ## Language (C4, C7)
 

@@ -20,3 +20,5 @@
 # GPS. Have the legal office confirm that a list of single codes is fine.
 401201003 # Cigarette pack-years. GPS release 2025-07-01, checked 2026-12-25
 230056004 # Cigarette consumption. GPS release 2025-07-01, checked 2026-12-25
+228487000 # Total time smoked. GPS release 2025-07-01, checked 2026-12-25
+225323000 # Smoking cessation education. GPS release 2025-07-01, checked 2026-12-25

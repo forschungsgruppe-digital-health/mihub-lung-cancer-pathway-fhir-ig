@@ -1,0 +1,65 @@
+model;version;element_id;name;participant;next
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Activity_09q6006;Lungenkrebs-Screening durchführen;Versorgungsnetzwerk Lungenkrebs (CCCN);Activity_16oze6f
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Activity_Vorschau_Einstieg;Verdacht ambulant abklären;Versorgungsnetzwerk Lungenkrebs (CCCN);Activity_16oze6f
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Activity_04dz2ib;Supportive und psychosoziale Versorgung einbinden;Versorgungsnetzwerk Lungenkrebs (CCCN);Activity_1bivdpi
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Activity_0d6f9vx;Rehabilitation durchführen;Versorgungsnetzwerk Lungenkrebs (CCCN);Activity_1bivdpi
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Activity_00jcqor;Behandlung durchführen;Versorgungsnetzwerk Lungenkrebs (CCCN);Activity_1bivdpi
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Activity_16oze6f;Diagnostik durchführen;Versorgungsnetzwerk Lungenkrebs (CCCN);Activity_07ykmjo
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Activity_1bivdpi;Entlassungsgespräch durchführen;Versorgungsnetzwerk Lungenkrebs (CCCN);Activity_1dixsrq Activity_1lzf9md
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Activity_08dp53e;Entlassungsgespräch durchführen;Versorgungsnetzwerk Lungenkrebs (CCCN);Activity_1dixsrq
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Activity_1dixsrq;Palliativversorgung durchführen;Versorgungsnetzwerk Lungenkrebs (CCCN);
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Activity_150mwao;Palliativversorgung frühzeitig einbinden;Versorgungsnetzwerk Lungenkrebs (CCCN);Activity_1bivdpi
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Activity_07ykmjo;Behandlung planen;Versorgungsnetzwerk Lungenkrebs (CCCN);Activity_00jcqor Activity_04dz2ib Activity_08dp53e Activity_0d6f9vx Activity_150mwao Activity_16oze6f Activity_1bivdpi Activity_1bp1ni9
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Activity_1lzf9md;Nachsorge durchführen;Versorgungsnetzwerk Lungenkrebs (CCCN);Activity_16oze6f
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Activity_1bp1ni9;Patient:in in klinische Studie einschließen;Versorgungsnetzwerk Lungenkrebs (CCCN);Activity_1bivdpi
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_1p2a6bi;Anamnese & körperl. Untersuchung durchführen;Überweisende / Allgemeinmedizin / Pulmologie/ Niedergelassene;Activity_0k0i0gr
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_0k0i0gr;Basislabor veranlassen;Überweisende / Allgemeinmedizin / Pulmologie/ Niedergelassene;Activity_0wyhje1
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_0wyhje1;Röntgen-Thorax veranlassen;Überweisende / Allgemeinmedizin / Pulmologie/ Niedergelassene;Activity_1htndl9 Activity_1ttprm0
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_1ty9itk;Abklärung des Rundherds veranlassen;Überweisende / Allgemeinmedizin / Pulmologie/ Niedergelassene;Activity_1htndl9 Activity_1snw1y2
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_1ty95ns;Befunde und Überweisung übermitteln;Überweisende / Allgemeinmedizin / Pulmologie/ Niedergelassene;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_05vaiqf;Rückmeldung weiterleiten;Überweisende / Allgemeinmedizin / Pulmologie/ Niedergelassene;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_1htndl9;Befund / Rückmeldung mit Pat. besprechen;Überweisende / Allgemeinmedizin / Pulmologie/ Niedergelassene;Activity_05vaiqf Activity_1ty95ns
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_1sb446l;Röntgen Thorax durchführen;Radiologie;Activity_05a73d3
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_1xo270x;Rechtfertigende Indikation (§83 StrlSchG) stellen;Radiologie;Activity_1sb446l
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_05a73d3;Befund erstellen;Radiologie;Activity_11tz00x Activity_1vxu103
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_11tz00x;CT durchführen Thorax + Oberbauch (EK 6.4);Radiologie;Activity_0f6eqtv Activity_1snw1y2
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_1vxu103;Rückmeldung "unauffällig" an Hausarzt übermitteln;Radiologie;Activity_1htndl9
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_07tpu7l;Pathologische Diagnose-sicherung festlegen (EK 6.37);Radiologie;Activity_0cqhior
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_0cqhior;Empfehlung Pneumologie / Zentrum ausstellen;Radiologie;Activity_1htndl9
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_1flc187;CT-Verlaufs-kontrollen (3/6-12 bzw. 18-24 Monate) veranlassen;Radiologie;Activity_07tpu7l Activity_1hgoagp
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_1hgoagp;Aus Kontrolle entlassen;Radiologie;Activity_1htndl9
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_0f6eqtv;Rückmeldung "unauffällig" an Hausarzt übermitteln;Radiologie;Activity_1htndl9
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_0067ntm;Befund mit Pat. besprechen;Radiologie;Activity_07tpu7l Activity_1flc187 Activity_1htndl9
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_1snw1y2;Lungenrund-herd bewerten;Radiologie;Activity_0067ntm
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_1j86qnm;Notaufnahme aufsuchen;Patient:in;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_1ttprm0;Überweisung in der Radiologie vorlegen;Patient:in;Activity_1xo270x
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_176a627;Zufallsbefund beim Hausarzt vorstellen;Patient:in;Activity_1ty9itk
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Activity_0sa0zjr;Hausärztliche Praxis kontaktieren;Patient:in;Activity_1p2a6bi Activity_1ttprm0
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_00yhsqy;Arztpraxis kontaktieren;Versicherte / Zu untersuchende Person;Activity_0ya2ob0 Activity_16eirv7
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_0io1wvp;Befundbericht besprechen und Entscheidung treffen;Versicherte / Zu untersuchende Person;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_16eirv7;Überweisung der Radiologie vorlegen;Versicherte / Zu untersuchende Person;Activity_0io1wvp Activity_1rd4qnc
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_0f2lkuk;Über Rauchentwöhnungsprogramm aufklären;Arbeitsmedizin / Allgemeinmedizin / Innere Medizin;Activity_1w6kqds
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_0ya2ob0;Zulässigkeitsvoraussetzungen prüfen (§2);Arbeitsmedizin / Allgemeinmedizin / Innere Medizin;Activity_0e82ewp Activity_0f2lkuk
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_0o694d5;Versicherte Person zu LKS auffordern;Arbeitsmedizin / Allgemeinmedizin / Innere Medizin;Activity_00yhsqy
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_0e82ewp;Aufklärungsgespräch (§2 Abs.1 Nr.4);Arbeitsmedizin / Allgemeinmedizin / Innere Medizin;Activity_1w6kqds
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_0ben6cb;Termin und Ergebnis dokumentieren;Arbeitsmedizin / Allgemeinmedizin / Innere Medizin;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_1ta6sej;Rückmeldung mit Versichertem besprechen;Arbeitsmedizin / Allgemeinmedizin / Innere Medizin;Activity_0ben6cb Activity_0io1wvp
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_17m122u;Überweisung und Bericht übermitteln;Arbeitsmedizin / Allgemeinmedizin / Innere Medizin;Activity_16eirv7 Activity_1ta6sej
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_1npn3bx;Bericht erstellen (§2 Abs.1 Nr.3);Arbeitsmedizin / Allgemeinmedizin / Innere Medizin;Activity_0pzxtmn
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_1w6kqds;Einwilligung zur Befundübermittlung einholen;Arbeitsmedizin / Allgemeinmedizin / Innere Medizin;Activity_1npn3bx
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_0pzxtmn;Überweisung ausstellen;Arbeitsmedizin / Allgemeinmedizin / Innere Medizin;Activity_17m122u
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_0mx6d87;Zweitbefundung mit CAD-Software (§5 Abs.2) durchführen;Zweitbefunder (Radiologe);Activity_0gyncma Activity_10riunt
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_1ww2vbt;Zweitbefundung ohne CAD (§5 Abs.2) durchführen;Zweitbefunder (Radiologe);Activity_0mx6d87
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_1rsqdi6;Zweitbefundung anordnen (§5 Abs.2);Erstbefunder (Radiologe);Activity_1ww2vbt
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_1mvivag;Erstbefundung mit CAD-Software (§5 Abs.1) durchführen;Erstbefunder (Radiologe);Activity_14vmlwn Activity_1rsqdi6
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_1tdikdp;Erstbefundung ohne CAD-Software (§5 Abs.1) durchführen;Erstbefunder (Radiologe);Activity_1mvivag
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_12qrin2;Niedrigdosis-CT durchführen (§4, §5);Erstbefunder (Radiologe);Activity_1tdikdp
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_1uptzny;Aufklärung Niedrigdosis-CT durchführen;Erstbefunder (Radiologe);Activity_12ef5s1 Activity_12qrin2
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_07i9gmj;Empfehlung für (Zeitpunkt der) nächsten Untersuchung abgeben (§5 Abs.3);Zweitbefunder (Radiologe);Activity_14vmlwn
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_0es6xoa;Klinische Abklärung einleiten;Zweitbefunder (Radiologe);Activity_14vmlwn
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_14vmlwn;Qualitätsdaten erheben und dokumentieren (§7);Erstbefunder (Radiologe);Activity_12ef5s1
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_12ef5s1;Rückmeldung übermitteln;Erstbefunder (Radiologe);Activity_0io1wvp Activity_1ta6sej
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_0gyncma;Gemeinsame Beurteilung vornehmen (§5 Abs.3);Zweitbefunder (Radiologe);Activity_07i9gmj Activity_0es6xoa Activity_14vmlwn
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_10riunt;Gemeinsame Beurteilung vornehmen (§5 Abs.3);Erstbefunder (Radiologe);Activity_07i9gmj Activity_0es6xoa Activity_14vmlwn
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_0l9ecr6;Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und §4 Abs.2);Erstbefunder (Radiologe);Activity_12ef5s1 Activity_1uptzny
+lung-cancer-screening-pathway;v0.7.0-rc.3;Activity_1rd4qnc;Bericht lesen und Zulässigkeit prüfen;Erstbefunder (Radiologe);Activity_0l9ecr6

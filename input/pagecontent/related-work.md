@@ -41,7 +41,7 @@ Die Spalte „Einbindung“ nennt den heutigen Stand. Ist ein weiterer Schritt s
 > **Anknüpfungspunkt:** ein Erhebungsbogen für das Risikoprofil als `Questionnaire`, aus dessen Antworten die [Raucheranamnese](module-smoking.html) entsteht.
 {: .ig-highlight .ig-highlight-green}
 
-**Einbindung:** Ein eigener Fragebogen kann von den Profilen in SDC ableiten. Das Paket wird schon heute über ISiK 6.0.0 geladen.
+**Einbindung:** SDC ist eine Abhängigkeit. Der [Erhebungsbogen zur Zulässigkeitsprüfung](module-screening.html#erhebungsbogen) folgt zwei Profilen aus SDC.
 
 #### MII Bildgebung {#mii-imaging}
 

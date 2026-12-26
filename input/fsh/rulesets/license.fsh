@@ -21,6 +21,10 @@ RuleSet: SnomedLicense
 RuleSet: LoincLicense
 * ^copyright = "This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc."
 
+// The same notice for an instance, for example a Questionnaire.
+RuleSet: LoincLicenseInstance
+* copyright = "This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc."
+
 // Source citation of the BfArM for the ICD-10-GM, Systematisches Verzeichnis.
 // Wording from "Anhang zu den Downloadbedingungen für die ICD-10-GM",
 // https://www.bfarm.de/SharedDocs/Downloads/DE/Kodiersysteme/klassifikationen/icd-10-gm/_config/Downloadbedingungen_Anhang.html

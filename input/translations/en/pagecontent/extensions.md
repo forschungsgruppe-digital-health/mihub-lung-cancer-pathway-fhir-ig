@@ -1,4 +1,5 @@
 This page describes the extensions of the guide.
 
-> [TODO: Describe the extensions, or remove the page if the guide defines none.]
-{: .ig-highlight .ig-highlight-grey}
+| Extension | Context | Purpose |
+| --- | --- | --- |
+| [Data element](StructureDefinition-mihub-ext-pathway-data-element.html) | `DataRequirement` | An input or output of a step points to a data element of the [logical models](logical-models.html). FHIR R4 states only the type of the resource there. |

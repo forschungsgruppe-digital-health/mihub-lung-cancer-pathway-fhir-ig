@@ -58,9 +58,11 @@ The maintainer decided on 2026-12-25: minimal and a mapping, provisional. The mo
 
 `action.relatedAction.relationship` is fixed to `before-start` and `action.id` is required. Both follow the subset of ADR 0008 of `workflow-on-fhir` (concept, section 7.1), which is accepted there and not built yet.
 
+Update of 2026-12-25: `mihub-pr-pathway-plan-definition` is replaced by `mihub-pr-pathway-pathway-definition` and `mihub-pr-pathway-workflow-definition`. The split into pathway and workflow definitions is now taken over from CPG, see [ADR 0002](../adr/0002-structure-of-the-pathway-definitions.md). The strategy definition is not taken over.
+
 The mapping is in `input/fsh/mappings/pathway.fsh` and appears on the mapping tab of each profile.
 
-Test on 2026-12-25 with the FHIR validator 6.5.7 without a terminology server: the synthetic examples of the module conform to `cpg-computableplandefinition`, `cpg-computableactivity`, `cpg-careplan` and `cpg-task` 2.0.0 with 0 errors. The patient of the examples conforms to `cpg-patient`. A test with a German Patient profile is still missing.
+Test on 2026-12-25 with the FHIR validator 6.5.7 without a terminology server: the synthetic examples of the module conform to `cpg-computableplandefinition`, `cpg-computableactivity`, `cpg-careplan` and `cpg-task` 2.0.0 with 0 errors. The test covered the examples of that day, not the workflow definitions that replaced them. The patient of the examples conforms to `cpg-patient`. A test with a German Patient profile is still missing.
 
 ## Question that remains
 

@@ -32,8 +32,11 @@ jurisdiction: urn:iso:std:iso:3166#DE "Germany"
 #   de.gematik.isik 6.0.0: parent of mihub-pr-smoking-status. Ships no
 #   snapshots, see docs/build.md. Loads modules of the MII core data set as
 #   transitive dependencies. No file is copied from their repositories.
+#   hl7.fhir.uv.sdc 4.0.0: profiles of mihub-qst-screening-eligibility.
+#   ISiK 6.0.0 depends on the same version.
 dependencies:
   de.gematik.isik: 6.0.0
+  hl7.fhir.uv.sdc: 4.0.0
 
 parameters:
   # German is the default language. English is a complete translation.

@@ -1,0 +1,115 @@
+// Building blocks of the workflow definitions. The order of the calls matters:
+// Step opens a step, every other RuleSet adds to the last opened step.
+// scripts/bpmn-coverage.test.mjs and scripts/pathway-data-elements.test.mjs read
+// these calls, so a workflow definition states steps, BPMN ids, participants,
+// order and data with them and not by hand.
+
+// Metadata of a PlanDefinition. The text of title and description is repeated,
+// because SUSHI does not copy the keywords Title and Description into it.
+RuleSet: PlanMetadata(id, name, title, titleEn, description, descriptionEn)
+* insert PublisherInstance
+* insert DefinitionVersion
+* insert Translation(title, en, [[{titleEn}]])
+* insert Translation(description, en, [[{descriptionEn}]])
+* url = "https://mihub.digital/fhir/lung-cancer-pathway/PlanDefinition/{id}"
+* name = "{name}"
+* title = {title}
+* status = #draft
+* experimental = true
+* description = {description}
+
+// The BPMN model a PlanDefinition is derived from.
+RuleSet: BpmnModel(model)
+* relatedArtifact[+].type = #derived-from
+* relatedArtifact[=].display = "BPMN-Modell {model}, v0.7.0-rc.3"
+* relatedArtifact[=].url = "https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/{model}.bpmn"
+
+RuleSet: Step(id, title, titleEn)
+* action[+].id = "{id}"
+* action[=].title = {title}
+* insert Translation(action[=].title, en, [[{titleEn}]])
+
+// Condition or remark in words. A condition starts with "Bedingung:".
+RuleSet: Note(text, textEn)
+* action[=].description = {text}
+* insert Translation(action[=].description, en, [[{textEn}]])
+
+// Id of the task in the BPMN model. A step that joins two tasks holds both ids.
+RuleSet: BpmnTask(model, element)
+* action[=].documentation[model][+].label = "{element}"
+* action[=].documentation[model][=].url = "https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/{model}.bpmn"
+
+// Legal basis or guideline of a step. One section sign per citation: the IG
+// Publisher takes the text between two of them for a conformance statement.
+//   LuKrFrühErkV: read on 2026-12-25 at gesetze-im-internet.de.
+//   KFE-RL: version of 2025-12-18, in force since 2026-03-12, read on 2026-12-25.
+//   S3-Leitlinie Lungenkarzinom 5.1: numbers from the BPMN model and from the
+//   catalogue v0.3.0-rc.1, not compared with the guideline itself.
+RuleSet: SourceLuKrFruehErkV(page, section)
+* action[=].documentation[source][+].citation = "Lungenkrebs-Früherkennungs-Verordnung (LuKrFrühErkV), § {section}"
+* action[=].documentation[source][=].url = "https://www.gesetze-im-internet.de/lukrfr_herkv/__{page}.html"
+
+RuleSet: SourceKfeRl(section)
+* action[=].documentation[source][+].citation = "Krebsfrüherkennungs-Richtlinie (KFE-RL) des G-BA in der Fassung vom 18. Dezember 2025, § {section}"
+* action[=].documentation[source][=].url = "https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf"
+
+RuleSet: SourceS3(place)
+* action[=].documentation[source][+].citation = "S3-Leitlinie Prävention, Diagnostik, Therapie und Nachsorge des Lungenkarzinoms, Version 5.1, {place}"
+* action[=].documentation[source][=].url = "https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom"
+
+// Participant as named by the pool or lane of the BPMN model.
+RuleSet: Actor(type, role, roleEn)
+* action[=].participant[+].type = #{type}
+* action[=].participant[=].role.text = "{role}"
+* insert Translation(action[=].participant[=].role.text, en, [["{roleEn}"]])
+
+// This step happens before the start of the step with the given id.
+RuleSet: Before(id)
+* action[=].relatedAction[+].actionId = "{id}"
+* action[=].relatedAction[=].relationship = #before-start
+
+// The same with the longest time between the two steps.
+RuleSet: BeforeWithin(id, comparator, value, unit, code)
+* insert Before({id})
+* action[=].relatedAction[=].offsetDuration.comparator = #{comparator}
+* action[=].relatedAction[=].offsetDuration.value = {value}
+* action[=].relatedAction[=].offsetDuration.unit = "{unit}"
+* action[=].relatedAction[=].offsetDuration.system = $ucum
+* action[=].relatedAction[=].offsetDuration.code = #{code}
+
+// Input or output of a step.
+//   * insert DataInput(Screening, ldctReferral, ServiceRequest, [["Überweisung zur Niedrigdosis-CT"]])
+// The element and its label exist in the logical model of the module. The type
+// is the first FHIR resource that catalog/mappings.csv of the catalogue
+// v0.3.0-rc.1 names for the element.
+RuleSet: DataInput(module, element, type, label)
+* action[=].input[+].type = #{type}
+* action[=].input[=].extension[dataElement].extension[element].valueUri = "https://mihub.digital/fhir/lung-cancer-pathway/StructureDefinition/MiHUB{module}DataElements#MiHUB{module}DataElements.{element}"
+* action[=].input[=].extension[dataElement].extension[label].valueString = {label}
+
+RuleSet: DataOutput(module, element, type, label)
+* action[=].output[+].type = #{type}
+* action[=].output[=].extension[dataElement].extension[element].valueUri = "https://mihub.digital/fhir/lung-cancer-pathway/StructureDefinition/MiHUB{module}DataElements#MiHUB{module}DataElements.{element}"
+* action[=].output[=].extension[dataElement].extension[label].valueString = {label}
+
+// Activity of a step. Every step becomes a Task. What it issues, for example a
+// referral, is an output of the step.
+RuleSet: StepActivity(module, Module, id, name, title, titleEn, pathway, pathwayEn, actor, actorEn)
+* insert PublisherInstance
+* insert DefinitionVersion
+* insert Translation(title, en, [[{titleEn}]])
+* insert Translation(description, en, [["Activity of the sub-pathway {pathwayEn}. Actor in the BPMN model: {actorEn}."]])
+* url = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-{module}-{id}"
+* name = "MiHUB_AD_{Module}_{name}"
+* title = {title}
+* status = #draft
+* experimental = true
+* description = "Aktivität im Teilpfad {pathway}. Ausführend im BPMN-Modell: {actor}."
+* kind = #Task
+* code.text = {title}
+
+// Questionnaire that collects the data of an activity.
+RuleSet: CollectWith(questionnaire, label)
+* relatedArtifact[+].type = #depends-on
+* relatedArtifact[=].label = {label}
+* relatedArtifact[=].resource = "https://mihub.digital/fhir/lung-cancer-pathway/Questionnaire/{questionnaire}"
