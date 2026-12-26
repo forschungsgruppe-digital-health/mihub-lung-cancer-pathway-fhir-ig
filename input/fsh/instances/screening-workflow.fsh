@@ -24,6 +24,7 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * insert StartEvent(Event_1uilxb6)
 * insert Before(contact-practice)
 * insert DataOutput(Screening, screeningInvitation, Communication, [["Hinweis oder Erinnerung zur Früherkennung"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Screening_Invitation)
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-screening-invite"
 * insert Step(contact-practice, [["Arztpraxis kontaktieren"]], [["Contact the medical practice"]])
 * insert Note([["Beginn: Die Person hat eine Aufforderung erhalten oder ist aus eigener Initiative interessiert. Einmal jährlich."]], [["Start: the person has received an invitation or is interested on their own initiative. Once a year."]])
@@ -33,6 +34,7 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * insert Before(wait-for-referral)
 * insert Before(eligibility)
 * insert DataInput(Screening, screeningInvitation, Communication, [["Hinweis oder Erinnerung zur Früherkennung"]])
+* action[=].input[=].profile = Canonical(MiHUB_PR_Screening_Invitation)
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-screening-contact-practice"
 * insert Branching(wait-for-referral, exactly-one, [["Warten auf eines von mehreren Ereignissen"]], [["Wait for one of several events"]])
 * insert BpmnGateway(lung-cancer-screening-pathway, Gateway_1rf44ls)
@@ -66,14 +68,17 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * insert DataOutput(Screening, packYearsCalculated, Observation, [["Packungsjahre"]])
 * action[=].output[=].profile = Canonical(MiHUB_PR_Smoking_PackYears)
 * insert DataOutput(Screening, otherTobaccoNicotineProductUse, Observation, [["Weitere Tabak- und Nikotinprodukte"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Smoking_OtherProduct)
 * insert DataOutput(Screening, medicalSuitabilityProfile, Observation, [["Medizinisches Eignungsprofil"]])
 * action[=].output[=].profile = Canonical(MiHUB_PR_Screening_MedicalSuitability)
 * insert DataOutput(Screening, symptomAndLungCancerCareStatus, Observation, [["Symptomfreiheit und kein laufender Behandlungskontext"]])
 * action[=].output[=].profile = Canonical(MiHUB_PR_Screening_SymptomStatus)
 * insert DataOutput(Screening, lastQualifyingChestCtDate, Procedure, [["Datum der letzten geeigneten Thorax-CT"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Screening_PriorChestCt)
 * insert DataOutput(Screening, eligibilityCheckResult, Observation, [["Ergebnis der Zulässigkeitsprüfung"]])
 * action[=].output[=].profile = Canonical(MiHUB_PR_Screening_EligibilityResult)
 * insert DataOutput(Screening, screeningEpisode, EpisodeOfCare, [["Teilnahme an der Früherkennung (Episode)"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Screening_Episode)
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-screening-eligibility"
 * insert Branching(conditions-met, exactly-one, [["Voraussetzungen erfüllt?"]], [["Conditions met?"]])
 * insert BpmnGateway(lung-cancer-screening-pathway, Gateway_1whuu15)
@@ -111,6 +116,7 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * insert DataOutput(Screening, participationDecision, Observation, [["Teilnahmeentscheidung"]])
 * action[=].output[=].profile = Canonical(MiHUB_PR_Screening_ParticipationDecision)
 * insert DataOutput(Screening, screeningDataUseConsent, Consent, [["Einwilligung in zentrale Speicherung, Registerabgleich und Forschung"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Screening_DataUseConsent)
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-screening-counselling"
 * insert Step(smoking-cessation, [["Über Rauchentwöhnungsprogramm aufklären"]], [["Inform about a smoking cessation programme"]])
 * insert Note([["Bedingung: Die Voraussetzungen sind erfüllt. Parallel zum Aufklärungsgespräch."]], [["Condition: the conditions for participation are met. In parallel with the information consultation."]])
@@ -200,6 +206,7 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * insert DataInput(Screening, eligibilityReport, Composition, [["Bericht der zuweisenden Praxis"]])
 * action[=].input[=].profile = Canonical(MiHUB_PR_Screening_EligibilityReport)
 * insert DataInput(Screening, lastQualifyingChestCtDate, Procedure, [["Datum der letzten geeigneten Thorax-CT"]])
+* action[=].input[=].profile = Canonical(MiHUB_PR_Screening_PriorChestCt)
 * insert DataOutput(Screening, eligibilityCheckResult, Observation, [["Ergebnis der Zulässigkeitsprüfung"]])
 * action[=].output[=].profile = Canonical(MiHUB_PR_Screening_EligibilityResult)
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-screening-check-report"
@@ -212,9 +219,11 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * insert Actor(practitioner, [[Erstbefunder (Radiologe)]], [[First reader (radiologist)]])
 * insert Before(requirements-met)
 * insert DataInput(Screening, lastQualifyingChestCtDate, Procedure, [["Datum der letzten geeigneten Thorax-CT"]])
+* action[=].input[=].profile = Canonical(MiHUB_PR_Screening_PriorChestCt)
 * insert DataInput(Screening, symptomAndLungCancerCareStatus, Observation, [["Symptomfreiheit und kein laufender Behandlungskontext"]])
 * action[=].input[=].profile = Canonical(MiHUB_PR_Screening_SymptomStatus)
 * insert DataOutput(Screening, justifyingIndication, Procedure, [["Rechtfertigende Indikation"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Screening_JustifyingIndication)
 * insert DataOutput(Screening, priorScreeningImagesAvailability, ImagingStudy, [["Vorliegen von Voraufnahmen"]])
 * insert DataOutput(Screening, screeningExaminationType, Procedure, [["Art der Früherkennungsuntersuchung"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-screening-indication"
@@ -237,7 +246,9 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * insert DataInput(Screening, eligibilityCheckResult, Observation, [["Ergebnis der Zulässigkeitsprüfung"]])
 * action[=].input[=].profile = Canonical(MiHUB_PR_Screening_EligibilityResult)
 * insert DataOutput(Screening, ldctInformedConsent, Procedure, [["Aufklärung und Einwilligung in die CT"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Screening_CtConsent)
 * insert DataOutput(Screening, screeningDataUseConsent, Consent, [["Einwilligung in zentrale Speicherung, Registerabgleich und Forschung"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Screening_DataUseConsent)
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-screening-ct-consent"
 * insert Branching(participation-confirmed, exactly-one, [["Teilnahme durch Versicherte bestätigt?"]], [["Participation confirmed by the insured person?"]])
 * insert BpmnGateway(lung-cancer-screening-pathway, Gateway_0jgpvd3)
@@ -267,6 +278,7 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * action[=].timingTiming.repeat.periodUnit = #mo
 // KFE-RL section 42 (2) sentence 1, a target and no hard limit.
 * insert DataInput(Screening, ldctInformedConsent, Procedure, [["Aufklärung und Einwilligung in die CT"]])
+* action[=].input[=].profile = Canonical(MiHUB_PR_Screening_CtConsent)
 * insert DataInput(Screening, screeningExaminationType, Procedure, [["Art der Früherkennungsuntersuchung"]])
 * insert DataOutput(Screening, ldctExamination, Procedure, [["Niedrigdosis-CT zur Früherkennung"]])
 * insert DataOutput(Screening, ctdiVol, ImagingStudy, [["CT-Dosisindex (CTDIvol)"]])
@@ -414,8 +426,10 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * insert DataInput(Screening, lungRadsCategory, Observation, [["Lung-RADS-Kategorie"]])
 * insert DataInput(Screening, screeningResultCategory, Observation, [["Abschließendes Ergebnis der Früherkennung"]])
 * insert DataInput(Screening, recommendedManagement, CarePlan, [["Empfehlung zum weiteren Vorgehen"]])
-* insert DataOutput(Screening, abnormalResultDiscussion, Encounter, [["Besprechung eines abklärungsbedürftigen Befunds"]])
+* insert DataOutput(Screening, abnormalResultDiscussion, Communication, [["Besprechung eines abklärungsbedürftigen Befunds"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Screening_ResultDiscussion)
 * insert DataOutput(Screening, clarificationReferral, ServiceRequest, [["Überweisung zur Abklärung"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Screening_ClarificationReferral)
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-screening-initiate-workup"
 * insert Step(quality-data, [["Qualitätsdaten erheben und dokumentieren (§7)"]], [["Collect and document quality data (section 7)"]])
 * insert BpmnTask(lung-cancer-screening-pathway, Activity_14vmlwn)
@@ -439,6 +453,7 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * insert DataInput(Screening, structuredScreeningReport, DocumentReference, [["Strukturierter Befundbericht"]])
 * insert DataInput(Screening, incidentalFinding, Observation, [["Klinisch relevanter Nebenbefund"]])
 * insert DataOutput(Screening, resultCommunicationToPatient, Communication, [["Übermittlung des Befundberichts"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Screening_ResultCommunication)
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-screening-send-feedback"
 * insert Step(discuss-result, [["Rückmeldung mit Versichertem besprechen"]], [["Discuss the feedback with the insured person"]])
 * insert BpmnTask(lung-cancer-screening-pathway, Activity_1ta6sej)
@@ -446,6 +461,7 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * insert Before(document)
 * insert SendsTo(discuss-report)
 * insert DataInput(Screening, resultCommunicationToPatient, Communication, [["Übermittlung des Befundberichts"]])
+* action[=].input[=].profile = Canonical(MiHUB_PR_Screening_ResultCommunication)
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-screening-discuss-result"
 * insert Step(discuss-report, [["Befundbericht besprechen und Entscheidung treffen"]], [["Discuss the report and decide"]])
 * insert Note([["Danach endet der Screeningzyklus, oder die Person geht der Überweisung zur weiteren Behandlung nach."]], [["After this the screening cycle ends, or the person follows the referral to further treatment."]])
@@ -453,6 +469,7 @@ Description: "Ablauf des Teilpfads Früherkennung von der Aufforderung oder dem 
 * insert Actor(patient, [[Versicherte / Zu untersuchende Person]], [[Insured person / person to be examined]])
 * insert Before(continue-treatment)
 * insert DataInput(Screening, resultCommunicationToPatient, Communication, [["Übermittlung des Befundberichts"]])
+* action[=].input[=].profile = Canonical(MiHUB_PR_Screening_ResultCommunication)
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-screening-discuss-report"
 * insert Branching(continue-treatment, exactly-one, [["Behandlung fortsetzen?"]], [["Continue the treatment?"]])
 * insert BpmnGateway(lung-cancer-screening-pathway, Gateway_1dj77wn)

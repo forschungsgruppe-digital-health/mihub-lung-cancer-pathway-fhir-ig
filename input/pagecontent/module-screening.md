@@ -1,4 +1,4 @@
-Das Modul **Früherkennung** (Kürzel `screening`) ist ein Entwurf. Es enthält den Ablauf des Teilpfads mit seinen Aktivitäten und einen Erhebungsbogen und Profile für die Zulässigkeitsprüfung. Profile für Untersuchung, Befund und Empfehlung fehlen noch.
+Das Modul **Früherkennung** (Kürzel `screening`) ist ein Entwurf. Es enthält den Ablauf des Teilpfads mit seinen Aktivitäten, einen Erhebungsbogen für die Zulässigkeitsprüfung und Profile für die Daten vor und nach der Niedrigdosis-CT. Profile für Untersuchung, Befund und Empfehlung fehlen noch.
 
 | | |
 | --- | --- |
@@ -66,39 +66,58 @@ Der Bogen rechnet, er entscheidet nicht. Ob eine Voraussetzung erfüllt ist, tr�
 
 ### Profile
 
-Die Profile decken die Angaben von der Zulässigkeitsprüfung bis zum Bericht ab. Die Beispiele beschreiben dieselbe synthetische Person wie der ausgefüllte Erhebungsbogen.
+Die Profile decken die Angaben von der Einladung bis zur Einwilligung in die Niedrigdosis-CT ab und die Schritte nach dem Befund. Die Beispiele beschreiben dieselbe synthetische Person wie der ausgefüllte Erhebungsbogen. Ihr Befund ist abklärungsbedürftig. Ergebnis und Befundbericht stehen in den Beispielen nur als Text, weil ihre Profile noch fehlen.
 
 | Datenelement | Profil | Beispiel |
 | --- | --- | --- |
+| `screeningInvitation` | [Hinweis oder Erinnerung zur Früherkennung](StructureDefinition-mihub-pr-screening-invitation.html) | [Communication](Communication-mihub-exa-screening-invitation.html) |
 | `smokingStatusScreening` | [Raucherstatus](StructureDefinition-mihub-pr-smoking-status.html) | [Observation](Observation-mihub-exa-smoking-status-former.html) |
 | `cigaretteConsumptionPeriod`, `cigarettesPerDayInPeriod`, `smokingInterruptionPeriod` | [Konsumabschnitt Zigaretten](StructureDefinition-mihub-pr-smoking-consumption-period.html) | [Observation](Observation-mihub-exa-smoking-consumption-1990-2004.html) |
 | `creditableSmokingDurationYears` | [Anrechenbare Rauchdauer](StructureDefinition-mihub-pr-screening-smoking-duration.html) | [Observation](Observation-mihub-exa-screening-smoking-duration-28.html) |
 | `packYearsCalculated` | [Packungsjahre](StructureDefinition-mihub-pr-smoking-pack-years.html) | [Observation](Observation-mihub-exa-smoking-pack-years-30.html) |
+| `otherTobaccoNicotineProductUse` | [Weiteres Tabak- oder Nikotinprodukt](StructureDefinition-mihub-pr-smoking-other-product.html) | [Observation](Observation-mihub-exa-smoking-other-product-e-cigarette.html) |
 | `symptomAndLungCancerCareStatus` | [Symptomfreiheit und kein laufender Behandlungskontext](StructureDefinition-mihub-pr-screening-symptom-status.html) | [Observation](Observation-mihub-exa-screening-symptom-status.html) |
 | `medicalSuitabilityProfile` | [Medizinisches Eignungsprofil](StructureDefinition-mihub-pr-screening-medical-suitability.html) | [Observation](Observation-mihub-exa-screening-medical-suitability.html) |
+| `lastQualifyingChestCtDate` | [Letzte geeignete CT der Lunge](StructureDefinition-mihub-pr-screening-prior-chest-ct.html) | [Procedure](Procedure-mihub-exa-screening-prior-chest-ct.html) |
 | `eligibilityCheckResult` | [Ergebnis der Zulässigkeitsprüfung](StructureDefinition-mihub-pr-screening-eligibility-result.html) | [Observation](Observation-mihub-exa-screening-eligibility-result.html) |
+| `screeningEpisode` | [Teilnahme an der Früherkennung](StructureDefinition-mihub-pr-screening-episode.html) | [EpisodeOfCare](EpisodeOfCare-mihub-exa-screening-episode-ended.html) |
 | `screeningInformationConsultation`, `patientInformationLeafletProvided` | [Information vor der Früherkennung](StructureDefinition-mihub-pr-screening-information.html) | [Procedure](Procedure-mihub-exa-screening-consultation.html) |
 | `tobaccoCessationOfferScreening` | [Tabakentwöhnung: Information und Angebot](StructureDefinition-mihub-pr-screening-cessation-offer.html) | [Procedure](Procedure-mihub-exa-screening-cessation-information.html) |
 | `participationDecision` | [Teilnahmeentscheidung](StructureDefinition-mihub-pr-screening-participation-decision.html) | [Observation](Observation-mihub-exa-screening-participation-decision.html) |
+| `screeningDataUseConsent` | [Einwilligung in die weitere Nutzung der Daten](StructureDefinition-mihub-pr-screening-data-use-consent.html) | [Consent](Consent-mihub-exa-screening-data-use-consent-research.html) |
 | `resultTransmissionConsentReferrer` | [Einwilligung in die Befundübermittlung an die Praxis](StructureDefinition-mihub-pr-screening-transmission-consent.html) | [Consent](Consent-mihub-exa-screening-transmission-consent.html) |
 | `eligibilityReport` | [Bericht der zuweisenden Praxis](StructureDefinition-mihub-pr-screening-eligibility-report.html) | [Composition](Composition-mihub-exa-screening-eligibility-report.html) |
+| `justifyingIndication` | [Rechtfertigende Indikation](StructureDefinition-mihub-pr-screening-justifying-indication.html) | [Procedure](Procedure-mihub-exa-screening-justifying-indication.html) |
+| `ldctInformedConsent` | [Aufklärung und Einwilligung in die Niedrigdosis-CT](StructureDefinition-mihub-pr-screening-ct-consent.html) | [Procedure](Procedure-mihub-exa-screening-ct-consent.html) |
+| `abnormalResultDiscussion` | [Besprechung eines abklärungsbedürftigen Befunds](StructureDefinition-mihub-pr-screening-result-discussion.html) | [Communication](Communication-mihub-exa-screening-result-discussion.html) |
+| `clarificationReferral` | [Überweisung zur Abklärung](StructureDefinition-mihub-pr-screening-clarification-referral.html) | [ServiceRequest](ServiceRequest-mihub-exa-screening-clarification-referral.html) |
+| `resultCommunicationToPatient` | [Übermittlung des Befundberichts](StructureDefinition-mihub-pr-screening-result-communication.html) | [Communication](Communication-mihub-exa-screening-result-communication.html) |
 
 - Praxis und Radiologie halten das Ergebnis der Zulässigkeitsprüfung getrennt fest. Das Gesamtergebnis ist nur dann „erfüllt“, wenn jede angegebene Voraussetzung erfüllt ist.
 - Die Rauchdauer nennt immer die Zählregel, weil der Code aus SNOMED CT nur die tatsächlich gerauchte Zeit meint.
-- Eine verweigerte Einwilligung ist `deny`, eine widerrufene hat den Status `inactive`.
+- Das Profil der letzten CT gilt nur für Aufnahmen, deren Qualität ausreicht. Ist der Tag nicht bekannt, genügt der Monat.
+- Eine beendete Teilnahme hat ein Enddatum. Der Grund steht in einer [Extension von HL7](extensions.html), weil `EpisodeOfCare` in FHIR R4 kein Feld dafür hat.
+- Die Einwilligungen in die Befundübermittlung und in die weitere Nutzung der Daten sind je ein `Consent`. Eine verweigerte Einwilligung ist `deny`, eine widerrufene hat den Status `inactive`. Jeder Zweck der weiteren Nutzung hat einen eigenen Eintrag.
+- Die Einwilligung in die CT gehört zur Aufklärung und ist eine `Procedure`. Die Entscheidung der Person steht in `outcome`.
+- Jeder Empfänger des Befundberichts hat einen eigenen Eintrag. Ob die Frist von 14 Tagen eingehalten ist, zeigt der Vergleich von `sent` mit dem Datum der Aufnahme.
 
 ### Offene Punkte
 
 - Ob die Zeit seit einem Rauchstopp vor weniger als zehn Jahren zur Rauchdauer zählt, sagen die Quellen nicht. Der Bogen zählt sie nicht mit. Das ist fachlich zu bestätigen.
 - Der Stichtag und der Umgang mit angebrochenen Jahren sind in der Verordnung nicht geregelt. Der Bogen rechnet bis zum Monat vor der Prüfung.
 - LOINC bietet für die Antworten zum Raucherstatus keine deutsche Übersetzung. Die Anzeige ist deshalb englisch.
-- Andere Tabak- und Nikotinprodukte sind Freitext, bis die SNOMED-CT-Codes des Katalogs gegen das Global Patient Set geprüft sind.
-- Der Bogen fragt nicht nach der Einwilligung in zentrale Speicherung, Registerabgleich und Forschung. Der Katalog nennt sie beim Aufklärungsgespräch und bei der Aufklärung zur CT.
+- Weitere Tabak- und Nikotinprodukte sind Text, bis die SNOMED-CT-Codes des Katalogs gegen das Global Patient Set geprüft sind.
+- Der Bogen fragt nicht nach der Einwilligung in zentrale Speicherung, Registerabgleich und Forschung. Der Katalog nennt sie beim Aufklärungsgespräch und bei der Aufklärung zur CT. Rechtsgrundlage, Text und empfangende Stelle sind offen.
 - Aus den Antworten des Bogens entstehen die Ressourcen nicht automatisch. Eine Extraktion nach SDC fehlt.
-- Sieben Angaben tragen nur Codes dieses Leitfadens. Für zwei gibt es keinen Standardcode. Für fünf nennt der Katalog Codes aus SNOMED CT, die nicht in der geprüften Ausgabe des Global Patient Set stehen oder nur einen Teil abdecken.
+- 15 Angaben tragen nur Codes dieses Leitfadens. Für drei gibt es keinen Standardcode. Für zwölf nennt der Katalog Codes aus SNOMED CT, die noch nicht gegen die Ausgabe 2026 des Global Patient Set geprüft sind oder nur einen Teil abdecken.
+- Eigene Listen gibt es auch für den Anlass einer Mitteilung, den Grund für das Ende der Teilnahme und zwei Zwecke der Datennutzung. Sie sind fachlich zu bestätigen.
 - Der Bericht trägt den LOINC-Code 75492-9. Welcher Code der KDL gilt, ist offen.
-- Profile fehlen für die Einladung, die Überweisung, die letzte geeignete CT und andere Tabak- und Nikotinprodukte.
-- Drei Datenelemente haben keinen Schritt in den Modellen: die Antworten zur Entscheidungshilfe, die interdisziplinäre Fallkonferenz und die Rückmeldung der Teilnehmenden. Die invasive Abklärung und ihr Ergebnis stehen im Ablauf der [Diagnostik](module-diagnostic.html).
+- Auf welcher Rechtsgrundlage Praxis oder Radiologie eine Person ansprechen und erinnern dürfen, ist offen.
+- Dass keine geeignete frühere CT bekannt ist, steht nur im Erhebungsbogen. Wie es in FHIR aussehen soll, lässt der Katalog offen.
+- Ob die Einwilligung in die CT eine `Procedure`, ein `Consent` oder beides ist, lässt der Katalog offen. Der Zeitpunkt der Aufklärung steht im Profil, der Zeitpunkt der Einwilligung nur im unterschriebenen Dokument.
+- Wer das Gespräch über einen abklärungsbedürftigen Befund führt, ist offen. Das BPMN-Modell ordnet den Schritt „Klinische Abklärung einleiten“ der Zweitbefundung zu. Eine Anmerkung am Schritt „Rückmeldung übermitteln“ nennt die Erstbefundung.
+- Für 21 Datenelemente der Untersuchung, des Befunds und der Empfehlung fehlen Profile. Sie warten auf das MII-Modul Bildgebung 2027.0.0. Es lässt sich noch nicht einbinden, weil zwei Pakete fehlen.
+- Drei Datenelemente haben keinen Schritt in den Modellen und deshalb kein Profil: die Antworten zur Entscheidungshilfe, die interdisziplinäre Fallkonferenz und die Rückmeldung der Teilnehmenden. Die invasive Abklärung und ihr Ergebnis stehen im Ablauf der [Diagnostik](module-diagnostic.html).
 - Der Strukturierte Befundbericht ist eine Eingabe der Rückmeldung. Keine Aufgabe des Modells erstellt ihn.
 - Für die Bilddaten hat der Katalog kein Datenelement. Bei den Befundungen steht ersatzweise die Niedrigdosis-CT als Eingabe.
 - Für „Termin und Ergebnis dokumentieren“ nennt der Katalog kein Datenelement.

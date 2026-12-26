@@ -30,6 +30,10 @@
 %'https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin' löst nicht auf%
 %'https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html' löst nicht auf%
 
+# The example of the consent to the further use of data is synthetic. Its consent
+# text does not exist, so the address leads nowhere.
+%'urn:uuid:77c6d6f8-2404-4780-a5b6-f77f7d3b1842' löst nicht auf%
+
 # The IG Publisher writes the generated text of a PlanDefinition and of an
 # ActivityDefinition once per language into one element. The anchors of its
 # headings therefore occur twice. The text comes from the publisher, the guide

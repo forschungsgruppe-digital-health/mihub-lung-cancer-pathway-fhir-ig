@@ -1,10 +1,10 @@
-Das Modul **Raucheranamnese** (Kürzel `smoking`) ist ein Entwurf. Es enthält drei Profile, ein CodeSystem mit ValueSet und sechs synthetische Beispiele.
+Das Modul **Raucheranamnese** (Kürzel `smoking`) ist ein Entwurf. Es enthält vier Profile, ein CodeSystem mit ValueSet und sieben synthetische Beispiele.
 
 | | |
 | --- | --- |
 | Kürzel in Kennungen | `smoking`, zum Beispiel `mihub-pr-smoking-<name>` |
 | Quelle | Vorarbeiten zur Raucheranamnese für die Lungenkrebs-Früherkennung. Kein eigenes BPMN-Modell |
-| Umfang | Raucherstatus, Konsumabschnitte und Packungsjahre als Grundlage der Eignungsprüfung für die Früherkennung. |
+| Umfang | Raucherstatus, Konsumabschnitte und Packungsjahre als Grundlage der Eignungsprüfung für die Früherkennung. Dazu weitere Tabak- und Nikotinprodukte. |
 | Status der Artefakte | `draft` |
 | Geplanter Status in Version 1.0.0 | verbindlich |
 
@@ -15,6 +15,7 @@ Das Modul **Raucheranamnese** (Kürzel `smoking`) ist ein Entwurf. Es enthält d
 | [Raucherstatus](StructureDefinition-mihub-pr-smoking-status.html) | Profil auf `ISiKRaucherStatus` (ISiK 6.0.0) | Raucherstatus mit LOINC 72166-2 und den Antworten des ValueSets von ISiK. Das Profil ändert die Vorgaben von ISiK nicht. |
 | [Packungsjahre](StructureDefinition-mihub-pr-smoking-pack-years.html) | Profil auf `Observation` | Packungsjahre mit SNOMED CT 401201003 als Pflichtcode und LOINC 8664-5 als zusätzlichem Code für berichtete Werte. Der Wert ist eine Menge mit der UCUM-Annotation `{PackYears}` als Einheit, weil UCUM keine Einheit für Packungsjahre hat. Das Profil folgt dem Datenelement `packYearsCalculated` des Katalogs. |
 | [Konsumabschnitt Zigaretten](StructureDefinition-mihub-pr-smoking-consumption-period.html) | Profil auf `Observation` | Zeitraum mit der durchschnittlichen Zahl der Zigaretten pro Tag, SNOMED CT 230056004, Einheit `/d`. Der Wert 0 beschreibt eine vollständige Rauchunterbrechung. Das Profil fasst die Datenelemente `cigaretteConsumptionPeriod`, `cigarettesPerDayInPeriod` und `smokingInterruptionPeriod` zusammen. |
+| [Weiteres Tabak- oder Nikotinprodukt](StructureDefinition-mihub-pr-smoking-other-product.html) | Profil auf `Observation` | Ein Produkt außer Zigaretten als Text, mit Zeitraum und Menge, soweit bekannt. Es zählt weder für die Rauchdauer noch für die Packungsjahre. Das Profil folgt dem Datenelement `otherTobaccoNicotineProductUse` des Katalogs. |
 | [Rechenweg der Packungsjahre](CodeSystem-mihub-cs-smoking-pack-years-method.html) | CodeSystem und [ValueSet](ValueSet-mihub-vs-smoking-pack-years-method.html) | Drei Rechenwege. Für sie gibt es keinen Standardcode. |
 | [Raucherstatus: raucht nicht mehr](Observation-mihub-exa-smoking-status-former.html) | Beispiel | Synthetisch |
 | [Packungsjahre: 30, jahrweise berechnet](Observation-mihub-exa-smoking-pack-years-30.html) | Beispiel | Synthetisch. Verweist auf die drei folgenden Abschnitte |
@@ -22,6 +23,7 @@ Das Modul **Raucheranamnese** (Kürzel `smoking`) ist ein Entwurf. Es enthält d
 | [Rauchunterbrechung: 2005 bis 2007](Observation-mihub-exa-smoking-interruption-2005-2007.html) | Beispiel | Synthetisch, 0 Zigaretten pro Tag |
 | [Konsumabschnitt: 2008 bis 2017](Observation-mihub-exa-smoking-consumption-2008-2017.html) | Beispiel | Synthetisch, 30 Zigaretten pro Tag |
 | [Packungsjahre: 25, Selbstschätzung](Observation-mihub-exa-smoking-pack-years-self-estimate.html) | Beispiel | Synthetisch |
+| [Weiteres Produkt: E-Zigarette](Observation-mihub-exa-smoking-other-product-e-cigarette.html) | Beispiel | Synthetisch |
 
 Die Datenelemente der Raucheranamnese stehen im logischen Modell [Datenelemente der Früherkennung](StructureDefinition-MiHUBScreeningDataElements.html), weil der Katalog sie in der Phase `screening` führt.
 
@@ -48,6 +50,8 @@ Der Katalog der Datenelemente führt diese Punkte als offen. Die Profile legen s
 - Stichtag der Berechnung und Umgang mit angebrochenen Jahren
 - Umgang mit selbst gedrehten Zigaretten
 - Zählung eines andauernden Rauchstopps als Unterbrechung
+- Zählung einer Unterbrechung, in der die Person ein anderes Produkt nutzt
+- Einordnung von Nikotinersatz als weiteres Produkt oder als Arzneimittel
 
 Der [Erhebungsbogen der Früherkennung](module-screening.html#erhebungsbogen) braucht für den ersten und den dritten Punkt eine Regel, um zu rechnen. Er behandelt einen andauernden Rauchstopp wie jede andere Unterbrechung. Das folgt der Auslegung des G-BA. Beide Regeln sind ein Vorschlag und fachlich zu bestätigen.
 

@@ -16,10 +16,10 @@ These code systems occur in the artifacts of this version:
 | SNOMED CT | SNOMED International | affiliate licence. Germany is a member, the BfArM grants the licence as national release centre. Global Patient Set: [snomed.org/gps](https://www.snomed.org/gps), Creative Commons Attribution-NoDerivatives 4.0, download after registration. Checked against the release of 2025-07-01 (package of 2025-10-15) | an affiliate licence for SNOMED CT |
 | LOINC | Regenstrief Institute, Inc. and LOINC Committee | free of charge under the [LOINC License](https://loinc.org/kb/license) | acceptance of the LOINC License. The notice below must be kept |
 | UCUM (units) | Regenstrief Institute, Inc. | free of charge under the [UCUM Copyright Notice and License](https://ucum.org/license), version 1.2. Derivative works are not allowed | nothing for the use of units. Whoever passes on UCUM as a whole must include the notice of the publisher |
-| Code systems of HL7 (category, type of definition, role, scope of the consent, relationship, type of identifier) | Health Level Seven International | [CC0](https://terminology.hl7.org/license) | nothing |
+| Code systems of HL7 (category, type of definition, role, scope and purpose of the consent, mode of a message, status of the participation, relationship, type of identifier) | Health Level Seven International | [CC0](https://terminology.hl7.org/license) | nothing |
 | Code systems of this guide | MiHUB | `CC-BY-SA-4.0` | attribution according to the licence |
 
-SNOMED CT stands for consumption periods, pack-years, the duration of smoking and smoking cessation. LOINC stands for the smoking status, reported pack-years, the consent and the report. In the initial entry, LOINC stands for symptoms, ECOG status, family and occupational history, occupational exposure and the basic laboratory tests.
+SNOMED CT stands for consumption periods, pack-years, the duration of smoking and smoking cessation. LOINC stands for the smoking status, reported pack-years, the last suitable CT, two consents and the report. In the initial entry, LOINC stands for symptoms, ECOG status, family and occupational history, occupational exposure and the basic laboratory tests.
 
 ### Planned, not in use yet
 

@@ -118,3 +118,33 @@ Description: "Zeitraum, in dem eine Person annähernd gleich viele Zigaretten ge
 * valueQuantity.system = $ucum
 * valueQuantity.code 1..1
 * valueQuantity.code = #/d
+
+// The catalogue codes the product with SNOMED CT. It is text until each code is
+// checked against the current release of the Global Patient Set. ISiKRaucherStatus is
+// not the parent, because it allows the status only.
+Profile: MiHUB_PR_Smoking_OtherProduct
+Parent: Observation
+Id: mihub-pr-smoking-other-product
+Title: "Weiteres Tabak- oder Nikotinprodukt"
+Description: "Tabak- oder Nikotinprodukt außer Zigaretten, das die Person nutzt, zum Beispiel Zigarre, Wasserpfeife oder E-Zigarette. Je Produkt gibt es einen Eintrag. Er zählt weder für die Rauchdauer noch für die Packungsjahre."
+* insert DraftArtifact([["Other tobacco or nicotine product"]], [["Tobacco or nicotine product other than cigarettes that the person uses, for example cigars, a water pipe or an e-cigarette. There is one entry per product. It counts neither for the smoking duration nor for the pack-years."]])
+* status MS
+* category 1..* MS
+* category = http://terminology.hl7.org/CodeSystem/observation-category#social-history
+* code MS
+* code = MiHUB_CS_Screening_DataElement#otherTobaccoNicotineProductUse
+* subject 1..1 MS
+* subject only Reference(Patient)
+* effective[x] 1..1 MS
+* effective[x] only dateTime or Period
+* effective[x] ^short = "Datum der Angabe oder Zeitraum der Nutzung"
+* insert Translation(effective[x] ^short, en, "Date of the statement or period of use")
+* performer MS
+* performer only Reference(Patient or Practitioner or PractitionerRole or Organization)
+* value[x] 1..1 MS
+* value[x] only CodeableConcept
+* value[x] ^short = "Produkt"
+* insert Translation(value[x] ^short, en, "Product")
+* note MS
+* note ^short = "Menge, soweit bekannt"
+* insert Translation(note ^short, en, [["Amount, if known"]])

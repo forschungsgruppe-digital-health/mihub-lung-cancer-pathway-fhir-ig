@@ -342,5 +342,102 @@
     "base": "Observation-mihub-exa-entry-outcome-referral",
     "remove": ["effectiveDateTime"],
     "expect": { "severity": "error", "text": "Observation.effective[x]: minimum required = 1" }
+  },
+  {
+    "name": "other product without a value",
+    "base": "Observation-mihub-exa-smoking-other-product-e-cigarette",
+    "remove": ["valueCodeableConcept"],
+    "expect": { "severity": "error", "text": "Observation.value[x]: minimum required = 1" }
+  },
+  {
+    "name": "invitation without the time",
+    "base": "Communication-mihub-exa-screening-invitation",
+    "remove": ["sent"],
+    "expect": { "severity": "error", "text": "Communication.sent: minimum required = 1" }
+  },
+  {
+    "name": "earlier CT that is only planned",
+    "base": "Procedure-mihub-exa-screening-prior-chest-ct",
+    "set": { "status": "preparation" },
+    "expect": { "severity": "error", "text": "fixed to 'completed'" }
+  },
+  {
+    "name": "earlier CT with its date as text",
+    "base": "Procedure-mihub-exa-screening-prior-chest-ct",
+    "remove": ["performedDateTime"],
+    "set": { "performedString": "2024-03" },
+    "expect": { "severity": "error", "text": "allows for the type dateTime but found type string" }
+  },
+  {
+    "name": "ended participation without an end date (mihub-episode-1)",
+    "base": "EpisodeOfCare-mihub-exa-screening-episode-ended",
+    "remove": ["period.end"],
+    "expect": { "severity": "error", "text": "mihub-episode-1" }
+  },
+  {
+    "name": "participation with a status outside the value set",
+    "base": "EpisodeOfCare-mihub-exa-screening-episode-ended",
+    "set": { "status": "planned" },
+    "expect": { "severity": "error", "text": "mihub-vs-screening-episode-status" }
+  },
+  {
+    "name": "data use consent for two purposes",
+    "base": "Consent-mihub-exa-screening-data-use-consent-research",
+    "set": { "provision.purpose": [{"system": "http://terminology.hl7.org/CodeSystem/v3-ActReason", "code": "HRESCH"}, {"system": "https://mihub.digital/fhir/lung-cancer-pathway/CodeSystem/mihub-cs-screening-data-use-purpose", "code": "central-storage"}] },
+    "expect": { "severity": "error", "text": "Consent.provision.purpose: max allowed = 1" }
+  },
+  {
+    "name": "data use consent without the address of its text",
+    "base": "Consent-mihub-exa-screening-data-use-consent-research",
+    "set": { "policy": [{"authority": "https://mihub.digital"}] },
+    "expect": { "severity": "error", "text": "Consent.policy.uri: minimum required = 1" }
+  },
+  {
+    "name": "justifying indication without its result",
+    "base": "Procedure-mihub-exa-screening-justifying-indication",
+    "remove": ["outcome"],
+    "expect": { "severity": "error", "text": "Procedure.outcome: minimum required = 1" }
+  },
+  {
+    "name": "consent to the CT without the decision",
+    "base": "Procedure-mihub-exa-screening-ct-consent",
+    "remove": ["outcome"],
+    "expect": { "severity": "error", "text": "Procedure.outcome: minimum required = 1" }
+  },
+  {
+    "name": "transmission of the report to two recipients",
+    "base": "Communication-mihub-exa-screening-result-communication",
+    "set": { "recipient": [{"reference": "Patient/mihub-exa-base-patient"}, {"display": "Ärztliche Praxis (synthetisch)"}] },
+    "expect": { "severity": "error", "text": "Communication.recipient: max allowed = 1" }
+  },
+  {
+    "name": "transmission with a text instead of the report",
+    "base": "Communication-mihub-exa-screening-result-communication",
+    "set": { "payload": [{"contentString": "Der Befund ist abklärungsbedürftig."}] },
+    "expect": { "severity": "error", "text": "allows for the type Reference but found type string" }
+  },
+  {
+    "name": "discussion without its mode",
+    "base": "Communication-mihub-exa-screening-result-discussion",
+    "remove": ["medium"],
+    "expect": { "severity": "error", "text": "Communication.medium: minimum required = 1" }
+  },
+  {
+    "name": "discussion without the result that it is about",
+    "base": "Communication-mihub-exa-screening-result-discussion",
+    "remove": ["reasonReference"],
+    "expect": { "severity": "error", "text": "Communication.reasonReference: minimum required = 1" }
+  },
+  {
+    "name": "referral that is only a proposal",
+    "base": "ServiceRequest-mihub-exa-screening-clarification-referral",
+    "set": { "intent": "proposal" },
+    "expect": { "severity": "error", "text": "fixed to 'order'" }
+  },
+  {
+    "name": "referral without its date",
+    "base": "ServiceRequest-mihub-exa-screening-clarification-referral",
+    "remove": ["authoredOn"],
+    "expect": { "severity": "error", "text": "ServiceRequest.authoredOn: minimum required = 1" }
   }
 ]
