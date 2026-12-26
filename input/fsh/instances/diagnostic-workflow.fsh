@@ -1,0 +1,431 @@
+// Module diagnostic: workflow of the sub-pathway and one activity per step.
+// Steps, participants and order come from the BPMN model
+// lung-cancer-diagnostic-pathway, v0.7.0-rc.3 (CC BY-SA 4.0). Message flows
+// between the participants count as order. Inputs and outputs are data
+// elements of the catalogue v0.3.0-rc.1 whose name matches the task or a data
+// object of the model. The catalogue itself assigns no element to a task of
+// this model. The assignment and the direction are a proposal of the authors.
+// The model is under acceptance (version of 2026-12-03). No clinical review yet.
+
+Instance: mihub-pd-diagnostic-workflow
+InstanceOf: MiHUB_PR_Pathway_WorkflowDefinition
+Usage: #definition
+Title: "Ablauf der Diagnostik"
+Description: "Ablauf des Teilpfads Diagnostik von der Akuteinweisung oder Überweisung bis zum Ende der Staging-Diagnostik. Entwurf aus einem BPMN-Modell in Abnahme."
+* insert PlanMetadata(mihub-pd-diagnostic-workflow, MiHUB_PD_Diagnostic_Workflow, [["Ablauf der Diagnostik"]], [["Sequence of the diagnostic work-up"]], [["Ablauf des Teilpfads Diagnostik von der Akuteinweisung oder Überweisung bis zum Ende der Staging-Diagnostik. Entwurf aus einem BPMN-Modell in Abnahme."]], [["Sequence of the sub-pathway diagnostic work-up from the emergency admission or the referral to the end of the staging. Draft from a BPMN model under acceptance."]])
+* type = http://terminology.hl7.org/CodeSystem/plan-definition-type#workflow-definition
+* insert BpmnModel(lung-cancer-diagnostic-pathway)
+* insert Step(present-emergency, [["In Notaufnahme vorstellen"]], [["Present to the emergency department"]])
+* insert Note([["Beginn: Die Person hat eine Akuteinweisung erhalten."]], [["Start: the person has received an emergency admission."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_0gmr94n)
+* insert Actor(patient, [[Patient:in]], [[Patient]])
+* insert Before(arrange-appointments)
+* insert Before(history-examination)
+* insert Before(basic-laboratory)
+* insert Before(assess-nodule)
+* insert Before(open-possible-patient)
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-present-emergency"
+* insert Step(history-examination, [["Anamnese & körperl. Untersuchung durchführen"]], [["Take the history and perform the physical examination"]])
+* insert Note([["Parallel zum Basislabor."]], [["In parallel with the basic laboratory tests."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_0frr8ic)
+* insert SourceS3([[Empfehlung 6.1]])
+* insert Actor(practitioner, [[Notaufnahme]], [[Emergency department]])
+* insert Before(inform-ct-emergency)
+* insert Before(assess-nodule)
+* insert DataOutput(Entry, ecogPerformanceStatusInitialEntry, Observation, [["ECOG-Status bei erstem Verdacht"]])
+* insert DataOutput(Screening, packYearsCalculated, Observation, [["Packungsjahre"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Smoking_PackYears)
+* insert DataOutput(Entry, familyHistoryOfCancer, FamilyMemberHistory, [["Familienanamnese bösartiger Erkrankungen"]])
+* insert DataOutput(Entry, occupationalHistory, Observation, [["Arbeitsanamnese"]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-history-examination"
+* insert Step(basic-laboratory, [["Basislabor veranlassen"]], [["Order the basic laboratory tests"]])
+* insert Note([["Parallel zu Anamnese und körperlicher Untersuchung."]], [["In parallel with the history and the physical examination."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_1joquyp)
+* insert SourceS3([[Kapitel 6.2]])
+* insert Actor(practitioner, [[Notaufnahme]], [[Emergency department]])
+* insert Before(inform-ct-emergency)
+* insert Before(assess-nodule)
+* insert DataOutput(Entry, baselineLaboratoryPanel, DiagnosticReport, [["Basislabor bei Erstdiagnostik"]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-basic-laboratory"
+* insert Step(inform-ct-emergency, [["Patient:in aufklären (CT)"]], [["Inform the patient (CT)"]])
+* insert Note([["Bedingung: Die Person bringt keinen CT-Befund und keine CT-Bilder mit."]], [["Condition: the person does not bring a CT report or CT images."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_0roel2s)
+* insert Actor(practitioner, [[Radiologie]], [[Radiology]])
+* insert Before(arrange-appointments)
+* insert Before(ct-emergency)
+* insert Before(open-possible-patient)
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-inform-ct-emergency"
+* insert Step(ct-emergency, [["CT durchführen Thorax + Oberbauch (EK 6.4), Notaufnahme"]], [["Perform the CT of thorax and upper abdomen (EK 6.4), emergency department"]])
+* insert Note([["Bedingung: Die Person bringt keinen CT-Befund und keine CT-Bilder mit. Nur bei Verdacht und absehbarer Therapieoption."]], [["Condition: the person does not bring a CT report or CT images. Only with a suspicion and a foreseeable option for therapy."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_07er6xk)
+* insert SourceS3([[Empfehlung 6.4]])
+* insert Actor(practitioner, [[Radiologie]], [[Radiology]])
+* insert Before(assess-nodule)
+* insert DataOutput(Entry, ctThoraxInitialEntry, Procedure, [["CT des Thorax bei erstem Verdacht"]])
+* insert DataOutput(Entry, initialChestImagingFinding, Observation, [["Ergebnis der ersten Thorax-Bildgebung"]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-ct-emergency"
+* insert Step(assess-nodule, [["Rundherdabklärung durchführen"]], [["Work up the pulmonary nodule"]])
+* insert Note([["Grundlage ist das CT des Hauses oder der mitgebrachte Befund."]], [["The basis is the CT of the hospital or the report that the person brings."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_1nls1q7)
+* insert Actor(practitioner, [[Notaufnahme]], [[Emergency department]])
+* insert Before(discuss-findings-emergency)
+* insert DataInput(Entry, initialChestImagingFinding, Observation, [["Ergebnis der ersten Thorax-Bildgebung"]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-assess-nodule"
+* insert Step(discuss-findings-emergency, [["Befundbesprechung mit Patient:in durchführen"]], [["Discuss the findings with the patient"]])
+* insert Note([["Ohne Verdacht auf ein Lungenkarzinom verlässt die Person den Lungenkrebspfad."]], [["Without a suspicion of lung cancer the person leaves the lung cancer pathway."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_1f66i6o)
+* insert Actor(practitioner, [[Notaufnahme]], [[Emergency department]])
+* insert Before(arrange-appointments)
+* insert Before(open-possible)
+* insert Before(open-suspected)
+* insert Before(open-possible-patient)
+* insert DataInput(Entry, initialChestImagingFinding, Observation, [["Ergebnis der ersten Thorax-Bildgebung"]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-discuss-findings-emergency"
+* insert Step(open-suspected, [["Offene Aufgabe der Notaufnahme bei Verdacht"]], [["Open task of the emergency department with a suspicion"]])
+* insert Note([["Bedingung: Es besteht Verdacht auf ein Lungenkarzinom. Das Modell nennt die Aufgabe nur „...?“."]], [["Condition: lung cancer is suspected. The model names the task only “...?”."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_1ba3jn8)
+* insert Actor(practitioner, [[Notaufnahme]], [[Emergency department]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-open-suspected"
+* insert Step(open-possible, [["Offene Aufgabe der Notaufnahme bei möglichem Verdacht"]], [["Open task of the emergency department with a possible suspicion"]])
+* insert Note([["Bedingung: Ein Lungenkarzinom ist möglich. Das Modell nennt die Aufgabe nur „...?“ und fragt nach CT-Verlaufskontrolle oder Übergang in die Früherkennung."]], [["Condition: lung cancer is possible. The model names the task only “...?” and asks for a CT control or the transition to screening."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_02qsywk)
+* insert Actor(practitioner, [[Notaufnahme]], [[Emergency department]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-open-possible"
+* insert Step(open-possible-patient, [["Offene Aufgabe der Person bei möglichem Verdacht"]], [["Open task of the person with a possible suspicion"]])
+* insert Note([["Bedingung: Ein Lungenkarzinom ist möglich. Das Modell nennt die Aufgabe nur „...?“ und fragt nach CT-Verlaufskontrolle oder Übergang in die Früherkennung."]], [["Condition: lung cancer is possible. The model names the task only “...?” and asks for a CT control or the transition to screening."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_1t2g2mf)
+* insert Actor(patient, [[Patient:in]], [[Patient]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-open-possible-patient"
+* insert Step(present-outpatient, [["In Ambulanz vorstellen"]], [["Present to the outpatient clinic"]])
+* insert Note([["Beginn: Die Person hat eine Überweisung erhalten."]], [["Start: the person has received a referral."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_1x2gu5m)
+* insert Actor(patient, [[Patient:in]], [[Patient]])
+* insert Before(arrange-appointments)
+* insert Before(inform-ct-outpatient)
+* insert Before(plan-next-appointments)
+* insert Before(tumour-board-first)
+* insert DataInput(PrimaryCare, referralOrder, ServiceRequest, [["Überweisung"]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-present-outpatient"
+* insert Step(inform-ct-outpatient, [["Patientenaufklärung (CT)"]], [["Patient information (CT)"]])
+* insert Note([["Bedingung: Die Person bringt keinen CT-Befund und keine CT-Bilder mit."]], [["Condition: the person does not bring a CT report or CT images."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_0gzrsm0)
+* insert Actor(practitioner, [[Radiologie]], [[Radiology]])
+* insert Before(ct-outpatient)
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-inform-ct-outpatient"
+* insert Step(ct-outpatient, [["CT durchführen Thorax + Oberbauch (EK 6.4), Ambulanz"]], [["Perform the CT of thorax and upper abdomen (EK 6.4), outpatient clinic"]])
+* insert Note([["Bedingung: Die Person bringt keinen CT-Befund und keine CT-Bilder mit. Nur bei Verdacht und absehbarer Therapieoption."]], [["Condition: the person does not bring a CT report or CT images. Only with a suspicion and a foreseeable option for therapy."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_1hdu93w)
+* insert SourceS3([[Empfehlung 6.4]])
+* insert Actor(practitioner, [[Radiologie]], [[Radiology]])
+* insert Before(plan-next-appointments)
+* insert Before(tumour-board-first)
+* insert DataOutput(Entry, ctThoraxInitialEntry, Procedure, [["CT des Thorax bei erstem Verdacht"]])
+* insert DataOutput(Entry, initialChestImagingFinding, Observation, [["Ergebnis der ersten Thorax-Bildgebung"]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-ct-outpatient"
+* insert Step(tumour-board-first, [["Patient:in im Lungentumorboard besprechen, vor dem Staging"]], [["Discuss the patient in the lung tumour board, before the staging"]])
+* insert Note([["Bedingung: Das Modell sieht den Schritt nur für die Region Cottbus vor. In der Region Dresden entfällt er."]], [["Condition: the model holds this step for the region of Cottbus only. In the region of Dresden it is left out."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_1sshh3r)
+* insert Actor(practitioner, [[zuständige Abteilung (Pneumologie, Rundherdambulanz usw.)]], [[Responsible department (pneumology, pulmonary nodule clinic, etc.)]])
+* insert Before(plan-next-appointments)
+* insert DataInput(Entry, initialChestImagingFinding, Observation, [["Ergebnis der ersten Thorax-Bildgebung"]])
+* insert DataOutput(PrimaryCare, tumorBoardDecision, CarePlan, [["Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung)"]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-tumour-board-first"
+* insert Step(plan-next-appointments, [["Mit Patient:in die nächsten Termine vereinbaren und Befunde besprechen"]], [["Arrange the next appointments with the patient and discuss the findings"]])
+* insert Note([["Ist eine Lokaltherapie notwendig, geht der Ablauf in die Behandlung über. Rücksprung hierher: vom Lungentumorboard, wenn weitere Untersuchungen notwendig sind."]], [["If a local therapy is necessary, the sequence passes to the treatment. Return to this step: from the lung tumour board if further examinations are necessary."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_1hn7b67)
+* insert Actor(practitioner, [[zuständige Abteilung (Pneumologie, Rundherdambulanz usw.)]], [[Responsible department (pneumology, pulmonary nodule clinic, etc.)]])
+* insert Before(arrange-appointments)
+* insert Before(imaging-nuclear-medicine)
+* insert Before(imaging-radiology)
+* insert Before(inform-biopsy-pneumology)
+* insert Before(tumour-board-staging)
+* insert Before(inform-biopsy-radiology)
+* insert DataInput(Entry, initialChestImagingFinding, Observation, [["Ergebnis der ersten Thorax-Bildgebung"]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-plan-next-appointments"
+* insert Step(arrange-appointments, [["Termin(e) vereinbaren"]], [["Arrange the appointment(s)"]])
+* insert Note([["Danach wird die hausärztliche Praxis informiert. Ist eine Lokaltherapie notwendig, geht der Ablauf in die Behandlung über. Rücksprung hierher: wenn weitere Diagnoseschritte notwendig sind."]], [["Then the general practice is informed. If a local therapy is necessary, the sequence passes to the treatment. Return to this step: if further diagnostic steps are necessary."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_000woq8)
+* insert Actor(patient, [[Patient:in]], [[Patient]])
+* insert Before(discuss-results)
+* insert Before(hospital-admission)
+* insert Before(attend-outpatient-examination)
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-arrange-appointments"
+* insert Step(attend-outpatient-examination, [["Zur ambulanten Untersuchung gehen"]], [["Attend the outpatient examination"]])
+* insert Note([["Bedingung: Ambulante Untersuchungen sind geplant."]], [["Condition: outpatient examinations are planned."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_1ejefv5)
+* insert Actor(patient, [[Patient:in]], [[Patient]])
+* insert Before(discuss-results)
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-attend-outpatient-examination"
+* insert Step(imaging-radiology, [["Bildgebende Staging-Untersuchungen, Radiologie"]], [["Imaging for the staging, radiology"]])
+* insert Note([["Bedingung: Eine ambulante radiologische Untersuchung ist vereinbart. Das Modell nennt volldiagnostisches CT von Thorax und Abdomen, Sonografie des Abdomens und MRT oder CT des Hirnschädels."]], [["Condition: an outpatient radiological examination is arranged. The model names a full diagnostic CT of thorax and abdomen, ultrasound of the abdomen and MRI or CT of the skull."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_0nm0rm6)
+* insert Actor(practitioner, [[Radiologie]], [[Radiology]])
+* insert Before(tumour-board-staging)
+* insert DataOutput(PrimaryCare, diagnosticReportDocument, DocumentReference, [["Befundbericht Diagnostik (Bildgebung, Endoskopie, Biopsie)"]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-imaging-radiology"
+* insert Step(imaging-nuclear-medicine, [["Bildgebende Staging-Untersuchungen, Nuklearmedizin"]], [["Imaging for the staging, nuclear medicine"]])
+* insert Note([["Bedingung: Eine nuklearmedizinische Untersuchung ist vereinbart. Das Modell nennt Ganzkörper-FDG-PET/CT oder Ganzkörper-MRT und Knochenszintigrafie."]], [["Condition: an examination in nuclear medicine is arranged. The model names a whole-body FDG-PET/CT or whole-body MRI and bone scintigraphy."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_0d1rr00)
+* insert Actor(practitioner, [[Nuklearmedizin]], [[Nuclear medicine]])
+* insert Before(tumour-board-staging)
+* insert DataOutput(PrimaryCare, diagnosticReportDocument, DocumentReference, [["Befundbericht Diagnostik (Bildgebung, Endoskopie, Biopsie)"]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-imaging-nuclear-medicine"
+* insert Step(inform-biopsy-pneumology, [["Patientenaufklärung (Gewebeentnahme), Pneumologie"]], [["Patient information (tissue sampling), pneumology"]])
+* insert Note([["Bedingung: Eine invasive Staging-Untersuchung ist notwendig. Bis zur Einweisung liegen mindestens 24 Stunden Bedenkzeit."]], [["Condition: an invasive examination for the staging is necessary. At least 24 hours for reflection lie before the admission."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_1gp7wx6)
+* insert Actor(practitioner, [[Pneumologie]], [[Pneumology]])
+* insert Before(biopsy-pneumology)
+* insert BeforeWithin(hospital-admission, >=, 24, Stunden, h)
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-inform-biopsy-pneumology"
+* insert Step(inform-biopsy-radiology, [["Patientenaufklärung (Gewebeentnahme), Radiologie"]], [["Patient information (tissue sampling), radiology"]])
+* insert Note([["Bedingung: Eine invasive oder stationäre radiologische Untersuchung ist vereinbart. Bis zur Einweisung liegen mindestens 24 Stunden Bedenkzeit."]], [["Condition: an invasive or inpatient radiological examination is arranged. At least 24 hours for reflection lie before the admission."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_1x169eb)
+* insert Actor(practitioner, [[Radiologie]], [[Radiology]])
+* insert Before(biopsy-radiology)
+* insert BeforeWithin(hospital-admission, >=, 24, Stunden, h)
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-inform-biopsy-radiology"
+* insert Step(hospital-admission, [["Einweisung in Klinik"]], [["Admission to the hospital"]])
+* insert Note([["Bedingung: Stationäre oder invasive Untersuchungen sind geplant."]], [["Condition: inpatient or invasive examinations are planned."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_1e9m6xd)
+* insert Actor(patient, [[Patient:in]], [[Patient]])
+* insert Before(attend-invasive-examination)
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-hospital-admission"
+* insert Step(attend-invasive-examination, [["Zur invasiven Untersuchung gehen"]], [["Attend the invasive examination"]])
+* insert Note([["Bedingung: Stationäre oder invasive Untersuchungen sind geplant."]], [["Condition: inpatient or invasive examinations are planned."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_063i32n)
+* insert Actor(patient, [[Patient:in]], [[Patient]])
+* insert Before(discuss-results)
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-attend-invasive-examination"
+* insert Step(biopsy-pneumology, [["Gewebeentnahme durchführen, Pneumologie"]], [["Take the tissue sample, pneumology"]])
+* insert Note([["Das Modell nennt Bronchoskopie oder Lungenbiopsie, EBUS-TBNA und EUS-FNA und gegebenenfalls eine Pleurapunktion."]], [["The model names bronchoscopy or lung biopsy, EBUS-TBNA and EUS-FNA and, if necessary, a pleural puncture."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_091fe3d)
+* insert Actor(practitioner, [[Pneumologie]], [[Pneumology]])
+* insert Before(examine-material)
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-biopsy-pneumology"
+* insert Step(biopsy-radiology, [["Gewebeentnahme durchführen, Radiologie"]], [["Take the tissue sample, radiology"]])
+* insert Note([["Das Modell nennt eine CT-gestützte Punktion oder EBUS."]], [["The model names a CT-guided puncture or EBUS."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_11lo34m)
+* insert Actor(practitioner, [[Radiologie]], [[Radiology]])
+* insert Before(examine-material)
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-biopsy-radiology"
+* insert Step(examine-material, [["Material untersuchen"]], [["Examine the material"]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_1sdfc6d)
+* insert Actor(practitioner, [[Pathologie]], [[Pathology]])
+* insert Before(tumour-board-staging)
+* insert DataOutput(PrimaryCare, tumorHistology, Observation, [["Histologie"]])
+* insert DataOutput(PrimaryCare, diagnosticReportDocument, DocumentReference, [["Befundbericht Diagnostik (Bildgebung, Endoskopie, Biopsie)"]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-examine-material"
+* insert Step(tumour-board-staging, [["Patient:in im Lungentumorboard besprechen, nach dem Staging"]], [["Discuss the patient in the lung tumour board, after the staging"]])
+* insert Note([["Sind weitere Untersuchungen notwendig, folgt ein Rücksprung zur Vereinbarung der nächsten Termine. Andernfalls endet die Staging-Diagnostik."]], [["If further examinations are necessary, the sequence returns to the arrangement of the next appointments. Otherwise the staging ends."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_1s3kk4u)
+* insert Actor(practitioner, [[zuständige Abteilung (Pneumologie, Rundherdambulanz usw.)]], [[Responsible department (pneumology, pulmonary nodule clinic, etc.)]])
+* insert Before(discuss-results)
+* insert DataInput(PrimaryCare, tumorHistology, Observation, [["Histologie"]])
+* insert DataInput(PrimaryCare, diagnosticReportDocument, DocumentReference, [["Befundbericht Diagnostik (Bildgebung, Endoskopie, Biopsie)"]])
+* insert DataOutput(PrimaryCare, cancerDiagnosis, Condition, [["Krebsdiagnose(n)"]])
+* insert DataOutput(PrimaryCare, comorbidity, Condition, [["Komorbiditäten / weitere Diagnosen"]])
+* insert DataOutput(PrimaryCare, tnmStage, Observation, [["TNM-Stadium / UICC-Stadiengruppe"]])
+* insert DataOutput(PrimaryCare, tumorBoardDecision, CarePlan, [["Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung)"]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-tumour-board-staging"
+* insert Step(discuss-results, [["Befundergebnisse besprechen"]], [["Discuss the results"]])
+* insert Note([["Sind weitere Diagnoseschritte notwendig, folgt ein Rücksprung zur Terminvereinbarung. Andernfalls geht der Ablauf in die Behandlungsplanung über."]], [["If further diagnostic steps are necessary, the sequence returns to the arrangement of the appointments. Otherwise it passes to the treatment planning."]])
+* insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_0prym4y)
+* insert Actor(patient, [[Patient:in]], [[Patient]])
+* insert DataInput(PrimaryCare, tumorBoardDecision, CarePlan, [["Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung)"]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-discuss-results"
+
+Instance: mihub-ad-diagnostic-present-emergency
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "In Notaufnahme vorstellen"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Patient:in."
+* insert StepActivity(diagnostic, Diagnostic, present-emergency, PresentEmergency, [["In Notaufnahme vorstellen"]], [["Present to the emergency department"]], Diagnostik, diagnostic work-up, [[Patient:in]], [[Patient]])
+
+Instance: mihub-ad-diagnostic-history-examination
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Anamnese & körperl. Untersuchung durchführen (Diagnostik)"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Notaufnahme."
+* insert StepActivity(diagnostic, Diagnostic, history-examination, HistoryExamination, [["Anamnese & körperl. Untersuchung durchführen (Diagnostik)"]], [["Take the history and perform the physical examination (diagnostic work-up)"]], Diagnostik, diagnostic work-up, [[Notaufnahme]], [[Emergency department]])
+
+Instance: mihub-ad-diagnostic-basic-laboratory
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Basislabor veranlassen (Diagnostik)"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Notaufnahme."
+* insert StepActivity(diagnostic, Diagnostic, basic-laboratory, BasicLaboratory, [["Basislabor veranlassen (Diagnostik)"]], [["Order the basic laboratory tests (diagnostic work-up)"]], Diagnostik, diagnostic work-up, [[Notaufnahme]], [[Emergency department]])
+
+Instance: mihub-ad-diagnostic-inform-ct-emergency
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Patient:in aufklären (CT)"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Radiologie."
+* insert StepActivity(diagnostic, Diagnostic, inform-ct-emergency, InformCtEmergency, [["Patient:in aufklären (CT)"]], [["Inform the patient (CT)"]], Diagnostik, diagnostic work-up, [[Radiologie]], [[Radiology]])
+
+Instance: mihub-ad-diagnostic-ct-emergency
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "CT durchführen Thorax + Oberbauch (EK 6.4), Notaufnahme"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Radiologie."
+* insert StepActivity(diagnostic, Diagnostic, ct-emergency, CtEmergency, [["CT durchführen Thorax + Oberbauch (EK 6.4), Notaufnahme"]], [["Perform the CT of thorax and upper abdomen (EK 6.4), emergency department"]], Diagnostik, diagnostic work-up, [[Radiologie]], [[Radiology]])
+
+Instance: mihub-ad-diagnostic-assess-nodule
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Rundherdabklärung durchführen"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Notaufnahme."
+* insert StepActivity(diagnostic, Diagnostic, assess-nodule, AssessNodule, [["Rundherdabklärung durchführen"]], [["Work up the pulmonary nodule"]], Diagnostik, diagnostic work-up, [[Notaufnahme]], [[Emergency department]])
+
+Instance: mihub-ad-diagnostic-discuss-findings-emergency
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Befundbesprechung mit Patient:in durchführen"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Notaufnahme."
+* insert StepActivity(diagnostic, Diagnostic, discuss-findings-emergency, DiscussFindingsEmergency, [["Befundbesprechung mit Patient:in durchführen"]], [["Discuss the findings with the patient"]], Diagnostik, diagnostic work-up, [[Notaufnahme]], [[Emergency department]])
+
+Instance: mihub-ad-diagnostic-open-suspected
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Offene Aufgabe der Notaufnahme bei Verdacht"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Notaufnahme."
+* insert StepActivity(diagnostic, Diagnostic, open-suspected, OpenSuspected, [["Offene Aufgabe der Notaufnahme bei Verdacht"]], [["Open task of the emergency department with a suspicion"]], Diagnostik, diagnostic work-up, [[Notaufnahme]], [[Emergency department]])
+
+Instance: mihub-ad-diagnostic-open-possible
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Offene Aufgabe der Notaufnahme bei möglichem Verdacht"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Notaufnahme."
+* insert StepActivity(diagnostic, Diagnostic, open-possible, OpenPossible, [["Offene Aufgabe der Notaufnahme bei möglichem Verdacht"]], [["Open task of the emergency department with a possible suspicion"]], Diagnostik, diagnostic work-up, [[Notaufnahme]], [[Emergency department]])
+
+Instance: mihub-ad-diagnostic-open-possible-patient
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Offene Aufgabe der Person bei möglichem Verdacht"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Patient:in."
+* insert StepActivity(diagnostic, Diagnostic, open-possible-patient, OpenPossiblePatient, [["Offene Aufgabe der Person bei möglichem Verdacht"]], [["Open task of the person with a possible suspicion"]], Diagnostik, diagnostic work-up, [[Patient:in]], [[Patient]])
+
+Instance: mihub-ad-diagnostic-present-outpatient
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "In Ambulanz vorstellen"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Patient:in."
+* insert StepActivity(diagnostic, Diagnostic, present-outpatient, PresentOutpatient, [["In Ambulanz vorstellen"]], [["Present to the outpatient clinic"]], Diagnostik, diagnostic work-up, [[Patient:in]], [[Patient]])
+
+Instance: mihub-ad-diagnostic-inform-ct-outpatient
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Patientenaufklärung (CT)"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Radiologie."
+* insert StepActivity(diagnostic, Diagnostic, inform-ct-outpatient, InformCtOutpatient, [["Patientenaufklärung (CT)"]], [["Patient information (CT)"]], Diagnostik, diagnostic work-up, [[Radiologie]], [[Radiology]])
+
+Instance: mihub-ad-diagnostic-ct-outpatient
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "CT durchführen Thorax + Oberbauch (EK 6.4), Ambulanz"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Radiologie."
+* insert StepActivity(diagnostic, Diagnostic, ct-outpatient, CtOutpatient, [["CT durchführen Thorax + Oberbauch (EK 6.4), Ambulanz"]], [["Perform the CT of thorax and upper abdomen (EK 6.4), outpatient clinic"]], Diagnostik, diagnostic work-up, [[Radiologie]], [[Radiology]])
+
+Instance: mihub-ad-diagnostic-tumour-board-first
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Patient:in im Lungentumorboard besprechen, vor dem Staging"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: zuständige Abteilung (Pneumologie, Rundherdambulanz usw.)."
+* insert StepActivity(diagnostic, Diagnostic, tumour-board-first, TumourBoardFirst, [["Patient:in im Lungentumorboard besprechen, vor dem Staging"]], [["Discuss the patient in the lung tumour board, before the staging"]], Diagnostik, diagnostic work-up, [[zuständige Abteilung (Pneumologie, Rundherdambulanz usw.)]], [[Responsible department (pneumology, pulmonary nodule clinic, etc.)]])
+
+Instance: mihub-ad-diagnostic-plan-next-appointments
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Mit Patient:in die nächsten Termine vereinbaren und Befunde besprechen"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: zuständige Abteilung (Pneumologie, Rundherdambulanz usw.)."
+* insert StepActivity(diagnostic, Diagnostic, plan-next-appointments, PlanNextAppointments, [["Mit Patient:in die nächsten Termine vereinbaren und Befunde besprechen"]], [["Arrange the next appointments with the patient and discuss the findings"]], Diagnostik, diagnostic work-up, [[zuständige Abteilung (Pneumologie, Rundherdambulanz usw.)]], [[Responsible department (pneumology, pulmonary nodule clinic, etc.)]])
+
+Instance: mihub-ad-diagnostic-arrange-appointments
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Termin(e) vereinbaren"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Patient:in."
+* insert StepActivity(diagnostic, Diagnostic, arrange-appointments, ArrangeAppointments, [["Termin(e) vereinbaren"]], [["Arrange the appointment(s)"]], Diagnostik, diagnostic work-up, [[Patient:in]], [[Patient]])
+
+Instance: mihub-ad-diagnostic-attend-outpatient-examination
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Zur ambulanten Untersuchung gehen"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Patient:in."
+* insert StepActivity(diagnostic, Diagnostic, attend-outpatient-examination, AttendOutpatientExamination, [["Zur ambulanten Untersuchung gehen"]], [["Attend the outpatient examination"]], Diagnostik, diagnostic work-up, [[Patient:in]], [[Patient]])
+
+Instance: mihub-ad-diagnostic-imaging-radiology
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Bildgebende Staging-Untersuchungen, Radiologie"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Radiologie."
+* insert StepActivity(diagnostic, Diagnostic, imaging-radiology, ImagingRadiology, [["Bildgebende Staging-Untersuchungen, Radiologie"]], [["Imaging for the staging, radiology"]], Diagnostik, diagnostic work-up, [[Radiologie]], [[Radiology]])
+
+Instance: mihub-ad-diagnostic-imaging-nuclear-medicine
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Bildgebende Staging-Untersuchungen, Nuklearmedizin"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Nuklearmedizin."
+* insert StepActivity(diagnostic, Diagnostic, imaging-nuclear-medicine, ImagingNuclearMedicine, [["Bildgebende Staging-Untersuchungen, Nuklearmedizin"]], [["Imaging for the staging, nuclear medicine"]], Diagnostik, diagnostic work-up, [[Nuklearmedizin]], [[Nuclear medicine]])
+
+Instance: mihub-ad-diagnostic-inform-biopsy-pneumology
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Patientenaufklärung (Gewebeentnahme), Pneumologie"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Pneumologie."
+* insert StepActivity(diagnostic, Diagnostic, inform-biopsy-pneumology, InformBiopsyPneumology, [["Patientenaufklärung (Gewebeentnahme), Pneumologie"]], [["Patient information (tissue sampling), pneumology"]], Diagnostik, diagnostic work-up, [[Pneumologie]], [[Pneumology]])
+
+Instance: mihub-ad-diagnostic-inform-biopsy-radiology
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Patientenaufklärung (Gewebeentnahme), Radiologie"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Radiologie."
+* insert StepActivity(diagnostic, Diagnostic, inform-biopsy-radiology, InformBiopsyRadiology, [["Patientenaufklärung (Gewebeentnahme), Radiologie"]], [["Patient information (tissue sampling), radiology"]], Diagnostik, diagnostic work-up, [[Radiologie]], [[Radiology]])
+
+Instance: mihub-ad-diagnostic-hospital-admission
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Einweisung in Klinik"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Patient:in."
+* insert StepActivity(diagnostic, Diagnostic, hospital-admission, HospitalAdmission, [["Einweisung in Klinik"]], [["Admission to the hospital"]], Diagnostik, diagnostic work-up, [[Patient:in]], [[Patient]])
+
+Instance: mihub-ad-diagnostic-attend-invasive-examination
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Zur invasiven Untersuchung gehen"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Patient:in."
+* insert StepActivity(diagnostic, Diagnostic, attend-invasive-examination, AttendInvasiveExamination, [["Zur invasiven Untersuchung gehen"]], [["Attend the invasive examination"]], Diagnostik, diagnostic work-up, [[Patient:in]], [[Patient]])
+
+Instance: mihub-ad-diagnostic-biopsy-pneumology
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Gewebeentnahme durchführen, Pneumologie"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Pneumologie."
+* insert StepActivity(diagnostic, Diagnostic, biopsy-pneumology, BiopsyPneumology, [["Gewebeentnahme durchführen, Pneumologie"]], [["Take the tissue sample, pneumology"]], Diagnostik, diagnostic work-up, [[Pneumologie]], [[Pneumology]])
+
+Instance: mihub-ad-diagnostic-biopsy-radiology
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Gewebeentnahme durchführen, Radiologie"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Radiologie."
+* insert StepActivity(diagnostic, Diagnostic, biopsy-radiology, BiopsyRadiology, [["Gewebeentnahme durchführen, Radiologie"]], [["Take the tissue sample, radiology"]], Diagnostik, diagnostic work-up, [[Radiologie]], [[Radiology]])
+
+Instance: mihub-ad-diagnostic-examine-material
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Material untersuchen"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Pathologie."
+* insert StepActivity(diagnostic, Diagnostic, examine-material, ExamineMaterial, [["Material untersuchen"]], [["Examine the material"]], Diagnostik, diagnostic work-up, [[Pathologie]], [[Pathology]])
+
+Instance: mihub-ad-diagnostic-tumour-board-staging
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Patient:in im Lungentumorboard besprechen, nach dem Staging"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: zuständige Abteilung (Pneumologie, Rundherdambulanz usw.)."
+* insert StepActivity(diagnostic, Diagnostic, tumour-board-staging, TumourBoardStaging, [["Patient:in im Lungentumorboard besprechen, nach dem Staging"]], [["Discuss the patient in the lung tumour board, after the staging"]], Diagnostik, diagnostic work-up, [[zuständige Abteilung (Pneumologie, Rundherdambulanz usw.)]], [[Responsible department (pneumology, pulmonary nodule clinic, etc.)]])
+
+Instance: mihub-ad-diagnostic-discuss-results
+InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
+Usage: #definition
+Title: "Befundergebnisse besprechen"
+Description: "Aktivität im Teilpfad Diagnostik. Ausführend im BPMN-Modell: Patient:in."
+* insert StepActivity(diagnostic, Diagnostic, discuss-results, DiscussResults, [["Befundergebnisse besprechen"]], [["Discuss the results"]], Diagnostik, diagnostic work-up, [[Patient:in]], [[Patient]])

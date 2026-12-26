@@ -13,8 +13,8 @@ Instance: mihub-pd-pathway-lung-cancer
 InstanceOf: MiHUB_PR_Pathway_PathwayDefinition
 Usage: #definition
 Title: "Patientenpfad Lungenkrebs"
-Description: "Der Patientenpfad Lungenkrebs als Liste seiner acht Teilpfade. Ausgearbeitet sind bisher Einstieg und Früherkennung."
-* insert PlanMetadata(mihub-pd-pathway-lung-cancer, MiHUB_PD_Pathway_LungCancer, [["Patientenpfad Lungenkrebs"]], [["Lung cancer patient pathway"]], [["Der Patientenpfad Lungenkrebs als Liste seiner acht Teilpfade. Ausgearbeitet sind bisher Einstieg und Früherkennung."]], [["The lung cancer patient pathway as the list of its eight sub-pathways. Initial entry and screening are specified so far."]])
+Description: "Der Patientenpfad Lungenkrebs als Liste seiner acht Teilpfade. Jeder Teilpfad verweist auf seinen Ablauf."
+* insert PlanMetadata(mihub-pd-pathway-lung-cancer, MiHUB_PD_Pathway_LungCancer, [["Patientenpfad Lungenkrebs"]], [["Lung cancer patient pathway"]], [["Der Patientenpfad Lungenkrebs als Liste seiner acht Teilpfade. Jeder Teilpfad verweist auf seinen Ablauf."]], [["The lung cancer patient pathway as the list of its eight sub-pathways. Every sub-pathway points to its sequence."]])
 * type = http://terminology.hl7.org/CodeSystem/plan-definition-type#clinical-protocol
 * insert BpmnModel(lung-cancer-overarching-pathway)
 * relatedArtifact[+].type = #composed-of
@@ -25,24 +25,24 @@ Description: "Der Patientenpfad Lungenkrebs als Liste seiner acht Teilpfade. Aus
 * insert Step(screening, [["Früherkennung"]], [["Screening"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/PlanDefinition/mihub-pd-screening-workflow"
 * insert Step(diagnostic, [["Diagnostik"]], [["Diagnostic work-up"]])
-* insert Note([["Noch nicht ausgearbeitet."]], [["Not specified yet."]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/PlanDefinition/mihub-pd-diagnostic-workflow"
 * insert Step(planning, [["Behandlungsplanung"]], [["Treatment planning"]])
-* insert Note([["Noch nicht ausgearbeitet."]], [["Not specified yet."]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/PlanDefinition/mihub-pd-planning-workflow"
 * insert Step(treatment, [["Behandlung"]], [["Treatment"]])
-* insert Note([["Noch nicht ausgearbeitet."]], [["Not specified yet."]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/PlanDefinition/mihub-pd-treatment-workflow"
 * insert Step(study-inclusion, [["Studieneinschluss"]], [["Study inclusion"]])
-* insert Note([["Noch nicht ausgearbeitet."]], [["Not specified yet."]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/PlanDefinition/mihub-pd-study-inclusion-workflow"
 * insert Step(aftercare, [["Nachsorge"]], [["Aftercare"]])
-* insert Note([["Noch nicht ausgearbeitet."]], [["Not specified yet."]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/PlanDefinition/mihub-pd-aftercare-workflow"
 * insert Step(palliative, [["Palliativversorgung"]], [["Palliative care"]])
-* insert Note([["Noch nicht ausgearbeitet."]], [["Not specified yet."]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/PlanDefinition/mihub-pd-palliative-workflow"
 
 Instance: mihub-pd-pathway-lung-cancer-workflow
 InstanceOf: MiHUB_PR_Pathway_WorkflowDefinition
 Usage: #definition
 Title: "Ablauf des Patientenpfads Lungenkrebs"
-Description: "Der übergreifende Ablauf vom Zugang zur Versorgung bis zu Nachsorge oder Palliativversorgung. Einstieg und Früherkennung verweisen auf ihren eigenen Ablauf."
-* insert PlanMetadata(mihub-pd-pathway-lung-cancer-workflow, MiHUB_PD_Pathway_LungCancerWorkflow, [["Ablauf des Patientenpfads Lungenkrebs"]], [["Sequence of the lung cancer patient pathway"]], [["Der übergreifende Ablauf vom Zugang zur Versorgung bis zu Nachsorge oder Palliativversorgung. Einstieg und Früherkennung verweisen auf ihren eigenen Ablauf."]], [["The overarching sequence from the access to care to aftercare or palliative care. Initial entry and screening point to their own sequence."]])
+Description: "Der übergreifende Ablauf vom Zugang zur Versorgung bis zu Nachsorge oder Palliativversorgung. Jeder Teilpfad verweist auf seinen eigenen Ablauf."
+* insert PlanMetadata(mihub-pd-pathway-lung-cancer-workflow, MiHUB_PD_Pathway_LungCancerWorkflow, [["Ablauf des Patientenpfads Lungenkrebs"]], [["Sequence of the lung cancer patient pathway"]], [["Der übergreifende Ablauf vom Zugang zur Versorgung bis zu Nachsorge oder Palliativversorgung. Jeder Teilpfad verweist auf seinen eigenen Ablauf."]], [["The overarching sequence from the access to care to aftercare or palliative care. Every sub-pathway points to its own sequence."]])
 * type = http://terminology.hl7.org/CodeSystem/plan-definition-type#workflow-definition
 * insert BpmnModel(lung-cancer-overarching-pathway)
 * insert Step(entry, [["Verdacht ambulant abklären"]], [["Work up the suspicion in outpatient care"]])
@@ -85,6 +85,7 @@ Description: "Der übergreifende Ablauf vom Zugang zur Versorgung bis zu Nachsor
 * insert DataOutput(PrimaryCare, comorbidity, Condition, [["Komorbiditäten / weitere Diagnosen"]])
 * insert DataOutput(PrimaryCare, tnmStage, Observation, [["TNM-Stadium / UICC-Stadiengruppe"]])
 * insert DataOutput(PrimaryCare, diagnosticReportDocument, DocumentReference, [["Befundbericht Diagnostik (Bildgebung, Endoskopie, Biopsie)"]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/PlanDefinition/mihub-pd-diagnostic-workflow"
 * insert Step(planning, [["Behandlung planen"]], [["Plan the treatment"]])
 * insert Note([["Bedingung: Das Lungenkarzinom ist gesichert. Laut Modell liegt die Zeit bis zur Mitteilung der Diagnose unter einer Woche."]], [["Condition: the lung cancer is confirmed. According to the model the diagnosis is communicated in less than one week."]])
 * insert BpmnTask(lung-cancer-overarching-pathway, Activity_07ykmjo)
@@ -99,10 +100,12 @@ Description: "Der übergreifende Ablauf vom Zugang zur Versorgung bis zu Nachsor
 * insert DataInput(PrimaryCare, tnmStage, Observation, [["TNM-Stadium / UICC-Stadiengruppe"]])
 * insert DataInput(PrimaryCare, diagnosticReportDocument, DocumentReference, [["Befundbericht Diagnostik (Bildgebung, Endoskopie, Biopsie)"]])
 * insert DataOutput(PrimaryCare, tumorBoardDecision, CarePlan, [["Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung)"]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/PlanDefinition/mihub-pd-planning-workflow"
 * insert Step(treatment, [["Behandlung durchführen"]], [["Perform the treatment"]])
 * insert Note([["Folgt auf die Entscheidung für eine kurative oder palliative Tumortherapie."]], [["Follows the decision for a curative or palliative tumour therapy."]])
 * insert BpmnTask(lung-cancer-overarching-pathway, Activity_00jcqor)
 * insert Before(discharge)
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/PlanDefinition/mihub-pd-treatment-workflow"
 * insert Step(supportive, [["Supportive und psychosoziale Versorgung einbinden"]], [["Involve supportive and psychosocial care"]])
 * insert Note([["Folgt auf die Entscheidung für eine kurative oder palliative Tumortherapie. Parallel zur Behandlung."]], [["Follows the decision for a curative or palliative tumour therapy. In parallel with the treatment."]])
 * insert BpmnTask(lung-cancer-overarching-pathway, Activity_04dz2ib)
@@ -111,6 +114,7 @@ Description: "Der übergreifende Ablauf vom Zugang zur Versorgung bis zu Nachsor
 * insert Note([["Folgt auf die Entscheidung für eine kurative oder palliative Tumortherapie. Bedingung: Eine klinische Studie ist angezeigt."]], [["Follows the decision for a curative or palliative tumour therapy. Condition: a clinical study is indicated."]])
 * insert BpmnTask(lung-cancer-overarching-pathway, Activity_1bp1ni9)
 * insert Before(discharge)
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/PlanDefinition/mihub-pd-study-inclusion-workflow"
 * insert Step(rehabilitation, [["Rehabilitation durchführen"]], [["Perform the rehabilitation"]])
 * insert Note([["Folgt auf die Entscheidung für eine kurative oder palliative Tumortherapie. Bedingung: Eine Rehabilitation ist angezeigt."]], [["Follows the decision for a curative or palliative tumour therapy. Condition: rehabilitation is indicated."]])
 * insert BpmnTask(lung-cancer-overarching-pathway, Activity_0d6f9vx)
@@ -119,6 +123,7 @@ Description: "Der übergreifende Ablauf vom Zugang zur Versorgung bis zu Nachsor
 * insert Note([["Folgt auf die Entscheidung für eine kurative oder palliative Tumortherapie. Bedingung: Die Erkrankung ist nicht heilbar."]], [["Follows the decision for a curative or palliative tumour therapy. Condition: the disease is not curable."]])
 * insert BpmnTask(lung-cancer-overarching-pathway, Activity_150mwao)
 * insert Before(discharge)
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/PlanDefinition/mihub-pd-palliative-workflow"
 * insert Step(discharge, [["Entlassungsgespräch durchführen"]], [["Hold the discharge consultation"]])
 * insert BpmnTask(lung-cancer-overarching-pathway, Activity_1bivdpi)
 * insert Before(aftercare)
@@ -135,6 +140,8 @@ Description: "Der übergreifende Ablauf vom Zugang zur Versorgung bis zu Nachsor
 * insert BpmnTask(lung-cancer-overarching-pathway, Activity_1lzf9md)
 * insert DataInput(Aftercare, structuredFollowUpPlan, CarePlan, [["Strukturierter Nachsorgeplan vorhanden"]])
 * insert DataInput(PrimaryCare, dischargeOrVisitReport, DocumentReference, [["Entlassbrief / Arztbrief"]])
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/PlanDefinition/mihub-pd-aftercare-workflow"
 * insert Step(palliative, [["Palliativversorgung durchführen"]], [["Perform the palliative care"]])
 * insert Note([["Bedingung: Es ist keine kurativ gemeinte Therapie abgeschlossen, oder es erfolgt keine tumorgerichtete Therapie."]], [["Condition: no therapy with curative intent is completed, or there is no tumour-directed therapy."]])
 * insert BpmnTask(lung-cancer-overarching-pathway, Activity_1dixsrq)
+* action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/PlanDefinition/mihub-pd-palliative-workflow"
