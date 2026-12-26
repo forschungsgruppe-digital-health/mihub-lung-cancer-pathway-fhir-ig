@@ -106,5 +106,17 @@
     "base": "Task-mihub-exa-pathway-task",
     "set": { "contained": [{"resourceType": "Group", "id": "group", "type": "person", "actual": true}], "for": {"reference": "#group"} },
     "expect": { "severity": "error", "text": "Invalid Resource target type. Found Group" }
+  },
+  {
+    "name": "questionnaire without the overall result",
+    "base": "QuestionnaireResponse-mihub-exa-screening-eligibility-response",
+    "remove": ["item.5.item.0.answer"],
+    "expect": { "severity": "error", "text": "result.overall" }
+  },
+  {
+    "name": "questionnaire with an answer that is not an option",
+    "base": "QuestionnaireResponse-mihub-exa-screening-eligibility-response",
+    "set": { "item.1.item.0.answer.0.valueCoding": { "system": "http://loinc.org", "code": "LA18982-1", "display": "Light tobacco smoker" } },
+    "expect": { "severity": "error", "text": "LA18982-1" }
   }
 ]

@@ -11,11 +11,12 @@ Resources of this guide carry identifiers of the form `mihub-<kind>-<module>-<na
 
 ### Relation to other specifications
 
-This guide derives from profiles of ISiK 6.0.0 only. A package becomes a dependency only when a profile of this guide derives from one of its profiles. All other specifications are mapped or only named. The mappings are provisional and not clinically reviewed. They name the related place and claim no equivalence.
+This guide derives from profiles of ISiK 6.0.0 only. The questionnaire follows two profiles of SDC 4.0.0. A package becomes a dependency only when a profile of this guide derives from one of its profiles or an artifact follows one of them. All other specifications are mapped or only named. The mappings are provisional and not clinically reviewed. They name the related place and claim no equivalence.
 
 | Specification | Version | Relation | Where |
 | --- | --- | --- | --- |
 | ISiK (gematik) | 6.0.0 | derived | [Smoking status](StructureDefinition-mihub-pr-smoking-status.html) |
+| [SDC (HL7)](https://hl7.org/fhir/uv/sdc/) | 4.0.0 | used | [Questionnaire for the eligibility check](Questionnaire-mihub-qst-screening-eligibility.html) |
 | [Logical models of the EHDS (Xt-EHR)](http://www.xt-ehr.eu/fhir/models/) | 1.0.0 | mapped | [Logical models](logical-models.html), [Pathway instance](StructureDefinition-mihub-pr-pathway-care-plan.html) |
 | HL7 Europe Hospital Discharge Report | 1.0.0 | mapped | [Pathway instance](StructureDefinition-mihub-pr-pathway-care-plan.html) |
 | HL7 Europe Imaging Report | 1.0.0-ballot | mapped | [Logical models](logical-models.html) |

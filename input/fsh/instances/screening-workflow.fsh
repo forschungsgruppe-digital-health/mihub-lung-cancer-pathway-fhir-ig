@@ -323,6 +323,7 @@ Usage: #definition
 Title: "Zulässigkeitsvoraussetzungen prüfen (§2)"
 Description: "Aktivität im Teilpfad Früherkennung. Ausführend im BPMN-Modell: Arbeitsmedizin / Allgemeinmedizin / Innere Medizin."
 * insert StepActivity(screening, Screening, eligibility, Eligibility, [["Zulässigkeitsvoraussetzungen prüfen (§2)"]], [["Check the conditions for participation (section 2)"]], Früherkennung, screening, [[Arbeitsmedizin / Allgemeinmedizin / Innere Medizin]], [[Occupational medicine / general practice / internal medicine]])
+* insert CollectWith(mihub-qst-screening-eligibility, "Erhebungsbogen")
 
 Instance: mihub-ad-screening-counselling
 InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
@@ -330,6 +331,7 @@ Usage: #definition
 Title: "Aufklärungsgespräch (§2 Abs.1 Nr.4)"
 Description: "Aktivität im Teilpfad Früherkennung. Ausführend im BPMN-Modell: Arbeitsmedizin / Allgemeinmedizin / Innere Medizin."
 * insert StepActivity(screening, Screening, counselling, Counselling, [["Aufklärungsgespräch (§2 Abs.1 Nr.4)"]], [["Information consultation (section 2 (1) no. 4)"]], Früherkennung, screening, [[Arbeitsmedizin / Allgemeinmedizin / Innere Medizin]], [[Occupational medicine / general practice / internal medicine]])
+* insert CollectWith(mihub-qst-screening-eligibility, "Erhebungsbogen")
 
 Instance: mihub-ad-screening-smoking-cessation
 InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
@@ -337,6 +339,7 @@ Usage: #definition
 Title: "Über Rauchentwöhnungsprogramm aufklären"
 Description: "Aktivität im Teilpfad Früherkennung. Ausführend im BPMN-Modell: Arbeitsmedizin / Allgemeinmedizin / Innere Medizin."
 * insert StepActivity(screening, Screening, smoking-cessation, SmokingCessation, [["Über Rauchentwöhnungsprogramm aufklären"]], [["Inform about a smoking cessation programme"]], Früherkennung, screening, [[Arbeitsmedizin / Allgemeinmedizin / Innere Medizin]], [[Occupational medicine / general practice / internal medicine]])
+* insert CollectWith(mihub-qst-screening-eligibility, "Erhebungsbogen")
 
 Instance: mihub-ad-screening-result-consent
 InstanceOf: MiHUB_PR_Pathway_ActivityDefinition
@@ -344,6 +347,7 @@ Usage: #definition
 Title: "Einwilligung zur Befundübermittlung einholen"
 Description: "Aktivität im Teilpfad Früherkennung. Ausführend im BPMN-Modell: Arbeitsmedizin / Allgemeinmedizin / Innere Medizin."
 * insert StepActivity(screening, Screening, result-consent, ResultConsent, [["Einwilligung zur Befundübermittlung einholen"]], [["Obtain consent to the transmission of the findings"]], Früherkennung, screening, [[Arbeitsmedizin / Allgemeinmedizin / Innere Medizin]], [[Occupational medicine / general practice / internal medicine]])
+* insert CollectWith(mihub-qst-screening-eligibility, "Erhebungsbogen")
 
 Instance: mihub-ad-screening-report
 InstanceOf: MiHUB_PR_Pathway_ActivityDefinition

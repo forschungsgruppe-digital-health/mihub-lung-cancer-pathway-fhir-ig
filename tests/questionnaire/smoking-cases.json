@@ -1,0 +1,14 @@
+[
+  { "name": "two periods and a pause of three years", "check": "2026-11-02", "periods": [["1990", "2004", 20], ["2008", "2017", 30]], "pauses": [["2005", "2007"], ["2018"]], "years": 28, "packYears": 30, "timeline": true },
+  { "name": "a pause of exactly ten years: what lies before does not count", "check": "2026-11-02", "periods": [["1980", "2004", 20], ["2015", "2017", 30]], "pauses": [["2005", "2014"], ["2018"]], "years": 3, "packYears": 4.5, "timeline": true },
+  { "name": "a pause one month shorter than ten years counts", "check": "2026-11-02", "periods": [["1980", "2004-12", 20], ["2014-12", "2017", 30]], "pauses": [["2005-01", "2014-11"], ["2018"]], "years": 38, "packYears": 29.6, "timeline": true },
+  { "name": "stopped ten years ago: nothing counts", "check": "2026-11-02", "periods": [["1980", "2016-10", 20]], "pauses": [["2016-11"]], "years": 0, "packYears": 0, "timeline": true },
+  { "name": "stopped nine years and eleven months ago", "check": "2026-11-02", "periods": [["1980", "2016-11", 20]], "pauses": [["2016-12"]], "years": 36.9, "packYears": 36.9, "timeline": true },
+  { "name": "still smoking, exactly 25 years and 15 pack-years", "check": "2026-11-02", "periods": [["2001-11", null, 12]], "pauses": [], "years": 25, "packYears": 15, "timeline": true },
+  { "name": "still smoking, one month less is not rounded up", "check": "2026-11-02", "periods": [["2001-12", null, 12]], "pauses": [], "years": 24.9, "packYears": 14.9, "timeline": true },
+  { "name": "stopped this year, month unknown: counted up to the check", "check": "2026-11-02", "periods": [["1990", "2026", 20]], "pauses": [], "years": 36.8, "packYears": 36.8, "timeline": true },
+  { "name": "two long pauses: only the last period counts", "check": "2026-11-02", "periods": [["1970", "1975", 20], ["1986", "1990", 20], ["2001", "2020", 10]], "pauses": [["1976", "1985"], ["1991", "2000"], ["2021"]], "years": 20, "packYears": 10, "timeline": true },
+  { "name": "a gap between two periods is reported", "check": "2026-11-02", "periods": [["1980", "1999", 20], ["2015", null, 20]], "pauses": [], "years": 31.8, "packYears": 31.8, "timeline": false },
+  { "name": "an overlap of two periods is reported", "check": "2026-11-02", "periods": [["1990", "2010", 20], ["2005", null, 20]], "pauses": [], "years": 42.8, "packYears": 42.8, "timeline": false },
+  { "name": "no period: no result", "check": "2026-11-02", "periods": [], "pauses": [], "years": null, "packYears": null, "timeline": true }
+]
