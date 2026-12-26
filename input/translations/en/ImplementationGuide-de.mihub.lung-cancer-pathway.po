@@ -391,6 +391,86 @@ msgstr "Person of the examples of the initial entry"
 msgid "Synthetische Person mit Husten, bei der ein Verdacht auf Lungenkarzinom abgeklärt wird."
 msgstr "Synthetic person with a cough whose suspicion of lung cancer is worked up."
 
+#: ImplementationGuide.definition.resource.name
+msgid "Weiteres Produkt: E-Zigarette"
+msgstr "Other product: e-cigarette"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel: Die Person raucht keine Zigaretten mehr und nutzt eine E-Zigarette."
+msgstr "Synthetic example: the person no longer smokes cigarettes and uses an e-cigarette."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Erster Hinweis auf die Früherkennung"
+msgstr "First notice about the screening"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für einen Brief der Praxis."
+msgstr "Synthetic example of a letter of the practice."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Letzte geeignete CT: März 2024"
+msgstr "Last suitable CT: March 2024"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel: Die Person berichtet von einer CT aus einem anderen Anlass. Bekannt ist nur der Monat."
+msgstr "Synthetic example: the person reports a CT for another reason. Only the month is known."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Teilnahme beendet: konkreter Verdacht"
+msgstr "Participation ended: concrete suspicion"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für den Stand nach dem Gespräch am 19.11.2026: Der Befund ist abklärungsbedürftig, die Person wechselt in die kurative Versorgung."
+msgstr "Synthetic example of the state after the conversation on 2026-11-19: the finding needs a work-up, the person moves to curative care."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Einwilligung in die Forschung: erteilt"
+msgstr "Consent to research: given"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel: Die Person willigt ein, dass ihre Daten für die Forschung genutzt werden."
+msgstr "Synthetic example: the person consents to the use of their data for research."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Rechtfertigende Indikation: gestellt"
+msgstr "Justifying indication: given"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für die Entscheidung vor der Niedrigdosis-CT."
+msgstr "Synthetic example of the decision before the low-dose CT."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Einwilligung in die Niedrigdosis-CT: erteilt"
+msgstr "Consent to the low-dose CT: given"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel: Die Person willigt nach der Aufklärung durch die Radiologie ein."
+msgstr "Synthetic example: the person consents after the information by radiology."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Gespräch über einen abklärungsbedürftigen Befund"
+msgstr "Conversation about a finding that needs a work-up"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für ein persönliches Gespräch vor dem schriftlichen Bericht."
+msgstr "Synthetic example of a conversation in person before the written report."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Überweisung zur Abklärung mit zwei Vorschlägen"
+msgstr "Referral to the work-up with two proposals"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel: Die Überweisung schlägt zwei spezialisierte Einrichtungen vor."
+msgstr "Synthetic example: the referral proposes two specialised facilities."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Befundbericht an die Person geschickt"
+msgstr "Report of the findings sent to the person"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel: Der Bericht geht vier Tage nach der Aufnahme als Brief an die Person."
+msgstr "Synthetic example: the report goes to the person as a letter four days after the scan."
+
 # Written by scripts/ig-translations.mjs. Do not edit below this line.
 
 #: ImplementationGuide.definition.resource.name
@@ -482,8 +562,8 @@ msgid "Angaben des Einstiegs ohne Standardcode"
 msgstr "Items of the initial entry without a standard code"
 
 #: ImplementationGuide.definition.resource.name
-msgid "Angaben zur Zulässigkeitsprüfung der Früherkennung"
-msgstr "Items of the eligibility check of the screening"
+msgid "Angaben zur Früherkennung"
+msgstr "Items of the screening"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Angebot externer Supervision"
@@ -492,6 +572,10 @@ msgstr "Offer of external supervision"
 #: ImplementationGuide.definition.resource.name
 msgid "Angebot von Palliativberatung und -versorgung"
 msgstr "Offer of palliative care counselling and palliative care"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Anlässe einer Mitteilung zur Früherkennung"
+msgstr "Reasons for a message about the screening"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Anrechenbare Rauchdauer"
@@ -510,6 +594,10 @@ msgid "Aufklärung Niedrigdosis-CT durchführen"
 msgstr "Inform about the low-dose CT"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Aufklärung und Einwilligung in die Niedrigdosis-CT"
+msgstr "Information and consent on the low-dose CT"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Aufklärungsgespräch (§2 Abs.1 Nr.4)"
 msgstr "Information consultation (section 2 (1) no. 4)"
 
@@ -526,8 +614,20 @@ msgid "Aussagen zur Familienanamnese"
 msgstr "Statements on the family history"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Auswahl der Anlässe einer Mitteilung"
+msgstr "Selection of the reasons for a message"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Auswahl der Art der Information"
 msgstr "Selection of the kind of information"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Auswahl der Form eines Gesprächs"
+msgstr "Selection of the kind of conversation"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Auswahl der Gründe für das Ende"
+msgstr "Selection of the reasons for the end"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Auswahl der Laborgruppen des Basislabors"
@@ -542,8 +642,16 @@ msgid "Auswahl der Voraussetzungen"
 msgstr "Selection of the requirements"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Auswahl der Zwecke der weiteren Datennutzung"
+msgstr "Selection of the purposes of the further use of data"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Auswahl der Zweige"
 msgstr "Selection of the branches"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Auswahl des Status der Teilnahme"
+msgstr "Selection of the status of the participation"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Auswahl zu Symptomen und Behandlung"
@@ -566,6 +674,10 @@ msgid "Auswahl zum Zugangsweg"
 msgstr "Selection for the entry route"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Auswahl zur Einwilligung in die Niedrigdosis-CT"
+msgstr "Selection for the consent to the low-dose CT"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Auswahl zur Familienanamnese"
 msgstr "Selection for the family history"
 
@@ -576,6 +688,10 @@ msgstr "Selection for the decision on participation"
 #: ImplementationGuide.definition.resource.name
 msgid "Auswahl zur medizinischen Eignung"
 msgstr "Selection for medical suitability"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Auswahl zur rechtfertigenden Indikation"
+msgstr "Selection for the justifying indication"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Basislabor bei Erstdiagnostik"
@@ -648,6 +764,10 @@ msgstr "Read the report and check the eligibility"
 #: ImplementationGuide.definition.resource.name
 msgid "Berufliche Belastung mit einem Lungenkarzinogen"
 msgstr "Occupational exposure to a lung carcinogen"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Besprechung eines abklärungsbedürftigen Befunds"
+msgstr "Discussion of a finding that needs a work-up"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Bestätigungsdiagnostik anfordern"
@@ -750,6 +870,10 @@ msgid "Einwilligung in die Befundübermittlung an die Praxis"
 msgstr "Consent to the transmission of the findings to the practice"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Einwilligung in die weitere Nutzung der Daten"
+msgstr "Consent to the further use of the data"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Einwilligung zur Befundübermittlung einholen"
 msgstr "Obtain consent to the transmission of the findings"
 
@@ -770,12 +894,20 @@ msgid "Entscheidung zur Teilnahme an der Früherkennung"
 msgstr "Decision on taking part in the screening"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Entscheidung über die Niedrigdosis-CT"
+msgstr "Decision on the low-dose CT"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Ergebnis der Zulässigkeitsprüfung"
 msgstr "Result of the eligibility check"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Ergebnis der ambulanten Verdachtsabklärung"
 msgstr "Outcome of the outpatient work-up"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Ergebnis der rechtfertigenden Indikation"
+msgstr "Result of the justifying indication"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Ergebnis je Voraussetzung der Früherkennung"
@@ -826,12 +958,20 @@ msgid "Gewebeentnahme durchführen, Radiologie"
 msgstr "Take the tissue sample, radiology"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Gründe für das Ende der Teilnahme"
+msgstr "Reasons for the end of the participation"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Hausärztliche Mitbetreuung durchführen"
 msgstr "Provide the co-treatment by the general practice"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Hausärztliche Praxis kontaktieren"
 msgstr "Contact the general practice"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Hinweis oder Erinnerung zur Früherkennung"
+msgstr "Notice or reminder about the screening"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Immuntherapie durchführen"
@@ -896,6 +1036,10 @@ msgstr "Request the laboratory diagnostics"
 #: ImplementationGuide.definition.resource.name
 msgid "Lebensstilberatung durchführen"
 msgstr "Provide the lifestyle counselling"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Letzte geeignete CT der Lunge"
+msgstr "Last suitable CT of the lung"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Lungenfunktionsdiagnostik durchführen"
@@ -1066,6 +1210,10 @@ msgid "Rechenweg der Packungsjahre"
 msgstr "Method of calculating pack-years"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Rechtfertigende Indikation"
+msgstr "Justifying indication"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Rechtfertigende Indikation (§83 StrlSchG) stellen"
 msgstr "Establish the justifying indication (section 83 of the Radiation Protection Act)"
 
@@ -1166,6 +1314,10 @@ msgid "Tabakentwöhnung: Information und Angebot"
 msgstr "Tobacco cessation: information and offer"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Teilnahme an der Früherkennung"
+msgstr "Participation in the screening"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Teilnahmeentscheidung"
 msgstr "Decision on participation"
 
@@ -1246,6 +1398,10 @@ msgid "Weiterbetreuung abstimmen"
 msgstr "Coordinate the further care"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Weiteres Tabak- oder Nikotinprodukt"
+msgstr "Other tobacco or nicotine product"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Zielgerichtete Therapie durchführen"
 msgstr "Perform the targeted therapy"
 
@@ -1282,6 +1438,10 @@ msgid "Zur invasiven Untersuchung gehen"
 msgstr "Attend the invasive examination"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Zwecke der weiteren Datennutzung ohne Standardcode"
+msgstr "Purposes of the further use of data without a standard code"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Zweitbefundung anordnen (§5 Abs.2)"
 msgstr "Order the second reading (section 5 (2))"
 
@@ -1302,6 +1462,10 @@ msgid "Über Rauchentwöhnungsprogramm aufklären"
 msgstr "Inform about a smoking cessation programme"
 
 #: ImplementationGuide.definition.resource.name
+msgid "Übermittlung des Befundberichts"
+msgstr "Transmission of the report of the findings"
+
+#: ImplementationGuide.definition.resource.name
 msgid "Überweisung ausstellen"
 msgstr "Issue the referral"
 
@@ -1316,6 +1480,10 @@ msgstr "Present the referral to radiology"
 #: ImplementationGuide.definition.resource.name
 msgid "Überweisung und Bericht übermitteln"
 msgstr "Transmit the referral and the report"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Überweisung zur Abklärung"
+msgstr "Referral to the work-up"
 
 #: ImplementationGuide.definition.resource.name
 msgid "Überweisungsschein ausstellen"

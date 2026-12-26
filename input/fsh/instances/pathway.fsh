@@ -97,6 +97,7 @@ Description: "Der übergreifende Ablauf vom Zugang zur Versorgung bis zu Nachsor
 * insert Before(referred-from-screening)
 * insert DataOutput(Screening, structuredScreeningReport, DocumentReference, [["Strukturierter Befundbericht"]])
 * insert DataOutput(Screening, clarificationReferral, ServiceRequest, [["Überweisung zur Abklärung"]])
+* action[=].output[=].profile = Canonical(MiHUB_PR_Screening_ClarificationReferral)
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/PlanDefinition/mihub-pd-screening-workflow"
 * insert Branching(referred-from-screening, exactly-one, [["Überweisung zur weiteren Behandlung?"]], [["Referral to further treatment?"]])
 * insert BpmnGateway(lung-cancer-overarching-pathway, Gateway_Vorschau_Screening)
@@ -128,6 +129,7 @@ Description: "Der übergreifende Ablauf vom Zugang zur Versorgung bis zu Nachsor
 * insert DataInput(PrimaryCare, referralOrder, ServiceRequest, [["Überweisung"]])
 * insert DataInput(Screening, structuredScreeningReport, DocumentReference, [["Strukturierter Befundbericht"]])
 * insert DataInput(Screening, clarificationReferral, ServiceRequest, [["Überweisung zur Abklärung"]])
+* action[=].input[=].profile = Canonical(MiHUB_PR_Screening_ClarificationReferral)
 * insert DataOutput(PrimaryCare, cancerDiagnosis, Condition, [["Krebsdiagnose(n)"]])
 * insert DataOutput(PrimaryCare, comorbidity, Condition, [["Komorbiditäten / weitere Diagnosen"]])
 * insert DataOutput(PrimaryCare, tnmStage, Observation, [["TNM-Stadium / UICC-Stadiengruppe"]])

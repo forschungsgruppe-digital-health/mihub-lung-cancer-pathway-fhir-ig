@@ -67,6 +67,17 @@ Title: "Konsumabschnitt: 2008 bis 2017"
 Description: "Synthetisches Beispiel: 10 Jahre mit 30 Zigaretten pro Tag."
 * insert ConsumptionPeriodExample(2008, 2017, 30)
 
+Instance: mihub-exa-smoking-other-product-e-cigarette
+InstanceOf: MiHUB_PR_Smoking_OtherProduct
+Usage: #example
+Title: "Weiteres Produkt: E-Zigarette"
+Description: "Synthetisches Beispiel: Die Person raucht keine Zigaretten mehr und nutzt eine E-Zigarette."
+* status = #final
+* subject = Reference(mihub-exa-base-patient)
+* effectiveDateTime = "2026-11-02"
+* performer = Reference(mihub-exa-base-patient)
+* valueCodeableConcept.text = "E-Zigarette mit Nikotin"
+
 RuleSet: ConsumptionPeriodExample(start, end, cigarettes)
 * status = #final
 * code = $sct#230056004 "Cigarette consumption"

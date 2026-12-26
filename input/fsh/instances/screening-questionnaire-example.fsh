@@ -64,6 +64,9 @@ Description: "Synthetisches Beispiel: Alle Voraussetzungen der Früherkennung si
       * linkId = "smoking.interruption.start-year"
       * answer.valueInteger = 2018
   * item[+]
+    * linkId = "smoking.other-products"
+    * answer.valueString = "E-Zigarette mit Nikotin"
+  * item[+]
     * linkId = "smoking.duration"
     * answer.valueDecimal = 28
   * item[+]
@@ -73,6 +76,12 @@ Description: "Synthetisches Beispiel: Alle Voraussetzungen der Früherkennung si
   * linkId = "ct"
   * item[+]
     * linkId = "ct.known"
+    * answer.valueBoolean = true
+  * item[+]
+    * linkId = "ct.last-date"
+    * answer.valueDate = "2024-03"
+  * item[+]
+    * linkId = "ct.control-needed"
     * answer.valueBoolean = false
 * item[+]
   * linkId = "health"

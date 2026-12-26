@@ -49,6 +49,8 @@ The versions of SUSHI, IG Publisher, validator and the publisher template are pi
 | `hl7.fhir.uv.crmi` | 2.0.0 | mapping, no dependency | see analysis A3 |
 | `xtehr.eu.ehds.models` | 1.0.0 | mapping, no dependency | R5 logical models, see analysis A2 |
 
+SUSHI and the IG Publisher load `hl7.fhir.uv.extensions.r4` for every guide without an entry in `sushi-config.yaml`. On 2026-12-26 they took version 5.4.1. The profile `MiHUB_PR_Screening_Episode` uses the extension `workflow-statusReason` of this package (maturity level 2, trial use). Versions 5.3.0 and 5.4.1 hold it. Version 5.2.0, which ISiK 6.0.0 names, does not.
+
 Modules of the MII core data set are allowed as package dependencies. No file is copied from their repositories.
 
 ## Dependency tree
