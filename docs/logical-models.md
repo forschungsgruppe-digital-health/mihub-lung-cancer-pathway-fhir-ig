@@ -22,7 +22,7 @@ The commit is not a release. It follows v0.3.0-rc.1 and has two things that the 
 | `datatype` | type. `Reference` becomes `Reference(Resource)` |
 | `cardinality` | cardinality |
 
-Codes, units, guideline references and the care process are not taken over. The next section describes the mappings. Codes come later, after each code system has passed the checks of `docs/conventions.md`. SNOMED CT codes of the catalogue must be members of the Global Patient Set first.
+Codes, units and guideline references are not taken over. Of the care process the script takes over only the references to the tasks, gateways and events of the BPMN models. It writes them to `mappings/catalogue-steps.csv`, see `docs/conventions.md`. The next section describes the mappings. Codes come later, after each code system has passed the checks of `docs/conventions.md`. SNOMED CT codes of the catalogue must be members of the Global Patient Set first.
 
 Labels and definitions exist in German only. The titles and descriptions of the models are translated in the script.
 

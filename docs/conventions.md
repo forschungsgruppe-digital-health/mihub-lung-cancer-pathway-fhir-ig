@@ -51,7 +51,14 @@ Every PlanDefinition and ActivityDefinition carries `url`, `version`, `title` an
 
 `scripts/bpmn-coverage.test.mjs` compares the workflow definitions with it. Every task is in exactly one step, title and participant of the step match the task, and the steps have the order of the tasks. The table `WAYS_BACK` in the extraction script names the flows that lead back. They are in the column `back` and not in the order. The text of the step that such a flow leaves or enters describes it. A sub-process is not a step. Its tasks are steps, and their text names the sub-process.
 
-`scripts/pathway-data-elements.test.mjs` checks that every input and output is an element of a logical model.
+Every input and output needs a basis:
+
+- `mappings/catalogue-steps.csv` holds the references of the catalogue to tasks, gateways and events of the models. `scripts/generate-logical-models.mjs` writes it. Do not edit it by hand.
+- `mappings/step-data-elements.csv` holds every entry that does not rest on a reference to the task itself. The column `basis` is `catalogue` for an element at a gateway or event next to the step, `model` for a data object or message of the model and `proposal` for everything else. Edit it by hand.
+
+`scripts/pathway-data-elements.test.mjs` checks that every input and output is an element of a logical model and has a basis, and that no reference of the catalogue is missing. A step that only asks for an examination uses the RuleSet `DataRequest`.
+
+`mappings/step-sources.csv` holds the places in guidelines and regulations at the steps. The column `origin` tells whether the model names the place (`model`) or the comparison with the source proposes it (`proposal`). A row can hold the grade, the status and the page. The remark of a proposal says in own words what the place is about. Do not copy the text of a guideline. After a change run `node scripts/step-sources.mjs`. It writes the lines `insert Source...` of the workflow definitions and the tables `input/includes/sources-*.md`. `scripts/step-sources.test.mjs` fails when they do not match the file.
 
 State the steps with the RuleSets in `input/fsh/rulesets/pathway-steps.fsh`. The tests read these calls. After a change run `node scripts/pathway-steps.mjs`. It writes the tables of the module pages to `input/includes/steps-*.md`.
 
@@ -67,7 +74,7 @@ The job `Negative examples` in `ig-build.yml` runs the same command.
 
 ## Questionnaires
 
-A question names the data element it asks for through `insert ScreeningElement(<element>)`. `scripts/questionnaire.test.mjs` checks the names and that the questionnaire asks for every output of the steps it belongs to.
+A question names the data element it asks for through `insert ScreeningElement(<element>)`. `scripts/questionnaire.test.mjs` checks the names and that the questionnaire asks for every output of the steps it belongs to. The list `notAsked` in the test names the exceptions.
 
 `tests/questionnaire/smoking-cases.json` holds the cases for the calculation of duration and pack-years. The validator evaluates the expressions of the built package. The job `Negative examples` runs the same command.
 

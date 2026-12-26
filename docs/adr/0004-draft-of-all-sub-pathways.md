@@ -19,5 +19,5 @@
 ## Consequences
 
 - A change of a model that is under acceptance changes its workflow definition. `scripts/bpmn-coverage.test.mjs` shows the difference after a new extraction.
-- The catalogue assigns no data element to a task of the new models. The inputs and outputs of these steps are a proposal and need a clinical review.
+- The inputs and outputs of the steps are data elements of the catalogue. Since 2026-12-26 the guide uses a state of the catalogue that names the tasks of the new models. The direction of the data and the entries without such a reference are a proposal and need a clinical review, see analysis [A4](../analysis/A4-inputs-and-outputs.md).
 - Unnamed tasks of a model stay visible as open tasks. The guide does not fill gaps of a model.

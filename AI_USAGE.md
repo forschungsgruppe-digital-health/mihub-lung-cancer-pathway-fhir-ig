@@ -10,7 +10,7 @@
 
 ## 2. Was mit KI entsteht und was nicht
 
-- **Mit KI-Unterstützung:** Werkzeuge, Workflows, Tests, Dokumentation, Seitentexte der Vorlage, englische Übersetzungen, Entwürfe von Profilen, Abläufen, Aktivitäten und Beispielen.
+- **Mit KI-Unterstützung:** Werkzeuge, Workflows, Tests, Dokumentation, Seitentexte der Vorlage, englische Übersetzungen, Entwürfe von Profilen, Abläufen, Aktivitäten und Beispielen. Dazu gehören die Zuordnung der Ein- und Ausgaben zu den Schritten und der Abgleich der Schritte mit Leitlinien und Rechtsgrundlagen.
 - **Entscheidungen von Menschen:** Lizenzfragen, rechtliche Texte, Freigaben und Releases. Fachliche und klinische Inhalte und die Auswahl von Codes schlägt die KI vor, soweit sie nicht aus den genannten Quellen stammen. Die Entscheidung von Menschen darüber steht aus, bis das Review dokumentiert ist.
 - Die englische Fassung eines Leitfadens ist eine KI-gestützte Übersetzung. Verbindlich ist der deutsche Text.
 

@@ -11,14 +11,17 @@ This file records which version of each source the guide is built on. Change it 
 
 The models are at a release candidate. The catalogue is at a commit after its release candidate that has not been released yet, see `docs/logical-models.md`. No model has a final release yet. The guide does not copy files from these repositories. It refers to them. `mappings/bpmn-tasks.csv` and the workflow definitions take over ids, names, participants and order of the tasks from the models. The logical models take over the data elements of the catalogue.
 
-The workflow definitions and the questionnaire use these sources:
+The workflow definitions, the questionnaire and `mappings/step-sources.csv` use these sources:
 
 | Source | Version | Read |
 | --- | --- | --- |
-| [Lungenkrebs-Früherkennungs-Verordnung (LuKrFrühErkV)](https://www.gesetze-im-internet.de/lukrfr_herkv/BJNR0A20A0024.html) | as published on the page | 2026-12-25 |
-| [Krebsfrüherkennungs-Richtlinie (KFE-RL) of the G-BA](https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf) | 2025-12-18, in force since 2026-03-12 | 2026-12-25 |
+| [Lungenkrebs-Früherkennungs-Verordnung (LuKrFrühErkV)](https://www.gesetze-im-internet.de/lukrfr_herkv/BJNR0A20A0024.html) | 2024-05-15, as published on the page | 2026-12-26 |
+| [Krebsfrüherkennungs-Richtlinie (KFE-RL) of the G-BA](https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf) | 2025-12-18, in force since 2026-03-12 | 2026-12-26, section D. III |
 | [Tragende Gründe of the G-BA on the screening](https://www.g-ba.de/downloads/40-268-11634/2025-06-18_KFE-RL_Einf-Lungenkrebsfrueherkennung-Niedrigdosis-CT-Raucher_TrG.pdf) | decision of 2025-06-18 | 2026-12-25, sections on the duration of smoking |
-| [S3-Leitlinie Lungenkarzinom](https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom) | 5.1 (long version offered on the page on 2026-12-25) | not read. The numbers of the recommendations come from the BPMN model and the catalogue |
+| [S3-Leitlinie Lungenkarzinom](https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom), AWMF 020-007OL | 5.1, July 2026, long version | 2026-12-26, all recommendations outside chapters 10 and 15 |
+| [S3-Leitlinie Palliativmedizin](https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin), AWMF 128-001OL | 3.1, December 2026, long version | 2026-12-26, all recommendations of chapters 4 to 8, 20 and 21 |
+| [Onkopedia, NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html) | April 2025 | 2026-12-26, table 12 |
+| [Onkopedia, SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html) | August 2026 | 2026-12-26, table 9 |
 
 ## Tools
 
