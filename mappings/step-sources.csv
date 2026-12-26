@@ -1,0 +1,664 @@
+model;step;source;place;origin;grade;status;page;remark
+lung-cancer-initial-entry-pathway;history-examination;s3-lung-cancer;6.1;model;EK;reviewed;112;
+lung-cancer-initial-entry-pathway;history-examination;s3-lung-cancer;3.1;proposal;EK;modified;42;Risk factors, occupational and family history. The model asks for the same in the remark on this task.
+lung-cancer-initial-entry-pathway;basic-laboratory;s3-lung-cancer;chapter 6.2;model;;;;The model means the chapter on laboratory tests. Recommendation 6.2 treats paraneoplastic syndromes.
+lung-cancer-initial-entry-pathway;order-chest-xray;s3-lung-cancer;6.3;model;0;reviewed;117;
+lung-cancer-initial-entry-pathway;chest-xray;s3-lung-cancer;6.3;model;0;reviewed;117;The model names it at the request for the examination.
+lung-cancer-initial-entry-pathway;normal-xray;s3-lung-cancer;chapter 6.1.2;model;;;;Haemoptysis, age, COPD and smoking as signs of a risk.
+lung-cancer-initial-entry-pathway;normal-xray;s3-lung-cancer;chapter 6.3.1;model;;;;Sensitivity of the chest X-ray.
+lung-cancer-initial-entry-pathway;ct-thorax;s3-lung-cancer;6.4;model;EK;reviewed;117;
+lung-cancer-initial-entry-pathway;assess-nodule;s3-lung-cancer;6.28;model;A;reviewed;136;
+lung-cancer-initial-entry-pathway;assess-nodule;s3-lung-cancer;6.29;model;A;reviewed;136;
+lung-cancer-initial-entry-pathway;assess-nodule;s3-lung-cancer;6.30;model;0;reviewed;136;
+lung-cancer-initial-entry-pathway;assess-nodule;s3-lung-cancer;6.38;proposal;A;reviewed;139;Subsolid nodule that persists after 3 months. The model does not distinguish subsolid nodules.
+lung-cancer-initial-entry-pathway;discuss-nodule;s3-lung-cancer;6.31;model;EK;reviewed;137;The model names it at the gateway before this step.
+lung-cancer-initial-entry-pathway;discuss-nodule;s3-lung-cancer;6.32;proposal;B;reviewed;137;No follow-up of nodules under 5 mm with a low risk. The gateway before this step uses the same limit.
+lung-cancer-initial-entry-pathway;ct-follow-up;s3-lung-cancer;chapter 6.4;model;;;;The model names the chapter for the thresholds of size and time.
+lung-cancer-initial-entry-pathway;ct-follow-up;s3-lung-cancer;6.33;proposal;B;reviewed;137;Nodules of 5 mm to under 8 mm.
+lung-cancer-initial-entry-pathway;ct-follow-up;s3-lung-cancer;6.34;proposal;B;reviewed;138;Times of the follow-ups. The title of the step holds the same times.
+lung-cancer-initial-entry-pathway;ct-follow-up;s3-lung-cancer;6.39;proposal;B;reviewed;139;Subsolid nodules with a low risk are followed for 3 to 5 years. The model does not distinguish them.
+lung-cancer-initial-entry-pathway;discharge-follow-up;s3-lung-cancer;chapter 6.4;model;;;;The model names the chapter for the thresholds of size and time.
+lung-cancer-initial-entry-pathway;discharge-follow-up;s3-lung-cancer;6.35;proposal;0;reviewed;138;Criteria for the discharge from the follow-up.
+lung-cancer-initial-entry-pathway;plan-pathology;s3-lung-cancer;6.37;model;EK;reviewed;139;
+lung-cancer-initial-entry-pathway;plan-pathology;s3-lung-cancer;6.36;proposal;B;reviewed;138;Growing nodule.
+lung-cancer-initial-entry-pathway;plan-pathology;s3-lung-cancer;6.40;proposal;B;reviewed;140;Growing subsolid nodule.
+lung-cancer-initial-entry-pathway;plan-pathology;s3-lung-cancer;6.41;proposal;B;reviewed;140;PET-CT before the biopsy when the risk of malignancy exceeds 10 percent. The model has no step for it.
+lung-cancer-initial-entry-pathway;plan-pathology;s3-lung-cancer;6.42;proposal;B;reviewed;140;Solid nodule over 8 mm. The model starts at 8 mm.
+lung-cancer-diagnostic-pathway;history-examination;s3-lung-cancer;6.1;model;EK;reviewed;112;
+lung-cancer-diagnostic-pathway;history-examination;s3-lung-cancer;3.1;proposal;EK;modified;42;Risk factors, occupational and family history. The model asks for the same in the remark on this task.
+lung-cancer-diagnostic-pathway;basic-laboratory;s3-lung-cancer;chapter 6.2;model;;;;The model means the chapter on laboratory tests. Recommendation 6.2 treats paraneoplastic syndromes.
+lung-cancer-diagnostic-pathway;ct-emergency;s3-lung-cancer;6.4;model;EK;reviewed;117;
+lung-cancer-diagnostic-pathway;ct-outpatient;s3-lung-cancer;6.4;model;EK;reviewed;117;
+lung-cancer-diagnostic-pathway;assess-nodule;s3-lung-cancer;6.28;proposal;A;reviewed;136;Comparison with earlier images.
+lung-cancer-diagnostic-pathway;assess-nodule;s3-lung-cancer;6.29;proposal;A;reviewed;136;Probability of malignancy.
+lung-cancer-diagnostic-pathway;assess-nodule;s3-lung-cancer;6.30;proposal;0;reviewed;136;Validated risk model.
+lung-cancer-diagnostic-pathway;tumour-board-first;s3-lung-cancer;6.37;proposal;EK;reviewed;139;Interdisciplinary choice of the procedure for the biopsy.
+lung-cancer-diagnostic-pathway;imaging-radiology;s3-lung-cancer;6.5;proposal;A;reviewed;121;CT of thorax and abdomen and MRI of the head.
+lung-cancer-diagnostic-pathway;imaging-radiology;s3-lung-cancer;6.10;proposal;EK;reviewed;125;MRI for a Pancoast tumour.
+lung-cancer-diagnostic-pathway;imaging-radiology;s3-lung-cancer;6.12;proposal;EK;reviewed;127;Clinical finding without a correlate in the staging.
+lung-cancer-diagnostic-pathway;imaging-nuclear-medicine;s3-lung-cancer;6.6;proposal;A;reviewed;122;FDG-PET/CT for NSCLC in stage IB to IIIB and in oligometastatic stage IV.
+lung-cancer-diagnostic-pathway;imaging-nuclear-medicine;s3-lung-cancer;6.7;proposal;EK;reviewed;123;FDG-PET/CT for NSCLC in stage IA.
+lung-cancer-diagnostic-pathway;imaging-nuclear-medicine;s3-lung-cancer;6.8;proposal;B;reviewed;124;FDG-PET/CT for SCLC.
+lung-cancer-diagnostic-pathway;imaging-nuclear-medicine;s3-lung-cancer;6.9;proposal;EK;reviewed;124;FDG-PET/CT for SCLC with known metastases.
+lung-cancer-diagnostic-pathway;imaging-nuclear-medicine;s3-lung-cancer;6.11;proposal;EK;reviewed;125;Somatostatin receptor imaging for a neuroendocrine tumour.
+lung-cancer-diagnostic-pathway;imaging-nuclear-medicine;s3-lung-cancer;8.154;proposal;EK;reviewed;389;FDG-PET/CT and MRI of the head confirm an oligometastatic disease.
+lung-cancer-diagnostic-pathway;biopsy-pneumology;s3-lung-cancer;6.13;proposal;EK;reviewed;127;Histological confirmation of a suspected metastasis.
+lung-cancer-diagnostic-pathway;biopsy-pneumology;s3-lung-cancer;6.14;proposal;EK;reviewed;128;Current CT before the bronchoscopy.
+lung-cancer-diagnostic-pathway;biopsy-pneumology;s3-lung-cancer;6.15;proposal;A;reviewed;128;Bronchoscopy for a central tumour.
+lung-cancer-diagnostic-pathway;biopsy-pneumology;s3-lung-cancer;6.16;proposal;B;reviewed;128;Peripheral tumour of 2 cm or more.
+lung-cancer-diagnostic-pathway;biopsy-pneumology;s3-lung-cancer;6.17;proposal;EK;reviewed;129;When to evaluate mediastinal lymph nodes.
+lung-cancer-diagnostic-pathway;biopsy-pneumology;s3-lung-cancer;6.18;proposal;A;reviewed;129;EBUS and EUS come first.
+lung-cancer-diagnostic-pathway;biopsy-pneumology;s3-lung-cancer;6.22;proposal;EK;reviewed;132;Peripheral tumour under 2 cm.
+lung-cancer-diagnostic-pathway;biopsy-pneumology;s3-lung-cancer;6.25;proposal;EK;reviewed;133;Puncture of a pleural effusion.
+lung-cancer-diagnostic-pathway;biopsy-pneumology;s3-lung-cancer;8.32;proposal;EK;modified;235;Mediastinal staging in stage III.
+lung-cancer-diagnostic-pathway;biopsy-radiology;s3-lung-cancer;6.13;proposal;EK;reviewed;127;Histological confirmation of a suspected metastasis.
+lung-cancer-diagnostic-pathway;biopsy-radiology;s3-lung-cancer;6.16;proposal;B;reviewed;128;Peripheral tumour of 2 cm or more.
+lung-cancer-diagnostic-pathway;biopsy-radiology;s3-lung-cancer;6.22;proposal;EK;reviewed;132;Peripheral tumour under 2 cm.
+lung-cancer-diagnostic-pathway;biopsy-radiology;s3-lung-cancer;6.23;proposal;EK;reviewed;133;CT-guided biopsy after a negative bronchoscopy.
+lung-cancer-diagnostic-pathway;biopsy-radiology;s3-lung-cancer;6.24;proposal;EK;reviewed;133;Tumour with contact to the pleura.
+lung-cancer-diagnostic-pathway;examine-material;s3-lung-cancer;6.20;proposal;0;reviewed;130;Cytological diagnosis of NSCLC.
+lung-cancer-diagnostic-pathway;examine-material;s3-lung-cancer;6.21;proposal;EK;reviewed;131;Doubt about a cytological diagnosis of SCLC.
+lung-cancer-diagnostic-pathway;examine-material;s3-lung-cancer;6.48;proposal;EK;reviewed;164;Lymph nodes.
+lung-cancer-diagnostic-pathway;examine-material;s3-lung-cancer;6.49;proposal;EK;reviewed;164;Fine-needle biopsy of lymph nodes.
+lung-cancer-diagnostic-pathway;examine-material;s3-lung-cancer;6.50;proposal;EK;reviewed;165;Typing after the WHO classification.
+lung-cancer-diagnostic-pathway;examine-material;s3-lung-cancer;6.51;proposal;EK;reviewed;169;Strategy for the typing.
+lung-cancer-diagnostic-pathway;examine-material;s3-lung-cancer;6.58;proposal;EK;reviewed;174;EGFR and ALK in early stages.
+lung-cancer-diagnostic-pathway;examine-material;s3-lung-cancer;6.59;proposal;EK;reviewed;174;Molecular tests in stage III without resection.
+lung-cancer-diagnostic-pathway;examine-material;s3-lung-cancer;6.60;proposal;EK;reviewed;175;PD-L1 in stage IB to III.
+lung-cancer-diagnostic-pathway;examine-material;s3-lung-cancer;6.61;proposal;EK;reviewed;175;Molecular tests in stage IV.
+lung-cancer-diagnostic-pathway;examine-material;s3-lung-cancer;6.62;proposal;EK;reviewed;176;PD-L1 in stage IV.
+lung-cancer-diagnostic-pathway;examine-material;s3-lung-cancer;6.63;proposal;EK;reviewed;176;Result within 10 working days. The model holds no limit.
+lung-cancer-diagnostic-pathway;examine-material;s3-lung-cancer;6.64;proposal;EK;reviewed;177;Liquid biopsy when tissue is missing.
+lung-cancer-diagnostic-pathway;tumour-board-staging;s3-lung-cancer;6.45;proposal;EK;reviewed;148;The diagnosis comes with a TNM classification.
+lung-cancer-diagnostic-pathway;tumour-board-staging;s3-lung-cancer;9.1;proposal;EK;reviewed;410;TNM and UICC stage also for SCLC.
+lung-cancer-diagnostic-pathway;tumour-board-staging;s3-lung-cancer;17.1;proposal;EK;reviewed;501;Every new diagnosis is presented to the board.
+lung-cancer-diagnostic-pathway;tumour-board-staging;s3-lung-cancer;17.2;proposal;EK;reviewed;501;Deviations from the guideline are justified in the protocol.
+lung-cancer-diagnostic-pathway;discuss-results;s3-lung-cancer;7.1;proposal;EK;reviewed;191;Principles of the communication.
+lung-cancer-diagnostic-pathway;discuss-results;s3-lung-cancer;7.3;proposal;EK;reviewed;193;Who informs, and documentation of the state.
+lung-cancer-diagnostic-pathway;discuss-results;s3-lung-cancer;7.4;proposal;EK;reviewed;193;Previous knowledge and expectations.
+lung-cancer-diagnostic-pathway;discuss-results;s3-lung-cancer;7.5;proposal;EK;reviewed;194;Information in steps.
+lung-cancer-diagnostic-pathway;discuss-results;s3-lung-cancer;7.6;proposal;EK;reviewed;194;Relatives.
+lung-cancer-treatment-planning-pathway;assess-comorbidities;s3-lung-cancer;6.67;model;B;suspended;180;The chapter is suspended while it is under revision.
+lung-cancer-treatment-planning-pathway;assess-comorbidities;s3-lung-cancer;6.72;proposal;A;suspended;185;ECG and echocardiography, which the model names without the number. The chapter is suspended while it is under revision.
+lung-cancer-treatment-planning-pathway;assess-comorbidities;s3-lung-cancer;6.73;proposal;B;suspended;186;Resection after a myocardial infarction. The chapter is suspended while it is under revision.
+lung-cancer-treatment-planning-pathway;assess-comorbidities;s3-lung-cancer;6.74;proposal;B;suspended;186;Ultrasound of the carotid arteries, which the model names without the number. The chapter is suspended while it is under revision.
+lung-cancer-treatment-planning-pathway;assess-comorbidities;s3-lung-cancer;8.1;proposal;EK;reviewed;200;Comorbidities count more than age.
+lung-cancer-treatment-planning-pathway;assess-comorbidities;s3-lung-cancer;8.34;proposal;EK;modified;235;Weight loss, ECOG and LDH in stage III.
+lung-cancer-treatment-planning-pathway;assess-comorbidities;s3-lung-cancer;8.80;proposal;EK;reviewed;288;ECOG before the therapy in stage IV.
+lung-cancer-treatment-planning-pathway;assess-comorbidities;s3-lung-cancer;9.2;proposal;ST;reviewed;410;ECOG and LDH for SCLC.
+lung-cancer-treatment-planning-pathway;lung-function;s3-lung-cancer;6.68;model;B;suspended;180;The chapter is suspended while it is under revision.
+lung-cancer-treatment-planning-pathway;lung-function;s3-lung-cancer;6.69;model;B;suspended;181;The chapter is suspended while it is under revision.
+lung-cancer-treatment-planning-pathway;lung-function;s3-lung-cancer;6.70;model;B;suspended;181;The chapter is suspended while it is under revision.
+lung-cancer-treatment-planning-pathway;lung-function;s3-lung-cancer;6.71;model;B;suspended;184;The chapter is suspended while it is under revision.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;chapter 6.7;model;;suspended;;The model names the pages 180, 182, 184, 185 and 188. The chapter is suspended while it is under revision.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;6.2;proposal;EK;reviewed;112;A paraneoplastic syndrome does not exclude a therapy with curative intent.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;8.7;proposal;EK;reviewed;204;Palliative care takes part in the decision.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;8.22;proposal;EK;reviewed;228;Pancoast tumour.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;8.26;proposal;EK;new;233;The board determines and documents the operability. This includes the functional operability, which the suspended chapter 6.7 treats.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;8.28;proposal;EK;new;233;Uncertain resectability in stage III.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;8.29;proposal;EK;new;234;Diagnostics that must be present and not older than 4 weeks.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;8.30;proposal;EK;modified;234;Decision by constellation of risks.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;8.33;proposal;A;modified;235;Age alone does not exclude a multimodal therapy.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;8.53;proposal;B;new;264;Induction therapy in stage II.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;8.59;proposal;EK;modified;266;T4 N0 and T4 N1.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;8.60;proposal;EK;modified;266;Tumour with cavitation.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;8.79;proposal;EK;reviewed;288;Decision within 10 working days after the diagnosis. The model holds no limit.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;8.81;proposal;EK;reviewed;288;Check for an oligometastatic disease.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;17.1;proposal;EK;reviewed;501;Every new diagnosis is presented to the board.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;17.2;proposal;EK;reviewed;501;Deviations from the guideline are justified in the protocol.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;17.3;proposal;EK;reviewed;501;Costs count when effect and side effects are comparable.
+lung-cancer-treatment-planning-pathway;tumour-board;s3-lung-cancer;17.4;proposal;EK;reviewed;501;Adaptation of the therapy for patients that the trials do not represent.
+lung-cancer-treatment-planning-pathway;molecular-tumour-board;s3-lung-cancer;8.117;proposal;B;reviewed;347;The overarching model names it at the planning.
+lung-cancer-treatment-planning-pathway;molecular-tumour-board;s3-lung-cancer;8.137;proposal;EK;reviewed;374;The overarching model names it at the planning.
+lung-cancer-treatment-planning-pathway;molecular-tumour-board;s3-lung-cancer;8.138;proposal;EK;reviewed;374;The overarching model names it at the planning.
+lung-cancer-treatment-planning-pathway;molecular-tumour-board;s3-lung-cancer;8.141;proposal;B;reviewed;377;The overarching model names it at the planning.
+lung-cancer-treatment-planning-pathway;molecular-tumour-board;s3-lung-cancer;8.151;proposal;EK;modified;387;The overarching model names it at the planning.
+lung-cancer-treatment-planning-pathway;patient-consultation;s3-lung-cancer;7.1;proposal;EK;reviewed;191;Principles of the communication.
+lung-cancer-treatment-planning-pathway;patient-consultation;s3-lung-cancer;7.3;proposal;EK;reviewed;193;Who informs, and documentation of the state.
+lung-cancer-treatment-planning-pathway;patient-consultation;s3-lung-cancer;7.4;proposal;EK;reviewed;193;Previous knowledge and expectations.
+lung-cancer-treatment-planning-pathway;patient-consultation;s3-lung-cancer;7.5;proposal;EK;reviewed;194;Information in steps.
+lung-cancer-treatment-planning-pathway;patient-consultation;s3-lung-cancer;7.6;proposal;EK;reviewed;194;Relatives.
+lung-cancer-treatment-planning-pathway;patient-consultation;s3-lung-cancer;7.9;proposal;EK;reviewed;199;Disease that cannot be cured.
+lung-cancer-treatment-pathway;trial-enrolment;s3-lung-cancer;8.119;model;EK;reviewed;355;
+lung-cancer-treatment-pathway;trial-enrolment;s3-lung-cancer;8.128;model;EK;reviewed;366;
+lung-cancer-treatment-pathway;trial-enrolment;s3-lung-cancer;8.131;model;EK;reviewed;368;
+lung-cancer-treatment-pathway;trial-enrolment;s3-lung-cancer;8.133;model;EK;reviewed;370;
+lung-cancer-treatment-pathway;trial-enrolment;s3-lung-cancer;8.151;model;EK;modified;387;
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.8;model;A/0;reviewed;209;
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.9;model;EK;reviewed;209;
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.13;model;A;modified;215;
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.14;model;A;modified;215;
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.15;model;B;modified;215;
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.16;model;A;reviewed;216;
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.17;model;A;reviewed;216;
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.23;model;B;reviewed;228;The model states EK, the guideline grade B.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.24;model;B;reviewed;228;The model states EK, the guideline grade B.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.46;model;A;modified;253;Treats the therapy after the resection.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.47;model;A;modified;253;Treats the therapy after the resection.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.48;model;B;modified;254;Treats the therapy after the resection. The model states A, the guideline grade B.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.49;model;A;modified;254;Treats the therapy after the resection.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.54;model;B;new;264;Treats the therapy before the resection.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.58;model;EK;modified;266;Treats the therapy before the resection.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.35;proposal;EK;new;246;Sleeve resection in stage II and III.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.36;proposal;B;new;247;Minimally invasive lobectomy in stage II and III.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.37;proposal;A;new;248;Segment resection in stage II.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.38;proposal;A;new;249;Lymph node dissection. The model names it only at the pTNM staging.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.39;proposal;EK;new;250;Invasion of the pleura.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.40;proposal;EK;new;250;Deeper invasion of the chest wall.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.56;proposal;A;modified;265;Multimodal therapy in stage III.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;8.59;proposal;EK;modified;266;T4 N0 and T4 N1.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;9.4;proposal;A;reviewed;413;SCLC in stage I and II.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;9.5;proposal;A/0;reviewed;414;SCLC in stage I and II.
+lung-cancer-treatment-pathway;resection;s3-lung-cancer;9.22;proposal;EK;reviewed;437;Local relapse of SCLC.
+lung-cancer-treatment-pathway;ptnm-staging;s3-lung-cancer;8.16;model;A;reviewed;216;
+lung-cancer-treatment-pathway;ptnm-staging;s3-lung-cancer;8.38;model;A;new;249;
+lung-cancer-treatment-pathway;ptnm-staging;s3-lung-cancer;6.45;proposal;EK;reviewed;148;The diagnosis comes with a TNM classification.
+lung-cancer-treatment-pathway;ptnm-staging;s3-lung-cancer;6.46;proposal;EK;reviewed;162;Description of the specimen.
+lung-cancer-treatment-pathway;ptnm-staging;s3-lung-cancer;6.47;proposal;EK;reviewed;163;Number of tissue blocks.
+lung-cancer-treatment-pathway;ptnm-staging;s3-lung-cancer;6.48;proposal;EK;reviewed;164;Lymph nodes.
+lung-cancer-treatment-pathway;ptnm-staging;s3-lung-cancer;6.52;proposal;EK;reviewed;170;Staging after the current TNM classification.
+lung-cancer-treatment-pathway;ptnm-staging;s3-lung-cancer;6.53;proposal;EK;reviewed;170;Several tumours.
+lung-cancer-treatment-pathway;ptnm-staging;s3-lung-cancer;6.54;proposal;EK;reviewed;171;Resection margins.
+lung-cancer-treatment-pathway;ptnm-staging;s3-lung-cancer;6.55;proposal;EK;reviewed;172;Grading of adenocarcinoma.
+lung-cancer-treatment-pathway;ptnm-staging;s3-lung-cancer;6.56;proposal;EK;reviewed;172;Grading of other types.
+lung-cancer-treatment-pathway;ptnm-staging;s3-lung-cancer;6.57;proposal;EK;reviewed;173;Regression after radiotherapy or chemotherapy.
+lung-cancer-treatment-pathway;ptnm-staging;s3-lung-cancer;8.27;proposal;ST;modified;233;TNM classification, version 9.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;5.68;model;;missing;;The guideline has no such recommendation. Chapter 5 ends with 5.14 and treats early detection. The workflow does not cite it.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.8;model;A/0;reviewed;209;
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.10;model;A;modified;209;
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.11;model;EK;reviewed;210;The model states no grade.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.23;model;B;reviewed;228;The model states EK, the guideline grade B.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.24;model;B;reviewed;228;The model states EK, the guideline grade B.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.51;model;B;modified;255;
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.56;model;A;modified;265;
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.62;model;B;modified;267;
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.72;model;A;new;275;
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.73;model;EK;modified;275;
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.74;model;B;modified;275;
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.12;proposal;EK;reviewed;210;Stereotactic radiotherapy without a biopsy.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.25;proposal;B;reviewed;229;Pancoast tumour without operability.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.52;proposal;A;new;255;No radiotherapy after the resection in stage II.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.55;proposal;A;new;265;No radiotherapy after the resection in stage II.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.61;proposal;0;modified;266;Uncertain resectability in stage IIIB.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.63;proposal;EK;modified;272;Radiochemotherapy in stage III.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.65;proposal;B;modified;273;Volume of the radiotherapy.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.66;proposal;A;reviewed;273;Dose in stage III.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.67;proposal;A;reviewed;273;No interruptions.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;8.71;proposal;EK;reviewed;274;No prophylactic radiotherapy of the brain in NSCLC.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.4;proposal;A;reviewed;413;SCLC in stage I and II.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.7;proposal;EK;reviewed;416;SCLC, prophylactic radiotherapy of the brain.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.8;proposal;EK;reviewed;416;SCLC, mediastinum after the resection.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.9;proposal;EK;reviewed;417;SCLC, mediastinum after the resection.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.10;proposal;EK;reviewed;417;SCLC, mediastinum after the resection.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.11;proposal;A/0;reviewed;418;SCLC, radiochemotherapy in stage I and II.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.13;proposal;A;reviewed;423;SCLC in stage III.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.15;proposal;A;reviewed;424;SCLC, simultaneous with the chemotherapy.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.16;proposal;B;reviewed;425;SCLC, dose in stage III.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.17;proposal;A;reviewed;427;SCLC, prophylactic radiotherapy of the brain.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.22;proposal;EK;reviewed;437;Local relapse of SCLC.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.26;proposal;A;reviewed;443;SCLC, prophylactic radiotherapy of the brain or MRI control.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.27;proposal;EK;reviewed;444;SCLC, metastases in the brain.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.28;proposal;B;reviewed;444;SCLC, metastases in the brain.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.29;proposal;0;reviewed;444;SCLC, metastases in the brain.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.30;proposal;EK;reviewed;444;SCLC, metastases in the brain.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.31;proposal;EK;reviewed;446;SCLC, consolidation in stage IV.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.32;proposal;EK;reviewed;446;SCLC, palliative radiotherapy.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.35;proposal;B;modified;449;SCLC, older patients.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.36;proposal;0;modified;449;SCLC, older patients.
+lung-cancer-treatment-pathway;radiotherapy;s3-lung-cancer;9.37;proposal;0;modified;450;SCLC, older patients.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.42;model;A;modified;251;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.46;model;A;modified;253;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.47;model;A;modified;253;Treats patients without chemotherapy.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.48;model;B;modified;254;Alectinib follows the resection without chemotherapy. The model states A, the guideline grade B.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.49;model;A;modified;254;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.54;model;B;new;264;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.56;model;A;modified;265;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.57;model;B;modified;265;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.58;model;EK;modified;266;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.75;model;0;reviewed;276;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.82;model;A;modified;292;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.85;model;A;reviewed;293;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.91;model;EK;reviewed;303;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.98;model;A;modified;312;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.104;model;A;reviewed;315;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.106;model;B;reviewed;331;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.107;model;B;reviewed;332;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.109;model;EK;new;337;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.117;model;B;reviewed;347;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.121;model;0;modified;356;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.122;model;EK;reviewed;356;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.134;model;B/0;reviewed;370;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.137;model;EK;reviewed;374;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.141;model;B;reviewed;377;
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.148;model;A;reviewed;384;Treats the targeted therapy after chemotherapy and immunotherapy.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.149;model;EK;reviewed;384;Treats the targeted therapy after chemotherapy and immunotherapy.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.150;model;B;reviewed;386;Treats the targeted therapy after an earlier systemic therapy.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.19;proposal;B;reviewed;222;No chemotherapy before the resection in stage I.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.20;proposal;A;modified;223;No chemotherapy after the resection in stage I.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.23;proposal;B;reviewed;228;Pancoast tumour, radiochemotherapy before the resection.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.24;proposal;B;reviewed;228;Pancoast tumour, radiochemotherapy before the resection.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.25;proposal;B;reviewed;229;Pancoast tumour without operability.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.43;proposal;B;modified;252;Regimen after the resection.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.44;proposal;A;modified;252;When carboplatin replaces cisplatin.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.45;proposal;EK;modified;252;Chemotherapy after the resection with comorbidities.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.61;proposal;0;modified;266;Uncertain resectability in stage IIIB.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.63;proposal;EK;modified;272;Radiochemotherapy in stage III.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.64;proposal;B;modified;272;Number of cycles in stage III.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.70;proposal;B;reviewed;274;No consolidating chemotherapy in stage III.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.88;proposal;A;reviewed;294;First line without immunotherapy, squamous cell carcinoma.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.89;proposal;A;reviewed;303;Second line, squamous cell carcinoma.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.93;proposal;B;reviewed;304;Second line, squamous cell carcinoma.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.94;proposal;0;reviewed;305;Third line, squamous cell carcinoma.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.96;proposal;EK;reviewed;308;ECOG 2 with comorbidities, squamous cell carcinoma.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.101;proposal;A;reviewed;313;Maintenance therapy, non-squamous carcinoma. The model names only its counterpart 8.85.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.105;proposal;B;reviewed;331;Further line, non-squamous carcinoma.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;8.155;proposal;EK;reviewed;390;Oligometastatic disease.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;9.3;proposal;A;reviewed;412;SCLC, all stages.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;9.4;proposal;A;reviewed;413;SCLC in stage I and II.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;9.6;proposal;EK;reviewed;416;SCLC after the resection.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;9.11;proposal;A/0;reviewed;418;SCLC, radiochemotherapy in stage I and II.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;9.12;proposal;B;reviewed;421;SCLC, regimen in stage III.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;9.15;proposal;A;reviewed;424;SCLC, simultaneous with the radiotherapy.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;9.19;proposal;A;modified;431;SCLC, first line in stage IV.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;9.20;proposal;B;new;434;SCLC, maintenance therapy in stage IV.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;9.21;proposal;A;reviewed;437;SCLC, second line.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;9.24;proposal;0;modified;438;SCLC, second line.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;9.25;proposal;EK;reviewed;438;SCLC, second line by the time to the progression.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;9.33;proposal;EK;reviewed;447;SCLC, older patients.
+lung-cancer-treatment-pathway;chemotherapy;s3-lung-cancer;9.34;proposal;EK;reviewed;447;SCLC, older patients.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.49;model;A;modified;254;
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.54;model;B;new;264;
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.58;model;EK;modified;266;
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.61;model;0;modified;266;
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.75;model;0;reviewed;276;
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.82;model;A;modified;292;
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.83;model;A;reviewed;292;
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.85;model;A;reviewed;293;
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.98;model;A;modified;312;
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.99;model;A;reviewed;313;
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.108;model;EK;reviewed;337;
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.121;model;0;modified;356;
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.134;model;B/0;reviewed;370;
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.141;model;B;reviewed;377;
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.148;model;A;reviewed;384;Treats the targeted therapy after chemotherapy and immunotherapy.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.149;model;EK;reviewed;384;Treats the targeted therapy after chemotherapy and immunotherapy.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.150;model;B;reviewed;386;Treats the targeted therapy after an earlier systemic therapy.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.50;proposal;B;modified;254;Pembrolizumab after the resection. The model names it only at the consultation.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.63;proposal;EK;modified;272;Consolidation after radiochemotherapy in stage III.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.68;proposal;A;reviewed;274;Durvalumab after radiochemotherapy in stage III.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.86;proposal;EK;modified;293;Duration of the therapy.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.87;proposal;EK;modified;294;Autoimmune disease, hepatitis and HIV. The model names it at the monitoring.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.90;proposal;A;reviewed;303;Second line, squamous cell carcinoma.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.92;proposal;0;modified;304;Second line with ECOG 2, squamous cell carcinoma.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.95;proposal;EK;reviewed;308;ECOG 2, squamous cell carcinoma.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.97;proposal;EK;reviewed;308;ECOG 2 to 3 or age from 70 years, squamous cell carcinoma.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.101;proposal;A;reviewed;313;Maintenance therapy, non-squamous carcinoma. The model names only its counterpart 8.85.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.102;proposal;EK;reviewed;314;Duration of the therapy. The model names it at the monitoring.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.103;proposal;EK;reviewed;314;Autoimmune disease, hepatitis and HIV.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.105;proposal;B;reviewed;331;Further line, non-squamous carcinoma.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.110;proposal;EK;reviewed;337;ECOG 2 to 3 or age from 70 years, non-squamous carcinoma.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;8.155;proposal;EK;reviewed;390;Oligometastatic disease.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;9.18;proposal;EK;reviewed;428;SCLC, maintenance therapy in stage III.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;9.19;proposal;A;modified;431;SCLC, first line in stage IV.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;9.20;proposal;B;new;434;SCLC, maintenance therapy in stage IV.
+lung-cancer-treatment-pathway;immunotherapy;s3-lung-cancer;9.23;proposal;B;new;437;SCLC, second line.
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.46;model;A;modified;253;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.47;model;A;modified;253;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.48;model;B;modified;254;The model states A, the guideline grade B.
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.61;model;0;modified;266;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.106;model;B;reviewed;331;The options are chemotherapies. Bevacizumab is the only targeted agent.
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.107;model;B;reviewed;332;The options are chemotherapies. Nintedanib and ramucirumab are the targeted agents.
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.111;model;A;reviewed;345;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.112;model;A/B;modified;345;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.113;model;EK;reviewed;345;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.114;model;EK;reviewed;346;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.115;model;B;modified;346;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.116;model;A;reviewed;346;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.117;model;B;reviewed;347;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.123;model;A;reviewed;360;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.125;model;A;reviewed;365;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.126;model;A;reviewed;366;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.135;model;A;modified;372;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.137;model;EK;reviewed;374;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.141;model;B;reviewed;377;The model states A/B at this step, the guideline grade B.
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.144;model;A;reviewed;381;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.146;model;A;modified;382;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.148;model;A;reviewed;384;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.149;model;EK;reviewed;384;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.150;model;B;reviewed;386;
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.21;proposal;B;modified;223;Osimertinib after the resection in stage IB.
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.63;proposal;EK;modified;272;Consolidation after radiochemotherapy in stage III.
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.69;proposal;EK;reviewed;274;Osimertinib after radiochemotherapy in stage III.
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.105;proposal;B;reviewed;331;Further line, non-squamous carcinoma.
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.118;proposal;A;reviewed;355;Acquired EGFR resistance T790M.
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.121;proposal;0;modified;356;After the failure of osimertinib. The model names it at the chemotherapy and the immunotherapy.
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.130;proposal;A;reviewed;368;ALK, after the failure of an inhibitor of the second generation.
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.140;proposal;EK;reviewed;375;ROS1, risk of thromboembolic events.
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.142;proposal;A;modified;379;NTRK fusion. The model names no recommendation for it.
+lung-cancer-treatment-pathway;targeted-therapy;s3-lung-cancer;8.155;proposal;EK;reviewed;390;Oligometastatic disease.
+lung-cancer-treatment-pathway;other-therapy;s3-lung-cancer;8.78;model;EK;reviewed;287;
+lung-cancer-treatment-pathway;other-therapy;s3-lung-cancer;8.156;model;B;reviewed;390;
+lung-cancer-treatment-pathway;other-therapy;s3-lung-cancer;8.160;model;EK;reviewed;391;
+lung-cancer-treatment-pathway;other-therapy;s3-lung-cancer;chapter 10;proposal;;;;Interventional procedures, for example for a pleural effusion or a stenosis of the airways.
+lung-cancer-treatment-pathway;other-therapy;s3-lung-cancer;8.129;proposal;EK;reviewed;368;Local therapy of an oligoprogression.
+lung-cancer-treatment-pathway;other-therapy;s3-lung-cancer;8.158;proposal;B;reviewed;391;Order of systemic and local therapy.
+lung-cancer-treatment-pathway;other-therapy;s3-lung-cancer;8.159;proposal;EK;reviewed;391;Local therapy before the systemic therapy.
+lung-cancer-treatment-pathway;other-therapy;s3-lung-cancer;8.161;proposal;B;reviewed;392;Radiotherapy or surgery for an oligometastatic disease.
+lung-cancer-treatment-pathway;end-of-life-care;s3-lung-cancer;8.2;proposal;A;reviewed;202;Early offer of palliative care.
+lung-cancer-treatment-pathway;end-of-life-care;s3-lung-cancer;8.3;proposal;B;reviewed;202;Offer within 2 months.
+lung-cancer-treatment-pathway;end-of-life-care;s3-lung-cancer;8.4;proposal;B;reviewed;203;Four dimensions.
+lung-cancer-treatment-pathway;end-of-life-care;s3-lung-cancer;8.5;proposal;B;reviewed;203;Tasks of palliative care.
+lung-cancer-treatment-pathway;end-of-life-care;s3-lung-cancer;8.6;proposal;EK;modified;203;Regular assessment of symptoms.
+lung-cancer-treatment-pathway;end-of-life-care;s3-lung-cancer;14.1;proposal;EK;reviewed;475;Dyspnoea.
+lung-cancer-treatment-pathway;end-of-life-care;s3-lung-cancer;14.2;proposal;EK;reviewed;476;Dyspnoea.
+lung-cancer-treatment-pathway;end-of-life-care;s3-lung-cancer;14.3;proposal;A;reviewed;477;Dyspnoea.
+lung-cancer-treatment-pathway;end-of-life-care;s3-lung-cancer;14.4;proposal;ST;reviewed;478;Dyspnoea.
+lung-cancer-treatment-pathway;end-of-life-care;s3-lung-cancer;14.5;proposal;0;reviewed;479;Dyspnoea.
+lung-cancer-treatment-pathway;end-of-life-care;s3-lung-cancer;14.6;proposal;EK;reviewed;483;Dying phase.
+lung-cancer-treatment-pathway;end-of-life-care;s3-lung-cancer;14.7;proposal;EK;reviewed;483;Dying phase.
+lung-cancer-treatment-pathway;end-of-life-care;s3-lung-cancer;14.8;proposal;EK;reviewed;483;Dying phase.
+lung-cancer-treatment-pathway;end-of-life-care;s3-lung-cancer;14.9;proposal;B;reviewed;484;Dying phase.
+lung-cancer-treatment-pathway;radiological-control;s3-lung-cancer;8.31;model;EK;new;234;
+lung-cancer-treatment-pathway;radiological-control;s3-lung-cancer;8.84;model;EK;reviewed;293;
+lung-cancer-treatment-pathway;radiological-control;s3-lung-cancer;8.100;model;EK;reviewed;313;
+lung-cancer-treatment-pathway;radiological-control;s3-lung-cancer;8.120;model;EK;reviewed;355;The guideline names 6 or 12 months as an example for the imaging of the brain, the model 6 to 8 months.
+lung-cancer-treatment-pathway;radiological-control;s3-lung-cancer;8.132;model;EK;reviewed;370;The guideline names 3 to 9 months for the imaging of the brain, the model 6 to 8 months.
+lung-cancer-treatment-pathway;radiological-control;s3-lung-cancer;8.139;model;EK;reviewed;374;The guideline names 3 to 9 months for the imaging of the brain, the model 6 to 8 months.
+lung-cancer-treatment-pathway;radiological-control;s3-lung-cancer;8.143;model;EK;reviewed;379;The guideline names 3 to 9 months for the imaging of the brain, the model 6 to 8 months.
+lung-cancer-treatment-pathway;radiological-control;s3-lung-cancer;8.145;model;EK;reviewed;381;The guideline names 3 to 9 months for the imaging of the brain, the model 6 to 8 months.
+lung-cancer-treatment-pathway;radiological-control;s3-lung-cancer;8.147;model;EK;reviewed;382;The guideline names 3 to 9 months for the imaging of the brain, the model 6 to 8 months.
+lung-cancer-treatment-pathway;radiological-control;s3-lung-cancer;9.26;proposal;A;reviewed;443;SCLC, MRI of the brain every 3 months in the first year and then every 6 months, when there is no prophylactic radiotherapy.
+lung-cancer-treatment-pathway;radiological-control;s3-lung-cancer;16.9;proposal;EK;reviewed;499;CT every 6 to 9 weeks during a systemic therapy.
+lung-cancer-treatment-pathway;operability;s3-lung-cancer;8.31;model;EK;new;234;
+lung-cancer-treatment-pathway;monitoring;s3-lung-cancer;8.87;model;EK;modified;294;Squamous cell carcinoma. Its counterpart for the other types is 8.103.
+lung-cancer-treatment-pathway;monitoring;s3-lung-cancer;8.102;model;EK;reviewed;314;Treats the duration of the therapy and no monitoring.
+lung-cancer-treatment-pathway;monitoring;s3-lung-cancer;8.103;proposal;EK;reviewed;314;Counterpart of 8.87 for non-squamous carcinoma.
+lung-cancer-treatment-pathway;monitoring;s3-lung-cancer;16.2;proposal;EK;reviewed;492;Structured plan for the follow-up during a systemic therapy.
+lung-cancer-treatment-pathway;monitoring;s3-lung-cancer;16.9;proposal;EK;reviewed;499;Response, side effects and complaints during and after a systemic therapy.
+lung-cancer-treatment-pathway;resistance-testing;s3-lung-cancer;8.124;model;EK;modified;360;The model also names table 36.
+lung-cancer-treatment-pathway;resistance-testing;s3-lung-cancer;8.127;model;EK;reviewed;366;
+lung-cancer-treatment-pathway;resistance-testing;s3-lung-cancer;8.136;model;EK;reviewed;374;
+lung-cancer-treatment-pathway;resistance-testing;s3-lung-cancer;6.65;proposal;EK;reviewed;177;New tissue after an acquired resistance.
+lung-cancer-treatment-pathway;resistance-testing;s3-lung-cancer;6.66;proposal;EK;reviewed;177;Liquid biopsy when a biopsy is negative or not possible.
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.18;model;B;reviewed;216;
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.24;model;B;reviewed;228;The model states EK, the guideline grade B.
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.41;model;A;modified;251;
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.62;model;B;modified;267;
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.119;model;EK;reviewed;355;
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.128;model;EK;reviewed;366;
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.131;model;EK;reviewed;368;
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.133;model;EK;reviewed;370;
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.137;model;EK;reviewed;374;
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.138;model;EK;reviewed;374;
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.141;model;B;reviewed;377;
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.157;model;A;reviewed;390;
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.160;model;EK;reviewed;391;
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.117;proposal;B;reviewed;347;Exon 20 insertion in a molecular tumour board.
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.120;proposal;EK;reviewed;355;Local therapy of an oligoprogression.
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.129;proposal;EK;reviewed;368;Local therapy of an oligoprogression.
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.132;proposal;EK;reviewed;370;Local therapy of an oligoprogression.
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.139;proposal;EK;reviewed;374;Local therapy of an oligoprogression.
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.143;proposal;EK;reviewed;379;Local therapy of an oligoprogression.
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.145;proposal;EK;reviewed;381;Local therapy of an oligoprogression.
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;8.147;proposal;EK;reviewed;382;Local therapy of an oligoprogression.
+lung-cancer-treatment-pathway;tumour-board;s3-lung-cancer;17.2;proposal;EK;reviewed;501;Deviations from the guideline are justified in the protocol.
+lung-cancer-treatment-pathway;patient-consultation;s3-lung-cancer;8.42;model;A;modified;251;
+lung-cancer-treatment-pathway;patient-consultation;s3-lung-cancer;8.46;model;A;modified;253;
+lung-cancer-treatment-pathway;patient-consultation;s3-lung-cancer;8.47;model;A;modified;253;
+lung-cancer-treatment-pathway;patient-consultation;s3-lung-cancer;8.48;model;B;modified;254;The model states A, the guideline grade B.
+lung-cancer-treatment-pathway;patient-consultation;s3-lung-cancer;8.49;model;A;modified;254;
+lung-cancer-treatment-pathway;patient-consultation;s3-lung-cancer;8.50;model;B;modified;254;The model states A, the guideline grade B.
+lung-cancer-treatment-pathway;patient-consultation;s3-lung-cancer;8.58;model;EK;modified;266;
+lung-cancer-treatment-pathway;patient-consultation;s3-lung-cancer;7.1;proposal;EK;reviewed;191;Principles of the communication.
+lung-cancer-treatment-pathway;patient-consultation;s3-lung-cancer;7.3;proposal;EK;reviewed;193;Who informs, and documentation of the state.
+lung-cancer-treatment-pathway;patient-consultation;s3-lung-cancer;7.4;proposal;EK;reviewed;193;Previous knowledge and expectations.
+lung-cancer-treatment-pathway;patient-consultation;s3-lung-cancer;7.5;proposal;EK;reviewed;194;Information in steps.
+lung-cancer-treatment-pathway;patient-consultation;s3-lung-cancer;7.6;proposal;EK;reviewed;194;Relatives.
+lung-cancer-treatment-pathway;patient-consultation;s3-lung-cancer;7.9;proposal;EK;reviewed;199;Disease that cannot be cured.
+lung-cancer-treatment-pathway;patient-consultation;s3-lung-cancer;8.77;proposal;EK;reviewed;287;Rehabilitation, psycho-oncology, social counselling and palliative care in stage IV.
+lung-cancer-treatment-pathway;practice-palliative-care;s3-palliative-care;5.6;proposal;EK;modified;59;Tasks of general palliative care.
+lung-cancer-aftercare-pathway;first-appointment;s3-lung-cancer;16.4;model;EK;reviewed;497;
+lung-cancer-aftercare-pathway;first-appointment;s3-lung-cancer;16.5;model;A/B;reviewed;497;
+lung-cancer-aftercare-pathway;history;s3-lung-cancer;16.7;model;EK;reviewed;498;The model names it at the physical examination and at the scope of the examination.
+lung-cancer-aftercare-pathway;history;s3-lung-cancer;4.2;proposal;A;modified;61;Ask for tobacco and e-cigarettes and document it.
+lung-cancer-aftercare-pathway;physical-examination;s3-lung-cancer;16.7;model;EK;reviewed;498;The guideline plans the examination at every visit, the model leaves it to an individual decision.
+lung-cancer-aftercare-pathway;lifestyle-counselling;s3-lung-cancer;16.3;model;B;reviewed;493;
+lung-cancer-aftercare-pathway;lifestyle-counselling;s3-lung-cancer;4.3;proposal;A;modified;62;Structured counselling and referral to an offer.
+lung-cancer-aftercare-pathway;lifestyle-counselling;s3-lung-cancer;4.4;proposal;A;modified;62;Medication for the cessation.
+lung-cancer-aftercare-pathway;scope-of-examination;s3-lung-cancer;16.6;model;A;reviewed;497;
+lung-cancer-aftercare-pathway;scope-of-examination;s3-lung-cancer;16.7;model;EK;reviewed;498;
+lung-cancer-aftercare-pathway;scope-of-examination;s3-lung-cancer;16.8;model;EK;reviewed;498;
+lung-cancer-aftercare-pathway;scope-of-examination;s3-lung-cancer;table 44;model;;;;Examinations by indication.
+lung-cancer-aftercare-pathway;scope-of-examination;s3-lung-cancer;chapter 16.3.4;model;;;;Laboratory and serum markers.
+lung-cancer-aftercare-pathway;scope-of-examination;onkopedia-nsclc;table 12;model;;;;
+lung-cancer-aftercare-pathway;request-laboratory;s3-lung-cancer;table 44;model;;;;The model names it at the scope of the examination.
+lung-cancer-aftercare-pathway;request-laboratory;s3-lung-cancer;chapter 16.3.4;model;;;;The model names it at the scope of the examination.
+lung-cancer-aftercare-pathway;request-imaging;s3-lung-cancer;16.7;model;EK;reviewed;498;
+lung-cancer-aftercare-pathway;request-imaging;s3-lung-cancer;table 44;model;;;;The model names it for the ultrasound of the abdomen.
+lung-cancer-aftercare-pathway;request-imaging;onkopedia-nsclc;table 12;model;;;;
+lung-cancer-aftercare-pathway;request-lung-function;s3-lung-cancer;table 44;model;;;;The model names it at the scope of the examination.
+lung-cancer-aftercare-pathway;request-lung-function;onkopedia-nsclc;table 12;model;;;;The model names it at the scope of the examination.
+lung-cancer-aftercare-pathway;treat-complication;s3-lung-cancer;16.4;model;EK;reviewed;497;
+lung-cancer-aftercare-pathway;treat-complication;s3-lung-cancer;16.5;model;A/B;reviewed;497;
+lung-cancer-aftercare-pathway;next-interval;s3-lung-cancer;16.1;model;EK;reviewed;492;The model names it at the aftercare plan, which this step reads.
+lung-cancer-aftercare-pathway;next-interval;s3-lung-cancer;16.7;model;EK;reviewed;498;
+lung-cancer-aftercare-pathway;next-interval;onkopedia-nsclc;table 12;model;;;;
+lung-cancer-screening-pathway;eligibility;lukrfruherkv;§ 2 Abs. 1;model;;;;
+lung-cancer-screening-pathway;eligibility;kfe-rl;§ 38;proposal;;;;Who is entitled, and when the entitlement rests.
+lung-cancer-screening-pathway;counselling;lukrfruherkv;§ 2 Abs. 1 Satz 1 Nr. 4;model;;;;
+lung-cancer-screening-pathway;counselling;kfe-rl;§ 40;proposal;;;;Information of the insured person, oral and in writing.
+lung-cancer-screening-pathway;smoking-cessation;kfe-rl;§ 40;proposal;;;;The information covers the cessation of smoking.
+lung-cancer-screening-pathway;result-consent;kfe-rl;§ 42 Abs. 2;proposal;;;;The practice receives the report only with the consent.
+lung-cancer-screening-pathway;report;lukrfruherkv;§ 2 Abs. 1 Satz 1 Nr. 3;model;;;;
+lung-cancer-screening-pathway;report;lukrfruherkv;§ 6 Abs. 3;model;;;;Qualification of the physician.
+lung-cancer-screening-pathway;report;kfe-rl;§ 39;proposal;;;;Contents of the early detection. Number 1 names the report.
+lung-cancer-screening-pathway;referral;lukrfruherkv;§ 2 Abs. 2;model;;;;Earlier examination after a finding that needs a control.
+lung-cancer-screening-pathway;check-report;lukrfruherkv;§ 3;proposal;;;;The indication rests on the report.
+lung-cancer-screening-pathway;check-report;kfe-rl;§ 41 Abs. 1;proposal;;;;Check of the eligibility by the first reader.
+lung-cancer-screening-pathway;indication;lukrfruherkv;§ 3;model;;;;
+lung-cancer-screening-pathway;indication;lukrfruherkv;§ 4 Abs. 2;model;;;;
+lung-cancer-screening-pathway;indication;kfe-rl;§ 41 Abs. 1;proposal;;;;Indication and earlier images.
+lung-cancer-screening-pathway;ct-consent;kfe-rl;§ 41 Abs. 2;proposal;;;;The first reader informs the insured person before the CT.
+lung-cancer-screening-pathway;ldct;lukrfruherkv;§ 4 Abs. 1;model;;;;The model also names section 5, which treats the reading.
+lung-cancer-screening-pathway;ldct;kfe-rl;§ 38 Abs. 1;proposal;;;;Every 12 months, earlier after a finding that needs a control.
+lung-cancer-screening-pathway;ldct;kfe-rl;§ 41 Abs. 3;proposal;;;;Requirements for the examination.
+lung-cancer-screening-pathway;ldct;kfe-rl;§ 42 Abs. 2;proposal;;;;The result is due within 14 days.
+lung-cancer-screening-pathway;first-reading;lukrfruherkv;§ 5 Abs. 1;model;;;;
+lung-cancer-screening-pathway;first-reading;lukrfruherkv;§ 6 Abs. 1;model;;;;Qualification of the first reader. The model names it at the participant.
+lung-cancer-screening-pathway;first-reading;kfe-rl;§ 42 Abs. 1;proposal;;;;First reading, second reading and joint assessment.
+lung-cancer-screening-pathway;first-reading-cad;lukrfruherkv;§ 1 Abs. 3;model;;;;Definition of the software.
+lung-cancer-screening-pathway;first-reading-cad;lukrfruherkv;§ 5 Abs. 1;model;;;;
+lung-cancer-screening-pathway;first-reading-cad;kfe-rl;§ 42 Abs. 1;proposal;;;;First reading, second reading and joint assessment.
+lung-cancer-screening-pathway;order-second-reading;lukrfruherkv;§ 5 Abs. 2;model;;;;
+lung-cancer-screening-pathway;order-second-reading;kfe-rl;§ 42 Abs. 1;proposal;;;;First reading, second reading and joint assessment.
+lung-cancer-screening-pathway;second-reading;lukrfruherkv;§ 5 Abs. 2;model;;;;
+lung-cancer-screening-pathway;second-reading;lukrfruherkv;§ 6 Abs. 2;model;;;;Qualification of the second reader.
+lung-cancer-screening-pathway;second-reading;kfe-rl;§ 42 Abs. 1;proposal;;;;First reading, second reading and joint assessment.
+lung-cancer-screening-pathway;second-reading-cad;lukrfruherkv;§ 5 Abs. 2;model;;;;
+lung-cancer-screening-pathway;second-reading-cad;kfe-rl;§ 42 Abs. 1;proposal;;;;First reading, second reading and joint assessment.
+lung-cancer-screening-pathway;joint-assessment;lukrfruherkv;§ 1 Abs. 4 und 5;model;;;;Definition of the categories of findings.
+lung-cancer-screening-pathway;joint-assessment;lukrfruherkv;§ 5 Abs. 3;model;;;;
+lung-cancer-screening-pathway;joint-assessment;kfe-rl;§ 42 Abs. 1;proposal;;;;First reading, second reading and joint assessment.
+lung-cancer-screening-pathway;recommend-interval;lukrfruherkv;§ 5 Abs. 3;model;;;;
+lung-cancer-screening-pathway;recommend-interval;kfe-rl;§ 42 Abs. 3;proposal;;;;Recommendation after a finding that needs a control.
+lung-cancer-screening-pathway;initiate-workup;kfe-rl;§ 42 Abs. 3;proposal;;;;Discussion and initiation of the work-up.
+lung-cancer-screening-pathway;quality-data;lukrfruherkv;§ 7;model;;;;
+lung-cancer-screening-pathway;quality-data;kfe-rl;§ 44;proposal;;;;Documentation and quarterly report.
+lung-cancer-screening-pathway;send-feedback;kfe-rl;§ 42 Abs. 2;proposal;;;;Structured report within 14 days.
+lung-cancer-screening-pathway;eligibility;s3-lung-cancer;5.2;proposal;ST;reviewed;75;Defines the risk by cigarettes per day. The regulation counts pack-years and is binding.
+lung-cancer-screening-pathway;eligibility;s3-lung-cancer;5.4;proposal;EK;reviewed;76;Who assesses the risk and the medical suitability.
+lung-cancer-screening-pathway;eligibility;s3-lung-cancer;5.5;proposal;EK;reviewed;76;Purpose of the medical suitability.
+lung-cancer-screening-pathway;eligibility;s3-lung-cancer;5.6;proposal;EK;reviewed;77;Repeat the assessment every 5 years, from 70 years on every 3 years. The model holds no interval.
+lung-cancer-screening-pathway;counselling;s3-lung-cancer;5.13;proposal;EK;reviewed;80;Consent to the central storage of data.
+lung-cancer-screening-pathway;smoking-cessation;s3-lung-cancer;4.5;proposal;A;new;65;Counselling and medication for persons who smoke and take part in the screening.
+lung-cancer-screening-pathway;smoking-cessation;s3-lung-cancer;5.7;proposal;A;reviewed;77;Offer of a smoking cessation.
+lung-cancer-screening-pathway;ct-consent;s3-lung-cancer;5.13;proposal;EK;reviewed;80;Consent to the central storage of data.
+lung-cancer-screening-pathway;ldct;s3-lung-cancer;5.2;proposal;ST;reviewed;75;Benefit of the annual low-dose CT.
+lung-cancer-screening-pathway;first-reading;s3-lung-cancer;5.8;proposal;EK;reviewed;78;First without and then with software.
+lung-cancer-screening-pathway;first-reading-cad;s3-lung-cancer;5.8;proposal;EK;reviewed;78;First without and then with software.
+lung-cancer-screening-pathway;order-second-reading;s3-lung-cancer;5.8;proposal;EK;reviewed;78;When a second reader is needed.
+lung-cancer-screening-pathway;second-reading;s3-lung-cancer;5.8;proposal;EK;reviewed;78;First without and then with software.
+lung-cancer-screening-pathway;second-reading-cad;s3-lung-cancer;5.8;proposal;EK;reviewed;78;First without and then with software.
+lung-cancer-screening-pathway;joint-assessment;s3-lung-cancer;5.9;proposal;EK;reviewed;78;V-Lung-RADS 2022 as the common classification.
+lung-cancer-screening-pathway;recommend-interval;s3-lung-cancer;5.9;proposal;EK;reviewed;78;V-Lung-RADS 2022 as the common classification.
+lung-cancer-screening-pathway;initiate-workup;s3-lung-cancer;5.11;proposal;EK;reviewed;79;Work-up in a specialised institution.
+lung-cancer-screening-pathway;initiate-workup;s3-lung-cancer;5.12;proposal;EK;reviewed;79;The tumour board decides on imaging and biopsy.
+lung-cancer-screening-pathway;quality-data;s3-lung-cancer;5.13;proposal;EK;reviewed;80;Epidemiological quality assurance.
+lung-cancer-palliative-care-pathway;offer;s3-lung-cancer;8.2;model;A;reviewed;202;The model states the level of evidence 2b, the guideline 3.
+lung-cancer-palliative-care-pathway;offer;s3-lung-cancer;8.3;model;B;reviewed;202;The model states the level of evidence 2b, the guideline 3.
+lung-cancer-palliative-care-pathway;offer;s3-palliative-care;5.1;model;EK;reviewed;52;The model states A, the guideline EK. It treats the assessment of needs and not the offer.
+lung-cancer-palliative-care-pathway;offer;s3-palliative-care;5.32;proposal;EK;new;97;The treatment plan considers the options of the tumour therapy and of palliative care.
+lung-cancer-palliative-care-pathway;offer;s3-palliative-care;6.1;proposal;EK;modified;102;Principles of the communication.
+lung-cancer-palliative-care-pathway;offer;s3-palliative-care;6.4;proposal;EK;modified;106;Early consultations on severe changes of the disease, and documentation of the state.
+lung-cancer-palliative-care-pathway;offer;s3-palliative-care;6.5;proposal;EK;reviewed;106;Previous knowledge and expectations.
+lung-cancer-palliative-care-pathway;offer;s3-palliative-care;6.6;proposal;EK;reviewed;106;Information in steps.
+lung-cancer-palliative-care-pathway;needs-assessment;s3-lung-cancer;8.4;model;B;reviewed;203;The model states the level of evidence 2b, the guideline 3.
+lung-cancer-palliative-care-pathway;needs-assessment;s3-palliative-care;5.1;model;EK;reviewed;52;The model states A, the guideline EK.
+lung-cancer-palliative-care-pathway;needs-assessment;s3-palliative-care;5.2;model;EK;reviewed;52;The model states B, the guideline EK.
+lung-cancer-palliative-care-pathway;needs-assessment;s3-lung-cancer;7.10;proposal;EK;reviewed;199;How to react to a wish to die.
+lung-cancer-palliative-care-pathway;needs-assessment;s3-lung-cancer;8.6;proposal;EK;modified;203;Regular standardised assessment of symptoms.
+lung-cancer-palliative-care-pathway;needs-assessment;s3-lung-cancer;14.1;proposal;EK;reviewed;475;The patient assesses the dyspnoea.
+lung-cancer-palliative-care-pathway;needs-assessment;s3-palliative-care;6.7;proposal;EK;reviewed;107;Emotions and spiritual needs.
+lung-cancer-palliative-care-pathway;needs-assessment;s3-palliative-care;6.8;proposal;EK;reviewed;107;Ask for both, also when the patient does not mention them.
+lung-cancer-palliative-care-pathway;needs-assessment;s3-palliative-care;7.4;proposal;EK;new;119;Ask for the relatives in the history.
+lung-cancer-palliative-care-pathway;needs-assessment;s3-palliative-care;7.6;proposal;EK;new;122;Ask relatives for burden and needs.
+lung-cancer-palliative-care-pathway;needs-assessment;s3-palliative-care;7.7;proposal;EK;new;122;Validated instruments for the relatives.
+lung-cancer-palliative-care-pathway;needs-assessment;s3-palliative-care;20.3;proposal;A;modified;504;Ask actively for a wish to die.
+lung-cancer-palliative-care-pathway;needs-assessment;s3-palliative-care;20.5;proposal;EK;reviewed;504;Clarify the course and the reasons of a wish to die.
+lung-cancer-palliative-care-pathway;needs-assessment;s3-palliative-care;20.6;proposal;0;reviewed;505;Validated instruments for the wish to die.
+lung-cancer-palliative-care-pathway;classify-complexity;s3-palliative-care;5.3;model;EK;new;55;The model states A, the guideline EK.
+lung-cancer-palliative-care-pathway;classify-complexity;s3-palliative-care;5.4;model;EK;modified;55;The model states A, the guideline EK.
+lung-cancer-palliative-care-pathway;goals-of-care;s3-palliative-care;5.5;model;EK;new;58;The model names it at the sub-process. It states A, the guideline EK.
+lung-cancer-palliative-care-pathway;goals-of-care;s3-palliative-care;8.1;model;EK;reviewed;143;The model states A, the guideline EK.
+lung-cancer-palliative-care-pathway;goals-of-care;s3-palliative-care;8.2;model;EK;reviewed;144;The model states B, the guideline EK.
+lung-cancer-palliative-care-pathway;goals-of-care;s3-palliative-care;8.3;model;EK;reviewed;145;The model states B, the guideline EK.
+lung-cancer-palliative-care-pathway;goals-of-care;s3-palliative-care;8.4;model;EK;modified;146;The model states A, the guideline EK.
+lung-cancer-palliative-care-pathway;goals-of-care;s3-palliative-care;8.7;model;EK;reviewed;147;
+lung-cancer-palliative-care-pathway;goals-of-care;s3-palliative-care;8.8;model;EK;reviewed;148;The model states A, the guideline EK.
+lung-cancer-palliative-care-pathway;goals-of-care;s3-palliative-care;8.9;model;EK;reviewed;148;The model states A, the guideline EK.
+lung-cancer-palliative-care-pathway;goals-of-care;s3-palliative-care;8.10;model;EK;reviewed;148;The model states A, the guideline EK.
+lung-cancer-palliative-care-pathway;goals-of-care;s3-palliative-care;6.9;proposal;EK;modified;109;Readiness to talk about dying.
+lung-cancer-palliative-care-pathway;goals-of-care;s3-palliative-care;6.10;proposal;EK;modified;109;How to talk about dying.
+lung-cancer-palliative-care-pathway;goals-of-care;s3-palliative-care;7.8;proposal;EK;new;124;Relatives take part in the decision when the patient agrees.
+lung-cancer-palliative-care-pathway;goals-of-care;s3-palliative-care;8.5;proposal;EK;reviewed;146;Goals of the therapy that are not realistic.
+lung-cancer-palliative-care-pathway;goals-of-care;s3-palliative-care;8.6;proposal;EK;modified;146;Measure without a medical indication.
+lung-cancer-palliative-care-pathway;goals-of-care;s3-palliative-care;8.11;proposal;EK;reviewed;151;Documentation of the criteria.
+lung-cancer-palliative-care-pathway;goals-of-care;s3-palliative-care;8.12;proposal;EK;reviewed;151;Cultural aspects.
+lung-cancer-palliative-care-pathway;goals-of-care;s3-palliative-care;8.13;proposal;0;reviewed;153;Decision aids.
+lung-cancer-palliative-care-pathway;therapy-planning;s3-palliative-care;5.5;model;EK;new;58;The model names it at the sub-process. It states A, the guideline EK.
+lung-cancer-palliative-care-pathway;therapy-planning;s3-palliative-care;5.32;proposal;EK;new;97;The treatment plan considers the options of the tumour therapy and of palliative care.
+lung-cancer-palliative-care-pathway;symptom-management;s3-palliative-care;5.5;model;EK;new;58;The model names it at the sub-process. It states A, the guideline EK.
+lung-cancer-palliative-care-pathway;symptom-management;s3-lung-cancer;8.5;proposal;B;reviewed;203;Tasks of palliative care.
+lung-cancer-palliative-care-pathway;symptom-management;s3-lung-cancer;14.2;proposal;EK;reviewed;476;Dyspnoea.
+lung-cancer-palliative-care-pathway;symptom-management;s3-lung-cancer;14.3;proposal;A;reviewed;477;Dyspnoea.
+lung-cancer-palliative-care-pathway;symptom-management;s3-lung-cancer;14.4;proposal;ST;reviewed;478;Dyspnoea.
+lung-cancer-palliative-care-pathway;symptom-management;s3-lung-cancer;14.5;proposal;0;reviewed;479;Dyspnoea.
+lung-cancer-palliative-care-pathway;symptom-management;s3-palliative-care;4.4;proposal;EK;reviewed;44;Principles of the control of symptoms.
+lung-cancer-palliative-care-pathway;symptom-management;s3-palliative-care;chapter 9;proposal;;;;Dyspnoea.
+lung-cancer-palliative-care-pathway;symptom-management;s3-palliative-care;chapter 10;proposal;;;;Pain.
+lung-cancer-palliative-care-pathway;symptom-management;s3-palliative-care;chapter 11;proposal;;;;Fatigue.
+lung-cancer-palliative-care-pathway;symptom-management;s3-palliative-care;chapter 12;proposal;;;;Sleep and nocturnal restlessness.
+lung-cancer-palliative-care-pathway;symptom-management;s3-palliative-care;chapter 13;proposal;;;;Nausea and vomiting.
+lung-cancer-palliative-care-pathway;symptom-management;s3-palliative-care;chapter 14;proposal;;;;Constipation.
+lung-cancer-palliative-care-pathway;symptom-management;s3-palliative-care;chapter 15;proposal;;;;Malignant bowel obstruction.
+lung-cancer-palliative-care-pathway;symptom-management;s3-palliative-care;chapter 16;proposal;;;;Malignant wounds.
+lung-cancer-palliative-care-pathway;symptom-management;s3-palliative-care;chapter 17;proposal;;;;Anxiety.
+lung-cancer-palliative-care-pathway;symptom-management;s3-palliative-care;chapter 18;proposal;;;;Depression.
+lung-cancer-palliative-care-pathway;symptom-management;s3-palliative-care;chapter 19;proposal;;;;Spirituality.
+lung-cancer-palliative-care-pathway;symptom-management;s3-palliative-care;chapter 20;proposal;;;;Wish to die. The model has no step of its own for it.
+lung-cancer-palliative-care-pathway;advance-care-planning;s3-palliative-care;5.5;model;EK;new;58;The model names it at the sub-process. It states A, the guideline EK.
+lung-cancer-palliative-care-pathway;advance-care-planning;s3-palliative-care;6.11;model;A;modified;110;
+lung-cancer-palliative-care-pathway;advance-care-planning;s3-palliative-care;6.12;model;EK;reviewed;111;The model states A, the guideline EK.
+lung-cancer-palliative-care-pathway;advance-care-planning;s3-lung-cancer;7.7;proposal;A;reviewed;197;Offer of advance care planning.
+lung-cancer-palliative-care-pathway;advance-care-planning;s3-lung-cancer;7.8;proposal;A;reviewed;197;Content of the consultations.
+lung-cancer-palliative-care-pathway;advance-care-planning;s3-palliative-care;6.13;proposal;EK;reviewed;111;Early and again after a change.
+lung-cancer-palliative-care-pathway;advance-care-planning;s3-palliative-care;6.14;proposal;A;modified;111;Relatives and representatives take part.
+lung-cancer-palliative-care-pathway;coordination;s3-palliative-care;5.5;model;EK;new;58;The model names it at the sub-process. It states A, the guideline EK.
+lung-cancer-palliative-care-pathway;coordination;s3-lung-cancer;8.5;proposal;B;reviewed;203;Tasks of palliative care.
+lung-cancer-palliative-care-pathway;facilitate-goals;s3-palliative-care;5.6;proposal;EK;modified;59;Names this task for general palliative care.
+lung-cancer-palliative-care-pathway;support-team;s3-palliative-care;5.7;proposal;A;reviewed;60;Specialised palliative care for a high complexity.
+lung-cancer-palliative-care-pathway;support-team;s3-palliative-care;5.13;proposal;A;modified;74;Palliative care team treats together with the ward.
+lung-cancer-palliative-care-pathway;support-team;s3-palliative-care;5.14;proposal;A;reviewed;75;Names this task for the palliative care team in the hospital.
+lung-cancer-palliative-care-pathway;support-team;s3-palliative-care;5.15;proposal;A;reviewed;75;In agreement with the treating team.
+lung-cancer-palliative-care-pathway;support-team;s3-palliative-care;5.21;proposal;A;reviewed;85;Names this task for the outpatient palliative clinic.
+lung-cancer-palliative-care-pathway;support-team;s3-palliative-care;5.22;proposal;A;reviewed;86;In agreement with the treating team.
+lung-cancer-palliative-care-pathway;case-assessment;s3-palliative-care;5.16;proposal;B;reviewed;76;Names this task for the palliative care team in the hospital.
+lung-cancer-palliative-care-pathway;case-assessment;s3-palliative-care;5.19;proposal;A;reviewed;81;Names team discussions for the teams of specialised care at home.
+lung-cancer-palliative-care-pathway;supervision;s3-palliative-care;5.16;proposal;B;reviewed;76;Names this task for the palliative care team in the hospital.
+lung-cancer-palliative-care-pathway;supervision;s3-palliative-care;5.19;proposal;A;reviewed;81;Names this task for the teams of specialised care at home.
+lung-cancer-palliative-care-pathway;supervision;s3-palliative-care;20.18;proposal;EK;reviewed;523;Case discussion, supervision and ethics consultation for a wish to die.
+lung-cancer-palliative-care-pathway;supervision;s3-palliative-care;21.43;proposal;EK;reviewed;556;Supervision for teams that accompany dying patients.
+lung-cancer-palliative-care-pathway;diagnose-dying-phase;s3-palliative-care;21.1;proposal;0;reviewed;526;Criteria.
+lung-cancer-palliative-care-pathway;diagnose-dying-phase;s3-palliative-care;21.2;proposal;B;modified;526;Several professions take part.
+lung-cancer-palliative-care-pathway;accompany-dying;s3-lung-cancer;14.6;proposal;EK;reviewed;483;Attitude towards dying.
+lung-cancer-palliative-care-pathway;accompany-dying;s3-lung-cancer;14.7;proposal;EK;reviewed;483;Documentation and new evaluation.
+lung-cancer-palliative-care-pathway;accompany-dying;s3-lung-cancer;14.8;proposal;EK;reviewed;483;Measures follow the needs.
+lung-cancer-palliative-care-pathway;accompany-dying;s3-lung-cancer;14.9;proposal;B;reviewed;484;Artificial nutrition and fluids.
+lung-cancer-palliative-care-pathway;accompany-dying;s3-palliative-care;5.14;proposal;A;reviewed;75;Names this task for the palliative care team in the hospital.
+lung-cancer-palliative-care-pathway;accompany-dying;s3-palliative-care;5.17;proposal;A;reviewed;80;Names this task for specialised care at home.
+lung-cancer-palliative-care-pathway;accompany-dying;s3-palliative-care;21.3;proposal;EK;reviewed;528;Attitude towards dying.
+lung-cancer-palliative-care-pathway;accompany-dying;s3-palliative-care;21.4;proposal;EK;reviewed;528;Documentation and new evaluation.
+lung-cancer-palliative-care-pathway;accompany-dying;s3-palliative-care;21.5;proposal;EK;reviewed;528;Information of the patient and the relatives.
+lung-cancer-palliative-care-pathway;accompany-dying;s3-palliative-care;21.26;proposal;EK;reviewed;544;Measures follow the needs.
+lung-cancer-palliative-care-pathway;accompany-dying;s3-palliative-care;chapter 21;proposal;;;;Symptoms, medication, fluids and nutrition in the dying phase.
+lung-cancer-palliative-care-pathway;on-call-care;s3-palliative-care;5.17;proposal;A;reviewed;80;Names this task for specialised care at home.
+lung-cancer-palliative-care-pathway;farewell;s3-palliative-care;5.14;proposal;A;reviewed;75;Names this task for the palliative care team in the hospital.
+lung-cancer-palliative-care-pathway;farewell;s3-palliative-care;5.17;proposal;A;reviewed;80;Names this task for specialised care at home.
+lung-cancer-palliative-care-pathway;farewell;s3-palliative-care;21.37;proposal;EK;reviewed;554;Inform the relatives about the death.
+lung-cancer-palliative-care-pathway;farewell;s3-palliative-care;21.38;proposal;EK;reviewed;554;Farewell of the relatives.
+lung-cancer-palliative-care-pathway;farewell;s3-palliative-care;21.41;proposal;EK;reviewed;556;Rituals.
+lung-cancer-palliative-care-pathway;farewell;s3-palliative-care;21.42;proposal;EK;reviewed;556;Rituals are agreed together.
+lung-cancer-palliative-care-pathway;bereavement-support;s3-palliative-care;5.14;proposal;A;reviewed;75;Names this task for the palliative care team in the hospital.
+lung-cancer-palliative-care-pathway;bereavement-support;s3-palliative-care;5.17;proposal;A;reviewed;80;Names this task for specialised care at home.
+lung-cancer-palliative-care-pathway;bereavement-support;s3-palliative-care;7.11;proposal;EK;new;130;Information about support in grief.
+lung-cancer-palliative-care-pathway;bereavement-support;s3-palliative-care;7.12;proposal;A;new;132;Support while the patient dies and after the death.
+lung-cancer-palliative-care-pathway;bereavement-support;s3-palliative-care;7.13;proposal;B;new;133;Further support after the death.
+lung-cancer-overarching-pathway;entry;s3-lung-cancer;chapter 6.1;model;;;;
+lung-cancer-overarching-pathway;entry;s3-lung-cancer;chapter 6.2;model;;;;
+lung-cancer-overarching-pathway;entry;s3-lung-cancer;chapter 6.3;model;;;;
+lung-cancer-overarching-pathway;entry;s3-lung-cancer;chapter 6.4;model;;;;
+lung-cancer-overarching-pathway;screening;lukrfruherkv;whole regulation;model;;;;
+lung-cancer-overarching-pathway;screening;kfe-rl;section D. III;model;;;;
+lung-cancer-overarching-pathway;screening;s3-lung-cancer;chapter 5;model;;;;
+lung-cancer-overarching-pathway;screening;s3-lung-cancer;chapter 5.1;model;;;;
+lung-cancer-overarching-pathway;diagnostic;s3-lung-cancer;chapter 6.2;model;;;;
+lung-cancer-overarching-pathway;diagnostic;s3-lung-cancer;chapter 6.3;model;;;;
+lung-cancer-overarching-pathway;diagnostic;s3-lung-cancer;chapter 6.5;model;;;;
+lung-cancer-overarching-pathway;diagnostic;s3-lung-cancer;chapter 6.6;model;;;;
+lung-cancer-overarching-pathway;diagnostic;s3-lung-cancer;chapter 6.7;model;;suspended;;The chapter is suspended while it is under revision.
+lung-cancer-overarching-pathway;planning;s3-lung-cancer;chapter 7;model;;;;
+lung-cancer-overarching-pathway;planning;s3-lung-cancer;chapter 7.2;model;;;;
+lung-cancer-overarching-pathway;planning;s3-lung-cancer;chapter 7.3;model;;;;
+lung-cancer-overarching-pathway;planning;s3-lung-cancer;17.1;model;EK;reviewed;501;
+lung-cancer-overarching-pathway;planning;s3-lung-cancer;8.117;model;B;reviewed;347;
+lung-cancer-overarching-pathway;planning;s3-lung-cancer;8.137;model;EK;reviewed;374;
+lung-cancer-overarching-pathway;planning;s3-lung-cancer;8.138;model;EK;reviewed;374;
+lung-cancer-overarching-pathway;planning;s3-lung-cancer;8.141;model;B;reviewed;377;
+lung-cancer-overarching-pathway;planning;s3-lung-cancer;8.151;model;EK;modified;387;
+lung-cancer-overarching-pathway;treatment;s3-lung-cancer;chapter 8.1;model;;;;
+lung-cancer-overarching-pathway;treatment;s3-lung-cancer;chapter 8.3;model;;;;
+lung-cancer-overarching-pathway;treatment;s3-lung-cancer;chapter 8.4;model;;;;
+lung-cancer-overarching-pathway;treatment;s3-lung-cancer;chapter 8.5;model;;;;
+lung-cancer-overarching-pathway;treatment;s3-lung-cancer;chapter 8.6;model;;;;
+lung-cancer-overarching-pathway;treatment;s3-lung-cancer;chapter 9.4;model;;;;
+lung-cancer-overarching-pathway;treatment;s3-lung-cancer;chapter 9.5;model;;;;
+lung-cancer-overarching-pathway;treatment;s3-lung-cancer;chapter 9.6;model;;;;
+lung-cancer-overarching-pathway;treatment;s3-lung-cancer;chapter 10;model;;;;
+lung-cancer-overarching-pathway;supportive;s3-lung-cancer;chapter 11;model;;;;
+lung-cancer-overarching-pathway;supportive;s3-lung-cancer;chapter 12;model;;;;
+lung-cancer-overarching-pathway;supportive;s3-lung-cancer;8.77;proposal;EK;reviewed;287;Rehabilitation, psycho-oncology, social counselling and palliative care in stage IV.
+lung-cancer-overarching-pathway;study-inclusion;s3-lung-cancer;8.151;model;EK;modified;387;The model names chapter 8.6 and page 387.
+lung-cancer-overarching-pathway;rehabilitation;s3-lung-cancer;chapter 15;model;;suspended;;The chapter is suspended while it is under revision.
+lung-cancer-overarching-pathway;palliative-early;s3-lung-cancer;chapter 8.2;model;;;;
+lung-cancer-overarching-pathway;palliative-early;s3-lung-cancer;8.2;proposal;A;reviewed;202;Early offer of palliative care.
+lung-cancer-overarching-pathway;palliative-early;s3-lung-cancer;8.3;proposal;B;reviewed;202;Offer within 2 months.
+lung-cancer-overarching-pathway;palliative-early;s3-lung-cancer;8.4;proposal;B;reviewed;203;Four dimensions.
+lung-cancer-overarching-pathway;palliative-early;s3-lung-cancer;8.5;proposal;B;reviewed;203;Tasks of palliative care.
+lung-cancer-overarching-pathway;palliative-early;s3-lung-cancer;8.6;proposal;EK;modified;203;Regular assessment of symptoms.
+lung-cancer-overarching-pathway;palliative-early;s3-lung-cancer;8.7;proposal;EK;reviewed;204;Palliative care takes part in the decision.
+lung-cancer-overarching-pathway;palliative-early;s3-palliative-care;5.32;proposal;EK;new;97;The treatment plan considers the options of the tumour therapy and of palliative care.
+lung-cancer-overarching-pathway;discharge;s3-lung-cancer;16.1;model;EK;reviewed;492;The guideline treats the aftercare plan and not the consultation.
+lung-cancer-overarching-pathway;discharge;s3-lung-cancer;16.2;model;EK;reviewed;492;The guideline treats the plan for the follow-up and not the consultation.
+lung-cancer-overarching-pathway;aftercare;s3-lung-cancer;chapter 16;model;;;;
+lung-cancer-overarching-pathway;palliative;s3-lung-cancer;chapter 14;model;;;;
+lung-cancer-overarching-pathway;palliative;s3-palliative-care;whole guideline;model;;;;The model names version 3.0. The current version is 3.1.

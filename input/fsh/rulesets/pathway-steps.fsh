@@ -39,23 +39,35 @@ RuleSet: BpmnTask(model, element)
 * action[=].documentation[model][+].label = "{element}"
 * action[=].documentation[model][=].url = "https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/{model}.bpmn"
 
-// Legal basis or guideline of a step. One section sign per citation: the IG
-// Publisher takes the text between two of them for a conformance statement.
-//   LuKrFrühErkV: read on 2026-12-25 at gesetze-im-internet.de.
-//   KFE-RL: version of 2025-12-18, in force since 2026-03-12, read on 2026-12-25.
-//   S3-Leitlinie Lungenkarzinom 5.1: numbers from the BPMN model and from the
-//   catalogue v0.3.0-rc.1, not compared with the guideline itself.
-RuleSet: SourceLuKrFruehErkV(page, section)
-* action[=].documentation[source][+].citation = "Lungenkrebs-Früherkennungs-Verordnung (LuKrFrühErkV), § {section}"
-* action[=].documentation[source][=].url = "https://www.gesetze-im-internet.de/lukrfr_herkv/__{page}.html"
+// Legal basis or guideline of a step. scripts/step-sources.mjs writes the calls
+// from mappings/step-sources.csv, so do not edit them in a workflow definition.
+// docs/analysis/A5-guidelines.md holds the method and docs/source-versions.md
+// the versions that were read. One section sign per citation: the IG Publisher
+// takes the text between two of them for a conformance statement.
+RuleSet: SourceLuKrFruehErkV(page, place)
+* action[=].documentation[source][+].citation = "Lungenkrebs-Früherkennungs-Verordnung (LuKrFrühErkV), {place}"
+* action[=].documentation[source][=].url = "https://www.gesetze-im-internet.de/lukrfr_herkv/{page}.html"
 
-RuleSet: SourceKfeRl(section)
-* action[=].documentation[source][+].citation = "Krebsfrüherkennungs-Richtlinie (KFE-RL) des G-BA in der Fassung vom 18. Dezember 2025, § {section}"
+RuleSet: SourceKfeRl(place)
+* action[=].documentation[source][+].citation = "Krebsfrüherkennungs-Richtlinie (KFE-RL) des G-BA in der Fassung vom 18. Dezember 2025, {place}"
 * action[=].documentation[source][=].url = "https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf"
 
-RuleSet: SourceS3(place)
+RuleSet: SourceS3Lung(place)
 * action[=].documentation[source][+].citation = "S3-Leitlinie Prävention, Diagnostik, Therapie und Nachsorge des Lungenkarzinoms, Version 5.1, {place}"
 * action[=].documentation[source][=].url = "https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom"
+
+RuleSet: SourceS3Palliative(place)
+* action[=].documentation[source][+].citation = "S3-Leitlinie Palliativmedizin für Patient:innen mit einer nicht-heilbaren Krebserkrankung, Version 3.1, {place}"
+* action[=].documentation[source][=].url = "https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin"
+
+RuleSet: SourceOnkopediaNsclc(place)
+* action[=].documentation[source][+].citation = "Onkopedia-Leitlinie Lungenkarzinom, nicht-kleinzellig (NSCLC), Stand Januar 2025, {place}"
+* action[=].documentation[source][=].url = "https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html"
+
+// Marks the last source as a proposal of the comparison.
+RuleSet: ProposedSource
+* action[=].documentation[source][=].display = "Vorschlag aus dem Abgleich mit der Quelle. Das BPMN-Modell nennt die Stelle nicht."
+* insert Translation(action[=].documentation[source][=].display, en, [["Proposal from the comparison with the source. The BPMN model does not name the place."]])
 
 // Participant as named by the pool or lane of the BPMN model.
 RuleSet: Actor(type, role, roleEn)

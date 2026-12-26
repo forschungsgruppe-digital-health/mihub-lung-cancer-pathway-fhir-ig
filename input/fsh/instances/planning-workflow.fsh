@@ -31,7 +31,9 @@ Description: "Ablauf des Teilpfads Behandlungsplanung von der gesicherten Diagno
 * insert Step(assess-comorbidities, [["Komorbiditäten klinisch bewerten"]], [["Assess the comorbidities clinically"]])
 * insert Note([["Das Modell nennt EKG und gegebenenfalls geriatrisches Basisassessment, Echokardiografie und Sonografie der Halsgefäße."]], [["The model names an ECG and, if necessary, a basic geriatric assessment, echocardiography and ultrasound of the carotid arteries."]])
 * insert BpmnTask(lung-cancer-treatment-planning-pathway, Activity_0oitch6)
-* insert SourceS3([[Empfehlung 6.67]])
+* insert SourceS3Lung([[Empfehlung 6.67 (in Version 5.1 ausgesetzt)]])
+* insert SourceS3Lung([[Empfehlungen 6.72 bis 6.74, 8.1, 8.34, 8.80 und 9.2 (6.72 bis 6.74 in Version 5.1 ausgesetzt)]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(treat-comorbidities)
 * insert Before(lung-function)
@@ -88,14 +90,16 @@ Description: "Ablauf des Teilpfads Behandlungsplanung von der gesicherten Diagno
 * insert Step(lung-function, [["Lungenfunktionsdiagnostik durchführen"]], [["Perform the lung function diagnostics"]])
 * insert Note([["Bedingung: Es liegen keine Komorbiditäten vor, oder das Risiko für die Resektion ist nicht hoch. Das Modell nennt Spirometrie und CO-Transferfaktor, gegebenenfalls weitere Verfahren."]], [["Condition: there are no comorbidities, or the risk of the resection is not high. The model names spirometry and the CO transfer factor and, if necessary, further methods."]])
 * insert BpmnTask(lung-cancer-treatment-planning-pathway, Activity_1m0w71y)
-* insert SourceS3([[Empfehlungen 6.68 bis 6.71]])
+* insert SourceS3Lung([[Empfehlungen 6.68 bis 6.71 (in Version 5.1 ausgesetzt)]])
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(tumour-board)
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-planning-lung-function"
 * insert Step(tumour-board, [["Tumorboard"]], [["Tumour board"]])
 * insert Note([["Beteiligt sind laut Modell Pneumologie, Thoraxchirurgie, Onkologie und Strahlentherapie."]], [["According to the model pneumology, thoracic surgery, oncology and radiotherapy take part."]])
 * insert BpmnTask(lung-cancer-treatment-planning-pathway, Activity_00xhxml)
-* insert SourceS3([[Seiten 180, 182, 184, 185 und 188]])
+* insert SourceS3Lung([[Kapitel 6.7 (in Version 5.1 ausgesetzt)]])
+* insert SourceS3Lung([[Empfehlungen 6.2, 8.7, 8.22, 8.26, 8.28 bis 8.30, 8.33, 8.53, 8.59, 8.60, 8.79, 8.81 und 17.1 bis 17.4]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(patient-consultation)
 * insert Before(molecular-tumour-board)
@@ -109,6 +113,8 @@ Description: "Ablauf des Teilpfads Behandlungsplanung von der gesicherten Diagno
 * insert Step(molecular-tumour-board, [["Molekulares Tumorboard"]], [["Molecular tumour board"]])
 * insert Note([["Bedingung: Metastasen sind vorhanden."]], [["Condition: there are metastases."]])
 * insert BpmnTask(lung-cancer-treatment-planning-pathway, Activity_114o8ft)
+* insert SourceS3Lung([[Empfehlungen 8.117, 8.137, 8.138, 8.141 und 8.151]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(patient-consultation)
 * insert DataOutput(PrimaryCare, tumorBoardDecision, CarePlan, [["Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung)"]])
@@ -116,6 +122,8 @@ Description: "Ablauf des Teilpfads Behandlungsplanung von der gesicherten Diagno
 * insert Step(patient-consultation, [["Patientengespräch (Diagnosestellung)"]], [["Patient consultation (diagnosis)"]])
 * insert Note([["Bedingung: Es ist keine weitere Diagnostik notwendig. Andernfalls geht der Ablauf zurück in die Diagnostik. Das Modell versieht „Diagnosestellung“ mit einem Fragezeichen."]], [["Condition: no further diagnostics are necessary. Otherwise the sequence goes back to the diagnostic work-up. The model puts a question mark after “diagnosis”."]])
 * insert BpmnTask(lung-cancer-treatment-planning-pathway, Activity_03l52fk)
+* insert SourceS3Lung([[Empfehlungen 7.1, 7.3 bis 7.6 und 7.9]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(discuss-with-practice)
 * insert Before(document-decision)
