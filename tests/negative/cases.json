@@ -255,5 +255,92 @@
       "severity": "error",
       "text": "Composition.section:information"
     }
+  },
+  {
+    "name": "entry route without a value",
+    "base": "Observation-mihub-exa-entry-route",
+    "remove": ["valueCodeableConcept"],
+    "expect": { "severity": "error", "text": "Observation.value[x]: minimum required = 1" }
+  },
+  {
+    "name": "symptom as a string",
+    "base": "Observation-mihub-exa-entry-symptom-cough",
+    "remove": ["valueCodeableConcept"],
+    "set": { "valueString": "Husten" },
+    "expect": { "severity": "error", "text": "allows for the type CodeableConcept but found type string" }
+  },
+  {
+    "name": "symptom with the code of another item",
+    "base": "Observation-mihub-exa-entry-symptom-cough",
+    "set": { "code": {"coding": [{"system": "http://loinc.org", "code": "111842-1"}]} },
+    "expect": { "severity": "error", "text": "75325-1" }
+  },
+  {
+    "name": "clinical evaluation without a date",
+    "base": "Observation-mihub-exa-entry-clinical-evaluation",
+    "remove": ["effectiveDateTime"],
+    "expect": { "severity": "error", "text": "Observation.effective[x]: minimum required = 1" }
+  },
+  {
+    "name": "ECOG status with grade 5",
+    "base": "Observation-mihub-exa-entry-ecog-1",
+    "set": { "valueInteger": 5 },
+    "expect": { "severity": "error", "text": "maximum" }
+  },
+  {
+    "name": "family member with a name",
+    "base": "FamilyMemberHistory-mihub-exa-entry-family-member-father",
+    "set": { "name": "Name der verwandten Person" },
+    "expect": { "severity": "error", "text": "FamilyMemberHistory.name: max allowed = 0" }
+  },
+  {
+    "name": "family member with a date of birth",
+    "base": "FamilyMemberHistory-mihub-exa-entry-family-member-father",
+    "set": { "bornDate": "1930-01-01" },
+    "expect": { "severity": "error", "text": "FamilyMemberHistory.born[x]: max allowed = 0" }
+  },
+  {
+    "name": "family member with a date of death",
+    "base": "FamilyMemberHistory-mihub-exa-entry-family-member-father",
+    "remove": ["deceasedBoolean"],
+    "set": { "deceasedDate": "2001-01-01" },
+    "expect": { "severity": "error", "text": "deceasedDate" }
+  },
+  {
+    "name": "family member without a disease",
+    "base": "FamilyMemberHistory-mihub-exa-entry-family-member-father",
+    "remove": ["condition"],
+    "expect": { "severity": "error", "text": "FamilyMemberHistory.condition: minimum required = 1" }
+  },
+  {
+    "name": "statement on the family history without a value",
+    "base": "Observation-mihub-exa-entry-family-history-unknown",
+    "remove": ["valueCodeableConcept"],
+    "expect": { "severity": "error", "text": "Observation.value[x]: minimum required = 1" }
+  },
+  {
+    "name": "occupational history without a category",
+    "base": "Observation-mihub-exa-entry-occupational-history",
+    "remove": ["category"],
+    "expect": { "severity": "error", "text": "Observation.category: minimum required = 1" }
+  },
+  {
+    "name": "exposure with a single date instead of a period",
+    "base": "Observation-mihub-exa-entry-carcinogen-asbestos",
+    "remove": ["effectivePeriod"],
+    "set": { "effectiveDateTime": "1982" },
+    "expect": { "severity": "error", "text": "allows for the type Period but found type dateTime" }
+  },
+  {
+    "name": "laboratory report without the time of the blood collection",
+    "base": "DiagnosticReport-mihub-exa-entry-laboratory-report",
+    "remove": ["effectiveDateTime"],
+    "expect": { "severity": "error", "text": "DiagnosticReport.effective[x]: minimum required = 1" }
+  },
+  {
+    "name": "outcome without its time",
+    "base": "Observation-mihub-exa-entry-outcome-referral",
+    "remove": ["effectiveDateTime"],
+    "expect": { "severity": "error", "text": "Observation.effective[x]: minimum required = 1" }
   }
 ]

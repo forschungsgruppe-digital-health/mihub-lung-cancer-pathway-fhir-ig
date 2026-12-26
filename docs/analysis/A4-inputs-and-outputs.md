@@ -36,7 +36,7 @@ The catalogue names tasks, gateways and events of the BPMN models for 165 of its
 | Palliative care | 17 | 13 | 18 | 25 | 0 | 31 | 9 | 2 | 1 |
 | Sum | 240 | 146 | 180 | 325 | 21 | 293 | 61 | 129 | 22 |
 
-164 of the 175 elements occur at a step.
+164 of the 175 elements occur at a step. An element counts once per step and direction. `familyHistoryOfCancer` has two profiles and therefore two entries at each of its seven places.
 
 ## Elements without a step
 

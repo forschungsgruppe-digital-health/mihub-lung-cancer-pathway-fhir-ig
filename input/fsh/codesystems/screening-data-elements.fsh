@@ -9,7 +9,7 @@ CodeSystem: MiHUB_CS_Screening_DataElement
 Id: mihub-cs-screening-data-element
 Title: "Angaben zur Zulässigkeitsprüfung der Früherkennung"
 Description: "Codes für Angaben, für die noch kein geprüfter Standardcode vorliegt. Der Code ist der Name des Datenelements im Katalog der Datenelemente Lungenkrebs."
-* insert ScreeningArtifact([["Items of the eligibility check of the screening"]], [["Codes for items without a checked standard code. The code is the name of the data element in the catalogue of lung cancer data elements."]])
+* insert DraftArtifact([["Items of the eligibility check of the screening"]], [["Codes for items without a checked standard code. The code is the name of the data element in the catalogue of lung cancer data elements."]])
 * ^caseSensitive = true
 * #symptomAndLungCancerCareStatus "Symptomfreiheit und kein laufender Behandlungskontext" "Angabe, ob die Person keine Symptome von Lungenkrebs hat und nicht wegen Lungenkrebs behandelt oder nachbehandelt wird."
 * #medicalSuitabilityProfile "Medizinisches Eignungsprofil" "Ärztliche Beurteilung, ob die Person gesundheitlich für die Früherkennung und für eine mögliche Behandlung von Lungenkrebs geeignet ist."
@@ -31,7 +31,7 @@ CodeSystem: MiHUB_CS_Screening_EligibilityCriterion
 Id: mihub-cs-screening-eligibility-criterion
 Title: "Voraussetzungen der Früherkennung"
 Description: "Einzelne Voraussetzungen, die vor der Früherkennungsuntersuchung geprüft werden (LuKrFrühErkV, § 2 Abs. 1 und KFE-RL, Paragraf 38)."
-* insert ScreeningArtifact([["Requirements of the screening"]], [["Single requirements that are checked before the screening examination (LuKrFrühErkV section 2 (1) and KFE-RL section 38)."]])
+* insert DraftArtifact([["Requirements of the screening"]], [["Single requirements that are checked before the screening examination (LuKrFrühErkV section 2 (1) and KFE-RL section 38)."]])
 * ^caseSensitive = true
 * #age "Alter" "50. Lebensjahr vollendet und 76. Lebensjahr noch nicht vollendet."
 * #smoking-duration "Rauchdauer" "Mindestens 25 anrechenbare Jahre Zigarettenrauchen."
@@ -52,7 +52,7 @@ CodeSystem: MiHUB_CS_Screening_ReportSection
 Id: mihub-cs-screening-report-section
 Title: "Abschnitte des Berichts der zuweisenden Praxis"
 Description: "Abschnitte des ärztlichen Berichts vor der Früherkennung (KFE-RL, § 39 Nr. 1 und Paragraf 40)."
-* insert ScreeningArtifact([["Sections of the report of the referring practice"]], [["Sections of the medical report before the screening (KFE-RL sections 39 no. 1 and 40)."]])
+* insert DraftArtifact([["Sections of the report of the referring practice"]], [["Sections of the medical report before the screening (KFE-RL sections 39 no. 1 and 40)."]])
 * ^caseSensitive = true
 * #smoking "Zigarettenkonsum" "Anrechenbare Rauchdauer und Packungsjahre."
 * #suitability "Medizinisches Eignungsprofil" "Urteil zur Eignung mit der dafür wichtigen Anamnese."

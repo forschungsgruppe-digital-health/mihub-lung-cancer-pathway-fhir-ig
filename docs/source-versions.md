@@ -34,12 +34,13 @@ The versions of SUSHI, IG Publisher, validator and the publisher template are pi
 | Package | Latest final version | Planned use | Remark |
 | --- | --- | --- | --- |
 | `de.basisprofil.r4` | 1.6.0 | base profiles | |
-| `de.gematik.isik` | 6.0.0 | `ISiKRaucherStatus` for the module `smoking` | ships no snapshots, see `docs/build.md`. Loads modules of the MII core data set as transitive dependencies |
+| `de.gematik.isik` | 6.0.0 | `ISiKRaucherStatus` for the module `smoking`, `ISiKLaborbefund` and `ISiKLaboruntersuchung` for the module `entry` | ships no snapshots, see `docs/build.md`. Loads modules of the MII core data set as transitive dependencies |
 | `hl7.fhir.uv.sdc` | 4.0.0 | `mihub-qst-screening-eligibility` | profiles `sdc-questionnaire-behave` and `sdc-questionnaire-pop-exp`. ISiK 6.0.0 depends on the same version. The validator 6.5.7 cannot load `sdc-questionnaireresponse`, so the example does not name it |
 | `de.medizininformatikinitiative.kerndatensatz.base` | 2027.0.0 | open | 2027.0.0 needs two packages that the registry does not have, see `docs/build.md`. Until then the version to use is 2026.0.1 |
 | `de.medizininformatikinitiative.kerndatensatz.bildgebung` | 2027.0.0 | base profiles for the examination, the findings and the recommendation of the screening | the maintainer decided on 2026-12-25 to wait for 2027.0.0 and not to use 2026.0.0. It needs `bfarm.terminologien.icdo3` 2019.0.0 and `kbv.all.terminology.allergyintolerance` 1.0.0, which https://packages.fhir.org and https://packages2.fhir.org did not serve on 2026-12-26 |
 | `de.medizininformatikinitiative.kerndatensatz.onkologie` | 2026.0.3 | mapping now, base profiles for the oncology modules later | see analysis A2 |
 | `de.medizininformatikinitiative.kerndatensatz.bildgebung` | 2027.0.0 | mapping, no dependency | as a dependency it needs `kerndatensatz.base` 2027.0.0, see above |
+| `de.medizininformatikinitiative.kerndatensatz.laborbefund` | 2027.0.1 | no dependency, `ISiKLaborbefund` has the same structure | read on 2026-12-26. As a dependency it needs `kerndatensatz.base` 2027.0.0, see above, and `hl7.fhir.uv.crmi` 3.0.0-ballot |
 | `de.medizininformatikinitiative.kerndatensatz.symptom` | 2027.0.0 | mapping, no dependency | as a dependency it needs `hl7.fhir.uv.crmi` 3.0.0-ballot |
 | `de.medizininformatikinitiative.kerndatensatz.pros` | 2026.7.0 | mapping, no dependency | as a dependency it needs `de.gematik.isik` 5.1.1 |
 | `de.medizininformatikinitiative.kerndatensatz.lungenfunktion` | 2027.0.0 | mapping, no dependency | as a dependency it needs `kerndatensatz.base` 2027.0.0, see above |
@@ -52,7 +53,7 @@ Modules of the MII core data set are allowed as package dependencies. No file is
 
 ## Dependency tree
 
-Resolved on 2026-12-25 from https://packages.fhir.org for `de.gematik.isik` 6.0.0. The guide uses `ISiKRaucherStatus` only. The other packages are loaded because ISiK depends on them.
+Resolved on 2026-12-25 from https://packages.fhir.org for `de.gematik.isik` 6.0.0. The guide uses `ISiKRaucherStatus`, `ISiKLaborbefund` and `ISiKLaboruntersuchung`. The other packages are loaded because ISiK depends on them.
 
 | Package | Version |
 | --- | --- |

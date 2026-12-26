@@ -95,9 +95,11 @@ node scripts/questionnaire-calculation.mjs --validator validator_cli.jar --packa
 ## Data profiles
 
 - A profile follows one data element of the catalogue or a few that belong together. Definition, cardinality and target resource come from the catalogue. The table on the module page names element, profile and example.
-- The code is the standard code that the catalogue names, when it is in the allowlist. Otherwise it is a code of `MiHUB_CS_Screening_DataElement`, which is the name of the element. The profile fixes a pattern, so an instance can carry a standard code as well.
+- The code is the standard code that the catalogue names. A code of SNOMED CT also has to be in the allowlist. Without such a code it is a code of `MiHUB_CS_<Module>_DataElement`, which is the name of the element. The profile fixes a pattern, so an instance can carry a standard code as well.
+- A value that the catalogue codes with SNOMED CT is text until its codes are in the allowlist. Until then the element has no binding. In a short list of answers a code of the guide stands in for the missing one.
 - A binding is `required` only when the catalogue calls the list of values complete or the choice belongs to the structure of the profile.
-- Steps of a workflow name the profile of each input and output.
+- Steps of a workflow name the profile of each input and output. An element with two profiles, such as `familyHistoryOfCancer`, has two entries at a step.
+- `scripts/data-profiles.test.mjs` compares the tables of the module pages with the profiles, the examples and the steps. The page `profiles.md` lists every profile.
 
 ## Language (C4, C7)
 

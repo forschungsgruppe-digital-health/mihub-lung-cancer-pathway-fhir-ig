@@ -53,9 +53,10 @@ export function readWorkflows(fsh) {
     if (!/^InstanceOf: MiHUB_PR_Pathway_WorkflowDefinition$/m.test(block)) continue;
     const plan = { id: block.match(/^Instance: (\S+)/)[1], model: null, steps: [], branchings: [] };
     let action; // the step or branching that was opened last
-    for (const [, rule, call, target] of block.matchAll(/^\* (?:insert (\w+)\((.*)\)|action\[=\]\.definitionCanonical = ".*?\/(\w+\/[\w-]+)")$/gm)) {
+    for (const [, rule, call, target, direction, profile] of block.matchAll(/^\* (?:insert (\w+)\((.*)\)|action\[=\]\.definitionCanonical = ".*?\/(\w+\/[\w-]+)"|action\[=\]\.(input|output)\[=\]\.profile = Canonical\((\w+)\))$/gm)) {
       const a = call === undefined ? [] : args(call);
       if (target) action.definition = target.replace("/", "-");
+      else if (profile) action[`${direction}s`].at(-1).profile = profile;
       else if (rule === "BpmnModel") plan.model = a[0];
       else if (rule === "Step") plan.steps.push(action = { ...open(...a), tasks: [], actors: [], inputs: [], outputs: [] });
       else if (rule === "Branching") plan.branchings.push(action = { ...open(a[0], a[2], a[3]), behavior: a[1], actors: [], branches: [] });
@@ -102,12 +103,13 @@ function grid(head, rows) {
 export function table({ model, steps, branchings = [] }, lang, basis = []) {
   const text = TEXT[lang]; const notes = new Set();
   const proposals = new Set(basis.filter((b) => b.model === model && b.basis === "proposal").map((b) => `${b.step} ${b.direction} ${b.module}.${b.element}`));
-  const data = (s, direction) => s[`${direction}s`].map((x) => {
+  // An element with two profiles has two entries at a step. The table names it once.
+  const data = (s, direction) => [...new Set(s[`${direction}s`].map((x) => {
     const proposal = proposals.has(`${s.id} ${direction} ${x.element}`);
     if (x.request) notes.add(text.requestNote);
     if (proposal) notes.add(text.proposalNote);
     return `${x.label}${x.request ? ` ${text.request}` : ""}${proposal ? " \\*" : ""}`;
-  }).join("<br/>");
+  }))].join("<br/>");
 
   const branches = branchings.flatMap((b) => b.branches);
   const number = new Map([

@@ -18,6 +18,21 @@ This page assigns the profiles of the guide to the modules and shows how they re
 | [Cigarette consumption period](StructureDefinition-mihub-pr-smoking-consumption-period.html) | `Observation` | period with the number of cigarettes per day |
 | [Pack-years](StructureDefinition-mihub-pr-smoking-pack-years.html) | `Observation` | pack-years with the method of calculation |
 
+### Initial entry
+
+| Profile | Resource | Purpose |
+| --- | --- | --- |
+| [Route into the lung cancer pathway](StructureDefinition-mihub-pr-entry-route.html) | `Observation` | way in which the suspicion arose |
+| [Symptom at the first presentation](StructureDefinition-mihub-pr-entry-presenting-symptom.html) | `Observation` | one symptom or "no symptoms" |
+| [Initial clinical evaluation](StructureDefinition-mihub-pr-entry-clinical-evaluation.html) | `Observation` | one finding of the physical examination |
+| [ECOG status at the first presentation](StructureDefinition-mihub-pr-entry-ecog-status.html) | `Observation` | general condition as grade 0 to 4 |
+| [Cancer in the family](StructureDefinition-mihub-pr-entry-family-member-cancer.html) | `FamilyMemberHistory` | cancer of a relative |
+| [Statement on the family history](StructureDefinition-mihub-pr-entry-family-history.html) | `Observation` | no cancer known, or unknown |
+| [Occupational history](StructureDefinition-mihub-pr-entry-occupational-history.html) | `Observation` | occupations as text |
+| [Occupational exposure to a lung carcinogen](StructureDefinition-mihub-pr-entry-carcinogen-exposure.html) | `Observation` | one carcinogenic agent with its period |
+| [Basic laboratory tests at the first work-up](StructureDefinition-mihub-pr-entry-laboratory-report.html) | `DiagnosticReport`, derived from `ISiKLaborbefund` | laboratory report with the time of the blood collection |
+| [Outcome of the outpatient work-up](StructureDefinition-mihub-pr-entry-outcome.html) | `Observation` | outcome of the work-up with its time |
+
 ### Early detection
 
 | Profile | Resource | Purpose |
@@ -39,5 +54,7 @@ This page assigns the profiles of the guide to the modules and shows how they re
 - Pack-years and smoking duration point in `derivedFrom` to the consumption periods that they are calculated from.
 - The result of the eligibility check points in `derivedFrom` to the information that it rests on.
 - The report of the referring practice combines the information in sections.
+- The basic laboratory tests point in `result` to observations according to `ISiKLaboruntersuchung`. A group of laboratory tests points in `hasMember` to its single values.
+- The outcome of the outpatient work-up can point in `derivedFrom` to the findings that it rests on.
 
 The full list is under [Artifacts](artifacts.html).
