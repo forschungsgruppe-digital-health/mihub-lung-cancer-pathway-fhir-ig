@@ -1,6 +1,6 @@
 # 0005 — Branchings in the workflow definitions
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-26
 - Deciders: Marcel Susky, Forschungsgruppe Digital Health (FGDH), TU Dresden
 - Extends: [0002](0002-structure-of-the-pathway-definitions.md)
