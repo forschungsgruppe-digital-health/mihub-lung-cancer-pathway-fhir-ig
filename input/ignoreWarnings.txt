@@ -29,3 +29,13 @@
 %'https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom' löst nicht auf%
 %'https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin' löst nicht auf%
 %'https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html' löst nicht auf%
+
+# The IG Publisher writes the generated text of a PlanDefinition and of an
+# ActivityDefinition once per language into one element. The anchors of its
+# headings therefore occur twice. The text comes from the publisher, the guide
+# cannot change it. Checked on 2026-12-26 in a build with IG Publisher 3.0.11.
+%more than one node for each of the following node ids and anchor names: metadata (2x)%
+
+# The terminology server has English names of the countries only. The display
+# "Germany" is valid. Checked on 2026-12-26.
+%There are no valid display names found for the code urn:iso:std:iso:3166#DE for language(s) 'de'.%
