@@ -2,9 +2,15 @@ Dies ist der **FHIR-Implementierungsleitfaden für den Patientenpfad Lungenkrebs
 
 Der Leitfaden überträgt den [Patientenpfad Lungenkrebs](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway), der im Projekt MiHUB als BPMN-Modell entsteht, in FHIR-R4-Artefakte. Die Datenelemente des Pfads stammen aus dem [Katalog der Datenelemente](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements). Der Leitfaden ist ein Referenzartefakt für Forschung, Lehre und Interoperabilität. Er ist nicht klinisch validiert.
 
-Diese Fassung enthält die Gliederung in [Module](modules.html), [logische Modelle](logical-models.html) aus dem Katalog der Datenelemente und erste Profile in den Modulen [Raucheranamnese](module-smoking.html) und [Pfadrahmen](module-pathway.html). Für alle acht Teilpfade liegt ein Entwurf des Ablaufs vor. Er ist aus den BPMN-Modellen abgeleitet. Nur die Modelle für [Einstieg](module-entry.html) und [Früherkennung](module-screening.html) sind bisher abgenommen, siehe [Stand der Teilpfade](module-pathway.html#stand-der-teilpfade).
+Diese Fassung enthält die Gliederung in [Module](modules.html), [logische Modelle](logical-models.html) aus dem Katalog der Datenelemente und [Profile](profiles.html) in den Modulen [Pfadrahmen](module-pathway.html), [Raucheranamnese](module-smoking.html) und [Früherkennung](module-screening.html). Für alle acht Teilpfade liegt ein Entwurf des Ablaufs vor. Er ist aus den BPMN-Modellen abgeleitet. Nur die Modelle für [Einstieg](module-entry.html) und [Früherkennung](module-screening.html) sind bisher abgenommen, siehe [Stand der Teilpfade](module-pathway.html#stand-der-teilpfade).
 
-> [TODO: Zielgruppe und Geltungsbereich des Leitfadens beschreiben.]
+### Zielgruppe und Geltungsbereich
+
+Der Leitfaden richtet sich an Personen, die Systeme für Versorgung oder Forschung bei Lungenkrebs entwickeln oder anbinden, und an Fachleute, die den Patientenpfad und seine Datenelemente prüfen.
+
+Er gilt für den Patientenpfad Lungenkrebs des Projekts MiHUB in Deutschland und für FHIR R4. Er beschreibt Abläufe und Datenformate. Er ersetzt keine Leitlinie und keine Rechtsvorschrift, trifft keine klinische Entscheidung und legt in dieser Fassung keine Schnittstelle fest.
+
+> [TODO: Zielgruppe und Geltungsbereich sind ein Vorschlag. Das Projekt hat sie noch nicht beschlossen.]
 {: .ig-highlight .ig-highlight-grey}
 
 ### KI-Erstellung und Stand der Prüfung {#ai-notice}
@@ -35,8 +41,8 @@ Einzelheiten stehen in der [Erklärung zur KI-Nutzung](https://github.com/forsch
 
 ### Sprache
 
-Verbindlich ist der deutsche Text. Die englische Fassung ist eine vollständige Übersetzung, siehe [Hinweise zur Übersetzung](translationinfo.html).
+Verbindlich ist der deutsche Text. Seiten, Titel und Beschreibungen gibt es auch auf Englisch. Was nur auf Deutsch vorliegt, nennt die Seite [Hinweise zur Übersetzung](translationinfo.html).
 
 ### Herausgeber und Lizenz
 
-Herausgeber ist MiHUB – Medical Informatics Hub (Forschungsgruppe Digital Health, TU Dresden). Die Inhalte dieses Leitfadens stehen unter der Lizenz `CC-BY-SA-4.0`. Für Codes externer Codesysteme gelten die Bedingungen ihrer Herausgeber, siehe [Terminologien und Lizenzen](terminology.html).
+Herausgeber ist MiHUB – Medical Informatics Hub (Forschungsgruppe Digital Health, TU Dresden). Die Inhalte dieses Leitfadens stehen unter der Lizenz `CC-BY-SA-4.0`. Der Leitfaden überträgt Inhalte des [BPMN-Modells](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway) (Modelle unter CC BY-SA 4.0) und des [Katalogs der Datenelemente](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements) (Inhalte unter CC BY 4.0) nach FHIR und übersetzt sie teilweise ins Englische. Für Codes externer Codesysteme gelten die Bedingungen ihrer Herausgeber, siehe [Terminologien und Lizenzen](terminology.html).

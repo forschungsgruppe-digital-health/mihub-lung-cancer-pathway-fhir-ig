@@ -6,7 +6,9 @@ Das Modul **Früherkennung** (Kürzel `screening`) ist ein Entwurf. Es enthält 
 | Quelle | BPMN-Modell [`lung-cancer-screening-pathway`](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-screening-pathway.bpmn) des Patientenpfads, Stand v0.7.0-rc.3 |
 | Umfang | Aufforderung zur Lungenkrebs-Früherkennung oder eigenes Interesse bis Ende des Screenings oder Überweisung zur weiteren Behandlung. |
 | Status der Artefakte | `draft` |
-| Geplanter Status in Version 1.0.0 | Teil 1 verbindlich |
+| Geplanter Status in Version 1.0.0 | Teil 1 verbindlich, Teil 2 Entwurf |
+
+Teil 1 ist die Zulässigkeitsprüfung in der zuweisenden Praxis. Dazu gehören die [Raucheranamnese](module-smoking.html), die Information, die Einwilligung und der Bericht. Teil 2 umfasst die Untersuchung mit der Niedrigdosis-CT, den Befund und die Empfehlung.
 
 ### Artefakte
 

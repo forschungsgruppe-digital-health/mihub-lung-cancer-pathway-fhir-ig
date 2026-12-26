@@ -17,7 +17,10 @@ The module **Smoking history** (short name `smoking`) is a draft. It contains th
 | [Cigarette consumption period](StructureDefinition-mihub-pr-smoking-consumption-period.html) | Profile on `Observation` | Period with the average number of cigarettes per day, SNOMED CT 230056004, unit `/d`. The value 0 describes a complete interruption of smoking. The profile combines the data elements `cigaretteConsumptionPeriod`, `cigarettesPerDayInPeriod` and `smokingInterruptionPeriod`. |
 | [Method of calculating pack-years](CodeSystem-mihub-cs-smoking-pack-years-method.html) | CodeSystem and [ValueSet](ValueSet-mihub-vs-smoking-pack-years-method.html) | Three methods. There is no standard code for them. |
 | [Smoking status: former smoker](Observation-mihub-exa-smoking-status-former.html) | Example | Synthetic |
-| [Pack-years: 30, calculated year by year](Observation-mihub-exa-smoking-pack-years-30.html) | Example | Synthetic, with two consumption periods and one interruption |
+| [Pack-years: 30, calculated year by year](Observation-mihub-exa-smoking-pack-years-30.html) | Example | Synthetic. Points to the three following periods |
+| [Consumption period: 1990 to 2004](Observation-mihub-exa-smoking-consumption-1990-2004.html) | Example | Synthetic, 20 cigarettes per day |
+| [Interruption of smoking: 2005 to 2007](Observation-mihub-exa-smoking-interruption-2005-2007.html) | Example | Synthetic, 0 cigarettes per day |
+| [Consumption period: 2008 to 2017](Observation-mihub-exa-smoking-consumption-2008-2017.html) | Example | Synthetic, 30 cigarettes per day |
 | [Pack-years: 25, self-estimate](Observation-mihub-exa-smoking-pack-years-self-estimate.html) | Example | Synthetic |
 
 The data elements of the smoking history are part of the logical model [Data elements of early detection](StructureDefinition-MiHUBScreeningDataElements.html), because the catalogue keeps them in the phase `screening`.
@@ -40,12 +43,14 @@ The example calculates as follows. 1990 to 2004 are 15 years with 20 cigarettes 
 
 ### Open points
 
-The catalogue of data elements lists these points as open. The profile does not settle them:
+The catalogue of data elements lists these points as open. The profiles do not settle them:
 
 - the reference date of the calculation and the handling of incomplete years
-- the conversion of hand-rolled cigarettes
+- the handling of hand-rolled cigarettes
 - whether an ongoing smoking cessation counts as an interruption
 
-There is no profile yet for the creditable smoking duration (`creditableSmokingDurationYears`). It is a separate eligibility criterion and not part of the calculation of pack-years.
+The [questionnaire of early detection](module-screening.html#questionnaire) needs a rule for the first and the third point to calculate. It treats an ongoing cessation like any other interruption. That follows the interpretation of the G-BA. Both rules are a proposal and need clinical confirmation.
+
+The creditable smoking duration (`creditableSmokingDurationYears`) is a separate eligibility criterion and not part of the calculation of pack-years. Its [profile](StructureDefinition-mihub-pr-screening-smoking-duration.html) is part of the module [Early detection](module-screening.html#profiles).
 
 The list of all artifacts is under [Artifacts](artifacts.html).

@@ -9,7 +9,7 @@
 
 **FHIR-Implementierungsleitfaden für den Patientenpfad Lungenkrebs**
 
-FHIR Implementation Guide of the MiHUB project. German is the default language of the guide and the binding text. English is a complete translation.
+FHIR Implementation Guide of the MiHUB project. German is the default language of the guide and the binding text. Pages, titles and descriptions are translated into English.
 
 | | |
 | --- | --- |

@@ -39,7 +39,7 @@ dependencies:
   hl7.fhir.uv.sdc: 4.0.0
 
 parameters:
-  # German is the default language. English is a complete translation.
+  # German is the default language. English is the translation.
   i18n-default-lang: de
   i18n-lang:
     - en

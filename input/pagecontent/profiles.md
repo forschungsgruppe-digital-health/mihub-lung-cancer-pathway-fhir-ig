@@ -1,4 +1,43 @@
-Diese Seite beschreibt die Profile des Leitfadens. Die Vorlage enthält das Beispielprofil [Beispielpatient](StructureDefinition-mihub-pr-core-example-patient.html). Die vollständige Liste steht unter [Artefakte](artifacts.html).
+Diese Seite ordnet die Profile des Leitfadens den Modulen zu und zeigt, wie sie zusammenhängen. Alle Profile sind Entwürfe. Die übrigen Module haben noch keine eigenen Profile.
 
-> [TODO: Profile je Modul und ihre Beziehungen beschreiben.]
-{: .ig-highlight .ig-highlight-grey}
+### Pfadrahmen
+
+| Profil | Ressource | Zweck |
+| --- | --- | --- |
+| [Pfaddefinition](StructureDefinition-mihub-pr-pathway-pathway-definition.html) | `PlanDefinition` | Liste der Teilpfade |
+| [Ablaufdefinition](StructureDefinition-mihub-pr-pathway-workflow-definition.html) | `PlanDefinition` | Schritte eines Pfads oder Teilpfads mit Reihenfolge, Beteiligten, Ein- und Ausgaben und Quellen |
+| [Aktivitätsdefinition](StructureDefinition-mihub-pr-pathway-activity-definition.html) | `ActivityDefinition` | eine einzelne Aktivität, auf die ein Schritt verweist |
+| [Pfadinstanz](StructureDefinition-mihub-pr-pathway-care-plan.html) | `CarePlan` | Patientenpfad einer Person |
+| [Pfadaufgabe](StructureDefinition-mihub-pr-pathway-task.html) | `Task` | eine Aufgabe im Patientenpfad einer Person |
+
+### Raucheranamnese
+
+| Profil | Ressource | Zweck |
+| --- | --- | --- |
+| [Raucherstatus](StructureDefinition-mihub-pr-smoking-status.html) | `Observation`, abgeleitet von `ISiKRaucherStatus` | Raucherstatus nach ISiK 6.0.0 |
+| [Konsumabschnitt Zigaretten](StructureDefinition-mihub-pr-smoking-consumption-period.html) | `Observation` | Zeitraum mit der Zahl der Zigaretten pro Tag |
+| [Packungsjahre](StructureDefinition-mihub-pr-smoking-pack-years.html) | `Observation` | Packungsjahre mit Rechenweg |
+
+### Früherkennung
+
+| Profil | Ressource | Zweck |
+| --- | --- | --- |
+| [Anrechenbare Rauchdauer](StructureDefinition-mihub-pr-screening-smoking-duration.html) | `Observation` | Rauchdauer in Jahren nach der Zählregel der Verordnung |
+| [Symptomfreiheit und kein laufender Behandlungskontext](StructureDefinition-mihub-pr-screening-symptom-status.html) | `Observation` | Voraussetzung der Teilnahme |
+| [Medizinisches Eignungsprofil](StructureDefinition-mihub-pr-screening-medical-suitability.html) | `Observation` | ärztliche Beurteilung der Eignung |
+| [Ergebnis der Zulässigkeitsprüfung](StructureDefinition-mihub-pr-screening-eligibility-result.html) | `Observation` | Ergebnis insgesamt und je Voraussetzung |
+| [Teilnahmeentscheidung](StructureDefinition-mihub-pr-screening-participation-decision.html) | `Observation` | Entscheidung der Person |
+| [Information vor der Früherkennung](StructureDefinition-mihub-pr-screening-information.html) | `Procedure` | Informationsgespräch oder Aushändigung der Versicherteninformation |
+| [Tabakentwöhnung: Information und Angebot](StructureDefinition-mihub-pr-screening-cessation-offer.html) | `Procedure` | Information und Reaktion auf ein Angebot |
+| [Einwilligung in die Befundübermittlung an die Praxis](StructureDefinition-mihub-pr-screening-transmission-consent.html) | `Consent` | Einwilligung der Person |
+| [Bericht der zuweisenden Praxis](StructureDefinition-mihub-pr-screening-eligibility-report.html) | `Composition` | Bericht vor der Niedrigdosis-CT |
+
+### Beziehungen
+
+- Ein Schritt der Ablaufdefinition verweist auf eine Aktivitätsdefinition. Seine Ein- und Ausgaben nennen das Datenelement und, wo es eines gibt, das Profil.
+- Die Pfadinstanz verweist in `instantiatesCanonical` auf die Definition, der sie folgt, und in `activity.reference` auf ihre Pfadaufgaben. Eine Pfadaufgabe verweist auf ihre Aktivitätsdefinition.
+- Packungsjahre und Rauchdauer verweisen in `derivedFrom` auf die Konsumabschnitte, aus denen sie berechnet sind.
+- Das Ergebnis der Zulässigkeitsprüfung verweist in `derivedFrom` auf die Angaben, auf denen es beruht.
+- Der Bericht der zuweisenden Praxis führt die Angaben in Abschnitten zusammen.
+
+Die vollständige Liste steht unter [Artefakte](artifacts.html).

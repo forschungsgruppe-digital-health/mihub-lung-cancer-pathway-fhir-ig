@@ -1,4 +1,6 @@
-Diese Seite beschreibt das Verhalten der Systeme: Akteure, CapabilityStatements, Suchparameter und Operationen. Das Datenformat steht auf den Seiten zu den Profilen.
+Diese Fassung legt keine Schnittstelle fest. Es gibt keine Akteure, CapabilityStatements, Suchparameter und Operationen. Das Datenformat steht auf den Seiten zu den [Profilen](profiles.html).
 
-> [TODO: Akteure und ihre CapabilityStatements beschreiben oder die Seite entfernen, wenn der Leitfaden keine Schnittstelle festlegt.]
+Der Schnittstellenteil dieses Leitfadens ist vorgesehen und noch nicht begonnen. Er soll beschreiben, welche Systeme die Artefakte bereitstellen, suchen und ändern.
+
+> [TODO: Akteure und ihre CapabilityStatements beschreiben, sobald festliegt, welche Systeme Daten austauschen.]
 {: .ig-highlight .ig-highlight-grey}

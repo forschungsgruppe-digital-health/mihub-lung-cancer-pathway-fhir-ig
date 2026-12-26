@@ -18,7 +18,7 @@ Die Spalte „Einbindung“ nennt den heutigen Stand. Ist ein weiterer Schritt s
 
 | Spezifikation | Version | Teil des Leitfadens | Einbindung |
 | --- | --- | --- | --- |
-| [Structured Data Capture](#sdc) | 4.0.0 | [Früherkennung](module-screening.html) | Vorschlag: ableiten |
+| [Structured Data Capture](#sdc) | 4.0.0 | [Früherkennung](module-screening.html) | Abhängigkeit, der Fragebogen folgt zwei Profilen |
 | [MII Bildgebung](#mii-imaging) | 2027.0.0 | [Früherkennung](module-screening.html), [Nachsorge](module-aftercare.html) | zugeordnet |
 | [MII Symptom](#mii-symptom) | 2027.0.0 | [Einstieg](module-entry.html), [Früherkennung](module-screening.html), [Nachsorge](module-aftercare.html) | zugeordnet |
 | [MII Patient-Reported Outcomes](#mii-pro) | 2026.7.0 | [Palliativversorgung](module-palliative.html), [Behandlung](module-treatment.html), [Nachsorge](module-aftercare.html) | zugeordnet |
@@ -52,7 +52,7 @@ Die Spalte „Einbindung“ nennt den heutigen Stand. Ist ein weiterer Schritt s
 > **Anknüpfungspunkt:** 36 Datenelemente sind zugeordnet, vor allem in der Früherkennung. Beispiele sind Rundherdgröße, Volumenverdopplungszeit, CT-Dosisindex und strukturierter Befundbericht. Aus dem Einstieg kommt das Ergebnis der ersten Thorax-Bildgebung dazu.
 {: .ig-highlight .ig-highlight-green}
 
-**Einbindung:** Zugeordnet, siehe [Logische Modelle](logical-models.html). Eine Ableitung lädt den Basisdatensatz 2027.0.0 und damit Pakete, die nur der Terminologieserver des BfArM bereitstellt.
+**Einbindung:** Zugeordnet, siehe [Logische Modelle](logical-models.html). Eine Ableitung lädt den Basisdatensatz 2027.0.0. Er braucht zwei Pakete, die am 26. Dezember 2026 nicht in der FHIR-Registry standen: `kbv.all.terminology.allergyintolerance` und `bfarm.terminologien.icdo3`.
 
 #### MII Symptom {#mii-symptom}
 

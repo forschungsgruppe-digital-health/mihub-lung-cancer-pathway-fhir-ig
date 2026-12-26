@@ -2,9 +2,15 @@ This is the **Lung Cancer Patient Pathway FHIR Implementation Guide** of the MiH
 
 The guide transfers the [lung cancer patient pathway](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway), which the MiHUB project develops as a BPMN model, into FHIR R4 artifacts. The data elements of the pathway come from the [catalogue of data elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements). The guide is a reference artifact for research, education and interoperability. It has not been clinically validated.
 
-This version contains the division into [modules](modules.html), [logical models](logical-models.html) from the catalogue of data elements and first profiles in the modules [Smoking history](module-smoking.html) and [Pathway frame](module-pathway.html). A draft of the sequence is available for all eight sub-pathways. It is derived from the BPMN models. Only the models for the [Initial entry](module-entry.html) and [Early detection](module-screening.html) are accepted so far, see [State of the sub-pathways](module-pathway.html#state-of-the-sub-pathways).
+This version contains the division into [modules](modules.html), [logical models](logical-models.html) from the catalogue of data elements and [profiles](profiles.html) in the modules [Pathway frame](module-pathway.html), [Smoking history](module-smoking.html) and [Early detection](module-screening.html). A draft of the sequence is available for all eight sub-pathways. It is derived from the BPMN models. Only the models for the [Initial entry](module-entry.html) and [Early detection](module-screening.html) are accepted so far, see [State of the sub-pathways](module-pathway.html#state-of-the-sub-pathways).
 
-> [TODO: Describe the audience and the scope of the guide.]
+### Audience and scope
+
+The guide is for people who develop or connect systems for the care of lung cancer or for research on it, and for experts who review the patient pathway and its data elements.
+
+It applies to the lung cancer patient pathway of the MiHUB project in Germany and to FHIR R4. It describes sequences and data formats. It replaces neither a guideline nor a regulation, takes no clinical decision and defines no interface in this version.
+
+> [TODO: Audience and scope are a proposal. The project has not decided on them yet.]
 {: .ig-highlight .ig-highlight-grey}
 
 ### AI generation and state of the review {#ai-notice}
@@ -33,10 +39,10 @@ Details are in the [AI usage disclosure](https://github.com/forschungsgruppe-dig
 | [Interfaces](interfaces.html) | actors, capability statements, operations |
 | [Examples](examples.html) | synthetic example instances |
 
-### Language
+### Language {#language-of-the-guide}
 
-The German text is binding. The English version is a complete translation, see [Translation information](translationinfo.html).
+The German text is binding. Pages, titles and descriptions are also available in English. The page [Translation information](translationinfo.html) names what exists in German only.
 
 ### Publisher and licence
 
-The publisher is MiHUB – Medical Informatics Hub (Forschungsgruppe Digital Health, TU Dresden). The content of this guide is licensed under `CC-BY-SA-4.0`. Codes of external code systems are subject to the terms of their publishers, see [Terminologies and licences](terminology.html).
+The publisher is MiHUB – Medical Informatics Hub (Forschungsgruppe Digital Health, TU Dresden). The content of this guide is licensed under `CC-BY-SA-4.0`. The guide transfers content of the [BPMN model](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway) (models under CC BY-SA 4.0) and of the [catalogue of data elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements) (content under CC BY 4.0) into FHIR and translates parts of it into English. Codes of external code systems are subject to the terms of their publishers, see [Terminologies and licences](terminology.html).

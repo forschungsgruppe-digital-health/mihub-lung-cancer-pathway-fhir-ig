@@ -6,7 +6,7 @@ The module **Base** (short name `base`) is a draft. It does not contain profiles
 | Source | cross-cutting, no BPMN model of its own |
 | Scope | Shared profiles and rules that all other modules use. |
 | Status of the artifacts | `draft` |
-| Planned status in version 1.0.0 | normative for trial use |
+| Planned status in version 1.0.0 | for trial use |
 
 ### Artifacts
 
