@@ -1,0 +1,302 @@
+model;version;element_id;kind;name;participant;label;event;next;message;back;end
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Event_0ae2j6h;start;Zugang zur Versorgung;Versorgungsnetzwerk Lungenkrebs (CCCN);;;Gateway_Vorschau_Zugang;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_Vorschau_Einstieg;exclusive;Ins klinische Setting / Lungenzentrum verwiesen?;Versorgungsnetzwerk Lungenkrebs (CCCN);ja;;Activity_16oze6f;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_Vorschau_Einstieg;exclusive;Ins klinische Setting / Lungenzentrum verwiesen?;Versorgungsnetzwerk Lungenkrebs (CCCN);nein;;;;;Ende der Versorgung
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_Vorschau_Screening;exclusive;Überweisung zur weiteren Behandlung?;Versorgungsnetzwerk Lungenkrebs (CCCN);ja;;Activity_16oze6f;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_Vorschau_Screening;exclusive;Überweisung zur weiteren Behandlung?;Versorgungsnetzwerk Lungenkrebs (CCCN);nein;;;;;Screeningzyklus beendet oder keine Teilnahme
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_Vorschau_Zugang;exclusive;Zugangsweg?;Versorgungsnetzwerk Lungenkrebs (CCCN);gesicherte Diagnose;;Activity_16oze6f;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_Vorschau_Zugang;exclusive;Zugangsweg?;Versorgungsnetzwerk Lungenkrebs (CCCN);Früherkennung;;Activity_09q6006;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_Vorschau_Zugang;exclusive;Zugangsweg?;Versorgungsnetzwerk Lungenkrebs (CCCN);Symptome oder Zufallsbefund;;Activity_Vorschau_Einstieg;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_1p3qvpd;parallel;;Versorgungsnetzwerk Lungenkrebs (CCCN);;;Activity_04dz2ib;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_1p3qvpd;parallel;;Versorgungsnetzwerk Lungenkrebs (CCCN);;;Gateway_Vorschau_Optional;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_1p3qvpd;parallel;;Versorgungsnetzwerk Lungenkrebs (CCCN);;;Gateway_Vorschau_Reha;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_1p3qvpd;parallel;;Versorgungsnetzwerk Lungenkrebs (CCCN);;;Gateway_15zpefu;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_1p3qvpd;parallel;;Versorgungsnetzwerk Lungenkrebs (CCCN);;;Activity_00jcqor;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_Vorschau_Optional;exclusive;Klinische Studie angezeigt?;Versorgungsnetzwerk Lungenkrebs (CCCN);ja;;Activity_1bp1ni9;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_Vorschau_Optional;exclusive;Klinische Studie angezeigt?;Versorgungsnetzwerk Lungenkrebs (CCCN);nein;;Activity_1bivdpi;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_Vorschau_Reha;exclusive;Rehabilitation angezeigt?;Versorgungsnetzwerk Lungenkrebs (CCCN);ja;;Activity_0d6f9vx;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_Vorschau_Reha;exclusive;Rehabilitation angezeigt?;Versorgungsnetzwerk Lungenkrebs (CCCN);nein;;Activity_1bivdpi;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_1lvn7rg;exclusive;Ergebnis der Behandlungsplanung?;Versorgungsnetzwerk Lungenkrebs (CCCN);Kurative oder palliative Tumortherapie;;Gateway_1p3qvpd;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_1lvn7rg;exclusive;Ergebnis der Behandlungsplanung?;Versorgungsnetzwerk Lungenkrebs (CCCN);Weitere Diagnostik erforderlich;;;;Activity_16oze6f;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_1lvn7rg;exclusive;Ergebnis der Behandlungsplanung?;Versorgungsnetzwerk Lungenkrebs (CCCN);Keine tumorgerichtete Therapie (Best Supportive Care);;Activity_08dp53e;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_15zpefu;exclusive;Nicht heilbare Erkrankung?;Versorgungsnetzwerk Lungenkrebs (CCCN);nein;;Activity_1bivdpi;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_15zpefu;exclusive;Nicht heilbare Erkrankung?;Versorgungsnetzwerk Lungenkrebs (CCCN);ja;;Activity_150mwao;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_055e2yv;exclusive;Lungenkarzinom gesichert?;Versorgungsnetzwerk Lungenkrebs (CCCN);nein;;;;;Kein Lungenkarzinom
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_055e2yv;exclusive;Lungenkarzinom gesichert?;Versorgungsnetzwerk Lungenkrebs (CCCN);ja;;Activity_07ykmjo;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_121hc5t;exclusive;Kurativ gemeinte Therapie abgeschlossen?;Versorgungsnetzwerk Lungenkrebs (CCCN);ja;;Activity_1lzf9md;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_121hc5t;exclusive;Kurativ gemeinte Therapie abgeschlossen?;Versorgungsnetzwerk Lungenkrebs (CCCN);nein;;Activity_1dixsrq;;;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_057o3a9;exclusive;Ergebnis der Nachsorge?;Versorgungsnetzwerk Lungenkrebs (CCCN);Verdacht auf Sekundärmetastasen ODER Rezidiv;;;;Activity_16oze6f;
+lung-cancer-overarching-pathway;v0.7.0-rc.3;Gateway_057o3a9;exclusive;Ergebnis der Nachsorge?;Versorgungsnetzwerk Lungenkrebs (CCCN);Nachsorge abgeschlossen;;;;;Ende der Versorgung
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Event_1lj2wra;start;Zufallsbefund erhalten;Patient:in;;;Activity_176a627;;;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Event_064dlw4;start;Symptome bemerkt;Patient:in;;;Gateway_1cs9nvr;;;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_1rj76cy;exclusive;Überweisung erforderlich und gewünscht?;Überweisende / Allgemeinmedizin / Pulmologie/ Niedergelassene;nein;;Activity_05vaiqf;;;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_1rj76cy;exclusive;Überweisung erforderlich und gewünscht?;Überweisende / Allgemeinmedizin / Pulmologie/ Niedergelassene;ja;;Activity_1ty95ns;;;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_00o6f2o;exclusive;Auffälliger Befund?;Radiologie;ja;;Activity_11tz00x;;;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_00o6f2o;exclusive;Auffälliger Befund?;Radiologie;nein;;Activity_1vxu103;;;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_03tc0de;exclusive;Rundherd vorhanden?;Radiologie;ja;;Activity_1snw1y2;;;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_03tc0de;exclusive;Rundherd vorhanden?;Radiologie;nein;;Activity_0f6eqtv;;;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_1volm8e;exclusive;Rundherdgröße/ Risiko?;Radiologie;<5 mm;;Activity_1htndl9;;;Abklärung nicht erforderlich gesendet
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_1volm8e;exclusive;Rundherdgröße/ Risiko?;Radiologie;>= 8 mm /hohes Risiko;;Activity_07tpu7l;;;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_1volm8e;exclusive;Rundherdgröße/ Risiko?;Radiologie;5-8 mm;;Activity_1flc187;;;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_0zozacf;exclusive;Wachstum?;Radiologie;progredient;;Activity_07tpu7l;;;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_0zozacf;exclusive;Wachstum?;Radiologie;stabil;;Activity_1hgoagp;;;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_157abif;exclusive;Allgemein-zustand erlaubt Abklärung (EK 6.31) / Patient wünscht weitere Abklärung?;Radiologie;nein;;Activity_1htndl9;;;Keine Diagnostik AZ-bedingt gesendet / Patient lehnt Abklärung ab
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_157abif;exclusive;Allgemein-zustand erlaubt Abklärung (EK 6.31) / Patient wünscht weitere Abklärung?;Radiologie;ja;;Gateway_1volm8e;;;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_1cs9nvr;exclusive;Notfall / akute Beschwerden?;Patient:in;nein;;Activity_0sa0zjr;;;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_1cs9nvr;exclusive;Notfall / akute Beschwerden?;Patient:in;ja;;Activity_1j86qnm;;;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_11xnbu6;event-based;;Patient:in;Überweisung/ Empfehlung erhalten;Event_0asx17v;Gateway_13kpg07;;;
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_11xnbu6;event-based;;Patient:in;Rückmeldung erhalten;Event_0ymh30y;;;;Abklärung abgeschlossen/ Versorgung zu Hause (ggf. palliativ)
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_13kpg07;exclusive;Pat. wünscht weitere Behandlung?;Patient:in;ja;;;;;Ins klinische Setting / Lungenzentrum verwiesen
+lung-cancer-initial-entry-pathway;v0.7.0-rc.3;Gateway_13kpg07;exclusive;Pat. wünscht weitere Behandlung?;Patient:in;nein;;;;;Abklärung abgeschlossen/ Versorgung zu Hause (ggf. palliativ)
+lung-cancer-screening-pathway;v0.7.0-rc.3;Event_1hd295c;start;Aus Eigeninitiative an LKS interessiert;Versicherte / Zu untersuchende Person;;;Activity_00yhsqy;;;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Event_1uilxb6;start;Person mit Risikofaktoren identifiziert;Arbeitsmedizin / Allgemeinmedizin / Innere Medizin;;;Activity_0o694d5;;;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_1dj77wn;exclusive;Behandlung fortsetzen;Versicherte / Zu untersuchende Person;Nein;;;;;Screeningzyklus beendet (ggf. nach 12 Monaten wiederholen)
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_1dj77wn;exclusive;Behandlung fortsetzen;Versicherte / Zu untersuchende Person;ja;;;;;Überweisung zur weiteren Behandlung wird nachgegangen
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_1rf44ls;event-based;;Versicherte / Zu untersuchende Person;Überweisung und Bericht eingegangen;Event_1hwpffc;Activity_16eirv7;;;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_1rf44ls;event-based;;Versicherte / Zu untersuchende Person;Rückmeldung erhalten;Event_0i87qsx;;;;Keine Teilnahme
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_1aronx8;parallel;;Arbeitsmedizin / Allgemeinmedizin / Innere Medizin;;;Activity_0f2lkuk;;;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_1aronx8;parallel;;Arbeitsmedizin / Allgemeinmedizin / Innere Medizin;;;Activity_0e82ewp;;;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_1whuu15;exclusive;Voraussetzungen erfüllt?;Arbeitsmedizin / Allgemeinmedizin / Innere Medizin;Ja;;Gateway_1aronx8;;;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_1whuu15;exclusive;Voraussetzungen erfüllt?;Arbeitsmedizin / Allgemeinmedizin / Innere Medizin;Nein;;Event_0i87qsx;;;Teilnahme nicht möglich
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_17aqk72;exclusive;Versicherte Person möchte teilnehmen?;Arbeitsmedizin / Allgemeinmedizin / Innere Medizin;ja;;Activity_1w6kqds;;;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_17aqk72;exclusive;Versicherte Person möchte teilnehmen?;Arbeitsmedizin / Allgemeinmedizin / Innere Medizin;nein;;Event_0i87qsx;;;Keine Teilnahme (Entscheidung dokumentiert)
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_0mk0bmb;exclusive;Kontroll- oder abklärungsbedürftiger Befund?;Erstbefunder (Radiologe);ja;;Activity_1rsqdi6;;;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_0mk0bmb;exclusive;Kontroll- oder abklärungsbedürftiger Befund?;Erstbefunder (Radiologe);nein;;Activity_14vmlwn;;;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_0jgpvd3;exclusive;Teilnahme durch Versicherte bestätigt?;Erstbefunder (Radiologe);ja;;Activity_12qrin2;;;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_0jgpvd3;exclusive;Teilnahme durch Versicherte bestätigt?;Erstbefunder (Radiologe);nein;;Activity_12ef5s1;;;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_0ofbhg1;exclusive;Anforderungen erfüllt?;Erstbefunder (Radiologe);ja;;Activity_1uptzny;;;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_0ofbhg1;exclusive;Anforderungen erfüllt?;Erstbefunder (Radiologe);nein;;Activity_12ef5s1;;;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_10udrva;exclusive;Befund kategorie?;Zweitbefunder (Radiologe);Unauffällig;;Activity_14vmlwn;;;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_10udrva;exclusive;Befund kategorie?;Zweitbefunder (Radiologe);Abklärungs-bedürftig;;Activity_0es6xoa;;;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_10udrva;exclusive;Befund kategorie?;Zweitbefunder (Radiologe);Kontroll- bedürftig;;Activity_07i9gmj;;;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_1drmrlk;parallel;;Zweitbefunder (Radiologe);;;Activity_0gyncma;;;
+lung-cancer-screening-pathway;v0.7.0-rc.3;Gateway_1drmrlk;parallel;;Zweitbefunder (Radiologe);;;Activity_10riunt;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Event_013x87v;start;Akuteinweisung erhalten;Patient:in;;;Activity_0gmr94n;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Event_1dd49r8;start;Überweisung erhalten;Patient:in;;;Activity_1x2gu5m;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_01xgb2i;exclusive;CT-Befund/-Bild dabei?;Patient:in;Nein;;Gateway_0bajzr1;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_01xgb2i;exclusive;CT-Befund/-Bild dabei?;Patient:in;Ja;;Gateway_0bajzr1;Activity_1nls1q7;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_0bajzr1;exclusive;Verdacht auf Lungenkarzinom?;Patient:in;Ja;;Activity_000woq8;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_0bajzr1;exclusive;Verdacht auf Lungenkarzinom?;Patient:in;Nein;;;;;Austritt aus Lungenkrebspfad ´
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_0bajzr1;exclusive;Verdacht auf Lungenkarzinom?;Patient:in;Möglich;;Activity_1t2g2mf;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_0d4g8xz;parallel;;Patient:in;;;Gateway_1rrvi2d;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_0d4g8xz;parallel;;Patient:in;;;Gateway_05bcxqp;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_1rrvi2d;exclusive;ambulante Untersuchungen geplant?;Patient:in;Ja;;Activity_1ejefv5;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_1rrvi2d;exclusive;ambulante Untersuchungen geplant?;Patient:in;Nein;;Activity_0prym4y;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_05bcxqp;exclusive;stationäre/ invasive Untersuchungen geplant?;Patient:in;Nein;;Activity_0prym4y;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_05bcxqp;exclusive;stationäre/ invasive Untersuchungen geplant?;Patient:in;Ja;;Activity_1e9m6xd;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_1kkb3ic;exclusive;weitere Diagnoseschritte notwendig?;Patient:in;Ja;;;;Activity_000woq8;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_1kkb3ic;exclusive;weitere Diagnoseschritte notwendig?;Patient:in;Nein;;;;;Übergang in Behandlungs-planungsphase
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_0z48rvx;exclusive;Lokaltherapie oder diagnostische Schritte notwendig?;Patient:in;diagnostische Schritte;;Gateway_0d4g8xz;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_0z48rvx;exclusive;Lokaltherapie oder diagnostische Schritte notwendig?;Patient:in;Lokaltherapie notwendig;;;;;Übergang in Behandlungs-phase
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_1mespf4;parallel;;Notaufnahme;;;Activity_0frr8ic;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_1mespf4;parallel;;Notaufnahme;;;Activity_1joquyp;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_0bcg2t5;exclusive;Hat Patient:in CT-Befund/-Bild dabei?;Notaufnahme;Ja;;Activity_1nls1q7;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_0bcg2t5;exclusive;Hat Patient:in CT-Befund/-Bild dabei?;Notaufnahme;Nein;;Activity_0roel2s;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_057y4za;exclusive;Verdacht auf Lungenkarzinom?;Notaufnahme;Ja;;Activity_1ba3jn8;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_057y4za;exclusive;Verdacht auf Lungenkarzinom?;Notaufnahme;Nein;;;;;Patient:in tritt aus Lungenkrebspfad aus
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_057y4za;exclusive;Verdacht auf Lungenkarzinom?;Notaufnahme;Möglich;;Activity_02qsywk;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_1lyd1az;exclusive;In welcher Region ist die Klinik bzw. das Zentrum?;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);Cottbus;;Activity_1sshh3r;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_1lyd1az;exclusive;In welcher Region ist die Klinik bzw. das Zentrum?;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);Dresden;;Activity_1hn7b67;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_03qkjwe;exclusive;Hat Patient:in CT-Befund/-Bild dabei?;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);Nein;;Activity_0gzrsm0;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_03qkjwe;exclusive;Hat Patient:in CT-Befund/-Bild dabei?;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);Ja;;Gateway_1lyd1az;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_0puftyj;parallel;;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);;;Gateway_1qbd38r;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_0puftyj;parallel;;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);;;Gateway_1d4f72h;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_0puftyj;parallel;;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);;;Gateway_187cesz;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_0puftyj;parallel;;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);;;Gateway_1ki45k2;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_1ki45k2;exclusive;invasive Staging-Untersuchung notwendig;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);Nein;;Activity_1s3kk4u;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_1ki45k2;exclusive;invasive Staging-Untersuchung notwendig;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);;;Activity_1gp7wx6;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_187cesz;exclusive;nuklear-medizinische Untersuchung vereinbart?;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);Nein;;Activity_1s3kk4u;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_187cesz;exclusive;nuklear-medizinische Untersuchung vereinbart?;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);Ja;;Activity_0d1rr00;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_1d4f72h;exclusive;invasive /stationäre radiologische Untersuchung vereinbart?;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);Ja;;Activity_1x169eb;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_1d4f72h;exclusive;invasive /stationäre radiologische Untersuchung vereinbart?;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);Nein;;Activity_1s3kk4u;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_1qbd38r;exclusive;ambulante radiologische Untersuchung vereinbart?;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);Nein;;Activity_1s3kk4u;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_1qbd38r;exclusive;ambulante radiologische Untersuchung vereinbart?;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);Ja;;Activity_0nm0rm6;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_0fq75gu;exclusive;weitere diagnostische Untersuchungen notwendig?;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);Ja;;;;Activity_1hn7b67;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_0fq75gu;exclusive;weitere diagnostische Untersuchungen notwendig?;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);;;;;;Staging-Diagnostik beendet
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_01vdkv0;exclusive;Lokaltherapie oder diagnostische Schritte notwendig?;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);diagnostische Schritte notwendig;;Gateway_0puftyj;;;
+lung-cancer-diagnostic-pathway;v0.7.0-rc.3;Gateway_01vdkv0;exclusive;Lokaltherapie oder diagnostische Schritte notwendig?;zuständige Abteilung (Pneumologie, Rundherdambulanz usw.);Lokaltherapie notwendig;;;;;Übergang in Behandlungs-phase
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;Event_140zpk4;start;Patient:in hat Diagnose;Patient:in;;;Activity_1m5b21k;;;
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;StartEvent_1rv13og;start;Patient:in in einem klinisch stabilen Zustand;Klinik/Zentrum;;;Gateway_0dokbed;;;
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;Gateway_00mwi7s;exclusive;Behandlung der Komorbiditäten notwendig?;Patient:in;Ja;;Activity_193xoxv;;;
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;Gateway_00mwi7s;exclusive;Behandlung der Komorbiditäten notwendig?;Patient:in;Nein;;Gateway_1k50aog;;;
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;Gateway_1k50aog;exclusive;Lungenfunktions-diagnostik notwendig?;Patient:in;Ja;;Activity_0ym3r0b;;;
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;Gateway_1k50aog;exclusive;Lungenfunktions-diagnostik notwendig?;Patient:in;Nein;;Gateway_0wdgevb;;;
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;Gateway_0wdgevb;event-based;;Patient:in;Gespräch zur Diagnose und Behandlungs-optionen;Event_07chlkt;Activity_0yxhtc6;;;
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;Gateway_0wdgevb;event-based;;Patient:in;Mitteilung zur weiteren Diagnostik erhalten;Event_0wdgmit;;;;Übergang zurück zur Diagnostik-Phase
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;Gateway_1ncxi23;exclusive;Komorbiditäten vorhanden?;Klinik/Zentrum;Ja;;Activity_1k23nx7;;;
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;Gateway_1ncxi23;exclusive;Komorbiditäten vorhanden?;Klinik/Zentrum;Nein;;Activity_1m0w71y;;;
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;Gateway_1milyrh;exclusive;Risiko hoch?;Klinik/Zentrum;Ja;;Activity_00xhxml;;;
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;Gateway_1milyrh;exclusive;Risiko hoch?;Klinik/Zentrum;Nein;;Activity_1m0w71y;;;
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;Gateway_1e565nj;exclusive;Metastasen vorhanden?;Klinik/Zentrum;Ja;;Activity_114o8ft;;;
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;Gateway_1e565nj;exclusive;Metastasen vorhanden?;Klinik/Zentrum;Nein;;Activity_03l52fk;;;
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;Gateway_0ojv9ah;exclusive;weitere Diagnostik notwendig?;Klinik/Zentrum;Ja;;Event_0wdgmit;;;Übergang zurück zur Diagnostik-Phase
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;Gateway_0ojv9ah;exclusive;weitere Diagnostik notwendig?;Klinik/Zentrum;Nein;;Activity_03l52fk;;;
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;Gateway_0dokbed;exclusive;Zusätzliche Dokumente von hausärztlicher Praxis benötigt?;Klinik/Zentrum;Ja;;Activity_0dokanf;;;
+lung-cancer-treatment-planning-pathway;v0.7.0-rc.3;Gateway_0dokbed;exclusive;Zusätzliche Dokumente von hausärztlicher Praxis benötigt?;Klinik/Zentrum;Nein;;Activity_0oitch6;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Event_0g57y3w;start;Beginn der Behandlungsphase;Klinik/Zentrum;;;Gateway_18pkxio;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Event_Pat_Start;start;Beginn der Behandlungsphase;Patient:in;;;Gateway_Pat_Studie_S;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Event_HA_Start;start;Beginn der Behandlungsphase;Hausärztliche Praxis;;;Gateway_HA_Split;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_18pkxio;parallel;;Klinik/Zentrum;;;Gateway_Res_S;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_18pkxio;parallel;;Klinik/Zentrum;;;Gateway_Blk_S;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_18pkxio;parallel;;Klinik/Zentrum;;;Gateway_Studie_S;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_18pkxio;parallel;;Klinik/Zentrum;;;Gateway_Sonst_S;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_18pkxio;parallel;;Klinik/Zentrum;;;Gateway_BSC_S;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Res_S;exclusive;Resektion in Behandlungsplan vorgesehen?;Klinik/Zentrum;Ja;;Activity_1tnk1np;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Res_S;exclusive;Resektion in Behandlungsplan vorgesehen?;Klinik/Zentrum;Nein;;Activity_Tumorboard;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Blk_S;exclusive;Radio-/Systemtherapie in Behandlungsplan vorgesehen?;Klinik/Zentrum;Ja;;Gateway_SysSplit;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Blk_S;exclusive;Radio-/Systemtherapie in Behandlungsplan vorgesehen?;Klinik/Zentrum;Nein;;Activity_Tumorboard;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_SysSplit;parallel;;Klinik/Zentrum;;;Gateway_RT_S;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_SysSplit;parallel;;Klinik/Zentrum;;;Gateway_Chemo_S;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_SysSplit;parallel;;Klinik/Zentrum;;;Gateway_Immun_S;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_SysSplit;parallel;;Klinik/Zentrum;;;Gateway_Target_S;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_RT_S;exclusive;Radiotherapie in Behandlungsplan vorgesehen?;Klinik/Zentrum;Ja;;Activity_0vb4x4m;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_RT_S;exclusive;Radiotherapie in Behandlungsplan vorgesehen?;Klinik/Zentrum;Nein;;Gateway_ReSplit;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Chemo_S;exclusive;Chemotherapie in Behandlungsplan vorgesehen?;Klinik/Zentrum;Ja;;Activity_Chemo;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Chemo_S;exclusive;Chemotherapie in Behandlungsplan vorgesehen?;Klinik/Zentrum;Nein;;Gateway_ReSplit;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Immun_S;exclusive;Immuntherapie in Behandlungsplan vorgesehen?;Klinik/Zentrum;Ja;;Activity_Immun;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Immun_S;exclusive;Immuntherapie in Behandlungsplan vorgesehen?;Klinik/Zentrum;Nein;;Gateway_ReSplit;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Target_S;exclusive;zielgerichtete Therapie in Behandlungsplan vorgesehen?;Klinik/Zentrum;Ja;;Activity_Target;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Target_S;exclusive;zielgerichtete Therapie in Behandlungsplan vorgesehen?;Klinik/Zentrum;Nein;;Gateway_ReSplit;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_ReSplit;parallel;;Klinik/Zentrum;;;Gateway_Radiol_S;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_ReSplit;parallel;;Klinik/Zentrum;;;Gateway_Funkt_S;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_ReSplit;parallel;;Klinik/Zentrum;;;Gateway_Monit_S;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Radiol_S;exclusive;radiologische Verlaufs-kontrolle notwendig?;Klinik/Zentrum;Ja;;Activity_Radiol;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Radiol_S;exclusive;radiologische Verlaufs-kontrolle notwendig?;Klinik/Zentrum;Nein;;Gateway_Fortsetzen;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Funkt_S;exclusive;Überprüfung der funktionellen Operabilität notwendig?;Klinik/Zentrum;Ja;;Activity_Funkt;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Funkt_S;exclusive;Überprüfung der funktionellen Operabilität notwendig?;Klinik/Zentrum;Nein;;Gateway_Fortsetzen;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Monit_S;exclusive;Monitoring in Behandlungsplan vorgesehen?;Klinik/Zentrum;Ja;;Activity_Monitoring;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Monit_S;exclusive;Monitoring in Behandlungsplan vorgesehen?;Klinik/Zentrum;Nein;;Gateway_Fortsetzen;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Fortsetzen;exclusive;Systemtherapie fortsetzen?;Klinik/Zentrum;Ja;;;;Gateway_SysSplit;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Fortsetzen;exclusive;Systemtherapie fortsetzen?;Klinik/Zentrum;Nein;;Gateway_Progress;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Progress;exclusive;Progress unter zielgerichteter Therapie?;Klinik/Zentrum;Ja;;Activity_Resistenz;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Progress;exclusive;Progress unter zielgerichteter Therapie?;Klinik/Zentrum;Nein;;Activity_Tumorboard;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Studie_S;exclusive;Studien-einschluss in Behandlungsplan vorgesehen?;Klinik/Zentrum;Ja;;Activity_Studie;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Studie_S;exclusive;Studien-einschluss in Behandlungsplan vorgesehen?;Klinik/Zentrum;Nein;;Activity_Tumorboard;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Sonst_S;exclusive;Sonstige Therapie in Behandlungsplan vorgesehen?;Klinik/Zentrum;Ja;;Activity_1mvnvbc;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Sonst_S;exclusive;Sonstige Therapie in Behandlungsplan vorgesehen?;Klinik/Zentrum;Nein;;Activity_Tumorboard;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_BSC_S;exclusive;Versorgung am Lebensende / BSC in Behandlungsplan vorgesehen?;Klinik/Zentrum;Ja;;Activity_1vyn60u;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_BSC_S;exclusive;Versorgung am Lebensende / BSC in Behandlungsplan vorgesehen?;Klinik/Zentrum;Nein;;Activity_Tumorboard;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Weiter;exclusive;weitere Therapiephase / -linie?;Klinik/Zentrum;Ja;;;;Gateway_18pkxio;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Weiter;exclusive;weitere Therapiephase / -linie?;Klinik/Zentrum;Nein;;;;;Ende der Behandlungsphase (Übergang in Nachsorge)
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Pat_Studie_S;exclusive;Studienteilnahme angeboten?;Patient:in;Ja;;Activity_Pat_Einwilligung;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Pat_Studie_S;exclusive;Studienteilnahme angeboten?;Patient:in;Nein;;Gateway_Pat_Split;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Pat_Split;parallel;;Patient:in;;;Activity_10yzvbq;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Pat_Split;parallel;;Patient:in;;;Activity_Pat_Beschwerden;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Pat_Weiter;exclusive;weitere Therapiephase / -linie vereinbart?;Patient:in;Ja;;;;Gateway_Pat_Studie_S;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_Pat_Weiter;exclusive;weitere Therapiephase / -linie vereinbart?;Patient:in;Nein;;;;;Übergang in Nachsorge
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_HA_Split;parallel;;Hausärztliche Praxis;;;Gateway_HA_Pall_S;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_HA_Split;parallel;;Hausärztliche Praxis;;;Activity_HA_Mitbetreuung;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_HA_Pall_S;exclusive;Palliativversorgung vorgesehen?;Hausärztliche Praxis;Ja;;Activity_HA_AAPV;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_HA_Pall_S;exclusive;Palliativversorgung vorgesehen?;Hausärztliche Praxis;Nein;;Activity_HA_Arztbrief;;;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_HA_Weiter;exclusive;weitere Therapiephase / -linie?;Hausärztliche Praxis;Ja;;;;Gateway_HA_Split;
+lung-cancer-treatment-pathway;v0.7.0-rc.3;Gateway_HA_Weiter;exclusive;weitere Therapiephase / -linie?;Hausärztliche Praxis;Nein;;;;;Übergang in Nachsorge
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Event_0tfriws;start;Patient:in nach kurativer Therapie;Patient:in;;;Activity_1n9pq6v;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_0jb99j6;exclusive;Körperliche Untersuchung erforderlich?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Ja;;Activity_0m3qr65;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_0jb99j6;exclusive;Körperliche Untersuchung erforderlich?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Nein;;Gateway_15vcx2u;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_1wtdudc;exclusive;Erster Nachsorgetermin?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Nein;;Activity_0nwl5wt;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_1wtdudc;exclusive;Erster Nachsorgetermin?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Ja;;Activity_10xvgu6;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_0cyhyvt;exclusive;Weiterbehandlung (Rezidiv, Neubildung) notwendig?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Nein;;;;;Abschluss der spezialfachärztlichen Nachsorge und Übergang in die ausschließlich primärärztliche Versorgung
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_0cyhyvt;exclusive;Weiterbehandlung (Rezidiv, Neubildung) notwendig?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Ja;;;;;Screening und Versorgung Langzeitüberlebender
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_00xe8zn;exclusive;Rezidiv oder Neubildung vorhanden?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Nein;;Activity_vs_dok;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_00xe8zn;exclusive;Rezidiv oder Neubildung vorhanden?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Ja;;Activity_1xmk697;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_15vcx2u;exclusive;Hohes Risiko vorhanden (z. B. aktiver Raucher)?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Ja;;Activity_1u0e88d;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_15vcx2u;exclusive;Hohes Risiko vorhanden (z. B. aktiver Raucher)?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Nein;;Activity_vs_umf;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_06y9iu2;exclusive;Aktuelle Dauer der Nachsorge?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);≥ 60 Monate (außerhalb der Nachsorge);;Gateway_0cyhyvt;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_06y9iu2;exclusive;Aktuelle Dauer der Nachsorge?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);< 60 Monate (innerhalb der Nachsorge);;Activity_vs_int;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_ebg;event-based;;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Intervallbasiert;Event_1lwreze;Gateway_1wtdudc;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_ebg;event-based;;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Symptomorientiert;Event_vs_sym;Activity_vs_vt;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_dia;exclusive;Diagnostik angefordert?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Nein;;Activity_vs_dok;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_dia;exclusive;Diagnostik angefordert?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Ja;;Activity_vs_diag;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_ps;parallel;;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);;;Activity_vs_san;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_ps;parallel;;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);;;Activity_vs_sun;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_g1;exclusive;Mit Rezidiv oder Neubildung vereinbar?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Ja;;Activity_vs_sda;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_g1;exclusive;Mit Rezidiv oder Neubildung vereinbar?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Nein;;Activity_vs_sbh;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_k1;exclusive;Komplikation oder Toxizität vorhanden?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Ja;;Activity_vs_kb;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_k1;exclusive;Komplikation oder Toxizität vorhanden?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Nein;;Gateway_vs_g2;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_g2;exclusive;Bildgebung auffällig?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Nein;;Gateway_00xe8zn;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_g2;exclusive;Bildgebung auffällig?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Ja;;Activity_vs_best;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_0fz5j0x;parallel;;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);;;Gateway_vs_lab1;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_0fz5j0x;parallel;;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);;;Gateway_vs_bild1;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_0fz5j0x;parallel;;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);;;Gateway_vs_lufu1;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_0fz5j0x;parallel;;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);;;Gateway_vs_tvo1;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_lab1;exclusive;Labordiagnostik erforderlich?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Ja;;Activity_12dmwaz;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_lab1;exclusive;Labordiagnostik erforderlich?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Nein;;Gateway_vs_dia;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_bild1;exclusive;Bildgebung erforderlich?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Ja;;Activity_07zq8po;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_bild1;exclusive;Bildgebung erforderlich?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Nein;;Gateway_vs_dia;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_lufu1;exclusive;Lungenfunktionsprüfung erforderlich?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Ja;;Activity_vs_lufu;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_lufu1;exclusive;Lungenfunktionsprüfung erforderlich?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Nein;;Gateway_vs_dia;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_tvo1;exclusive;Therapieverordnung erforderlich?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Ja;;Activity_vs_tvo;;;
+lung-cancer-aftercare-pathway;v0.7.0-rc.3;Gateway_vs_tvo1;exclusive;Therapieverordnung erforderlich?;Koordinierende nachsorgende Praxis (hausärztlich, pneumologisch, onkologisch);Nein;;Gateway_vs_dia;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Event_1p7m63o;start;Patient:in mit gesicherter Lungenkrebs-diagnose, palliativ/nicht-heilbar;Onkologie / Pneumologie;;;Gateway_1q5ph3b;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_1q5ph3b;parallel;;Onkologie / Pneumologie;;;Activity_063e0pm;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_1q5ph3b;parallel;;Onkologie / Pneumologie;;;Activity_16dcpgg;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_1d40pgg;exclusive;Patient:in nimmt Angebot an?;Onkologie / Pneumologie;Ja;;Activity_1s9kslt;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_1d40pgg;exclusive;Patient:in nimmt Angebot an?;Onkologie / Pneumologie;Nein;;;;Activity_16dcpgg;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_1uiml6f;inclusive;;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);;;Activity_0opq8yz;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_1uiml6f;inclusive;;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);;;Activity_1w4tfno;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_1uiml6f;inclusive;;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);;;Activity_0ee5z57;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_1uiml6f;inclusive;;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);;;Activity_0p33whs;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_1c13kir;exclusive;Einbeziehung APV und/oder SPV indiziert?;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);Nein;;;;Activity_063e0pm;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_1c13kir;exclusive;Einbeziehung APV und/oder SPV indiziert?;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);Ja;;Gateway_17axhj6;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_17axhj6;inclusive;Komplexität der Gesamt-situation?;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);Mittlere Komplexität (APV indiziert);;Activity_0s7p9sh;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_17axhj6;inclusive;Komplexität der Gesamt-situation?;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);Hohe Komplexität (SPV indiziert);;Gateway_1digeuf;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_0m1xpsg;inclusive;;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);;;Activity_0lx1jnv;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_0m1xpsg;inclusive;;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);;;Activity_0kalheo;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_0m1xpsg;inclusive;;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);;;Activity_1f90xef;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_1digeuf;exclusive;Unterstützung der Primär-behandelnden notwendig?;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);Ja;;Gateway_0m1xpsg;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_1digeuf;exclusive;Unterstützung der Primär-behandelnden notwendig?;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);Nein;;Activity_1up0hvk;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_1g9nffv;exclusive;Sterbephase eingetreten?;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);Ja;;Gateway_0ldiuog;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_1g9nffv;exclusive;Sterbephase eingetreten?;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);Nein;;;;Activity_063e0pm;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_0ldiuog;inclusive;;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);;;Activity_0haziaj;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_0ldiuog;inclusive;;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);;;Activity_0kb6pyj;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_0ldiuog;inclusive;;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);;;Activity_1sfuou5;;;
+lung-cancer-palliative-care-pathway;v0.7.0-rc.3;Gateway_0ldiuog;inclusive;;Primärbehandelnde (hausärztlich / onkologisch) mit palliativmedizinischer Grundausbildung, Zusatzqualifikation oder Hauptberufstätigkeit);;;Activity_1hlcylz;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;StartEvent_1g5hubb;start;Neue Patientin / neuer Patient;Zuweiser:in;;;Task_1e12kk7;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0ke6ixs;exclusive;Einschluss in MASTER (Patient:in geeignet?);MASTER Dresden;ja;;Activity_0rzrowz;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0ke6ixs;exclusive;Einschluss in MASTER (Patient:in geeignet?);MASTER Dresden;nein;;Activity_0kiwayo;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0z3ln6y;parallel;;Study Nurse / Dokumentation (Team Dresden);;;Activity_0kglzxd;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0z3ln6y;parallel;;Study Nurse / Dokumentation (Team Dresden);;;Task_1duisff;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0z3ln6y;parallel;;Study Nurse / Dokumentation (Team Dresden);;;Activity_0xm0agg;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0mjpqi4;exclusive;Tumorzellgehalt (TZG);MASTER Heidelberg;>=20%;;Activity_1yoj5xb;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0mjpqi4;exclusive;Tumorzellgehalt (TZG);MASTER Heidelberg;<20%;;Activity_1s6hk4a;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0mk2qay;parallel;;MASTER Heidelberg;;;Activity_04s4184;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0mk2qay;parallel;;MASTER Heidelberg;;;Activity_1ak3guw;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;ExclusiveGateway_1e19e0a;exclusive;Tumorzellgehalt;Pathologie Dresden;< 20%;;Task_0piaoow;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;ExclusiveGateway_1e19e0a;exclusive;Tumorzellgehalt;Pathologie Dresden;>= 20%;;Task_1glnqy2;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_02o11se;exclusive;Einwilligung erteilt?;MASTER-Patient:in;ja;;Gateway_0z3ln6y;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_02o11se;exclusive;Einwilligung erteilt?;MASTER-Patient:in;nein;;Activity_1pal523;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_1rip2ad;exclusive;Zugehörigkeit der Zuweiser:in;Study Nurse / Dokumentation (Team Dresden);intern (NCT);;;;Task_0l8a54c;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_1rip2ad;exclusive;Zugehörigkeit der Zuweiser:in;Study Nurse / Dokumentation (Team Dresden);extern;;Task_1v0ltjj;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0s976lm;exclusive;Neues Gewebe möglich?;MASTER-Patient:in;nein;;Activity_15m6l7h;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0s976lm;exclusive;Neues Gewebe möglich?;MASTER-Patient:in;ja;;Activity_0mcux5n;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0gs6ta3;parallel;;MASTER Heidelberg;;;Task_1uyv8w3;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0gs6ta3;parallel;;MASTER Heidelberg;;;Task_0naqqm3;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0gs6ta3;parallel;;MASTER Heidelberg;;;Activity_0kw8p5g;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_1frxpr3;parallel;;MASTER Heidelberg;;;Task_1jiae63;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_1frxpr3;parallel;;MASTER Heidelberg;;;Activity_1xokgl7;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_1ovog92;exclusive;Neue Informationen zur Patientin / zum Patienten vorhanden?;Zuweiser:in;ja;;Activity_1758r6n;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_1ovog92;exclusive;Neue Informationen zur Patientin / zum Patienten vorhanden?;Zuweiser:in;nein;;Task_172v9ig;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_1yfgprz;parallel;;MASTER Dresden;;;Task_1vaqzg5;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_1yfgprz;parallel;;MASTER Dresden;;;Activity_0f65mrw;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_1a1w49i;exclusive;Dringender Fall?;MASTER Dresden;ja;;Activity_0nz65jy;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_1a1w49i;exclusive;Dringender Fall?;MASTER Dresden;nein;;Task_1u4ypx0;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0n8i7cv;inclusive;MDK-Antrag nötig?;Zuweiser:in;ja, Unterstützung durch das NCT nötig;;Task_1u4ypx0;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0n8i7cv;inclusive;MDK-Antrag nötig?;Zuweiser:in;ja;;Activity_1i2sypv;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0n8i7cv;inclusive;MDK-Antrag nötig?;Zuweiser:in;nein;;Gateway_1ffp3zn;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_1owzre3;parallel;;MASTER Heidelberg;;;Activity_0kct63z;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_1owzre3;parallel;;MASTER Heidelberg;;;Activity_1hilaxr;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_1ffp3zn;parallel;;Zuweiser:in;;;Activity_0ifyhhl;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_1ffp3zn;parallel;;Zuweiser:in;;;Activity_1rx95u3;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_1ffp3zn;parallel;;Zuweiser:in;;;Activity_1tm1iqn;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_00dj71w;parallel;;MASTER-Patient:in;;;Task_1qrucbu;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_00dj71w;parallel;;MASTER-Patient:in;;;;;;Follow-up abgeschlossen
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_045hgg6;parallel;;Zuweiser:in;;;;;;Follow-up abgeschlossen
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_045hgg6;parallel;;Zuweiser:in;;;Task_1qrucbu;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_149dsj0;parallel;;MASTER Dresden;;;Activity_06ec0pt;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_149dsj0;parallel;;MASTER Dresden;;;Activity_09dy277;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0n9vxul;parallel;;MASTER Dresden;;;Task_08lfo0n;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_0n9vxul;parallel;;MASTER Dresden;;;Activity_16r1f11;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_01nml0e;exclusive;;Study Nurse / Dokumentation (Team Dresden);;;Task_0l8a54c;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_01nml0e;exclusive;;Study Nurse / Dokumentation (Team Dresden);;;Activity_1o7p5db;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_1fyufcw;parallel;;Pathologie Dresden;;;Activity_01hx24v;;;
+lung-cancer-study-inclusion-pathway;v0.7.0-rc.3;Gateway_1fyufcw;parallel;;Pathologie Dresden;;;Gateway_0n9vxul;;;

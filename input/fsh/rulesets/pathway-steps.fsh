@@ -1,8 +1,10 @@
 // Building blocks of the workflow definitions. The order of the calls matters:
-// Step opens a step, every other RuleSet adds to the last opened step.
+// Step opens a step and Branching a branching, every other RuleSet adds to the
+// last opened one. Branch opens a branch of the last branching, and every
+// RuleSet whose name starts with Branch adds to the last opened branch.
 // scripts/bpmn-coverage.test.mjs and scripts/pathway-data-elements.test.mjs read
-// these calls, so a workflow definition states steps, BPMN ids, participants,
-// order and data with them and not by hand.
+// these calls, so a workflow definition states steps, branchings, BPMN ids,
+// participants, order and data with them and not by hand.
 
 // Metadata of a PlanDefinition. The text of title and description is repeated,
 // because SUSHI does not copy the keywords Title and Description into it.
@@ -75,7 +77,13 @@ RuleSet: Actor(type, role, roleEn)
 * action[=].participant[=].role.text = "{role}"
 * insert Translation(action[=].participant[=].role.text, en, [["{roleEn}"]])
 
-// This step happens before the start of the step with the given id.
+// Event of the BPMN model that starts the sequence at this step or branching.
+RuleSet: StartEvent(event)
+* action[=].trigger[+].type = #named-event
+* action[=].trigger[=].name = "{event}"
+
+// This step happens before the start of the step, branching or branch with the
+// given id.
 RuleSet: Before(id)
 * action[=].relatedAction[+].actionId = "{id}"
 * action[=].relatedAction[=].relationship = #before-start
@@ -89,6 +97,62 @@ RuleSet: BeforeWithin(id, comparator, value, unit, code)
 * action[=].relatedAction[=].offsetDuration.unit = "{unit}"
 * action[=].relatedAction[=].offsetDuration.system = $ucum
 * action[=].relatedAction[=].offsetDuration.code = #{code}
+
+// This step sends a message to the step with the given id. The message does not
+// start that step. It has to arrive before that step ends.
+RuleSet: SendsTo(id)
+* action[=].relatedAction[+].actionId = "{id}"
+* action[=].relatedAction[=].relationship = #before-end
+
+// Gateway of the BPMN model with more than one way out. The behavior tells which
+// branches the sequence takes: exactly-one after an exclusive or an event-based
+// gateway, all after a parallel and one-or-more after an inclusive gateway.
+// docs/adr/0005 holds the reasons and the rules for reading.
+RuleSet: Branching(id, behavior, title, titleEn)
+* insert Step({id}, [[{title}]], [[{titleEn}]])
+* action[=].selectionBehavior = #{behavior}
+
+// Id of the gateway in the BPMN model.
+RuleSet: BpmnGateway(model, element)
+* insert BpmnTask({model}, {element})
+
+// A way out of the gateway, with its label in the BPMN model as the title.
+RuleSet: Branch(id, title, titleEn)
+* insert UnnamedBranch({id})
+* action[=].action[=].title = {title}
+* insert Translation(action[=].action[=].title, en, [[{titleEn}]])
+
+RuleSet: UnnamedBranch(id)
+* action[=].action[+].id = "{id}"
+
+// Where a branch ends or what it goes back to. The text starts with "Ende" or
+// with "Rücksprung:".
+RuleSet: BranchNote(text, textEn)
+* action[=].action[=].description = {text}
+* insert Translation(action[=].action[=].description, en, [[{textEn}]])
+
+// Event of the BPMN model that chooses this branch, after an event-based gateway.
+RuleSet: BranchEvent(event)
+* action[=].action[=].trigger[+].type = #named-event
+* action[=].action[=].trigger[=].name = "{event}"
+
+// What follows the branch. The three RuleSets match Before, BeforeWithin and
+// SendsTo.
+RuleSet: BranchBefore(id)
+* action[=].action[=].relatedAction[+].actionId = "{id}"
+* action[=].action[=].relatedAction[=].relationship = #before-start
+
+RuleSet: BranchBeforeWithin(id, comparator, value, unit, code)
+* insert BranchBefore({id})
+* action[=].action[=].relatedAction[=].offsetDuration.comparator = #{comparator}
+* action[=].action[=].relatedAction[=].offsetDuration.value = {value}
+* action[=].action[=].relatedAction[=].offsetDuration.unit = "{unit}"
+* action[=].action[=].relatedAction[=].offsetDuration.system = $ucum
+* action[=].action[=].relatedAction[=].offsetDuration.code = #{code}
+
+RuleSet: BranchSendsTo(id)
+* action[=].action[=].relatedAction[+].actionId = "{id}"
+* action[=].action[=].relatedAction[=].relationship = #before-end
 
 // Input or output of a step.
 //   * insert DataInput(Screening, ldctReferral, ServiceRequest, [["Überweisung zur Niedrigdosis-CT"]])

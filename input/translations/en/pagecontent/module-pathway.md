@@ -13,13 +13,15 @@ The module **Pathway frame** (short name `pathway`) is a draft.
 | Artifact | Kind | Content |
 | --- | --- | --- |
 | [Pathway definition](StructureDefinition-mihub-pr-pathway-pathway-definition.html) | Profile on `PlanDefinition` | Pathway as the list of its sub-pathways, without an order |
-| [Workflow definition](StructureDefinition-mihub-pr-pathway-workflow-definition.html) | Profile on `PlanDefinition` | Steps of a pathway or sub-pathway with order, participants, time limits, inputs, outputs and sources |
+| [Workflow definition](StructureDefinition-mihub-pr-pathway-workflow-definition.html) | Profile on `PlanDefinition` | Steps and branchings of a pathway or sub-pathway with order, participants, time limits, inputs, outputs and sources |
 | [Activity definition](StructureDefinition-mihub-pr-pathway-activity-definition.html) | Profile on `ActivityDefinition` | Single activity of the pathway |
 | [Data element](StructureDefinition-mihub-ext-pathway-data-element.html) | Extension on `DataRequirement` | Reference of an input or output to an element of the logical models |
+| [Selection of the branches](ValueSet-mihub-vs-pathway-branch-selection.html) | ValueSet | Which branches of a branching run |
+| [Relationships in a sequence](ValueSet-mihub-vs-pathway-step-relationship.html) | ValueSet | Order and messages |
 | [Pathway instance](StructureDefinition-mihub-pr-pathway-care-plan.html) | Profile on `CarePlan` | Pathway of a person |
 | [Pathway task](StructureDefinition-mihub-pr-pathway-task.html) | Profile on `Task` | Task in the pathway of a person |
 | [Lung cancer patient pathway](PlanDefinition-mihub-pd-pathway-lung-cancer.html) | Pathway definition | The eight sub-pathways with a reference to their sequence |
-| [Sequence of the patient pathway](PlanDefinition-mihub-pd-pathway-lung-cancer-workflow.html) | Workflow definition | The 13 tasks of the overarching model as steps |
+| [Sequence of the patient pathway](PlanDefinition-mihub-pd-pathway-lung-cancer-workflow.html) | Workflow definition | The 13 tasks and 11 branchings of the overarching model |
 | [Pathway instance](CarePlan-mihub-exa-pathway-care-plan.html) and [Pathway task](Task-mihub-exa-pathway-task.html) | Examples | Synthetic, a person in the screening |
 
 ### Structure
@@ -27,29 +29,50 @@ The module **Pathway frame** (short name `pathway`) is a draft.
 The pathway, its sequence and its activities are separate artifacts. The separation follows CPG-on-FHIR.
 
 1. The **pathway definition** names the sub-pathways and points to their sequence.
-2. The **workflow definition** holds the steps. In `action.documentation` every step carries the id of its task in the BPMN model and, where known, the legal basis or the guideline. Inputs and outputs are in `action.input` and `action.output`.
+2. The **workflow definition** holds the steps and branchings. In `action.documentation` every step carries the id of its task in the BPMN model and, where known, the legal basis or the guideline. A branching carries the id of its gateway there. Inputs and outputs are in `action.input` and `action.output`.
 3. The **activity definition** describes what is to be done in a step. In the pathway of a person it becomes a [pathway task](StructureDefinition-mihub-pr-pathway-task.html).
 
-Only `relatedAction` with the relationship `before-start` states the order. Conditions and ways back are text in the description of the step and not machine-readable.
+### Order and branchings
+
+`relatedAction` states the order. A gateway of the BPMN model with more than one way out is an action of its own in the sequence, the branching. Its branches are actions inside it. `selectionBehavior` tells whether they run at the same time or are alternatives:
+
+| Gateway in the BPMN model | `selectionBehavior` | Which branches run |
+| --- | --- | --- |
+| exclusive | `exactly-one` | exactly one |
+| event-based | `exactly-one` | the one whose event happens first. The event is in `trigger`. |
+| parallel | `all` | all at the same time |
+| inclusive | `one-or-more` | one or more |
+
+How to read a sequence:
+
+- If an action names several others that follow, all of them begin.
+- If an action follows several others, it waits for all that the sequence reaches. A branch that is not taken holds nothing up.
+- `before-start` leads on to the next action. `before-end` stands for a message to a step that begins in another way. The message has to arrive before that step ends.
+- A `trigger` at a step or branching names the event that starts the sequence there.
+- The position of an action in the list has no meaning.
+
+Conditions, ends and ways back are text in the descriptions. A system therefore cannot decide on its own which branch applies. Whether a branch without a following action ends or goes back is in the text only, too.
+
+In the tables the branchings have the numbers V1, V2 and so on. "End: … Go on with …" means that the sequence ends for one participant with a message and goes on for another.
 
 ### State of the sub-pathways
 
 The frame covers all sub-pathways of the pathway model. Their sequences are drafts, even where the model is accepted. The acceptance applies to the BPMN model and not to its implementation in FHIR.
 
-| Sub-pathway | Steps | Activity definitions | State of the BPMN model |
-| --- | --- | --- | --- |
-| [Initial entry](module-entry.html) | 23 | yes | accepted on 16 November 2026 |
-| [Early detection](module-screening.html) | 27 | yes | accepted on 16 November 2026 |
-| [Diagnostics](module-diagnostic.html) | 28 | yes | under acceptance, version of 3 December 2026 |
-| [Treatment planning](module-planning.html) | 18 | yes | under acceptance, version of 3 December 2026 |
-| [Treatment](module-treatment.html) | 22 | yes | under acceptance, version of 3 December 2026 |
-| [Study inclusion](study-inclusion.html) | 67 | no | from the earlier project MiHUBx, no acceptance intended |
-| [Aftercare](module-aftercare.html) | 25 | yes | under review, no acceptance yet, version of 15 December 2026 |
-| [Palliative care](module-palliative.html) | 17 | yes | unfinished draft without acceptance |
+| Sub-pathway | Steps | Branchings | Activity definitions | State of the BPMN model |
+| --- | --- | --- | --- | --- |
+| [Initial entry](module-entry.html) | 23 | 9 | yes | accepted on 16 November 2026 |
+| [Early detection](module-screening.html) | 27 | 9 | yes | accepted on 16 November 2026 |
+| [Diagnostics](module-diagnostic.html) | 28 | 19 | yes | under acceptance, version of 3 December 2026 |
+| [Treatment planning](module-planning.html) | 18 | 8 | yes | under acceptance, version of 3 December 2026 |
+| [Treatment](module-treatment.html) | 22 | 24 | yes | under acceptance, version of 3 December 2026 |
+| [Study inclusion](study-inclusion.html) | 67 | 22 | no | from the earlier project MiHUBx, no acceptance intended |
+| [Aftercare](module-aftercare.html) | 25 | 17 | yes | under review, no acceptance yet, version of 15 December 2026 |
+| [Palliative care](module-palliative.html) | 17 | 9 | yes | unfinished draft without acceptance |
 
 ### Overarching sequence
 
-Steps and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. A test compares the sequence with the model on every change. The model names only the care network as the participant, so the participants are missing. The labels of the data elements are in German only. The conditions and the direction of the data are a proposal made by the AI. A clinical review is pending.
+Steps, branchings and order come from the BPMN model. A test compares the sequence with the model on every change. The column "Follows" holds the numbers of the steps and branchings before. The model names only the care network as the participant, so the participants are missing. The labels of the data elements are in German only. The conditions and the direction of the data are a proposal made by the AI. A clinical review is pending.
 
 {% include steps-pathway-en.md %}
 
@@ -99,6 +122,6 @@ Findings of the comparison:
 
 ### Relation to CPG-on-FHIR and CRMI
 
-The profiles are lean on purpose. They take over the separation and most required elements of CPG-on-FHIR 2.0.0 and the minimum of the shareable profiles of CRMI 2.0.0. They do not derive from them, and the guide depends on neither package. The mapping is on the tab "Mappings" of the profiles. This decision is provisional.
+The profiles are lean on purpose. They take over the separation and most required elements of CPG-on-FHIR 2.0.0 and the minimum of the shareable profiles of CRMI 2.0.0. They do not derive from them, and the guide depends on neither package. The workflow definition differs in one point: `cpg-workflowdefinition` does not allow `selectionBehavior`. The [methodology page of CPG](https://hl7.org/fhir/uv/cpg/documentation-methodology.html) shows branchings of BPMN with it all the same. The mapping is on the tab "Mappings" of the profiles. This decision is provisional.
 
 The list of all artifacts is under [Artifacts](artifacts.html).

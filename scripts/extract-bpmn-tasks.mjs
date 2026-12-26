@@ -1,16 +1,24 @@
 #!/usr/bin/env node
-// Writes mappings/bpmn-tasks.csv from the BPMN models of the repository
-// mihub-lung-cancer-pathway (CC BY-SA 4.0).
+// Writes mappings/bpmn-tasks.csv and mappings/bpmn-branches.csv from the BPMN
+// models of the repository mihub-lung-cancer-pathway (CC BY-SA 4.0).
 //
 //   node scripts/extract-bpmn-tasks.mjs --models <checkout>/models --source-version <tag>
 //
-// The table lists every task of the implemented models with its id, name and
-// participant, and the tasks that follow directly. Gateways and events between
-// two tasks are skipped. Message flows and link events count as order. A
-// subprocess is no task: its tasks take its place in the order. The column
-// "back" holds the tasks that follow only through a way back, see WAYS_BACK.
-// scripts/bpmn-coverage.test.mjs compares the workflow definitions with it.
-// The table is not edited by hand.
+// bpmn-tasks.csv holds every task of the implemented models with its id, name
+// and participant. bpmn-branches.csv holds every way out of a gateway that has
+// several, and every event that starts a sequence and gets no message inside the
+// model (kind "start"). These columns tell what follows:
+//
+//   next     tasks, gateways with several ways out, and events behind an
+//            event-based gateway that wait for a message. Joining gateways, other
+//            events, links and the border of a subprocess are skipped.
+//   message  tasks that get a message and have a sequence flow of their own. The
+//            message does not start them.
+//   back     what follows only through a way back, see WAYS_BACK
+//   end      the end event
+//
+// scripts/bpmn-coverage.test.mjs compares the workflow definitions with both
+// tables. They are not edited by hand.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -55,11 +63,13 @@ const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 const decode = (s) => s.replace(/&(?:#(\d+)|#x([0-9a-f]+)|(\w+));/gi, (all, dec, hex, name) => (dec ? String.fromCodePoint(+dec) : hex ? String.fromCodePoint(parseInt(hex, 16)) : ENTITIES[name] ?? all));
 const clean = (s = "") => decode(s).replace(/\s+/g, " ").trim();
 
-/** Tasks of one model in the order of the file. Reads the XML that bpmn-js writes. */
-export function tasksOf(xml, waysBack = []) {
-  const participants = new Map(); const lanes = new Map(); const nodes = new Map(); const next = new Map();
+const KINDS = { exclusiveGateway: "exclusive", parallelGateway: "parallel", inclusiveGateway: "inclusive", eventBasedGateway: "event-based" };
+
+/** Flow nodes of one model by id and the flows that leave them. Reads the XML that bpmn-js writes. */
+function readModel(xml) {
+  const participants = new Map(); const lanes = new Map(); const nodes = new Map(); const leaving = new Map();
   const links = new Map(); const stack = []; const laneStack = [];
-  const connect = (from, to) => next.set(from, [...(next.get(from) ?? []), to]);
+  const connect = (from, to, name = "", message = false) => leaving.set(from, [...(leaving.get(from) ?? []), { from, to, name, message }]);
   let process = null; let text = "";
   for (const m of xml.replace(/<!--[\s\S]*?-->/g, "").matchAll(/<(\/?)(?:[\w.-]+:)?([\w.-]+)((?:\s+[\w:.-]+="[^"]*")*)\s*(\/?)>|([^<]+)/g)) {
     if (m[5] !== undefined) { text = m[5]; continue; }
@@ -74,7 +84,7 @@ export function tasksOf(xml, waysBack = []) {
     if (tag === "participant") participants.set(a.processRef, clean(a.name));
     else if (tag === "process") process = a.id;
     else if (tag === "lane") { if (!empty) laneStack.push(clean(a.name)); }
-    else if (tag === "sequenceFlow" || tag === "messageFlow") connect(a.sourceRef, a.targetRef);
+    else if (tag === "sequenceFlow" || tag === "messageFlow") connect(a.sourceRef, a.targetRef, clean(a.name), tag === "messageFlow");
     else if (tag === "linkEventDefinition") {
       const event = nodes.get(stack.at(-1).id); const name = event.name.toLowerCase(); const link = links.get(name) ?? { from: [], to: [] };
       (stack.at(-1).tag === "intermediateCatchEvent" ? link.to : link.from).push(event.id); links.set(name, link);
@@ -83,50 +93,80 @@ export function tasksOf(xml, waysBack = []) {
   }
   for (const { from, to } of links.values()) for (const f of from) for (const t of to) connect(f, t);
 
-  const leaving = new Map([...nodes.values()].filter((n) => n.tag === "subProcess").map((n) => [n.id, next.get(n.id)]));
   // The flow enters a subprocess at its start and leaves it at its end.
+  const after = new Map([...nodes.values()].filter((n) => n.tag === "subProcess").map((n) => [n.id, leaving.get(n.id) ?? []]));
   for (const n of nodes.values()) {
-    if (n.tag === "subProcess") next.set(n.id, [...nodes.values()].filter((x) => x.parent === n.id && x.tag === "startEvent").map((x) => x.id));
-    else if (n.tag === "endEvent" && n.parent) next.set(n.id, leaving.get(n.parent) ?? []);
+    if (n.tag === "subProcess") { leaving.set(n.id, []); for (const x of nodes.values()) if (x.parent === n.id && x.tag === "startEvent") connect(n.id, x.id); }
+    else if (n.tag === "endEvent" && n.parent) leaving.set(n.id, after.get(n.parent));
   }
   const participantOf = (n) => lanes.get(n.id) ?? (n.parent ? participantOf(nodes.get(n.parent)) : participants.get(n.process) ?? "");
-
-  const isTask = (id) => /([tT]ask|Activity)$/.test(nodes.get(id)?.tag ?? "");
-  // A pool without a process is not in the model. A message to it ends there.
-  const following = (id, skip) => {
-    const seen = new Set(); const out = new Set(); const open = [[id, true]];
-    while (open.length) {
-      const [from, first] = open.pop();
-      if (!first && isTask(from)) { out.add(from); continue; }
-      for (const n of next.get(from) ?? []) if (nodes.has(n) && !seen.has(n) && !skip.includes(`${from} > ${n}`)) { seen.add(n); open.push([n, false]); }
-    }
-    return [...out].sort();
-  };
-  for (const w of waysBack) { const [from, to] = w.split(" > "); if (!next.get(from)?.includes(to)) throw new Error(`the model has no flow ${w}`); }
-  return [...nodes.values()].filter((n) => isTask(n.id)).map((n) => {
-    const forward = following(n.id, waysBack);
-    return { id: n.id, name: n.name, participant: participantOf(n), next: forward, back: following(n.id, []).filter((x) => !forward.includes(x)) };
-  });
+  return { nodes, leaving: (id) => leaving.get(id) ?? [], participantOf };
 }
 
-/** One line per task. No field of the models holds a semicolon, the function checks it. */
+/** Tasks, branches and start events of one model in the order of the file. */
+export function elementsOf(xml, waysBack = []) {
+  const { nodes, leaving, participantOf } = readModel(xml);
+  const all = [...nodes.values()];
+  for (const w of waysBack) { const [from, to] = w.split(" > "); if (!leaving(from).some((f) => f.to === to)) throw new Error(`the model has no flow ${w}`); }
+  const isTask = (n) => /([tT]ask|Activity)$/.test(n.tag);
+  const waysOut = (n) => (n.tag in KINDS ? leaving(n.id).filter((f) => !f.message) : []);
+  const choosing = new Set(all.filter((n) => n.tag === "eventBasedGateway").flatMap(waysOut).map((f) => f.to));
+  const reached = (message) => new Set(all.flatMap((n) => leaving(n.id)).filter((f) => f.message === message).map((f) => f.to));
+  const messaged = reached(true); const flowing = reached(false);
+
+  const follow = (flows) => {
+    const found = { next: new Set(), message: new Set(), back: new Set(), end: new Set() };
+    const seen = new Set(); const open = flows.map((f) => [f, false]);
+    while (open.length) {
+      const [f, returned] = open.pop(); const n = nodes.get(f.to);
+      const back = returned || waysBack.includes(`${f.from} > ${f.to}`); const key = `${f.to} ${f.message} ${back}`;
+      // A pool without a process is not in the model. A message to it ends there.
+      if (!n || seen.has(key)) continue;
+      seen.add(key);
+      if (isTask(n) || waysOut(n).length > 1 || (f.message && choosing.has(n.id))) { found[back ? "back" : f.message && isTask(n) && flowing.has(n.id) ? "message" : "next"].add(n.id); continue; }
+      if (n.tag === "endEvent" && !n.parent && !back) found.end.add(n.name);
+      open.push(...leaving(n.id).map((x) => [x, back]));
+    }
+    const only = (key, ...others) => [...found[key]].filter((x) => !others.some((o) => found[o].has(x))).sort();
+    return { next: only("next"), message: only("message", "next"), back: only("back", "next"), end: [...found.end].join(" / ") };
+  };
+
+  return {
+    tasks: all.filter(isTask).map((n) => { const { end, ...rest } = follow(leaving(n.id)); return { id: n.id, name: n.name, participant: participantOf(n), ...rest }; }),
+    branches: all.filter((n) => waysOut(n).length > 1).flatMap((n) => waysOut(n).map((f) => {
+      const event = choosing.has(f.to) ? nodes.get(f.to) : undefined;
+      return { id: n.id, kind: KINDS[n.tag], name: n.name, participant: participantOf(n), label: f.name || (event?.name ?? ""), event: event?.id ?? "", ...follow([f]) };
+    })),
+    starts: all.filter((n) => n.tag === "startEvent" && !n.parent && !messaged.has(n.id)).map((n) => ({ id: n.id, kind: "start", name: n.name, participant: participantOf(n), label: "", event: "", ...follow(leaving(n.id)) })),
+  };
+}
+
+/** One line per row. The columns are the keys of the first row. No field of the models holds a semicolon, the function checks it. */
 export function toCsv(rows) {
   const line = (cells) => {
     const bad = cells.find((c) => /[;\n]/.test(c));
     if (bad !== undefined) throw new Error(`a field holds a separator: ${bad}`);
     return cells.join(";");
   };
-  return [line(["model", "version", "element_id", "name", "participant", "next", "back"]), ...rows.map((r) => line([r.model, r.version, r.id, r.name, r.participant, r.next.join(" "), r.back.join(" ")]))].join("\n") + "\n";
+  const columns = Object.keys(rows[0]);
+  return [line(columns.map((c) => (c === "id" ? "element_id" : c))), ...rows.map((r) => line(columns.map((c) => [r[c]].flat().join(" "))))].join("\n") + "\n";
 }
 
 function main() {
   const arg = (name) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : undefined; };
   const models = arg("models"); const version = arg("source-version");
   if (!models || !version) { console.error("usage: extract-bpmn-tasks.mjs --models <dir> --source-version <tag>"); process.exit(2); }
-  const rows = MODELS.flatMap((model) => tasksOf(fs.readFileSync(path.join(models, `${model}.bpmn`), "utf8"), WAYS_BACK[model]).map((t) => ({ model, version, ...t })));
-  const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "mappings/bpmn-tasks.csv");
-  fs.writeFileSync(file, toCsv(rows));
-  console.log(`${path.relative(process.cwd(), file)}: ${rows.length} tasks`);
+  const tasks = []; const branches = [];
+  for (const model of MODELS) {
+    const found = elementsOf(fs.readFileSync(path.join(models, `${model}.bpmn`), "utf8"), WAYS_BACK[model]);
+    tasks.push(...found.tasks.map((t) => ({ model, version, ...t })));
+    branches.push(...[...found.starts, ...found.branches].map((b) => ({ model, version, ...b })));
+  }
+  for (const [name, rows] of [["bpmn-tasks.csv", tasks], ["bpmn-branches.csv", branches]]) {
+    const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "mappings", name);
+    fs.writeFileSync(file, toCsv(rows));
+    console.log(`${path.relative(process.cwd(), file)}: ${rows.length} rows`);
+  }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

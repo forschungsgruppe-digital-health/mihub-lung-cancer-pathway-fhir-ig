@@ -17,7 +17,7 @@ The module **Treatment planning** (short name `planning`) is a draft. It contain
 
 ### Sequence
 
-Steps, participants and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. A test compares the sequence with the model on every change. The catalogue has no data elements of its own for this sub-pathway. Inputs and outputs come from primary care and the aftercare. Their labels are in German only. The page [Pathway frame](module-pathway.html#inputs-and-outputs) describes how they are assigned. The conditions and the direction of the data are a proposal made by the AI. A clinical review is pending.
+Steps, branchings, participants and order come from the BPMN model. A test compares the sequence with the model on every change. The column "Follows" holds the numbers of the steps and branchings before. The page [Pathway frame](module-pathway.html#order-and-branchings) explains how to read the branchings. The catalogue has no data elements of its own for this sub-pathway. Inputs and outputs come from primary care and the aftercare. Their labels are in German only. The page [Pathway frame](module-pathway.html#inputs-and-outputs) describes how they are assigned. The conditions and the direction of the data are a proposal made by the AI. A clinical review is pending.
 
 {% include steps-planning-en.md %}
 
@@ -37,6 +37,6 @@ Findings of the comparison:
 
 - The catalogue has no data element for the lung function before the treatment, the risk of the resection and the decision of the person. The treatment plan is part of the tumour board decision in the sequence.
 - The model puts a question mark after the addition "diagnosis" at the patient consultation.
-- The step "Patient consultation" describes the way back to the diagnostic work-up as text.
+- If further diagnostics are necessary, the sub-pathway ends. That the sequence then goes on in the diagnostic work-up is only text.
 
 The list of all artifacts is under [Artifacts](artifacts.html).

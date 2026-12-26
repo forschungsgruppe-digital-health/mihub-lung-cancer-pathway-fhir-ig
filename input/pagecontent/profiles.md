@@ -5,7 +5,7 @@ Diese Seite ordnet die Profile des Leitfadens den Modulen zu und zeigt, wie sie 
 | Profil | Ressource | Zweck |
 | --- | --- | --- |
 | [Pfaddefinition](StructureDefinition-mihub-pr-pathway-pathway-definition.html) | `PlanDefinition` | Liste der Teilpfade |
-| [Ablaufdefinition](StructureDefinition-mihub-pr-pathway-workflow-definition.html) | `PlanDefinition` | Schritte eines Pfads oder Teilpfads mit Reihenfolge, Beteiligten, Ein- und Ausgaben und Quellen |
+| [Ablaufdefinition](StructureDefinition-mihub-pr-pathway-workflow-definition.html) | `PlanDefinition` | Schritte und Verzweigungen eines Pfads oder Teilpfads mit Reihenfolge, Beteiligten, Ein- und Ausgaben und Quellen |
 | [Aktivitätsdefinition](StructureDefinition-mihub-pr-pathway-activity-definition.html) | `ActivityDefinition` | eine einzelne Aktivität, auf die ein Schritt verweist |
 | [Pfadinstanz](StructureDefinition-mihub-pr-pathway-care-plan.html) | `CarePlan` | Patientenpfad einer Person |
 | [Pfadaufgabe](StructureDefinition-mihub-pr-pathway-task.html) | `Task` | eine Aufgabe im Patientenpfad einer Person |

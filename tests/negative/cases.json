@@ -66,10 +66,28 @@
     "expect": { "severity": "error", "text": "PlanDefinition.action.relatedAction: max allowed = 0" }
   },
   {
-    "name": "workflow definition with another relationship than before-start",
+    "name": "workflow definition with a relationship outside the value set",
     "base": "PlanDefinition-mihub-pd-screening-workflow",
     "set": { "action.0.relatedAction.0.relationship": "after-end" },
-    "expect": { "severity": "error", "text": "fixed to 'before-start'" }
+    "expect": { "severity": "error", "text": "mihub-vs-pathway-step-relationship" }
+  },
+  {
+    "name": "workflow definition with branches without their selection",
+    "base": "PlanDefinition-mihub-pd-screening-workflow",
+    "remove": ["action.2.selectionBehavior"],
+    "expect": { "severity": "error", "text": "mihub-workflow-1" }
+  },
+  {
+    "name": "workflow definition with a selection outside the value set",
+    "base": "PlanDefinition-mihub-pd-screening-workflow",
+    "set": { "action.2.selectionBehavior": "any" },
+    "expect": { "severity": "error", "text": "mihub-vs-pathway-branch-selection" }
+  },
+  {
+    "name": "workflow definition with an input at a branch",
+    "base": "PlanDefinition-mihub-pd-screening-workflow",
+    "set": { "action.2.action.0.input": [{ "type": "ServiceRequest" }] },
+    "expect": { "severity": "error", "text": "PlanDefinition.action.action.input: max allowed = 0" }
   },
   {
     "name": "workflow definition with a step without its BPMN task",

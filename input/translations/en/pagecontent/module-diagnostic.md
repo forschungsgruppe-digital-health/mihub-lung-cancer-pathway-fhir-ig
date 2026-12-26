@@ -17,7 +17,7 @@ The module **Diagnostics** (short name `diagnostic`) is a draft. It contains the
 
 ### Sequence
 
-Steps, participants and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. A test compares the sequence with the model on every change. The catalogue has no data elements of its own for this sub-pathway. Inputs and outputs come from other phases of the catalogue, above all from primary care. Their labels are in German only. The page [Pathway frame](module-pathway.html#inputs-and-outputs) describes how they are assigned. The conditions and the direction of the data are a proposal made by the AI. A clinical review is pending.
+Steps, branchings, participants and order come from the BPMN model. A test compares the sequence with the model on every change. The column "Follows" holds the numbers of the steps and branchings before. The page [Pathway frame](module-pathway.html#order-and-branchings) explains how to read the branchings. The catalogue has no data elements of its own for this sub-pathway. Inputs and outputs come from other phases of the catalogue, above all from primary care. Their labels are in German only. The page [Pathway frame](module-pathway.html#inputs-and-outputs) describes how they are assigned. The conditions and the direction of the data are a proposal made by the AI. A clinical review is pending.
 
 {% include steps-diagnostic-en.md %}
 

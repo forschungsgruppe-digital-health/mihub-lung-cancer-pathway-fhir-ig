@@ -17,7 +17,7 @@ Das Modul **Behandlungsplanung** (Kürzel `planning`) ist ein Entwurf. Es enthä
 
 ### Ablauf
 
-Schritte, Beteiligte und Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Der Katalog hat für diesen Teilpfad keine eigenen Datenelemente. Eingaben und Ausgaben stammen aus der hausärztlichen Versorgung und der Nachsorge. Wie sie zugeordnet sind, steht auf der Seite [Pfadrahmen](module-pathway.html#eingaben-und-ausgaben). Die Bedingungen und die Richtung der Daten hat die KI vorgeschlagen. Eine fachliche Prüfung steht aus.
+Schritte, Verzweigungen, Beteiligte und Reihenfolge stammen aus dem BPMN-Modell. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte und Verzweigungen davor. Die Seite [Pfadrahmen](module-pathway.html#reihenfolge-und-verzweigungen) erklärt, wie Verzweigungen zu lesen sind. Der Katalog hat für diesen Teilpfad keine eigenen Datenelemente. Eingaben und Ausgaben stammen aus der hausärztlichen Versorgung und der Nachsorge. Wie sie zugeordnet sind, steht auf der Seite [Pfadrahmen](module-pathway.html#eingaben-und-ausgaben). Die Bedingungen und die Richtung der Daten hat die KI vorgeschlagen. Eine fachliche Prüfung steht aus.
 
 {% include steps-planning-de.md %}
 
@@ -37,6 +37,6 @@ Beim Abgleich ist aufgefallen:
 
 - Der Katalog hat kein Datenelement für die Lungenfunktion vor der Behandlung, das Risiko der Resektion und die Entscheidung der Person. Der Behandlungsplan steht als Teil des Tumorboardbeschlusses im Ablauf.
 - Das Modell versieht den Zusatz „Diagnosestellung“ beim Patientengespräch mit einem Fragezeichen.
-- Den Rücksprung in die Diagnostik beschreibt der Schritt „Patientengespräch“ als Text.
+- Ist weitere Diagnostik notwendig, endet der Teilpfad. Dass es danach in der Diagnostik weitergeht, steht nur als Text im Ablauf.
 
 Die Liste aller Artefakte steht unter [Artefakte](artifacts.html).
