@@ -20,13 +20,24 @@ All data elements are author drafts and not clinically reviewed.
 
 ### Sequence
 
-Steps, participants and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. A test compares the sequence with the model on every change. Inputs and outputs come from the palliative care, the monitoring during therapy and primary care. The catalogue assigns them to no task of this model. The assignment, the direction of the data, the conditions and the sources are a proposal made by the AI. A clinical review is pending. The labels of the data are in German only.
+Steps, participants and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. A test compares the sequence with the model on every change. Inputs and outputs are data elements of the catalogue. Their labels are in German only. The page [Pathway frame](module-pathway.html#inputs-and-outputs) describes how they are assigned. The conditions and the direction of the data are a proposal made by the AI. A clinical review is pending.
 
 {% include steps-palliative-en.md %}
 
+### Guidelines and regulations
+
+For each step the table names the places that the BPMN model states and further ones that the comparison with the source proposes. The page [Pathway frame](module-pathway.html#guidelines-and-regulations) names the versions and the method. A clinical review is pending.
+
+{% include sources-palliative-en.md %}
+
+Findings of the comparison:
+
+- The model names the recommendations with short names and without a version. The comparison takes them for version 5.1 of the S3 guideline on lung cancer and version 3.1 of the S3 guideline on palliative care.
+- For 13 recommendations of the S3 guideline on palliative care the model states A or B. The guideline marks them as expert consensus (EK) without a grade.
+- The model has no step of its own for dealing with a wish to die (chapter 20) and for the support of the relatives before the dying phase (chapter 7).
+
 ### Open points
 
-- The model names recommendations of two guidelines with short names and without a version. The sequence therefore does not take them over as a source.
 - The model can select single measures from the basic care, the consultation and the dying phase. This selection is only text in the sequence.
 - The person and their relatives have no role of their own in the model.
 - The offer in the first two months is text, because the model has no step for the diagnosis from which the time runs.

@@ -16,6 +16,8 @@ Das Modul **Hausärztliche Versorgung** (Kürzel `primarycare`) ist ein Entwurf.
 
 Alle Datenelemente sind Autorenentwürfe und nicht klinisch geprüft.
 
+32 der 38 Datenelemente kommen als Eingabe oder Ausgabe in den Abläufen der Teilpfade vor. Die übrigen sechs sind Stammdaten.
+
 > [TODO: Profile, ValueSets und Beispiele des Moduls Hausärztliche Versorgung beschreiben, sobald sie vorliegen.]
 {: .ig-highlight .ig-highlight-grey}
 

@@ -17,14 +17,25 @@ Das Modul **Diagnostik** (Kürzel `diagnostic`) ist ein Entwurf. Es enthält den
 
 ### Ablauf
 
-Schritte, Beteiligte und Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Der Katalog hat für diesen Teilpfad keine eigenen Datenelemente. Eingaben und Ausgaben stammen aus dem Einstieg, der Raucheranamnese und der hausärztlichen Versorgung. Der Katalog ordnet sie keiner Aufgabe dieses Modells zu. Die Zuordnung, die Richtung der Daten, die Bedingungen und die Quellen sind ein Vorschlag, den die KI erstellt hat. Eine fachliche Prüfung steht aus.
+Schritte, Beteiligte und Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Der Katalog hat für diesen Teilpfad keine eigenen Datenelemente. Eingaben und Ausgaben stammen aus anderen Phasen des Katalogs, vor allem aus der hausärztlichen Versorgung. Wie sie zugeordnet sind, steht auf der Seite [Pfadrahmen](module-pathway.html#eingaben-und-ausgaben). Die Bedingungen und die Richtung der Daten hat die KI vorgeschlagen. Eine fachliche Prüfung steht aus.
 
 {% include steps-diagnostic-de.md %}
+
+### Leitlinien und Rechtsgrundlagen
+
+Die Tabelle nennt je Schritt die Stellen, die das BPMN-Modell angibt, und weitere, die der Abgleich mit der Quelle vorschlägt. Fassungen und Vorgehen stehen auf der Seite [Pfadrahmen](module-pathway.html#leitlinien-und-rechtsgrundlagen). Eine fachliche Prüfung steht aus.
+
+{% include sources-diagnostic-de.md %}
+
+Beim Abgleich ist aufgefallen:
+
+- Das Modell nennt Quellen nur bei Anamnese, Basislabor und CT. Alle Stellen zu Staging, Gewebeentnahme, Pathologie und Tumorboard sind Vorschläge.
+- Für Mediastinoskopie, Thorakoskopie und chirurgische Biopsie nach unklarem Ergebnis (6.19, 6.26, 6.27) hat das Modell keinen Schritt.
 
 ### Offene Punkte
 
 - Drei Aufgaben heißen im Modell nur „...?“. Zwei davon tragen die Frage, ob eine CT-Verlaufskontrolle oder der Übergang in die Früherkennung folgt. Der Ablauf führt sie als offene Aufgaben.
-- Der Katalog braucht Datenelemente für Bildgebung, Gewebeentnahme, Pathologie und Staging.
+- Für Bildgebung und Gewebeentnahme nutzt der Ablauf Datenelemente anderer Phasen, zum Beispiel „PET-CT in der Nachsorge“. Ob die Diagnostik eigene Datenelemente braucht, ist offen. Für den Molekularstatus und die Aufklärungen gibt es im Katalog kein Datenelement.
 - Das Lungentumorboard vor dem Staging gibt es laut Modell nur in der Region Cottbus. Ob der Leitfaden regionale Abläufe trennen soll, ist offen.
 - Die zuweisende Einrichtung und die hausärztliche Praxis haben im Modell keinen eigenen Ablauf.
 

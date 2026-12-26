@@ -1,0 +1,357 @@
+module;element;model;element_id;label
+Aftercare;abdominalUltrasoundFollowUp;lung-cancer-aftercare-pathway;Activity_vs_diag;Diagnostik durchführen und befunden
+Aftercare;abdominalUltrasoundFollowUp;lung-cancer-aftercare-pathway;Activity_07zq8po;Bildgebung anfordern
+Aftercare;brainMetastasisRiskProfile;lung-cancer-overarching-pathway;Activity_1bivdpi;Entlassungsgespräch durchführen (nach Ende der Therapie)
+Aftercare;brainMetastasisRiskProfile;lung-cancer-aftercare-pathway;Activity_vs_umf;Untersuchungsumfang bestimmen
+Aftercare;brainMetastasisRiskProfile;lung-cancer-treatment-pathway;Activity_Tumorboard;Thorax-Onkologisches Tumorboard durchführen
+Aftercare;brainMriFinding;lung-cancer-aftercare-pathway;Activity_vs_diag;Diagnostik durchführen und befunden
+Aftercare;brainMriFinding;lung-cancer-treatment-pathway;Activity_Radiol;radiologische Verlaufskontrolle durchführen
+Aftercare;brainMriFinding;lung-cancer-aftercare-pathway;Gateway_vs_g2;Bildgebung auffällig?
+Aftercare;brainMriHighRisk;lung-cancer-aftercare-pathway;Activity_vs_diag;Diagnostik durchführen und befunden
+Aftercare;brainMriHighRisk;lung-cancer-aftercare-pathway;Activity_07zq8po;Bildgebung anfordern
+Aftercare;brainMriHighRisk;lung-cancer-aftercare-pathway;Activity_vs_sda;Symptombezogene Diagnostik anfordern
+Aftercare;bronchoscopyFollowUp;lung-cancer-aftercare-pathway;Activity_vs_diag;Diagnostik durchführen und befunden
+Aftercare;bronchoscopyFollowUp;lung-cancer-aftercare-pathway;Activity_vs_sda;Symptombezogene Diagnostik anfordern
+Aftercare;bronchoscopyFollowUp;lung-cancer-aftercare-pathway;Activity_vs_best;Bestätigungsdiagnostik anfordern
+Aftercare;bronchoscopyFollowUp;lung-cancer-aftercare-pathway;Activity_vs_umf;Untersuchungsumfang bestimmen
+Aftercare;chestXRayFollowUp;lung-cancer-aftercare-pathway;Activity_vs_diag;Diagnostik durchführen und befunden
+Aftercare;chestXRayFollowUp;lung-cancer-aftercare-pathway;Activity_07zq8po;Bildgebung anfordern
+Aftercare;ctAbdomenFollowUp;lung-cancer-aftercare-pathway;Activity_vs_diag;Diagnostik durchführen und befunden
+Aftercare;ctAbdomenFollowUp;lung-cancer-aftercare-pathway;Activity_07zq8po;Bildgebung anfordern
+Aftercare;ctAbdomenFollowUp;lung-cancer-aftercare-pathway;Activity_vs_best;Bestätigungsdiagnostik anfordern
+Aftercare;ctAbdomenFollowUp;lung-cancer-aftercare-pathway;Activity_vs_sda;Symptombezogene Diagnostik anfordern
+Aftercare;ctThoraxFinding;lung-cancer-aftercare-pathway;Activity_vs_diag;Diagnostik durchführen und befunden
+Aftercare;ctThoraxFinding;lung-cancer-aftercare-pathway;Gateway_vs_g2;Bildgebung auffällig?
+Aftercare;ctThoraxScan;lung-cancer-aftercare-pathway;Activity_vs_diag;Diagnostik durchführen und befunden
+Aftercare;ctThoraxScan;lung-cancer-aftercare-pathway;Activity_07zq8po;Bildgebung anfordern
+Aftercare;curativeRecurrencePotential;lung-cancer-treatment-planning-pathway;Activity_00xhxml;Tumorboard
+Aftercare;curativeTreatmentModality;lung-cancer-overarching-pathway;Activity_1bivdpi;Entlassungsgespräch durchführen (nach Ende der Therapie)
+Aftercare;curativeTreatmentModality;lung-cancer-aftercare-pathway;Activity_10xvgu6;Patient:in in Nachsorge übernehmen
+Aftercare;distressThermometerScore;lung-cancer-aftercare-pathway;Activity_0nwl5wt;Anamnese durchführen
+Aftercare;dlcoPercentPredicted;lung-cancer-aftercare-pathway;Activity_vs_diag;Diagnostik durchführen und befunden
+Aftercare;ecogPerformanceStatus;lung-cancer-aftercare-pathway;Activity_0nwl5wt;Anamnese durchführen
+Aftercare;ecogPerformanceStatus;lung-cancer-aftercare-pathway;Activity_vs_san;Symptomanamnese durchführen
+Aftercare;fev1PercentPredicted;lung-cancer-aftercare-pathway;Activity_vs_diag;Diagnostik durchführen und befunden
+Aftercare;firstFollowUpVisitDate;lung-cancer-aftercare-pathway;Activity_10xvgu6;Patient:in in Nachsorge übernehmen
+Aftercare;firstFollowUpVisitDate;lung-cancer-aftercare-pathway;Gateway_1wtdudc;Erster Nachsorgetermin?
+Aftercare;followUpHistoryFinding;lung-cancer-aftercare-pathway;Activity_0nwl5wt;Anamnese durchführen
+Aftercare;followUpHistoryFinding;lung-cancer-aftercare-pathway;Activity_vs_san;Symptomanamnese durchführen
+Aftercare;followUpInterval;lung-cancer-aftercare-pathway;Activity_vs_int;Nächsten Nachsorgetermin bestimmen
+Aftercare;followUpInterval;lung-cancer-overarching-pathway;Activity_1bivdpi;Entlassungsgespräch durchführen (nach Ende der Therapie)
+Aftercare;followUpVisitDate;lung-cancer-aftercare-pathway;Activity_0nwl5wt;Anamnese durchführen
+Aftercare;followUpVisitDate;lung-cancer-aftercare-pathway;Activity_0m3qr65;Körperliche Untersuchung durchführen
+Aftercare;laboratoryTestFollowUp;lung-cancer-aftercare-pathway;Activity_12dmwaz;Labordiagnostik anfordern
+Aftercare;laboratoryTestFollowUp;lung-cancer-aftercare-pathway;Activity_vs_sda;Symptombezogene Diagnostik anfordern
+Aftercare;laboratoryTestFollowUp;lung-cancer-aftercare-pathway;Activity_vs_diag;Diagnostik durchführen und befunden
+Aftercare;petCtFollowUp;lung-cancer-aftercare-pathway;Activity_vs_diag;Diagnostik durchführen und befunden
+Aftercare;petCtFollowUp;lung-cancer-aftercare-pathway;Activity_07zq8po;Bildgebung anfordern
+Aftercare;petCtFollowUp;lung-cancer-aftercare-pathway;Activity_vs_best;Bestätigungsdiagnostik anfordern
+Aftercare;petCtFollowUp;lung-cancer-diagnostic-pathway;Activity_0d1rr00;Bildgebende Staging-Untersuchungen, Lane Nuklearmedizin
+Aftercare;physicalExaminationFinding;lung-cancer-aftercare-pathway;Activity_0m3qr65;Körperliche Untersuchung durchführen
+Aftercare;physicalExaminationFinding;lung-cancer-aftercare-pathway;Activity_vs_sun;Symptombezogene Untersuchung durchführen
+Aftercare;physicalExaminationFinding;lung-cancer-treatment-pathway;Activity_Monitoring;Monitoring (während Immun-(Kombinations-)Therapie) durchführen
+Aftercare;postTherapyComplication;lung-cancer-aftercare-pathway;Activity_0nwl5wt;Anamnese durchführen
+Aftercare;postTherapyComplication;lung-cancer-aftercare-pathway;Activity_vs_san;Symptomanamnese durchführen
+Aftercare;postTherapyComplication;lung-cancer-aftercare-pathway;Activity_0m3qr65;Körperliche Untersuchung durchführen
+Aftercare;postTherapyComplication;lung-cancer-aftercare-pathway;Gateway_vs_k1;Komplikation oder Toxizität vorhanden?
+Aftercare;prophylacticCranialIrradiationStatus;lung-cancer-treatment-pathway;Activity_0vb4x4m;Radiotherapie durchführen [LC SoS 6.1]
+Aftercare;prophylacticCranialIrradiationStatus;lung-cancer-treatment-pathway;Activity_Tumorboard;Thorax-Onkologisches Tumorboard durchführen
+Aftercare;psychoOncologyReferral;lung-cancer-aftercare-pathway;Activity_vs_tvo;Therapie verordnen
+Aftercare;pulmonaryFunctionTest;lung-cancer-aftercare-pathway;Activity_vs_diag;Diagnostik durchführen und befunden
+Aftercare;pulmonaryFunctionTest;lung-cancer-aftercare-pathway;Activity_vs_lufu;Lungenfunktionsprüfung anfordern
+Aftercare;recurrenceOrSecondPrimary;lung-cancer-aftercare-pathway;Gateway_00xe8zn;Rezidiv oder Neubildung vorhanden?
+Aftercare;rehabilitationAndSocialCounselling;lung-cancer-overarching-pathway;Activity_1bivdpi;Entlassungsgespräch durchführen (nach Ende der Therapie)
+Aftercare;rehabilitationAndSocialCounselling;lung-cancer-aftercare-pathway;Activity_10xvgu6;Patient:in in Nachsorge übernehmen
+Aftercare;rehabilitationMeasure;lung-cancer-overarching-pathway;Activity_0d6f9vx;Rehabilitation durchführen
+Aftercare;screeningProgramEnrolment;lung-cancer-aftercare-pathway;Event_1evyaa3;Screening und Versorgung Langzeitüberlebender
+Aftercare;smokingStatus;lung-cancer-aftercare-pathway;Activity_0nwl5wt;Anamnese durchführen
+Aftercare;smokingStatus;lung-cancer-initial-entry-pathway;Activity_1p2a6bi;Anamnese & körperl. Untersuchung durchführen
+Aftercare;smokingStatus;lung-cancer-aftercare-pathway;Gateway_15vcx2u;Hohes Risiko vorhanden (z. B. aktiver Raucher)?
+Aftercare;structuredFollowUpPlan;lung-cancer-overarching-pathway;Activity_1bivdpi;Entlassungsgespräch durchführen (nach Ende der Therapie)
+Aftercare;structuredFollowUpPlan;lung-cancer-aftercare-pathway;Activity_10xvgu6;Patient:in in Nachsorge übernehmen
+Aftercare;survivorshipCarePlan;lung-cancer-aftercare-pathway;Activity_vs_dok;Nachsorge dokumentieren
+Aftercare;survivorshipCarePlan;lung-cancer-aftercare-pathway;Event_0efrc83;Abschluss der spezialfachärztlichen Nachsorge und Übergang in die ausschließlich primärärztliche Versorgung
+Aftercare;tobaccoCessationCounselling;lung-cancer-aftercare-pathway;Activity_1u0e88d;Lebensstilberatung durchführen
+Entry;baselineLaboratoryPanel;lung-cancer-initial-entry-pathway;Activity_0k0i0gr;Basislabor veranlassen
+Entry;chestXRayInitialEntry;lung-cancer-initial-entry-pathway;Activity_0wyhje1;Röntgen-Thorax veranlassen
+Entry;chestXRayInitialEntry;lung-cancer-initial-entry-pathway;Activity_1sb446l;Röntgen Thorax durchführen
+Entry;ctThoraxInitialEntry;lung-cancer-initial-entry-pathway;Activity_11tz00x;CT durchführen Thorax + Oberbauch (EK 6.4)
+Entry;ecogPerformanceStatusInitialEntry;lung-cancer-initial-entry-pathway;Activity_1p2a6bi;Anamnese & körperl. Untersuchung durchführen
+Entry;ecogPerformanceStatusInitialEntry;lung-cancer-initial-entry-pathway;Gateway_157abif;Allgemein-zustand erlaubt Abklärung (EK 6.31) / Patient wünscht weitere Abklärung?
+Entry;familyHistoryOfCancer;lung-cancer-initial-entry-pathway;Activity_1p2a6bi;Anamnese & körperl. Untersuchung durchführen
+Entry;initialChestImagingFinding;lung-cancer-initial-entry-pathway;Activity_05a73d3;Befund erstellen
+Entry;initialChestImagingFinding;lung-cancer-initial-entry-pathway;Gateway_00o6f2o;Auffälliger Befund?
+Entry;initialChestImagingFinding;lung-cancer-initial-entry-pathway;Gateway_03tc0de;Rundherd vorhanden?
+Entry;initialClinicalEvaluation;lung-cancer-initial-entry-pathway;Activity_1p2a6bi;Anamnese & körperl. Untersuchung durchführen
+Entry;initialEntryOutcome;lung-cancer-initial-entry-pathway;Gateway_1rj76cy;Überweisung erforderlich und gewünscht?
+Entry;initialEntryOutcome;lung-cancer-initial-entry-pathway;Gateway_157abif;Allgemein-zustand erlaubt Abklärung (EK 6.31) / Patient wünscht weitere Abklärung?
+Entry;initialEntryOutcome;lung-cancer-initial-entry-pathway;Gateway_13kpg07;Pat. wünscht weitere Behandlung?
+Entry;initialEntryOutcome;lung-cancer-initial-entry-pathway;Event_13vosun;Ins klinische Setting / Lungenzentrum verwiesen
+Entry;initialEntryOutcome;lung-cancer-initial-entry-pathway;Event_1xji28j;Abklärung abgeschlossen/ Versorgung zu Hause (ggf. palliativ)
+Entry;initialEntryOutcome;lung-cancer-initial-entry-pathway;Event_0p8a4u4;Keine Diagnostik AZ-bedingt gesendet / Patient lehnt Abklärung ab
+Entry;initialEntryOutcome;lung-cancer-initial-entry-pathway;Event_10zfw8b;Abklärung nicht erforderlich gesendet
+Entry;initialEntryOutcome;lung-cancer-initial-entry-pathway;Event_01i1z7w;Kontrolle beendet
+Entry;initialEntryOutcome;lung-cancer-initial-entry-pathway;Event_1e2ie7t;Abklärung abgeschlossen
+Entry;occupationalCarcinogenExposure;lung-cancer-initial-entry-pathway;Activity_1p2a6bi;Anamnese & körperl. Untersuchung durchführen
+Entry;occupationalHistory;lung-cancer-initial-entry-pathway;Activity_1p2a6bi;Anamnese & körperl. Untersuchung durchführen
+Entry;pathwayEntryRoute;lung-cancer-overarching-pathway;Gateway_Vorschau_Zugang;Zugangsweg?
+Entry;pathwayEntryRoute;lung-cancer-initial-entry-pathway;Event_064dlw4;Symptome bemerkt
+Entry;pathwayEntryRoute;lung-cancer-initial-entry-pathway;Gateway_1cs9nvr;Notfall / akute Beschwerden?
+Entry;pathwayEntryRoute;lung-cancer-initial-entry-pathway;Event_1lj2wra;Zufallsbefund erhalten
+Entry;presentingSymptom;lung-cancer-initial-entry-pathway;Event_064dlw4;Symptome bemerkt
+Entry;presentingSymptom;lung-cancer-initial-entry-pathway;Event_06p0i5e;Anfrage von Patient:in mit Symptomen erhalten
+Entry;presentingSymptom;lung-cancer-initial-entry-pathway;Activity_1p2a6bi;Anamnese & körperl. Untersuchung durchführen
+Palliative;advanceCarePlanning;lung-cancer-palliative-care-pathway;Activity_0ee5z57;Vorausschauende Versorgungsplanung (ACP)
+Palliative;advanceDirectiveDocument;lung-cancer-palliative-care-pathway;Activity_0ee5z57;Vorausschauende Versorgungsplanung (ACP)
+Palliative;anxietyHadsScore;lung-cancer-palliative-care-pathway;Activity_063e0pm;Symptom- und Bedürfniserhebung
+Palliative;caregiverBurden;lung-cancer-palliative-care-pathway;Activity_1s9kslt;Komplexität einstufen
+Palliative;caregiverBurden;lung-cancer-palliative-care-pathway;Activity_063e0pm;Symptom- und Bedürfniserhebung
+Palliative;caregiverBurdenScore;lung-cancer-palliative-care-pathway;Activity_1s9kslt;Komplexität einstufen
+Palliative;caregiverBurdenScore;lung-cancer-palliative-care-pathway;Activity_063e0pm;Symptom- und Bedürfniserhebung
+Palliative;complexityLevel;lung-cancer-palliative-care-pathway;Activity_1s9kslt;Komplexität einstufen
+Palliative;complexityLevel;lung-cancer-palliative-care-pathway;Gateway_17axhj6;Komplexität der Gesamtsituation?
+Palliative;dyingPhaseDiagnosed;lung-cancer-palliative-care-pathway;Activity_1up0hvk;Diagnostizieren der Sterbephase
+Palliative;dyingPhaseDiagnosed;lung-cancer-palliative-care-pathway;Gateway_1g9nffv;Sterbephase eingetreten?
+Palliative;dyspneaIntensityNrs;lung-cancer-palliative-care-pathway;Activity_063e0pm;Symptom- und Bedürfniserhebung
+Palliative;functionalStatus;lung-cancer-palliative-care-pathway;Activity_1s9kslt;Komplexität einstufen
+Palliative;illnessPhase;lung-cancer-palliative-care-pathway;Activity_1s9kslt;Komplexität einstufen
+Palliative;opioidDailyOmme;lung-cancer-palliative-care-pathway;Activity_1w4tfno;Symptommanagement
+Palliative;painIntensityNrs;lung-cancer-palliative-care-pathway;Activity_063e0pm;Symptom- und Bedürfniserhebung
+Palliative;painType;lung-cancer-palliative-care-pathway;Activity_063e0pm;Symptom- und Bedürfniserhebung
+Palliative;palliativeCareTier;lung-cancer-palliative-care-pathway;Gateway_1c13kir;Einbeziehung APV und/oder SPV indiziert?
+Palliative;palliativeCareTier;lung-cancer-palliative-care-pathway;Gateway_17axhj6;Komplexität der Gesamtsituation?
+Palliative;phq9DepressionScore;lung-cancer-palliative-care-pathway;Activity_063e0pm;Symptom- und Bedürfniserhebung
+Palliative;qualityOfLifeScore;lung-cancer-palliative-care-pathway;Activity_063e0pm;Symptom- und Bedürfniserhebung
+Palliative;spiritualNeedsAssessment;lung-cancer-palliative-care-pathway;Activity_063e0pm;Symptom- und Bedürfniserhebung
+Palliative;symptomAssessmentInstrument;lung-cancer-palliative-care-pathway;Activity_063e0pm;Symptom- und Bedürfniserhebung
+Palliative;treatmentDecisionDocumentation;lung-cancer-palliative-care-pathway;Activity_0opq8yz;Partizipative Therapiezielfindung und -dokumentation
+Palliative;treatmentDecisionDocumentation;lung-cancer-palliative-care-pathway;Activity_16z3mse;Therapieplanung und -durchführung
+Palliative;treatmentDecisionDocumentation;lung-cancer-palliative-care-pathway;Activity_0s7p9sh;Moderation einer differenzierten Therapiezielfindung
+Palliative;wishToDie;lung-cancer-palliative-care-pathway;Activity_063e0pm;Symptom- und Bedürfniserhebung
+PrimaryCare;acuteIntercurrentIllness;lung-cancer-treatment-pathway;Activity_HA_Mitbetreuung;hausärztliche Mitbetreuung durchführen
+PrimaryCare;bodyMassIndex;lung-cancer-aftercare-pathway;Activity_0m3qr65;Körperliche Untersuchung durchführen
+PrimaryCare;bodyMassIndex;lung-cancer-initial-entry-pathway;Activity_1p2a6bi;Anamnese & körperl. Untersuchung durchführen
+PrimaryCare;cancerDiagnosis;lung-cancer-diagnostic-pathway;Activity_1s3kk4u;Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+PrimaryCare;cancerDiagnosis;lung-cancer-overarching-pathway;Gateway_055e2yv;Lungenkarzinom gesichert?
+PrimaryCare;cancerDiagnosis;lung-cancer-diagnostic-pathway;Activity_1sdfc6d;Material untersuchen
+PrimaryCare;cancerTreatmentHistory;lung-cancer-overarching-pathway;Activity_00jcqor;Behandlung durchführen
+PrimaryCare;cancerTreatmentHistory;lung-cancer-overarching-pathway;Activity_1bivdpi;Entlassungsgespräch durchführen (nach Ende der Therapie)
+PrimaryCare;comorbidity;lung-cancer-aftercare-pathway;Activity_0nwl5wt;Anamnese durchführen
+PrimaryCare;comorbidity;lung-cancer-initial-entry-pathway;Activity_1p2a6bi;Anamnese & körperl. Untersuchung durchführen
+PrimaryCare;comorbidity;lung-cancer-treatment-planning-pathway;Activity_0oitch6;Komorbiditäten klinisch bewerten
+PrimaryCare;currentMedicationPlan;lung-cancer-aftercare-pathway;Activity_0nwl5wt;Anamnese durchführen
+PrimaryCare;currentMedicationPlan;lung-cancer-aftercare-pathway;Activity_10xvgu6;Patient:in in Nachsorge übernehmen
+PrimaryCare;currentMedicationPlan;lung-cancer-initial-entry-pathway;Activity_1ty95ns;Befunde und Überweisung übermitteln
+PrimaryCare;currentMedicationPlan;lung-cancer-treatment-pathway;Activity_HA_Mitbetreuung;hausärztliche Mitbetreuung durchführen
+PrimaryCare;currentTumorStatus;lung-cancer-treatment-pathway;Activity_Tumorboard;Thorax-Onkologisches Tumorboard durchführen
+PrimaryCare;currentTumorStatus;lung-cancer-treatment-pathway;Activity_Radiol;radiologische Verlaufskontrolle durchführen
+PrimaryCare;currentTumorStatus;lung-cancer-aftercare-pathway;Gateway_00xe8zn;Rezidiv oder Neubildung vorhanden?
+PrimaryCare;diagnosticReportDocument;lung-cancer-initial-entry-pathway;Activity_05a73d3;Befund erstellen
+PrimaryCare;diagnosticReportDocument;lung-cancer-diagnostic-pathway;Activity_0nm0rm6;Bildgebende Staging-Untersuchungen, Lane Radiologie
+PrimaryCare;diagnosticReportDocument;lung-cancer-diagnostic-pathway;Activity_1sdfc6d;Material untersuchen
+PrimaryCare;diagnosticReportDocument;lung-cancer-aftercare-pathway;Activity_vs_diag;Diagnostik durchführen und befunden
+PrimaryCare;dischargeOrVisitReport;lung-cancer-overarching-pathway;Activity_1bivdpi;Entlassungsgespräch durchführen (nach Ende der Therapie)
+PrimaryCare;dischargeOrVisitReport;lung-cancer-overarching-pathway;Activity_08dp53e;Entlassungsgespräch durchführen (ohne tumorgerichtete Therapie)
+PrimaryCare;historyTakingPrimaryCare;lung-cancer-initial-entry-pathway;Activity_1p2a6bi;Anamnese & körperl. Untersuchung durchführen
+PrimaryCare;historyTakingPrimaryCare;lung-cancer-aftercare-pathway;Activity_0nwl5wt;Anamnese durchführen
+PrimaryCare;historyTakingPrimaryCare;lung-cancer-aftercare-pathway;Activity_vs_san;Symptomanamnese durchführen
+PrimaryCare;immunizationStatus;lung-cancer-initial-entry-pathway;Activity_1p2a6bi;Anamnese & körperl. Untersuchung durchführen
+PrimaryCare;immunizationStatus;lung-cancer-aftercare-pathway;Activity_0nwl5wt;Anamnese durchführen
+PrimaryCare;immunizationStatus;lung-cancer-treatment-pathway;Activity_HA_Mitbetreuung;hausärztliche Mitbetreuung durchführen
+PrimaryCare;laboratoryResultsReport;lung-cancer-aftercare-pathway;Activity_vs_diag;Diagnostik durchführen und befunden
+PrimaryCare;laboratoryResultsReport;lung-cancer-aftercare-pathway;Activity_12dmwaz;Labordiagnostik anfordern
+PrimaryCare;laboratoryResultsReport;lung-cancer-aftercare-pathway;Activity_vs_sda;Symptombezogene Diagnostik anfordern
+PrimaryCare;laboratoryResultsReport;lung-cancer-initial-entry-pathway;Activity_0k0i0gr;Basislabor veranlassen
+PrimaryCare;lastPracticeContactDate;lung-cancer-treatment-pathway;Activity_HA_Mitbetreuung;hausärztliche Mitbetreuung durchführen
+PrimaryCare;lastPracticeContactDate;lung-cancer-aftercare-pathway;Activity_vs_dok;Nachsorge dokumentieren
+PrimaryCare;mentalHealthStatus;lung-cancer-aftercare-pathway;Activity_0nwl5wt;Anamnese durchführen
+PrimaryCare;mentalHealthStatus;lung-cancer-initial-entry-pathway;Activity_1p2a6bi;Anamnese & körperl. Untersuchung durchführen
+PrimaryCare;mentalHealthStatus;lung-cancer-palliative-care-pathway;Activity_063e0pm;Symptom- und Bedürfniserhebung
+PrimaryCare;ongoingSupportiveServices;lung-cancer-aftercare-pathway;Activity_0nwl5wt;Anamnese durchführen
+PrimaryCare;ongoingSupportiveServices;lung-cancer-initial-entry-pathway;Activity_1p2a6bi;Anamnese & körperl. Untersuchung durchführen
+PrimaryCare;ongoingSupportiveServices;lung-cancer-aftercare-pathway;Activity_vs_tvo;Therapie verordnen
+PrimaryCare;patientGoalsAndPreferences;lung-cancer-palliative-care-pathway;Activity_0opq8yz;Partizipative Therapiezielfindung und -dokumentation
+PrimaryCare;patientGoalsAndPreferences;lung-cancer-palliative-care-pathway;Activity_0ee5z57;Vorausschauende Versorgungsplanung (ACP)
+PrimaryCare;patientGoalsAndPreferences;lung-cancer-palliative-care-pathway;Activity_0s7p9sh;Moderation einer differenzierten Therapiezielfindung
+PrimaryCare;patientGoalsAndPreferences;lung-cancer-treatment-planning-pathway;Activity_0yxhtc6;Gespräch mit hausärztlicher Praxis führen
+PrimaryCare;plannedFollowUpAppointment;lung-cancer-aftercare-pathway;Activity_1oo5nju;Folgetermin vereinbaren
+PrimaryCare;plannedFollowUpAppointment;lung-cancer-aftercare-pathway;Activity_vs_int;Nächsten Nachsorgetermin bestimmen
+PrimaryCare;psychoOncologyContact;lung-cancer-overarching-pathway;Activity_04dz2ib;Supportive und psychosoziale Versorgung einbinden
+PrimaryCare;psychoOncologyContact;lung-cancer-aftercare-pathway;Activity_vs_tvo;Therapie verordnen
+PrimaryCare;reasonForEncounter;lung-cancer-aftercare-pathway;Activity_vs_san;Symptomanamnese durchführen
+PrimaryCare;reasonForEncounter;lung-cancer-aftercare-pathway;Gateway_vs_g1;Mit Rezidiv oder Neubildung vereinbar?
+PrimaryCare;reasonForEncounter;lung-cancer-aftercare-pathway;Activity_0nwl5wt;Anamnese durchführen
+PrimaryCare;recommendationsForPrimaryCare;lung-cancer-overarching-pathway;Activity_1bivdpi;Entlassungsgespräch durchführen (nach Ende der Therapie)
+PrimaryCare;recommendationsForPrimaryCare;lung-cancer-overarching-pathway;Activity_08dp53e;Entlassungsgespräch durchführen (ohne tumorgerichtete Therapie)
+PrimaryCare;recommendationsForPrimaryCare;lung-cancer-treatment-pathway;Activity_Tumorboard;Thorax-Onkologisches Tumorboard durchführen
+PrimaryCare;referralOrder;lung-cancer-initial-entry-pathway;Activity_1ty95ns;Befunde und Überweisung übermitteln
+PrimaryCare;referralOrder;lung-cancer-initial-entry-pathway;Activity_0wyhje1;Röntgen-Thorax veranlassen
+PrimaryCare;referralOrder;lung-cancer-aftercare-pathway;Activity_07zq8po;Bildgebung anfordern
+PrimaryCare;referralOrder;lung-cancer-aftercare-pathway;Activity_vs_tvo;Therapie verordnen
+PrimaryCare;riskFactorAndAlert;lung-cancer-initial-entry-pathway;Activity_1p2a6bi;Anamnese & körperl. Untersuchung durchführen
+PrimaryCare;riskFactorAndAlert;lung-cancer-aftercare-pathway;Activity_0nwl5wt;Anamnese durchführen
+PrimaryCare;socialSituation;lung-cancer-aftercare-pathway;Activity_0nwl5wt;Anamnese durchführen
+PrimaryCare;socialSituation;lung-cancer-palliative-care-pathway;Activity_063e0pm;Symptom- und Bedürfniserhebung
+PrimaryCare;socialSituation;lung-cancer-initial-entry-pathway;Activity_1p2a6bi;Anamnese & körperl. Untersuchung durchführen
+PrimaryCare;standardizedAssessmentScore;lung-cancer-palliative-care-pathway;Activity_063e0pm;Symptom- und Bedürfniserhebung
+PrimaryCare;standardizedAssessmentScore;lung-cancer-treatment-pathway;Activity_HA_Mitbetreuung;hausärztliche Mitbetreuung durchführen
+PrimaryCare;tnmStage;lung-cancer-diagnostic-pathway;Activity_1s3kk4u;Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+PrimaryCare;tnmStage;lung-cancer-treatment-pathway;Activity_pTNM;pTNM-Staging durchführen
+PrimaryCare;tnmStage;lung-cancer-diagnostic-pathway;Activity_0nm0rm6;Bildgebende Staging-Untersuchungen, Lane Radiologie
+PrimaryCare;treatmentIntent;lung-cancer-treatment-planning-pathway;Activity_00xhxml;Tumorboard
+PrimaryCare;treatmentIntent;lung-cancer-treatment-pathway;Activity_Tumorboard;Thorax-Onkologisches Tumorboard durchführen
+PrimaryCare;treatmentSideEffectOrComplication;lung-cancer-aftercare-pathway;Activity_0nwl5wt;Anamnese durchführen
+PrimaryCare;treatmentSideEffectOrComplication;lung-cancer-aftercare-pathway;Gateway_vs_k1;Komplikation oder Toxizität vorhanden?
+PrimaryCare;treatmentSideEffectOrComplication;lung-cancer-treatment-pathway;Activity_HA_Mitbetreuung;hausärztliche Mitbetreuung durchführen
+PrimaryCare;treatmentSideEffectOrComplication;lung-cancer-treatment-pathway;Activity_Monitoring;Monitoring (während Immun-(Kombinations-)Therapie) durchführen
+PrimaryCare;treatmentStatus;lung-cancer-treatment-pathway;Gateway_Weiter;weitere Therapiephase / -linie? (Klinik/Zentrum)
+PrimaryCare;treatmentStatus;lung-cancer-treatment-pathway;Gateway_HA_Weiter;weitere Therapiephase / -linie? (Hausärztliche Praxis)
+PrimaryCare;tumorBoardDecision;lung-cancer-treatment-planning-pathway;Activity_00xhxml;Tumorboard
+PrimaryCare;tumorBoardDecision;lung-cancer-treatment-pathway;Activity_Tumorboard;Thorax-Onkologisches Tumorboard durchführen
+PrimaryCare;tumorBoardDecision;lung-cancer-treatment-planning-pathway;Activity_114o8ft;molekulares Tumorboard
+PrimaryCare;tumorBoardDecision;lung-cancer-diagnostic-pathway;Activity_1s3kk4u;Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+PrimaryCare;tumorHistology;lung-cancer-diagnostic-pathway;Activity_1sdfc6d;Material untersuchen
+PrimaryCare;tumorHistology;lung-cancer-treatment-pathway;Activity_pTNM;pTNM-Staging durchführen
+PrimaryCare;tumorLocalisation;lung-cancer-initial-entry-pathway;Activity_11tz00x;CT durchführen Thorax + Oberbauch (EK 6.4)
+PrimaryCare;tumorLocalisation;lung-cancer-diagnostic-pathway;Activity_1hdu93w;CT durchführen Thorax + Oberbauch (EK 6.4), Zugang über Überweisung
+PrimaryCare;tumorLocalisation;lung-cancer-diagnostic-pathway;Activity_07er6xk;CT durchführen Thorax + Oberbauch (EK 6.4), Zugang über Notaufnahme
+PrimaryCare;workIncapacityCertificate;lung-cancer-treatment-pathway;Activity_HA_Mitbetreuung;hausärztliche Mitbetreuung durchführen
+Screening;abnormalResultDiscussion;lung-cancer-screening-pathway;Activity_0es6xoa;Klinische Abklärung einleiten
+Screening;cadAnalysisReport;lung-cancer-screening-pathway;Activity_1mvivag;Erstbefundung mit CAD-Software (§5 Abs.1) durchführen
+Screening;cadAnalysisReport;lung-cancer-screening-pathway;Activity_0mx6d87;Zweitbefundung mit CAD-Software (§5 Abs.2) durchführen
+Screening;cigaretteConsumptionPeriod;lung-cancer-screening-pathway;Activity_0ya2ob0;Zulässigkeitsvoraussetzungen prüfen (§2)
+Screening;cigarettesPerDayInPeriod;lung-cancer-screening-pathway;Activity_0ya2ob0;Zulässigkeitsvoraussetzungen prüfen (§2)
+Screening;clarificationReferral;lung-cancer-screening-pathway;Activity_0es6xoa;Klinische Abklärung einleiten
+Screening;clarificationReferral;lung-cancer-screening-pathway;Event_0nesy5q;Überweisung zur weiteren Behandlung wird nachgegangen
+Screening;coronaryArteryCalcification;lung-cancer-screening-pathway;Activity_1tdikdp;Erstbefundung ohne CAD-Software (§5 Abs.1) durchführen
+Screening;creditableSmokingDurationYears;lung-cancer-screening-pathway;Activity_0ya2ob0;Zulässigkeitsvoraussetzungen prüfen (§2)
+Screening;creditableSmokingDurationYears;lung-cancer-screening-pathway;Activity_1npn3bx;Bericht erstellen (§2 Abs.1 Nr.3)
+Screening;ctdiVol;lung-cancer-screening-pathway;Activity_12qrin2;Niedrigdosis-CT durchführen (§4, §5)
+Screening;ctdiVol;lung-cancer-screening-pathway;Activity_14vmlwn;Qualitätsdaten erheben und dokumentieren (§7)
+Screening;eligibilityCheckResult;lung-cancer-screening-pathway;Activity_0ya2ob0;Zulässigkeitsvoraussetzungen prüfen (§2)
+Screening;eligibilityCheckResult;lung-cancer-screening-pathway;Gateway_1whuu15;Voraussetzungen erfüllt?
+Screening;eligibilityCheckResult;lung-cancer-screening-pathway;Event_0rhy6wb;Teilnahme nicht möglich
+Screening;eligibilityCheckResult;lung-cancer-screening-pathway;Activity_1rd4qnc;Bericht lesen und Zulässigkeit prüfen
+Screening;eligibilityCheckResult;lung-cancer-screening-pathway;Gateway_0ofbhg1;Anforderungen erfüllt?
+Screening;eligibilityReport;lung-cancer-screening-pathway;Activity_1npn3bx;Bericht erstellen (§2 Abs.1 Nr.3)
+Screening;eligibilityReport;lung-cancer-screening-pathway;Activity_17m122u;Überweisung und Bericht übermitteln
+Screening;eligibilityReport;lung-cancer-screening-pathway;Activity_1rd4qnc;Bericht lesen und Zulässigkeit prüfen
+Screening;emphysemaSeverity;lung-cancer-screening-pathway;Activity_1tdikdp;Erstbefundung ohne CAD-Software (§5 Abs.1) durchführen
+Screening;incidentalFinding;lung-cancer-screening-pathway;Activity_1tdikdp;Erstbefundung ohne CAD-Software (§5 Abs.1) durchführen
+Screening;incidentalFinding;lung-cancer-screening-pathway;Activity_1ww2vbt;Zweitbefundung ohne CAD (§5 Abs.2) durchführen
+Screening;incidentalFinding;lung-cancer-screening-pathway;Activity_12ef5s1;Rückmeldung übermitteln
+Screening;invasiveWorkupProcedure;lung-cancer-diagnostic-pathway;Activity_091fe3d;Gewebeentnahme durchführen, Lane Pneumologie
+Screening;invasiveWorkupProcedure;lung-cancer-diagnostic-pathway;Activity_11lo34m;Gewebeentnahme durchführen, Lane Radiologie
+Screening;justifyingIndication;lung-cancer-screening-pathway;Activity_0l9ecr6;Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und §4 Abs.2)
+Screening;lastQualifyingChestCtDate;lung-cancer-screening-pathway;Activity_0ya2ob0;Zulässigkeitsvoraussetzungen prüfen (§2)
+Screening;lastQualifyingChestCtDate;lung-cancer-screening-pathway;Activity_1rd4qnc;Bericht lesen und Zulässigkeit prüfen
+Screening;lastQualifyingChestCtDate;lung-cancer-screening-pathway;Activity_0l9ecr6;Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und §4 Abs.2)
+Screening;ldctExamination;lung-cancer-screening-pathway;Activity_12qrin2;Niedrigdosis-CT durchführen (§4, §5)
+Screening;ldctInformedConsent;lung-cancer-screening-pathway;Activity_1uptzny;Aufklärung Niedrigdosis-CT durchführen
+Screening;ldctInformedConsent;lung-cancer-screening-pathway;Gateway_0jgpvd3;Teilnahme durch Versicherte bestätigt?
+Screening;ldctReferral;lung-cancer-screening-pathway;Activity_0pzxtmn;Überweisung ausstellen
+Screening;ldctReferral;lung-cancer-screening-pathway;Activity_17m122u;Überweisung und Bericht übermitteln
+Screening;ldctReferral;lung-cancer-screening-pathway;Event_11h9bwq;Überweisung erhalten
+Screening;lungRadsCategory;lung-cancer-screening-pathway;Activity_1mvivag;Erstbefundung mit CAD-Software (§5 Abs.1) durchführen
+Screening;lungRadsCategory;lung-cancer-screening-pathway;Activity_0mx6d87;Zweitbefundung mit CAD-Software (§5 Abs.2) durchführen
+Screening;lungRadsCategory;lung-cancer-screening-pathway;Activity_10riunt;Gemeinsame Beurteilung vornehmen (§5 Abs.3)
+Screening;lungRadsCategory;lung-cancer-screening-pathway;Activity_0gyncma;Gemeinsame Beurteilung vornehmen (§5 Abs.3)
+Screening;lungRadsCategory;lung-cancer-screening-pathway;Gateway_10udrva;Befund kategorie?
+Screening;medicalSuitabilityProfile;lung-cancer-screening-pathway;Activity_0ya2ob0;Zulässigkeitsvoraussetzungen prüfen (§2)
+Screening;medicalSuitabilityProfile;lung-cancer-screening-pathway;Activity_1npn3bx;Bericht erstellen (§2 Abs.1 Nr.3)
+Screening;noduleMalignancyProbability;lung-cancer-initial-entry-pathway;Activity_1snw1y2;Lungenrundherd bewerten
+Screening;noduleMalignancyProbability;lung-cancer-screening-pathway;Activity_10riunt;Gemeinsame Beurteilung vornehmen (§5 Abs.3)
+Screening;noduleMalignancyProbability;lung-cancer-screening-pathway;Activity_0gyncma;Gemeinsame Beurteilung vornehmen (§5 Abs.3)
+Screening;noduleSizeMeasurement;lung-cancer-screening-pathway;Activity_1mvivag;Erstbefundung mit CAD-Software (§5 Abs.1) durchführen
+Screening;noduleSizeMeasurement;lung-cancer-screening-pathway;Activity_0mx6d87;Zweitbefundung mit CAD-Software (§5 Abs.2) durchführen
+Screening;noduleSizeMeasurement;lung-cancer-initial-entry-pathway;Gateway_1volm8e;Rundherdgröße/ Risiko?
+Screening;noduleVolumeDoublingTime;lung-cancer-screening-pathway;Activity_1mvivag;Erstbefundung mit CAD-Software (§5 Abs.1) durchführen
+Screening;noduleVolumeDoublingTime;lung-cancer-screening-pathway;Activity_0mx6d87;Zweitbefundung mit CAD-Software (§5 Abs.2) durchführen
+Screening;noduleVolumeDoublingTime;lung-cancer-initial-entry-pathway;Gateway_0zozacf;Wachstum?
+Screening;otherTobaccoNicotineProductUse;lung-cancer-screening-pathway;Activity_0ya2ob0;Zulässigkeitsvoraussetzungen prüfen (§2)
+Screening;packYearsCalculated;lung-cancer-screening-pathway;Activity_0ya2ob0;Zulässigkeitsvoraussetzungen prüfen (§2)
+Screening;packYearsCalculated;lung-cancer-screening-pathway;Activity_1npn3bx;Bericht erstellen (§2 Abs.1 Nr.3)
+Screening;packYearsCalculated;lung-cancer-initial-entry-pathway;Activity_1p2a6bi;Anamnese & körperl. Untersuchung durchführen
+Screening;participationDecision;lung-cancer-screening-pathway;Gateway_17aqk72;Versicherte Person möchte teilnehmen?
+Screening;participationDecision;lung-cancer-screening-pathway;Event_0f7oq7d;Keine Teilnahme (Entscheidung dokumentiert)
+Screening;patientInformationLeafletProvided;lung-cancer-screening-pathway;Activity_0e82ewp;Aufklärungsgespräch (§2 Abs.1 Nr.4)
+Screening;priorScreeningImagesAvailability;lung-cancer-screening-pathway;Activity_0l9ecr6;Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und §4 Abs.2)
+Screening;pulmonaryNoduleFinding;lung-cancer-screening-pathway;Activity_1tdikdp;Erstbefundung ohne CAD-Software (§5 Abs.1) durchführen
+Screening;pulmonaryNoduleFinding;lung-cancer-screening-pathway;Activity_1mvivag;Erstbefundung mit CAD-Software (§5 Abs.1) durchführen
+Screening;pulmonaryNoduleFinding;lung-cancer-screening-pathway;Activity_1ww2vbt;Zweitbefundung ohne CAD (§5 Abs.2) durchführen
+Screening;pulmonaryNoduleFinding;lung-cancer-screening-pathway;Activity_0mx6d87;Zweitbefundung mit CAD-Software (§5 Abs.2) durchführen
+Screening;pulmonaryNoduleFinding;lung-cancer-initial-entry-pathway;Activity_1snw1y2;Lungenrundherd bewerten
+Screening;readerAssessmentCategory;lung-cancer-screening-pathway;Activity_1mvivag;Erstbefundung mit CAD-Software (§5 Abs.1) durchführen
+Screening;readerAssessmentCategory;lung-cancer-screening-pathway;Gateway_0mk0bmb;Kontroll- oder abklärungsbedürftiger Befund?
+Screening;readerAssessmentCategory;lung-cancer-screening-pathway;Activity_0mx6d87;Zweitbefundung mit CAD-Software (§5 Abs.2) durchführen
+Screening;recommendedControlInterval;lung-cancer-screening-pathway;Activity_07i9gmj;Empfehlung für (Zeitpunkt der) nächsten Untersuchung abgeben (§5 Abs.3)
+Screening;recommendedControlInterval;lung-cancer-initial-entry-pathway;Activity_1flc187;CT-Verlaufskontrollen (3/6-12 bzw. 18-24 Monate) veranlassen
+Screening;recommendedManagement;lung-cancer-screening-pathway;Activity_10riunt;Gemeinsame Beurteilung vornehmen (§5 Abs.3)
+Screening;recommendedManagement;lung-cancer-screening-pathway;Activity_0gyncma;Gemeinsame Beurteilung vornehmen (§5 Abs.3)
+Screening;recommendedManagement;lung-cancer-screening-pathway;Activity_07i9gmj;Empfehlung für (Zeitpunkt der) nächsten Untersuchung abgeben (§5 Abs.3)
+Screening;recommendedManagement;lung-cancer-screening-pathway;Activity_0es6xoa;Klinische Abklärung einleiten
+Screening;recommendedManagement;lung-cancer-initial-entry-pathway;Activity_1flc187;CT-Verlaufskontrollen (3/6-12 bzw. 18-24 Monate) veranlassen
+Screening;recommendedManagement;lung-cancer-initial-entry-pathway;Activity_1hgoagp;Aus Kontrolle entlassen
+Screening;recommendedManagement;lung-cancer-initial-entry-pathway;Activity_07tpu7l;Pathologische Diagnosesicherung festlegen (EK 6.37)
+Screening;recommendedManagement;lung-cancer-initial-entry-pathway;Activity_0cqhior;Empfehlung Pneumologie / Zentrum ausstellen
+Screening;resultCommunicationToPatient;lung-cancer-screening-pathway;Activity_12ef5s1;Rückmeldung übermitteln
+Screening;resultCommunicationToPatient;lung-cancer-screening-pathway;Event_1w13vdp;Rückmeldung der Radiologie eingegangen (Versicherte)
+Screening;resultCommunicationToPatient;lung-cancer-screening-pathway;Event_13jgib0;Rückmeldung der Radiologie eingegangen (Praxis)
+Screening;resultTransmissionConsentReferrer;lung-cancer-screening-pathway;Activity_1w6kqds;Einwilligung zur Befundübermittlung einholen
+Screening;screeningDataUseConsent;lung-cancer-screening-pathway;Activity_0e82ewp;Aufklärungsgespräch (§2 Abs.1 Nr.4)
+Screening;screeningDataUseConsent;lung-cancer-screening-pathway;Activity_1uptzny;Aufklärung Niedrigdosis-CT durchführen
+Screening;screeningEpisode;lung-cancer-screening-pathway;Activity_0ya2ob0;Zulässigkeitsvoraussetzungen prüfen (§2)
+Screening;screeningEpisode;lung-cancer-screening-pathway;Event_0rhy6wb;Teilnahme nicht möglich
+Screening;screeningEpisode;lung-cancer-screening-pathway;Event_0f7oq7d;Keine Teilnahme (Entscheidung dokumentiert)
+Screening;screeningExaminationType;lung-cancer-screening-pathway;Activity_0l9ecr6;Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und §4 Abs.2)
+Screening;screeningExaminationType;lung-cancer-screening-pathway;Activity_12qrin2;Niedrigdosis-CT durchführen (§4, §5)
+Screening;screeningInformationConsultation;lung-cancer-screening-pathway;Activity_0e82ewp;Aufklärungsgespräch (§2 Abs.1 Nr.4)
+Screening;screeningInvitation;lung-cancer-screening-pathway;Activity_0o694d5;Versicherte Person zu LKS auffordern
+Screening;screeningInvitation;lung-cancer-screening-pathway;Event_1u8i3oa;Aufforderung versendet
+Screening;screeningReadingEvent;lung-cancer-screening-pathway;Activity_1tdikdp;Erstbefundung ohne CAD-Software (§5 Abs.1) durchführen
+Screening;screeningReadingEvent;lung-cancer-screening-pathway;Activity_1mvivag;Erstbefundung mit CAD-Software (§5 Abs.1) durchführen
+Screening;screeningReadingEvent;lung-cancer-screening-pathway;Activity_1ww2vbt;Zweitbefundung ohne CAD (§5 Abs.2) durchführen
+Screening;screeningReadingEvent;lung-cancer-screening-pathway;Activity_0mx6d87;Zweitbefundung mit CAD-Software (§5 Abs.2) durchführen
+Screening;screeningResultCategory;lung-cancer-screening-pathway;Activity_10riunt;Gemeinsame Beurteilung vornehmen (§5 Abs.3), Lane Erstbefunder
+Screening;screeningResultCategory;lung-cancer-screening-pathway;Activity_0gyncma;Gemeinsame Beurteilung vornehmen (§5 Abs.3), Lane Zweitbefunder
+Screening;screeningResultCategory;lung-cancer-screening-pathway;Gateway_10udrva;Befundkategorie?
+Screening;secondReadingRequest;lung-cancer-screening-pathway;Gateway_0mk0bmb;Kontroll- oder abklärungsbedürftiger Befund?
+Screening;secondReadingRequest;lung-cancer-screening-pathway;Activity_1rsqdi6;Zweitbefundung anordnen (§5 Abs.2)
+Screening;smokingInterruptionPeriod;lung-cancer-screening-pathway;Activity_0ya2ob0;Zulässigkeitsvoraussetzungen prüfen (§2)
+Screening;smokingStatusScreening;lung-cancer-screening-pathway;Activity_0ya2ob0;Zulässigkeitsvoraussetzungen prüfen (§2)
+Screening;structuredScreeningReport;lung-cancer-screening-pathway;Activity_12ef5s1;Rückmeldung übermitteln
+Screening;symptomAndLungCancerCareStatus;lung-cancer-screening-pathway;Activity_0ya2ob0;Zulässigkeitsvoraussetzungen prüfen (§2)
+Screening;symptomAndLungCancerCareStatus;lung-cancer-screening-pathway;Gateway_1whuu15;Voraussetzungen erfüllt?
+Screening;symptomAndLungCancerCareStatus;lung-cancer-screening-pathway;Activity_0l9ecr6;Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und §4 Abs.2)
+Screening;tobaccoCessationOfferScreening;lung-cancer-screening-pathway;Activity_0f2lkuk;Über Rauchentwöhnungsprogramm aufklären
+Screening;workupOutcome;lung-cancer-diagnostic-pathway;Activity_1s3kk4u;Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+Screening;workupOutcome;lung-cancer-overarching-pathway;Gateway_055e2yv;Lungenkarzinom gesichert?
+Treatment;adverseEventCtcae;lung-cancer-treatment-pathway;Activity_Monitoring;Monitoring (während Immun-(Kombinations-)Therapie) durchführen
+Treatment;adverseEventCtcaeGrade;lung-cancer-treatment-pathway;Activity_Monitoring;Monitoring (während Immun-(Kombinations-)Therapie) durchführen
+Treatment;brainMriUnderTherapy;lung-cancer-treatment-pathway;Activity_Radiol;radiologische Verlaufskontrolle durchführen
+Treatment;consultationModality;lung-cancer-treatment-pathway;Activity_Monitoring;Monitoring (während Immun-(Kombinations-)Therapie) durchführen
+Treatment;consultationModality;lung-cancer-treatment-pathway;Activity_Pat_Beschwerden;an Kontroll-/Monitoringtermin(en) teilnehmen
+Treatment;earlyPalliativeReferral;lung-cancer-palliative-care-pathway;Activity_16dcpgg;Angebot von Palliativberatung und -versorgung
+Treatment;earlyPalliativeReferral;lung-cancer-palliative-care-pathway;Gateway_1d40pgg;Patient:in nimmt Angebot an?
+Treatment;ecogPerformanceStatusSurveillance;lung-cancer-treatment-pathway;Activity_Monitoring;Monitoring (während Immun-(Kombinations-)Therapie) durchführen
+Treatment;immuneRelatedAdverseEvent;lung-cancer-treatment-pathway;Activity_Monitoring;Monitoring (während Immun-(Kombinations-)Therapie) durchführen
+Treatment;laboratoryPanelSurveillance;lung-cancer-treatment-pathway;Activity_Monitoring;Monitoring (während Immun-(Kombinations-)Therapie) durchführen
+Treatment;molecularResistanceFinding;lung-cancer-treatment-pathway;Activity_Resistenz;umfassende Resistenztestung durchführen
+Treatment;molecularRetestingCtdna;lung-cancer-treatment-pathway;Activity_Resistenz;umfassende Resistenztestung durchführen
+Treatment;patientReportedSymptomWeb;lung-cancer-palliative-care-pathway;Activity_063e0pm;Symptom- und Bedürfniserhebung
+Treatment;postInductionEvaluationDate;lung-cancer-treatment-pathway;Activity_Monitoring;Monitoring (während Immun-(Kombinations-)Therapie) durchführen
+Treatment;postInductionEvaluationDate;lung-cancer-treatment-pathway;Activity_Radiol;radiologische Verlaufskontrolle durchführen
+Treatment;postInductionEvaluationDate;lung-cancer-treatment-pathway;Activity_Pat_Beschwerden;an Kontroll-/Monitoringtermin(en) teilnehmen
+Treatment;qolEortcQlqC30;lung-cancer-treatment-pathway;Activity_Monitoring;Monitoring (während Immun-(Kombinations-)Therapie) durchführen
+Treatment;recistResponse;lung-cancer-treatment-pathway;Activity_Radiol;radiologische Verlaufskontrolle durchführen
+Treatment;restagingImagingDate;lung-cancer-treatment-pathway;Activity_Radiol;radiologische Verlaufskontrolle durchführen
+Treatment;surveillanceVisit;lung-cancer-treatment-pathway;Activity_Monitoring;Monitoring (während Immun-(Kombinations-)Therapie) durchführen
+Treatment;surveillanceVisit;lung-cancer-treatment-pathway;Activity_Pat_Beschwerden;an Kontroll-/Monitoringtermin(en) teilnehmen
+Treatment;systemicTherapyRegimen;lung-cancer-treatment-pathway;Activity_Chemo;Chemotherapie durchführen
+Treatment;systemicTherapyRegimen;lung-cancer-treatment-pathway;Activity_Immun;Immuntherapie durchführen
+Treatment;systemicTherapyRegimen;lung-cancer-treatment-pathway;Activity_Target;zielgerichtete Therapie durchführen
+Treatment;therapyLineNumber;lung-cancer-treatment-pathway;Activity_Chemo;Chemotherapie durchführen
+Treatment;therapyLineNumber;lung-cancer-treatment-pathway;Activity_Immun;Immuntherapie durchführen
+Treatment;therapyLineNumber;lung-cancer-treatment-pathway;Activity_Target;zielgerichtete Therapie durchführen
+Treatment;therapyLineNumber;lung-cancer-treatment-pathway;Gateway_Weiter;weitere Therapiephase / -linie? (Klinik/Zentrum)
+Treatment;weightChangePercent;lung-cancer-treatment-pathway;Activity_Monitoring;Monitoring (während Immun-(Kombinations-)Therapie) durchführen

@@ -12,6 +12,9 @@
 // modules of the MII core data set to input/fsh/mappings. Their sources are
 // catalog/mappings.csv of the checkout and mappings/european-models.csv of this
 // repository. mappings/mapping-remarks.csv limits entries that hold only in part.
+// It writes the tasks, decisions and events of the BPMN models that the catalogue
+// names for an element to mappings/catalogue-steps.csv. Their source are the
+// YAML files of the elements, because the catalogue has no table of them.
 // The generated files are not edited by hand. Change the catalogue instead.
 import fs from "node:fs";
 import path from "node:path";
@@ -194,6 +197,25 @@ export function renderMappings(phase, elements, rows, source, remarks = new Map(
   return `${head}\n\n${blocks.join("\n\n")}\n`;
 }
 
+// Entries of care_process.pathway_refs of one element file. A label can go on in
+// the next line, and quotes protect a label with a colon.
+export function stepReferences(yamlText) {
+  const block = yamlText.match(/^  pathway_refs:\n((?:  (?:- |  ).*\n)*)/m)?.[1] ?? "";
+  return block.split(/^  - /m).slice(1).map((entry) => {
+    const field = (name) => entry.match(new RegExp(`(?:^|\\n    )${name}: ((?:.|\\n      )*)`))?.[1].replace(/\n\s+/g, " ").replace(/^'(.*)'$/, "$1").replace(/''/g, "'").replace(/^"(.*)"$/, "$1");
+    const ref = { model: field("model")?.replace(/\.bpmn$/, ""), element_id: field("element_id"), label: field("label") };
+    if (Object.values(ref).some((v) => !v || v.includes(";"))) throw new Error(`unexpected entry of pathway_refs: ${entry}`);
+    return ref;
+  });
+}
+
+/** Table of the step references of all elements. The order is that of the elements, which are sorted by id. */
+export function renderSteps(elements, yamlOf) {
+  const rows = elements.filter((e) => PHASES[e.phase]).sort((a, b) => a.id.localeCompare(b.id, "en"))
+    .flatMap((e) => stepReferences(yamlOf(e)).map((r) => [PHASES[e.phase].id.slice("MiHUB".length, -"DataElements".length), e.name, r.model, r.element_id, r.label]));
+  return [["module", "element", "model", "element_id", "label"], ...rows].map((r) => r.join(";")).join("\n") + "\n";
+}
+
 export function generate(csvText, source, mappingTexts = [], remarkText = "") {
   const byPhase = {};
   for (const e of readElements(csvText)) (byPhase[e.phase] ??= []).push(e);
@@ -236,8 +258,8 @@ function main(argv) {
     console.error(`error: the checkout is not at ${version}`);
     process.exit(1);
   }
-  if (git("status", "--porcelain", "--", "catalog")) {
-    console.error("error: the directory catalog of the checkout has local changes");
+  if (git("status", "--porcelain", "--", "catalog", "elements")) {
+    console.error("error: the directories catalog and elements of the checkout have local changes");
     process.exit(1);
   }
   const read = (dir, name) => fs.readFileSync(path.join(dir, name), "utf8");
@@ -250,6 +272,11 @@ function main(argv) {
       console.log(`wrote ${path.relative(root, path.join(out, dir, name))}`);
     }
   }
+  const folder = Object.fromEntries(fs.readdirSync(path.join(catalog, "elements")).map((d) => [d.replaceAll("-", ""), d]));
+  const steps = renderSteps(readElements(read(catalog, "catalog/data-dictionary.csv")), (e) => read(catalog, `elements/${folder[e.phase]}/${e.name}.yaml`));
+  const table = path.join(arg("--out") ? out : path.join(root, "mappings"), "catalogue-steps.csv");
+  fs.writeFileSync(table, steps);
+  console.log(`wrote ${path.relative(root, table)}`);
   for (const [phase, n] of Object.entries(skipped)) console.log(`skipped phase ${phase}: ${n} element(s), no module assigned`);
 }
 

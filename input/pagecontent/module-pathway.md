@@ -27,7 +27,7 @@ Das Modul **Pfadrahmen** (Kürzel `pathway`) ist ein Entwurf.
 Der Pfad, sein Ablauf und seine Aktivitäten sind getrennte Artefakte. Die Trennung folgt CPG-on-FHIR.
 
 1. Die **Pfaddefinition** nennt die Teilpfade und verweist auf ihren Ablauf.
-2. Die **Ablaufdefinition** enthält die Schritte. Jeder Schritt trägt in `action.documentation` die Kennung seiner Aufgabe im BPMN-Modell und, soweit bekannt, die Rechtsgrundlage oder Leitlinie.
+2. Die **Ablaufdefinition** enthält die Schritte. Jeder Schritt trägt in `action.documentation` die Kennung seiner Aufgabe im BPMN-Modell und, soweit bekannt, die Rechtsgrundlage oder Leitlinie. Eingaben und Ausgaben stehen in `action.input` und `action.output`.
 3. Die **Aktivitätsdefinition** beschreibt, was in einem Schritt zu tun ist. Im Pfad einer Person wird daraus eine [Pfadaufgabe](StructureDefinition-mihub-pr-pathway-task.html).
 
 Die Reihenfolge steht nur in `relatedAction` mit der Beziehung `before-start`. Bedingungen und Rücksprünge stehen als Text in der Beschreibung des Schritts und sind nicht maschinenlesbar.
@@ -49,13 +49,53 @@ Der Rahmen umfasst alle Teilpfade des Pfadmodells. Ihre Abläufe sind Entwürfe,
 
 ### Übergreifender Ablauf
 
-Schritte, Beteiligte und Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Eingaben und Ausgaben sind Datenelemente des Katalogs. Sie stehen hier nur, wo das Modell ein passendes Datenobjekt nennt. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Die Richtung der Daten, die Bedingungen und die Quellen haben die Autoren zugeordnet. Eine fachliche Prüfung steht aus. Das Modell nennt als Beteiligten nur das Versorgungsnetzwerk, deshalb fehlen die Beteiligten.
+Schritte und Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Das Modell nennt als Beteiligten nur das Versorgungsnetzwerk, deshalb fehlen die Beteiligten. Die Bedingungen und die Richtung der Daten hat die KI vorgeschlagen. Eine fachliche Prüfung steht aus.
 
 {% include steps-pathway-de.md %}
 
 Die Wartezeit auf die Diagnostik von unter zwei Wochen steht als Frist im Ablauf. Sie stammt aus dem Modell.
 
-Folgende Datenobjekte des Modells haben im Katalog kein Datenelement: Behandlungsplan, Strukturierter Versorgungsplan, Empfehlungen des molekularen Tumorboards und Patienteninformationsmaterialien. Beim Nachsorgeplan sagt das Datenelement nur, ob ein Plan vorliegt.
+### Eingaben und Ausgaben
+
+Eingaben und Ausgaben sind Datenelemente des Katalogs. Die Zuordnung hat drei Quellen:
+
+1. **Katalog**: Er nennt zu 165 der 175 Datenelemente Aufgaben, Verzweigungen oder Ereignisse der BPMN-Modelle. Ein Element an einer Verzweigung oder einem Ereignis steht beim Schritt daneben.
+2. **BPMN-Modell**: Datenobjekte und Nachrichten des Modells ergänzen, was der Katalog nicht nennt.
+3. **Vorschlag**: Wo der nächste Schritt eine Angabe braucht und keine der beiden Quellen sie nennt, schlägt der Leitfaden sie vor. Diese Einträge tragen in den Tabellen einen Stern.
+
+Der Katalog sagt nicht, ob ein Schritt eine Angabe braucht oder liefert. Diese Richtung hat die KI vorgeschlagen. Fordert ein Schritt eine Untersuchung oder Leistung an, ist seine Ausgabe die Anforderung (`ServiceRequest`).
+
+164 der 175 Datenelemente kommen in einem Ablauf vor. Elf haben keinen Schritt:
+
+- Stammdaten: Geschlecht, Geburtsjahr, Name, Kontaktdaten, zuständige Hausarztpraxis und mitbehandelnde Stellen
+- Früherkennung: Antworten zur Entscheidungshilfe, Rückmeldung der Teilnehmenden, interdisziplinäre Fallkonferenz
+- Behandlung: strukturierter Verlaufsplan im Stadium IV
+- Nachsorge: Übergang in ein Früherkennungsprogramm, im Modell nur ein Endereignis
+
+Umgekehrt haben einige Datenobjekte der Modelle kein Datenelement im Katalog, zum Beispiel der Molekularstatus, die Lungenfunktion vor der Behandlung, der strukturierte Versorgungsplan, die Patienteninformationsmaterialien und die Unterlagen des Studieneinschlusses. Beim Nachsorgeplan sagt das Datenelement nur, ob ein Plan vorliegt.
+
+### Leitlinien und Rechtsgrundlagen
+
+Die Seiten der Teilpfade nennen je Schritt die Leitlinien und Rechtsgrundlagen. Jede Stelle, die ein BPMN-Modell angibt, ist mit der Quelle verglichen. Dazu kommen Stellen, die beim Abgleich als passend aufgefallen sind. Sie stehen in einer eigenen Spalte und tragen im Ablauf bei `action.documentation` einen Hinweis. Beides hat die KI erarbeitet. Eine fachliche Prüfung steht aus.
+
+Diese Fassungen lagen zugrunde, gelesen am 26.12.2026:
+
+| Quelle | Fassung |
+| --- | --- |
+| [S3-Leitlinie Lungenkarzinom](https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom), AWMF 020-007OL | Version 5.1, Juli 2026 |
+| [S3-Leitlinie Palliativmedizin](https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin), AWMF 128-001OL | Version 3.1, Dezember 2026 |
+| [Onkopedia, Lungenkarzinom, nicht-kleinzellig](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html) | April 2025 |
+| [Lungenkrebs-Früherkennungs-Verordnung (LuKrFrühErkV)](https://www.gesetze-im-internet.de/lukrfr_herkv/BJNR0A20A0024.html) | 15.05.2024 |
+| [Krebsfrüherkennungs-Richtlinie (KFE-RL)](https://www.g-ba.de/richtlinien/17/), Abschnitt D. III | 18.12.2025, in Kraft seit 12.03.2026 |
+
+Die Tabellen nennen nur Nummern und ersetzen die Leitlinie nicht. Viele Empfehlungen gelten nur unter Bedingungen, zum Beispiel für ein Stadium, eine Histologie oder einen molekularen Befund.
+
+{% include sources-pathway-de.md %}
+
+Beim Abgleich ist aufgefallen:
+
+- Version 5.1 der S3-Leitlinie Lungenkarzinom setzt Kapitel 6.7 zur Operabilität und Kapitel 15 zur Rehabilitation aus, weil sie veraltet sind. Das Modell vermerkt das.
+- Das Modell nennt für die S3-Leitlinie Palliativmedizin Version 3.0. Aktuell ist Version 3.1.
 
 ### Bezug zu CPG-on-FHIR und CRMI
 

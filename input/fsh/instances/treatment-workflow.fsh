@@ -2,9 +2,10 @@
 // Steps, participants and order come from the BPMN model
 // lung-cancer-treatment-pathway, v0.7.0-rc.3 (CC BY-SA 4.0). Message flows
 // between the participants count as order. Inputs and outputs are data
-// elements of the catalogue v0.3.0-rc.1 whose name matches the task or a data
-// object of the model. The catalogue itself assigns no element to a task of
-// this model. The assignment and the direction are a proposal of the authors.
+// elements of the catalogue. mappings/catalogue-steps.csv holds its references
+// to the model, mappings/step-data-elements.csv the basis of all other entries.
+// The direction is a proposal of the AI, see docs/analysis/A4-inputs-and-outputs.md.
+// scripts/step-sources.mjs writes the lines with the guidelines and regulations.
 // The model is under acceptance (version of 2026-12-03). No clinical review yet.
 
 Instance: mihub-pd-treatment-workflow
@@ -26,88 +27,120 @@ Description: "Ablauf des Teilpfads Behandlung vom Beginn der Behandlungsphase bi
 * insert Step(trial-enrolment, [["Studieneinschluss durchführen"]], [["Perform the inclusion in the study"]])
 * insert Note([["Bedingung: Der Behandlungsplan sieht einen Studieneinschluss vor. Allein oder ergänzend zu anderen Therapiearten. Der Austausch mit der Einwilligung ist wechselseitig."]], [["Condition: the treatment plan contains the inclusion in a study. Alone or in addition to other kinds of therapy. The exchange with the consent is mutual."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_Studie)
-* insert SourceS3([[Empfehlungen 8.119, 8.128, 8.131, 8.133 und 8.151]])
+* insert SourceS3Lung([[Empfehlungen 8.119, 8.128, 8.131, 8.133 und 8.151]])
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(tumour-board)
+* insert DataInput(PrimaryCare, tumorBoardDecision, CarePlan, [["Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung)"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-trial-enrolment"
 * insert Step(resection, [["Resektion durchführen"]], [["Perform the resection"]])
 * insert Note([["Bedingung: Der Behandlungsplan sieht eine Resektion vor. Parallel zu den anderen Therapiearten."]], [["Condition: the treatment plan contains a resection. In parallel with the other kinds of therapy."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_1tnk1np)
-* insert SourceS3([[Empfehlungen 8.8, 8.9, 8.13 bis 8.17, 8.23, 8.24, 8.46 bis 8.49, 8.54 und 8.58]])
+* insert SourceS3Lung([[Empfehlungen 8.8, 8.9, 8.13 bis 8.17, 8.23, 8.24, 8.46 bis 8.49, 8.54 und 8.58]])
+* insert SourceS3Lung([[Empfehlungen 8.35 bis 8.40, 8.56, 8.59, 9.4, 9.5 und 9.22]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(ptnm-staging)
+* insert DataInput(PrimaryCare, tumorBoardDecision, CarePlan, [["Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung)"]])
+* insert DataOutput(PrimaryCare, cancerTreatmentHistory, Procedure, [["Erfolgte Tumortherapie"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-resection"
 * insert Step(ptnm-staging, [["pTNM-Staging durchführen"]], [["Perform the pTNM staging"]])
 * insert Note([["Folgt auf die Resektion."]], [["Follows the resection."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_pTNM)
-* insert SourceS3([[Empfehlungen 8.16 und 8.38]])
+* insert SourceS3Lung([[Empfehlungen 8.16 und 8.38]])
+* insert SourceS3Lung([[Empfehlungen 6.45 bis 6.48, 6.52 bis 6.57 und 8.27]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(tumour-board)
 * insert DataOutput(PrimaryCare, tnmStage, Observation, [["TNM-Stadium / UICC-Stadiengruppe"]])
+* insert DataOutput(PrimaryCare, tumorHistology, Observation, [["Histologie"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-ptnm-staging"
 * insert Step(radiotherapy, [["Radiotherapie durchführen [LC SoS 6.1]"]], [["Perform the radiotherapy [LC SoS 6.1]"]])
 * insert Note([["Bedingung: Der Behandlungsplan sieht eine Radiotherapie vor. Parallel zu den anderen Therapiearten. Rücksprung hierher: nach den Kontrollen, wenn die Systemtherapie fortgesetzt wird."]], [["Condition: the treatment plan contains a radiotherapy. In parallel with the other kinds of therapy. Return to this step: after the controls, if the systemic therapy goes on."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_0vb4x4m)
-* insert SourceS3([[Empfehlungen 5.68, 8.8, 8.10, 8.11, 8.23, 8.24, 8.51, 8.56, 8.62 und 8.72 bis 8.74]])
+* insert SourceS3Lung([[Empfehlungen 8.8, 8.10, 8.11, 8.23, 8.24, 8.51, 8.56, 8.62 und 8.72 bis 8.74]])
+* insert SourceS3Lung([[Empfehlungen 8.12, 8.25, 8.52, 8.55, 8.61, 8.63, 8.65 bis 8.67, 8.71, 9.4, 9.7 bis 9.11, 9.13, 9.15 bis 9.17, 9.22, 9.26 bis 9.32 und 9.35 bis 9.37]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(operability)
 * insert Before(monitoring)
 * insert Before(radiological-control)
 * insert Before(resistance-testing)
 * insert Before(tumour-board)
+* insert DataInput(PrimaryCare, tumorBoardDecision, CarePlan, [["Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung)"]])
+* insert DataOutput(PrimaryCare, cancerTreatmentHistory, Procedure, [["Erfolgte Tumortherapie"]])
+* insert DataOutput(Aftercare, prophylacticCranialIrradiationStatus, Procedure, [["Prophylaktische Schädelbestrahlung (PCI) — Status"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-radiotherapy"
 * insert Step(chemotherapy, [["Chemotherapie durchführen"]], [["Perform the chemotherapy"]])
 * insert Note([["Bedingung: Der Behandlungsplan sieht eine Chemotherapie vor. Parallel zu den anderen Therapiearten. Rücksprung hierher: nach den Kontrollen, wenn die Systemtherapie fortgesetzt wird."]], [["Condition: the treatment plan contains a chemotherapy. In parallel with the other kinds of therapy. Return to this step: after the controls, if the systemic therapy goes on."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_Chemo)
-* insert SourceS3([[Empfehlungen 8.42, 8.46 bis 8.49, 8.54, 8.56 bis 8.58, 8.75, 8.82, 8.85, 8.91, 8.98, 8.104, 8.106, 8.107, 8.109, 8.117, 8.121, 8.122, 8.134, 8.137, 8.141 und 8.148 bis 8.150]])
+* insert SourceS3Lung([[Empfehlungen 8.42, 8.46 bis 8.49, 8.54, 8.56 bis 8.58, 8.75, 8.82, 8.85, 8.91, 8.98, 8.104, 8.106, 8.107, 8.109, 8.117, 8.121, 8.122, 8.134, 8.137, 8.141 und 8.148 bis 8.150]])
+* insert SourceS3Lung([[Empfehlungen 8.19, 8.20, 8.23 bis 8.25, 8.43 bis 8.45, 8.61, 8.63, 8.64, 8.70, 8.88, 8.89, 8.93, 8.94, 8.96, 8.101, 8.105, 8.155, 9.3, 9.4, 9.6, 9.11, 9.12, 9.15, 9.19 bis 9.21, 9.24, 9.25, 9.33 und 9.34]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(operability)
 * insert Before(monitoring)
 * insert Before(radiological-control)
 * insert Before(resistance-testing)
 * insert Before(tumour-board)
+* insert DataInput(PrimaryCare, tumorBoardDecision, CarePlan, [["Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung)"]])
 * insert DataOutput(Treatment, systemicTherapyRegimen, MedicationStatement, [["Aktuelles Systemtherapie-Regime"]])
 * insert DataOutput(Treatment, therapyLineNumber, Procedure, [["Therapielinie"]])
+* insert DataOutput(PrimaryCare, cancerTreatmentHistory, Procedure, [["Erfolgte Tumortherapie"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-chemotherapy"
 * insert Step(immunotherapy, [["Immuntherapie durchführen"]], [["Perform the immunotherapy"]])
 * insert Note([["Bedingung: Der Behandlungsplan sieht eine Immuntherapie vor. Parallel zu den anderen Therapiearten. Rücksprung hierher: nach den Kontrollen, wenn die Systemtherapie fortgesetzt wird."]], [["Condition: the treatment plan contains an immunotherapy. In parallel with the other kinds of therapy. Return to this step: after the controls, if the systemic therapy goes on."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_Immun)
-* insert SourceS3([[Empfehlungen 8.49, 8.54, 8.58, 8.61, 8.75, 8.82, 8.83, 8.85, 8.98, 8.99, 8.108, 8.121, 8.134, 8.141 und 8.148 bis 8.150]])
+* insert SourceS3Lung([[Empfehlungen 8.49, 8.54, 8.58, 8.61, 8.75, 8.82, 8.83, 8.85, 8.98, 8.99, 8.108, 8.121, 8.134, 8.141 und 8.148 bis 8.150]])
+* insert SourceS3Lung([[Empfehlungen 8.50, 8.63, 8.68, 8.86, 8.87, 8.90, 8.92, 8.95, 8.97, 8.101 bis 8.103, 8.105, 8.110, 8.155, 9.18 bis 9.20 und 9.23]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(operability)
 * insert Before(monitoring)
 * insert Before(radiological-control)
 * insert Before(resistance-testing)
 * insert Before(tumour-board)
+* insert DataInput(PrimaryCare, tumorBoardDecision, CarePlan, [["Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung)"]])
 * insert DataOutput(Treatment, systemicTherapyRegimen, MedicationStatement, [["Aktuelles Systemtherapie-Regime"]])
 * insert DataOutput(Treatment, therapyLineNumber, Procedure, [["Therapielinie"]])
+* insert DataOutput(PrimaryCare, cancerTreatmentHistory, Procedure, [["Erfolgte Tumortherapie"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-immunotherapy"
 * insert Step(targeted-therapy, [["Zielgerichtete Therapie durchführen"]], [["Perform the targeted therapy"]])
 * insert Note([["Bedingung: Der Behandlungsplan sieht eine zielgerichtete Therapie vor. Parallel zu den anderen Therapiearten. Rücksprung hierher: nach den Kontrollen, wenn die Systemtherapie fortgesetzt wird."]], [["Condition: the treatment plan contains a targeted therapy. In parallel with the other kinds of therapy. Return to this step: after the controls, if the systemic therapy goes on."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_Target)
-* insert SourceS3([[Empfehlungen 8.46 bis 8.48, 8.61, 8.106, 8.107, 8.111 bis 8.117, 8.123, 8.125, 8.126, 8.135, 8.137, 8.141, 8.144, 8.146 und 8.148 bis 8.150]])
+* insert SourceS3Lung([[Empfehlungen 8.46 bis 8.48, 8.61, 8.106, 8.107, 8.111 bis 8.117, 8.123, 8.125, 8.126, 8.135, 8.137, 8.141, 8.144, 8.146 und 8.148 bis 8.150]])
+* insert SourceS3Lung([[Empfehlungen 8.21, 8.63, 8.69, 8.105, 8.118, 8.121, 8.130, 8.140, 8.142 und 8.155]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(operability)
 * insert Before(monitoring)
 * insert Before(radiological-control)
 * insert Before(resistance-testing)
 * insert Before(tumour-board)
+* insert DataInput(PrimaryCare, tumorBoardDecision, CarePlan, [["Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung)"]])
 * insert DataOutput(Treatment, systemicTherapyRegimen, MedicationStatement, [["Aktuelles Systemtherapie-Regime"]])
 * insert DataOutput(Treatment, therapyLineNumber, Procedure, [["Therapielinie"]])
+* insert DataOutput(PrimaryCare, cancerTreatmentHistory, Procedure, [["Erfolgte Tumortherapie"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-targeted-therapy"
 * insert Step(other-therapy, [["Sonstige Therapie durchführen"]], [["Perform another therapy"]])
 * insert Note([["Bedingung: Der Behandlungsplan sieht eine sonstige Therapie vor. Das Modell nennt lokale Maßnahmen und lokal ablative Therapie. Parallel zu den anderen Therapiearten."]], [["Condition: the treatment plan contains another therapy. The model names local measures and local ablative therapy. In parallel with the other kinds of therapy."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_1mvnvbc)
-* insert SourceS3([[Empfehlungen 8.78, 8.156 und 8.160]])
+* insert SourceS3Lung([[Empfehlungen 8.78, 8.156 und 8.160]])
+* insert SourceS3Lung([[Kapitel 10, Empfehlungen 8.129, 8.158, 8.159 und 8.161]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(tumour-board)
+* insert DataInput(PrimaryCare, tumorBoardDecision, CarePlan, [["Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung)"]])
+* insert DataOutput(PrimaryCare, cancerTreatmentHistory, Procedure, [["Erfolgte Tumortherapie"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-other-therapy"
 * insert Step(end-of-life-care, [["Versorgung am Lebensende / Best Supportive Care durchführen"]], [["Provide end-of-life care or best supportive care"]])
 * insert Note([["Bedingung: Der Behandlungsplan sieht eine Versorgung am Lebensende oder Best Supportive Care vor. Parallel zu den anderen Therapiearten."]], [["Condition: the treatment plan contains end-of-life care or best supportive care. In parallel with the other kinds of therapy."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_1vyn60u)
+* insert SourceS3Lung([[Empfehlungen 8.2 bis 8.6 und 14.1 bis 14.9]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(practice-palliative-care)
 * insert Before(tumour-board)
+* insert DataInput(PrimaryCare, tumorBoardDecision, CarePlan, [["Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung)"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-end-of-life-care"
 * insert Step(attend-treatment, [["An Behandlungstermin(en) teilnehmen"]], [["Attend the treatment appointment(s)"]])
 * insert Note([["Parallel zu den Kontroll- und Monitoringterminen."]], [["In parallel with the appointments for controls and monitoring."]])
@@ -124,22 +157,30 @@ Description: "Ablauf des Teilpfads Behandlung vom Beginn der Behandlungsphase bi
 * insert Before(monitoring)
 * insert Before(attend-consultation)
 * insert Before(radiological-control)
+* insert DataInput(Treatment, surveillanceVisit, Encounter, [["Verlaufskontroll-Visite unter Systemtherapie (Anamnese und körperliche Untersuchung)"]])
+* insert DataInput(Treatment, consultationModality, Encounter, [["Kontaktform der Verlaufskontrolle (Präsenz / Video / Telefon)"]])
+* insert DataInput(Treatment, postInductionEvaluationDate, Encounter, [["Basisevaluation nach Abschluss der Induktionsbehandlung"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-attend-monitoring"
 * insert Step(radiological-control, [["Radiologische Verlaufskontrolle durchführen"]], [["Perform the radiological control"]])
 * insert Note([["Bedingung: Eine radiologische Verlaufskontrolle ist notwendig. Das Modell nennt eine Kontrolle nach 2, spätestens 3 Zyklen. Rücksprung: Wird die Systemtherapie fortgesetzt, folgen Therapien und Kontrollen erneut."]], [["Condition: a radiological control is necessary. The model names a control after 2, at the latest 3 cycles. Return: if the systemic therapy goes on, therapies and controls follow again."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_Radiol)
-* insert SourceS3([[Empfehlungen 8.31, 8.84, 8.100, 8.120, 8.132, 8.139, 8.143, 8.145 und 8.147]])
+* insert SourceS3Lung([[Empfehlungen 8.31, 8.84, 8.100, 8.120, 8.132, 8.139, 8.143, 8.145 und 8.147]])
+* insert SourceS3Lung([[Empfehlungen 9.26 und 16.9]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(resistance-testing)
 * insert Before(tumour-board)
 * insert DataOutput(Treatment, restagingImagingDate, Procedure, [["Restaging-Bildgebung Datum"]])
 * insert DataOutput(Treatment, recistResponse, Observation, [["RECIST-1.1-Therapieansprechen"]])
 * insert DataOutput(Treatment, brainMriUnderTherapy, Procedure, [["Schädel-MRT unter Systemtherapie (Verdacht oder Überwachung)"]])
+* insert DataOutput(Aftercare, brainMriFinding, DiagnosticReport, [["Schädel-MRT — Befund"]])
+* insert DataOutput(Treatment, postInductionEvaluationDate, Encounter, [["Basisevaluation nach Abschluss der Induktionsbehandlung"]])
+* insert DataOutput(PrimaryCare, currentTumorStatus, Observation, [["Aktueller Tumorstatus"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-radiological-control"
 * insert Step(operability, [["Funktionelle Operabilität überprüfen"]], [["Check the functional operability"]])
 * insert Note([["Bedingung: Eine Überprüfung der funktionellen Operabilität ist notwendig, zum Beispiel vor einer Resektion nach neoadjuvanter Therapie. Rücksprung: Wird die Systemtherapie fortgesetzt, folgen Therapien und Kontrollen erneut."]], [["Condition: a check of the functional operability is necessary, for example before a resection after neoadjuvant therapy. Return: if the systemic therapy goes on, therapies and controls follow again."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_Funkt)
-* insert SourceS3([[Empfehlung 8.31]])
+* insert SourceS3Lung([[Empfehlung 8.31]])
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(resistance-testing)
 * insert Before(tumour-board)
@@ -147,7 +188,9 @@ Description: "Ablauf des Teilpfads Behandlung vom Beginn der Behandlungsphase bi
 * insert Step(monitoring, [["Monitoring (während Immun-(Kombinations-)Therapie) durchführen"]], [["Perform the monitoring (during immunotherapy, alone or in combination)"]])
 * insert Note([["Bedingung: Der Behandlungsplan sieht ein Monitoring vor. Rücksprung: Wird die Systemtherapie fortgesetzt, folgen Therapien und Kontrollen erneut."]], [["Condition: the treatment plan contains a monitoring. Return: if the systemic therapy goes on, therapies and controls follow again."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_Monitoring)
-* insert SourceS3([[Empfehlungen 8.87 und 8.102]])
+* insert SourceS3Lung([[Empfehlungen 8.87 und 8.102]])
+* insert SourceS3Lung([[Empfehlungen 8.103, 16.2 und 16.9]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(resistance-testing)
 * insert Before(tumour-board)
@@ -157,11 +200,19 @@ Description: "Ablauf des Teilpfads Behandlung vom Beginn der Behandlungsphase bi
 * insert DataOutput(Treatment, immuneRelatedAdverseEvent, AdverseEvent, [["Immunvermittelte Nebenwirkung (irAE)"]])
 * insert DataOutput(Treatment, laboratoryPanelSurveillance, DiagnosticReport, [["Basislabor unter Systemtherapie"]])
 * insert DataOutput(Treatment, ecogPerformanceStatusSurveillance, Observation, [["ECOG Performance Status (Surveillance)"]])
+* insert DataOutput(Treatment, consultationModality, Encounter, [["Kontaktform der Verlaufskontrolle (Präsenz / Video / Telefon)"]])
+* insert DataOutput(Treatment, postInductionEvaluationDate, Encounter, [["Basisevaluation nach Abschluss der Induktionsbehandlung"]])
+* insert DataOutput(Aftercare, physicalExaminationFinding, Observation, [["Körperliche Untersuchung — Befund"]])
+* insert DataOutput(Treatment, weightChangePercent, Observation, [["Gewichtsverlust (%)"]])
+* insert DataOutput(Treatment, qolEortcQlqC30, Observation, [["EORTC QLQ-C30 Globalskala"]])
+* insert DataOutput(PrimaryCare, treatmentSideEffectOrComplication, Condition, [["Nebenwirkung / Komplikation der Tumortherapie (als Diagnose)"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-monitoring"
 * insert Step(resistance-testing, [["Umfassende Resistenztestung durchführen"]], [["Perform the comprehensive test for resistance"]])
 * insert Note([["Bedingung: Die Systemtherapie endet, und die Erkrankung schreitet unter zielgerichteter Therapie fort."]], [["Condition: the systemic therapy ends and the disease progresses under targeted therapy."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_Resistenz)
-* insert SourceS3([[Empfehlungen 8.124, 8.127 und 8.136]])
+* insert SourceS3Lung([[Empfehlungen 8.124, 8.127 und 8.136]])
+* insert SourceS3Lung([[Empfehlungen 6.65 und 6.66]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(tumour-board)
 * insert DataOutput(Treatment, molecularRetestingCtdna, DiagnosticReport, [["Molekulares Retesting (ctDNA / Re-Biopsie)"]])
@@ -170,19 +221,29 @@ Description: "Ablauf des Teilpfads Behandlung vom Beginn der Behandlungsphase bi
 * insert Step(tumour-board, [["Thorax-Onkologisches Tumorboard durchführen"]], [["Hold the thoracic oncology tumour board"]])
 * insert Note([["Das Tumorboard bewertet die Ergebnisse und passt den Behandlungsplan an."]], [["The tumour board assesses the results and adapts the treatment plan."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_Tumorboard)
-* insert SourceS3([[Empfehlungen 8.18, 8.24, 8.41, 8.62, 8.119, 8.128, 8.131, 8.133, 8.137, 8.138, 8.141, 8.157 und 8.160]])
+* insert SourceS3Lung([[Empfehlungen 8.18, 8.24, 8.41, 8.62, 8.119, 8.128, 8.131, 8.133, 8.137, 8.138, 8.141, 8.157 und 8.160]])
+* insert SourceS3Lung([[Empfehlungen 8.117, 8.120, 8.129, 8.132, 8.139, 8.143, 8.145, 8.147 und 17.2]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert Before(patient-consultation)
 * insert DataInput(Treatment, recistResponse, Observation, [["RECIST-1.1-Therapieansprechen"]])
 * insert DataInput(Treatment, molecularResistanceFinding, Observation, [["Molekulares Resistenzergebnis"]])
 * insert DataOutput(PrimaryCare, tumorBoardDecision, CarePlan, [["Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung)"]])
+* insert DataOutput(PrimaryCare, currentTumorStatus, Observation, [["Aktueller Tumorstatus"]])
+* insert DataOutput(PrimaryCare, treatmentIntent, Procedure, [["Therapieintention"]])
+* insert DataOutput(Aftercare, prophylacticCranialIrradiationStatus, Procedure, [["Prophylaktische Schädelbestrahlung (PCI) — Status"]])
+* insert DataOutput(Aftercare, brainMetastasisRiskProfile, RiskAssessment, [["Individuelles Risiko für zerebrale Metastasierung"]])
+* insert DataOutput(PrimaryCare, recommendationsForPrimaryCare, CarePlan, [["Empfehlungen / weiteres Prozedere für die Hausarztpraxis"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-tumour-board"
 * insert Step(patient-consultation, [["Patientengespräch führen"]], [["Hold the patient consultation"]])
 * insert Note([["Rücksprung: Folgt eine weitere Therapiephase oder Therapielinie, beginnt der Ablauf erneut mit den Therapiearten. Andernfalls geht er in die Nachsorge über."]], [["Return: if another phase or line of therapy follows, the sequence starts again with the kinds of therapy. Otherwise it passes to the aftercare."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_PatGespr)
-* insert SourceS3([[Empfehlungen 8.42, 8.46 bis 8.50 und 8.58]])
+* insert SourceS3Lung([[Empfehlungen 8.42, 8.46 bis 8.50 und 8.58]])
+* insert SourceS3Lung([[Empfehlungen 7.1, 7.3 bis 7.6, 7.9 und 8.77]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Klinik/Zentrum]], [[Hospital or centre]])
 * insert DataInput(PrimaryCare, tumorBoardDecision, CarePlan, [["Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung)"]])
+* insert DataOutput(PrimaryCare, treatmentStatus, Observation, [["Therapiestatus"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-patient-consultation"
 * insert Step(attend-consultation, [["An Patientengespräch teilnehmen"]], [["Take part in the patient consultation"]])
 * insert Note([["Rücksprung: Ist eine weitere Therapiephase oder Therapielinie vereinbart, beginnt der Ablauf der Person erneut. Andernfalls geht er in die Nachsorge über."]], [["Return: if another phase or line of therapy is agreed, the sequence of the person starts again. Otherwise it passes to the aftercare."]])
@@ -194,10 +255,20 @@ Description: "Ablauf des Teilpfads Behandlung vom Beginn der Behandlungsphase bi
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_HA_Mitbetreuung)
 * insert Actor(practitioner, [[Hausärztliche Praxis]], [[General practice]])
 * insert Before(practice-coordination)
+* insert DataInput(PrimaryCare, reasonForEncounter, Encounter, [["Beratungsanlass / Symptome"]])
+* insert DataInput(PrimaryCare, currentMedicationPlan, MedicationRequest, [["Aktuelle Medikation / Medikationsplan (BMP/eMP)"]])
+* insert DataOutput(PrimaryCare, acuteIntercurrentIllness, Condition, [["Akute (interkurrente) Erkrankung"]])
+* insert DataOutput(PrimaryCare, treatmentSideEffectOrComplication, Condition, [["Nebenwirkung / Komplikation der Tumortherapie (als Diagnose)"]])
+* insert DataOutput(PrimaryCare, standardizedAssessmentScore, Observation, [["Standardisiertes Assessment (Score)"]])
+* insert DataOutput(PrimaryCare, immunizationStatus, Immunization, [["Impfstatus"]])
+* insert DataOutput(PrimaryCare, workIncapacityCertificate, Condition, [["Arbeitsunfähigkeit (AU)"]])
+* insert DataOutput(PrimaryCare, lastPracticeContactDate, Encounter, [["Letzter Kontakt in der Hausarztpraxis"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-practice-co-treatment"
 * insert Step(practice-palliative-care, [["Allgemeine ambulante Palliativversorgung durchführen"]], [["Provide the general outpatient palliative care"]])
 * insert Note([["Bedingung: Eine Palliativversorgung ist vorgesehen. Parallel zur Mitbetreuung."]], [["Condition: palliative care is intended. In parallel with the co-treatment."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_HA_AAPV)
+* insert SourceS3Palliative([[Empfehlung 5.6]])
+* insert ProposedSource
 * insert Actor(practitioner, [[Hausärztliche Praxis]], [[General practice]])
 * insert Before(practice-coordination)
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-practice-palliative-care"
@@ -205,6 +276,7 @@ Description: "Ablauf des Teilpfads Behandlung vom Beginn der Behandlungsphase bi
 * insert Note([["Rücksprung: Folgt eine weitere Therapiephase oder Therapielinie, beginnt die Mitbetreuung erneut. Andernfalls geht der Ablauf in die Nachsorge über."]], [["Return: if another phase or line of therapy follows, the co-treatment starts again. Otherwise the sequence passes to the aftercare."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_HA_Arztbrief)
 * insert Actor(practitioner, [[Hausärztliche Praxis]], [[General practice]])
+* insert DataOutput(PrimaryCare, treatmentStatus, Observation, [["Therapiestatus"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-practice-coordination"
 
 Instance: mihub-ad-treatment-trial-consent

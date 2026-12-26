@@ -16,6 +16,8 @@ The module **Primary care** (short name `primarycare`) is a draft. It does not c
 
 All data elements are author drafts and not clinically reviewed.
 
+32 of the 38 data elements occur as an input or output in the sequences of the sub-pathways. The other six are master data.
+
 > [TODO: Describe the profiles, value sets and examples of the module Primary care once they exist.]
 {: .ig-highlight .ig-highlight-grey}
 

@@ -9,18 +9,18 @@ Der Studieneinschluss ist im Pfadmodell als eigener Teilpfad beschrieben. Er ist
 
 ### Einordnung
 
-Das Modell beschreibt ein bestimmtes Programm an zwei Standorten mit den dort genutzten Systemen. Es ist kein allgemeiner Ablauf für jede Studie. Der Ablauf in FHIR übernimmt deshalb die Aufgaben des Modells, aber es gibt dafür keine Aktivitätsdefinitionen, keine Datenelemente und keine Profile. Der übergreifende Ablauf des [Pfadrahmens](module-pathway.html) verweist auf ihn.
+Das Modell beschreibt ein bestimmtes Programm an zwei Standorten mit den dort genutzten Systemen. Es ist kein allgemeiner Ablauf für jede Studie. Der Ablauf in FHIR übernimmt deshalb die Aufgaben des Modells, aber es gibt dafür keine Aktivitätsdefinitionen, keine eigenen Datenelemente und keine Profile. Der übergreifende Ablauf des [Pfadrahmens](module-pathway.html) verweist auf ihn.
 
 ### Ablauf
 
-Die Schritte stehen in [Ablauf des Studieneinschlusses](PlanDefinition-mihub-pd-study-inclusion-workflow.html). Alle 67 Aufgaben des Modells, die Beteiligten und die Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Die Bedingungen hat die KI aus dem Modell in Worte gefasst. Eine fachliche Prüfung steht aus.
+Die Schritte stehen in [Ablauf des Studieneinschlusses](PlanDefinition-mihub-pd-study-inclusion-workflow.html). Alle 67 Aufgaben des Modells, die Beteiligten und die Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Eingaben und Ausgaben sind Datenelemente aus anderen Phasen des Katalogs. Wie sie zugeordnet sind, steht auf der Seite [Pfadrahmen](module-pathway.html#eingaben-und-ausgaben). Die Bedingungen und die Richtung der Daten hat die KI vorgeschlagen. Eine fachliche Prüfung steht aus. Das Modell nennt keine Leitlinie und keine Rechtsgrundlage.
 
 {% include steps-study-de.md %}
 
 ### Offene Punkte
 
 - Ob der Leitfaden einen allgemeinen Ablauf für Studien braucht, ist offen.
-- Der Katalog der Datenelemente hat für den Studieneinschluss keine Datenelemente.
+- Der Katalog hat für den Studieneinschluss keine eigene Phase. Kein Datenelement gibt es zum Beispiel für die Einwilligung, den Anforderungsschein, den Tumorzellgehalt und das humangenetische Gutachten.
 - Eine Aufgabe trägt im Modell eine E-Mail-Adresse im Namen. Der Ablauf lässt sie weg.
 
 Die Liste aller Artefakte steht unter [Artefakte](artifacts.html).

@@ -89,6 +89,15 @@ test("table numbers the steps and names the steps before", () => {
   assert.deepEqual(lines.slice(0, 5), ["| Nr. | Schritt | Folgt auf |", "| --- | --- | --- |", "| 1 | a |  |", "| 2 | b | 1 |", "| 3 | c | 1, 2 |"]);
 });
 
+test("table marks a request and a proposal and explains the marks", () => {
+  const steps = [{ id: "a", title: { en: "a" }, note: { en: "" }, actors: [], next: [], inputs: [{ element: "M.x", label: "X" }], outputs: [{ element: "M.y", label: "Y", request: true }, { element: "M.x", label: "X" }] }];
+  const basis = [{ model: "m", step: "a", direction: "input", module: "M", element: "x", basis: "proposal" }, { model: "m", step: "a", direction: "output", module: "M", element: "x", basis: "model" }];
+  const lines = table({ model: "m", steps }, "en", basis).trimEnd().split("\n");
+  assert.equal(lines[2], "| 1 | a | X \\* | Y (request)<br/>X |");
+  assert.deepEqual(lines.slice(3).map((l) => l.slice(0, 11)), ["{: .grid}", "", "(request): ", "", "\\* Proposal"]);
+  assert.equal(table({ model: "other", steps: [{ ...steps[0], outputs: [] }] }, "en", basis).split("\n").length, 5);
+});
+
 test("args splits a call and keeps commas in double brackets", () => {
   assert.deepEqual(args('indication, [["Prüfen (§3, 4)"]], [[Erste Praxis]], <=, 14'), ["indication", "Prüfen (§3, 4)", "Erste Praxis", "<=", "14"]);
 });

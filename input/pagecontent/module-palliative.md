@@ -20,13 +20,24 @@ Alle Datenelemente sind Autorenentwürfe und nicht klinisch geprüft.
 
 ### Ablauf
 
-Schritte, Beteiligte und Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Eingaben und Ausgaben stammen aus der Palliativversorgung, der Verlaufskontrolle unter Therapie und der hausärztlichen Versorgung. Der Katalog ordnet sie keiner Aufgabe dieses Modells zu. Die Zuordnung, die Richtung der Daten, die Bedingungen und die Quellen sind ein Vorschlag, den die KI erstellt hat. Eine fachliche Prüfung steht aus.
+Schritte, Beteiligte und Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Eingaben und Ausgaben sind Datenelemente des Katalogs. Wie sie zugeordnet sind, steht auf der Seite [Pfadrahmen](module-pathway.html#eingaben-und-ausgaben). Die Bedingungen und die Richtung der Daten hat die KI vorgeschlagen. Eine fachliche Prüfung steht aus.
 
 {% include steps-palliative-de.md %}
 
+### Leitlinien und Rechtsgrundlagen
+
+Die Tabelle nennt je Schritt die Stellen, die das BPMN-Modell angibt, und weitere, die der Abgleich mit der Quelle vorschlägt. Fassungen und Vorgehen stehen auf der Seite [Pfadrahmen](module-pathway.html#leitlinien-und-rechtsgrundlagen). Eine fachliche Prüfung steht aus.
+
+{% include sources-palliative-de.md %}
+
+Beim Abgleich ist aufgefallen:
+
+- Das Modell nennt die Empfehlungen mit Kürzeln und ohne Fassung. Der Abgleich bezieht sie auf Version 5.1 der S3-Leitlinie Lungenkarzinom und auf Version 3.1 der S3-Leitlinie Palliativmedizin.
+- Für 13 Empfehlungen der S3-Leitlinie Palliativmedizin nennt das Modell A oder B. Die Leitlinie führt sie als Expertenkonsens (EK) ohne Grad.
+- Für den Umgang mit Todeswünschen (Kapitel 20) und für die Begleitung der Angehörigen vor der Sterbephase (Kapitel 7) hat das Modell keinen eigenen Schritt.
+
 ### Offene Punkte
 
-- Das Modell nennt Empfehlungen zweier Leitlinien mit Kürzeln und ohne Fassung. Der Ablauf übernimmt sie deshalb nicht als Quelle.
 - Aus der Basisversorgung, der Beratung und der Sterbephase kann das Modell einzelne Maßnahmen auswählen. Diese Auswahl steht nur als Text im Ablauf.
 - Die Person und ihre Angehörigen haben im Modell keine eigene Rolle.
 - Das Angebot in den ersten zwei Monaten steht als Text, weil das Modell keinen Schritt für die Diagnose hat, ab dem die Frist läuft.

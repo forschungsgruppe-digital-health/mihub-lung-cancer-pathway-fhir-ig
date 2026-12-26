@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { elementPaths, parseCsv, readElements, generate, renderModel } from "./generate-logical-models.mjs";
+import { elementPaths, parseCsv, readElements, generate, renderModel, renderSteps, stepReferences } from "./generate-logical-models.mjs";
 
 const HEADER = "id*;phase*;label_de*;name*;definition_de*;datatype*;cardinality*";
 const SOURCE = { version: "v1.2.3", commit: "a".repeat(40) };
@@ -80,4 +80,13 @@ test("generate writes the mappings to the modules of the MII core data set with 
   assert.match(fsh, /\* aName -> "mii-pr-y: Observation\.component:percentPredicted\.valueQuantity" "Nur für \\"A\\"\."$/m);
   assert.deepEqual(fsh.match(/^Id: .*$/gm), ["Id: mii-pro", "Id: mii-lungenfunktion"]);
   assert.throws(() => generate(csv, SOURCE, [catalog], remark.replace("mii-pr-y", "mii-pr-z")), /remark without a mapping/);
+});
+
+test("stepReferences reads the entries, also with a label in two lines or in quotes", () => {
+  const yaml = ["care_process:", "  trigger: x", "  pathway_refs:", "  - model: lung-a.bpmn", "    element_id: Activity_1", "    label: Befunde besprechen und", "      weiter", "  - model: lung-b.bpmn", "    element_id: Gateway_2", "    label: 'Weiter: ''ja''?'", "  notes: n", "evidence:", "  - model: other", ""].join("\n");
+  const refs = [{ model: "lung-a", element_id: "Activity_1", label: "Befunde besprechen und weiter" }, { model: "lung-b", element_id: "Gateway_2", label: "Weiter: 'ja'?" }];
+  assert.deepEqual(stepReferences(yaml), refs);
+  assert.deepEqual(stepReferences("care_process:\n  trigger: x\n"), []);
+  assert.throws(() => stepReferences(yaml.replace("    element_id: Activity_1\n", "")), /unexpected entry/);
+  assert.equal(renderSteps([{ id: "b", phase: "followup", name: "bName" }, { id: "a", phase: "otherphase", name: "aName" }], () => yaml).split("\n")[1], "Aftercare;bName;lung-a;Activity_1;Befunde besprechen und weiter");
 });

@@ -1,9 +1,9 @@
 // Module screening. Draft, not reviewed clinically.
 //
 // Questionnaire of the eligibility check, FHIR R4 with Structured Data Capture
-// (SDC) 4.0.0. The items follow the data elements that the catalogue v0.3.0-rc.1
-// assigns to the tasks "Zulässigkeitsvoraussetzungen prüfen", "Aufklärungsgespräch",
-// "Über Rauchentwöhnungsprogramm aufklären" and "Einwilligung zur Befundübermittlung
+// (SDC) 4.0.0. The items follow the data elements that the catalogue assigns to the
+// tasks "Zulässigkeitsvoraussetzungen prüfen", "Aufklärungsgespräch", "Über
+// Rauchentwöhnungsprogramm aufklären" and "Einwilligung zur Befundübermittlung
 // einholen". item.definition names the element of the logical model.
 //
 // Calculation (LuKrFrühErkV, sections 1 (2) and 2 (1) no. 3, read on 2026-12-25).

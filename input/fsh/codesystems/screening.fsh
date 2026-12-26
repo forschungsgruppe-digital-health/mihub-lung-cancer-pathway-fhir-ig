@@ -1,6 +1,6 @@
 // Answers of the questionnaire of the eligibility check. Codes and German texts
-// follow the value lists of the catalogue of data elements v0.3.0-rc.1, which found
-// no standard code for them. They are provisional and not reviewed clinically.
+// follow the value lists of the catalogue of data elements, which found no standard
+// code for them. They are provisional and not reviewed clinically.
 // participationDecision: the catalogue names a SNOMED CT code for "no participation".
 // It is not in the allowlist yet, so "abgelehnt" stands in for it.
 

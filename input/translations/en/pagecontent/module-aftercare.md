@@ -20,15 +20,28 @@ All data elements are author drafts and not clinically reviewed.
 
 ### Sequence
 
-Steps, participants and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. A test compares the sequence with the model on every change. Inputs and outputs come from the aftercare and primary care. The catalogue assigns them to no task of this model. The assignment, the direction of the data, the conditions and the sources are a proposal made by the AI. A clinical review is pending. The labels of the data are in German only.
+Steps, participants and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. A test compares the sequence with the model on every change. Inputs and outputs are data elements of the catalogue. Their labels are in German only. The page [Pathway frame](module-pathway.html#inputs-and-outputs) describes how they are assigned. The conditions and the direction of the data are a proposal made by the AI. A clinical review is pending.
 
 {% include steps-aftercare-en.md %}
+
+### Guidelines and regulations
+
+For each step the table names the places that the BPMN model states and further ones that the comparison with the source proposes. The page [Pathway frame](module-pathway.html#guidelines-and-regulations) names the versions and the method. A clinical review is pending.
+
+{% include sources-aftercare-en.md %}
+
+Findings of the comparison:
+
+- The schedule of the model agrees with table 12 of the Onkopedia guideline on non-small cell carcinoma. The model has no schedule for small cell carcinoma. Onkopedia names one in table 9 of the [guideline on SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html).
+- The S3 guideline plans a physical examination at every appointment (16.7). In the model it is an individual decision.
+- After 5 years the S3 guideline recommends the inclusion in a screening programme (16.7). The model has only an end event for it.
 
 ### Open points
 
 - The model names two schedules for the appointments, one from the S3 guideline and one from Onkopedia. The sequence points to the aftercare plan and holds no interval.
 - For the aftercare plan the data element of the catalogue only states whether a plan exists. A profile for the plan is still missing.
 - The symptom work-up and the requests and prescriptions are sub-processes in the model. Their tasks are steps of their own in the sequence.
-- The transition to the care for long-term survivors is an end event without a task in the model.
+- The transition to the care for long-term survivors is an end event without a task in the model. The ways out of the gateway before it ("further treatment necessary?") look swapped.
+- The model asks for a recurrence or a new tumour only after unremarkable imaging.
 
 The list of all artifacts is under [Artifacts](artifacts.html).

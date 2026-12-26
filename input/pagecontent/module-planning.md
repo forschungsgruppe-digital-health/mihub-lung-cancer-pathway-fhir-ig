@@ -17,13 +17,25 @@ Das Modul **Behandlungsplanung** (Kürzel `planning`) ist ein Entwurf. Es enthä
 
 ### Ablauf
 
-Schritte, Beteiligte und Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Der Katalog hat für diesen Teilpfad keine eigenen Datenelemente. Eingaben und Ausgaben stammen aus der hausärztlichen Versorgung. Der Katalog ordnet sie keiner Aufgabe dieses Modells zu. Die Zuordnung, die Richtung der Daten, die Bedingungen und die Quellen sind ein Vorschlag, den die KI erstellt hat. Eine fachliche Prüfung steht aus.
+Schritte, Beteiligte und Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Der Katalog hat für diesen Teilpfad keine eigenen Datenelemente. Eingaben und Ausgaben stammen aus der hausärztlichen Versorgung und der Nachsorge. Wie sie zugeordnet sind, steht auf der Seite [Pfadrahmen](module-pathway.html#eingaben-und-ausgaben). Die Bedingungen und die Richtung der Daten hat die KI vorgeschlagen. Eine fachliche Prüfung steht aus.
 
 {% include steps-planning-de.md %}
 
+### Leitlinien und Rechtsgrundlagen
+
+Die Tabelle nennt je Schritt die Stellen, die das BPMN-Modell angibt, und weitere, die der Abgleich mit der Quelle vorschlägt. Fassungen und Vorgehen stehen auf der Seite [Pfadrahmen](module-pathway.html#leitlinien-und-rechtsgrundlagen). Eine fachliche Prüfung steht aus.
+
+{% include sources-planning-de.md %}
+
+Beim Abgleich ist aufgefallen:
+
+- Alle Quellen des Modells liegen in Kapitel 6.7 der S3-Leitlinie zur Operabilität. Version 5.1 setzt dieses Kapitel aus, weil es veraltet ist und überarbeitet wird.
+- Gültig sind zur Operabilität und Resektabilität die Empfehlungen 8.26 und 8.28 bis 8.31. Im Stadium II und III soll die Diagnostik dafür nicht älter als 4 Wochen sein (8.29).
+- Im Stadium IV soll die Entscheidung möglichst innerhalb von 10 Arbeitstagen nach der Diagnose fallen (8.79). Das Modell nennt keine Frist.
+
 ### Offene Punkte
 
-- Der Katalog braucht Datenelemente für die Lungenfunktion vor der Behandlung, das Risiko der Resektion, den Behandlungsplan und die Entscheidung der Person.
+- Der Katalog hat kein Datenelement für die Lungenfunktion vor der Behandlung, das Risiko der Resektion und die Entscheidung der Person. Der Behandlungsplan steht als Teil des Tumorboardbeschlusses im Ablauf.
 - Das Modell versieht den Zusatz „Diagnosestellung“ beim Patientengespräch mit einem Fragezeichen.
 - Den Rücksprung in die Diagnostik beschreibt der Schritt „Patientengespräch“ als Text.
 

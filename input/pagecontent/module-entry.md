@@ -19,14 +19,25 @@ Alle Datenelemente sind Autorenentwürfe und nicht klinisch geprüft.
 
 ### Ablauf
 
-Schritte, Beteiligte und Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Eingaben und Ausgaben sind Datenelemente des Katalogs. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Die Richtung der Daten, die Bedingungen und die Quellen haben die Autoren zugeordnet. Eine fachliche Prüfung steht aus.
+Schritte, Beteiligte und Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Eingaben und Ausgaben sind Datenelemente des Katalogs. Wie sie zugeordnet sind, steht auf der Seite [Pfadrahmen](module-pathway.html#eingaben-und-ausgaben). Die Bedingungen und die Richtung der Daten hat die KI vorgeschlagen. Eine fachliche Prüfung steht aus.
 
 {% include steps-entry-de.md %}
 
+### Leitlinien und Rechtsgrundlagen
+
+Die Tabelle nennt je Schritt die Stellen, die das BPMN-Modell angibt, und weitere, die der Abgleich mit der Quelle vorschlägt. Fassungen und Vorgehen stehen auf der Seite [Pfadrahmen](module-pathway.html#leitlinien-und-rechtsgrundlagen). Eine fachliche Prüfung steht aus.
+
+{% include sources-entry-de.md %}
+
+Beim Abgleich ist aufgefallen:
+
+- Für einen Rundherd empfiehlt die S3-Leitlinie CT-Kontrollen ab 5 mm bis unter 8 mm (6.33) und die pathologische Klärung über 8 mm (6.42). Genau 8 mm nennt sie nicht. Das Modell beginnt die Klärung bei 8 mm.
+- Das Modell unterscheidet subsolide Rundherde nicht (6.38 bis 6.40). Eine PET-CT bei einem Malignitätsrisiko über 10 Prozent (6.41) hat keinen eigenen Schritt.
+- Den Weg zur Operation oder Strahlentherapie ohne vorherige Biopsie (6.43, 6.44) zeigt das Modell nicht.
+
 ### Offene Punkte
 
-- Der Katalog nennt das Datum der Röntgenaufnahme auch bei der Aufgabe „Röntgen-Thorax veranlassen“. Hier steht es nur beim Schritt, der die Aufnahme macht.
-- Für die Rückmeldung an die Praxis und für die Empfehlung an Pneumologie oder Zentrum hat der Katalog kein eigenes Dokument.
+- Für die Rückmeldung an die Praxis und für die Empfehlung an Pneumologie oder Zentrum hat der Katalog kein eigenes Dokument. Die Schritte nennen ersatzweise den Befund und die Empfehlung zum weiteren Vorgehen.
 - Der Weg über die Notaufnahme endet im Modell ohne weitere Aufgabe.
 
 Die Liste aller Artefakte steht unter [Artefakte](artifacts.html).

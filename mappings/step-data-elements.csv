@@ -1,0 +1,213 @@
+model;step;direction;module;element;basis;evidence
+lung-cancer-aftercare-pathway;first-appointment;input;PrimaryCare;dischargeOrVisitReport;model;Nachricht „Arztbrief mit Nachsorgeplan“
+lung-cancer-aftercare-pathway;first-appointment;input;Aftercare;structuredFollowUpPlan;model;Nachricht „Arztbrief mit Nachsorgeplan“
+lung-cancer-aftercare-pathway;arrange-appointment;output;PrimaryCare;plannedFollowUpAppointment;model;Datenobjekt „(Erster) Termin“
+lung-cancer-aftercare-pathway;take-over;input;PrimaryCare;referralOrder;model;Datenobjekt „Überweisung (Papier)“
+lung-cancer-aftercare-pathway;take-over;input;PrimaryCare;dischargeOrVisitReport;model;Datenobjekt „Arztbrief mit Vorbefunden (Papier)“
+lung-cancer-aftercare-pathway;history;input;PrimaryCare;dischargeOrVisitReport;model;Datenobjekt „Arztbrief mit Vorbefunden (Papier)“
+lung-cancer-aftercare-pathway;history;input;Aftercare;structuredFollowUpPlan;model;Datenobjekt „Nachsorgeplan (Ziele, u. a. Rauchstopp)“
+lung-cancer-aftercare-pathway;lifestyle-counselling;input;Aftercare;smokingStatus;catalogue;Verzweigung „Hohes Risiko vorhanden (z. B. aktiver Raucher)?“
+lung-cancer-aftercare-pathway;scope-of-examination;input;Aftercare;structuredFollowUpPlan;model;Anmerkung „Entscheidungstabelle Untersuchungsumfang je Termin“, das Schema steht im Nachsorgeplan
+lung-cancer-aftercare-pathway;scope-of-examination;input;PrimaryCare;tumorHistology;model;Datenobjekt „Tumordaten (Histologie, Staging, Molekularstatus, Risikoprofil)“
+lung-cancer-aftercare-pathway;scope-of-examination;input;PrimaryCare;tnmStage;model;Datenobjekt „Tumordaten (Histologie, Staging, Molekularstatus, Risikoprofil)“
+lung-cancer-aftercare-pathway;request-lung-function;output;PrimaryCare;referralOrder;model;Datenobjekt „Überweisung Pneumologie (Papier)“
+lung-cancer-aftercare-pathway;early-appointment;output;PrimaryCare;plannedFollowUpAppointment;model;Bezeichnung des Schritts
+lung-cancer-aftercare-pathway;request-symptom-diagnostics;input;Aftercare;followUpHistoryFinding;proposal;Ergebnis der Symptomanamnese, Grundlage der Anforderung
+lung-cancer-aftercare-pathway;request-symptom-diagnostics;input;Aftercare;physicalExaminationFinding;proposal;Ergebnis der symptombezogenen Untersuchung, Grundlage der Anforderung
+lung-cancer-aftercare-pathway;request-symptom-diagnostics;input;PrimaryCare;reasonForEncounter;catalogue;Verzweigung „Mit Rezidiv oder Neubildung vereinbar?“
+lung-cancer-aftercare-pathway;request-symptom-diagnostics;output;PrimaryCare;referralOrder;model;Datenobjekt „Überweisung Bildgebung / Bronchoskopie / Labor (Papier)“
+lung-cancer-aftercare-pathway;treat-symptoms;input;Aftercare;followUpHistoryFinding;proposal;Ergebnis der Symptomanamnese, Grundlage der Behandlung
+lung-cancer-aftercare-pathway;treat-symptoms;input;Aftercare;physicalExaminationFinding;proposal;Ergebnis der symptombezogenen Untersuchung, Grundlage der Behandlung
+lung-cancer-aftercare-pathway;treat-symptoms;input;PrimaryCare;reasonForEncounter;catalogue;Verzweigung „Mit Rezidiv oder Neubildung vereinbar?“
+lung-cancer-aftercare-pathway;diagnostics;input;PrimaryCare;referralOrder;model;Datenobjekt „Überweisungen und Laboranforderung“
+lung-cancer-aftercare-pathway;diagnostics;input;Aftercare;laboratoryTestFollowUp;model;Datenobjekt „Überweisungen und Laboranforderung“
+lung-cancer-aftercare-pathway;discuss-findings;input;Aftercare;ctThoraxFinding;model;Datenobjekt „Befunde (Bildgebung, Labor, Lungenfunktion)“
+lung-cancer-aftercare-pathway;discuss-findings;input;Aftercare;brainMriFinding;model;Datenobjekt „Befunde (Bildgebung, Labor, Lungenfunktion)“
+lung-cancer-aftercare-pathway;discuss-findings;input;Aftercare;fev1PercentPredicted;model;Datenobjekt „Befunde (Bildgebung, Labor, Lungenfunktion)“
+lung-cancer-aftercare-pathway;discuss-findings;input;Aftercare;dlcoPercentPredicted;model;Datenobjekt „Befunde (Bildgebung, Labor, Lungenfunktion)“
+lung-cancer-aftercare-pathway;discuss-findings;input;Aftercare;laboratoryTestFollowUp;model;Datenobjekt „Befunde (Bildgebung, Labor, Lungenfunktion)“
+lung-cancer-aftercare-pathway;discuss-findings;input;PrimaryCare;diagnosticReportDocument;model;Datenobjekt „Befunde (Bildgebung, Labor, Lungenfunktion)“
+lung-cancer-aftercare-pathway;discuss-findings;input;PrimaryCare;laboratoryResultsReport;model;Datenobjekt „Befunde (Bildgebung, Labor, Lungenfunktion)“
+lung-cancer-aftercare-pathway;discuss-findings;output;Aftercare;recurrenceOrSecondPrimary;catalogue;Verzweigung „Rezidiv oder Neubildung vorhanden?“
+lung-cancer-aftercare-pathway;discuss-findings;output;Aftercare;postTherapyComplication;catalogue;Verzweigung „Komplikation oder Toxizität vorhanden?“
+lung-cancer-aftercare-pathway;discuss-findings;output;PrimaryCare;treatmentSideEffectOrComplication;catalogue;Verzweigung „Komplikation oder Toxizität vorhanden?“
+lung-cancer-aftercare-pathway;discuss-findings;output;PrimaryCare;currentTumorStatus;catalogue;Verzweigung „Rezidiv oder Neubildung vorhanden?“
+lung-cancer-aftercare-pathway;treat-complication;input;Aftercare;postTherapyComplication;catalogue;Verzweigung „Komplikation oder Toxizität vorhanden?“
+lung-cancer-aftercare-pathway;treat-complication;input;PrimaryCare;treatmentSideEffectOrComplication;catalogue;Verzweigung „Komplikation oder Toxizität vorhanden?“
+lung-cancer-aftercare-pathway;request-confirmation;input;Aftercare;ctThoraxFinding;catalogue;Verzweigung „Bildgebung auffällig?“
+lung-cancer-aftercare-pathway;request-confirmation;input;Aftercare;brainMriFinding;catalogue;Verzweigung „Bildgebung auffällig?“
+lung-cancer-aftercare-pathway;request-confirmation;output;PrimaryCare;referralOrder;model;Datenobjekt „Überweisung (Papier)“
+lung-cancer-aftercare-pathway;order-further-treatment;input;Aftercare;recurrenceOrSecondPrimary;catalogue;Verzweigung „Rezidiv oder Neubildung vorhanden?“
+lung-cancer-aftercare-pathway;order-further-treatment;input;PrimaryCare;currentTumorStatus;catalogue;Verzweigung „Rezidiv oder Neubildung vorhanden?“
+lung-cancer-aftercare-pathway;order-further-treatment;output;PrimaryCare;referralOrder;model;Datenobjekt „Überweisung oder Einweisung (Papier)“
+lung-cancer-aftercare-pathway;order-further-treatment;output;PrimaryCare;dischargeOrVisitReport;model;Datenobjekt „Arztbrief inkl. Befunde Bildgebung (Papier)“
+lung-cancer-aftercare-pathway;document-aftercare;output;Aftercare;structuredFollowUpPlan;model;Datenobjekt „Nachsorgeplan (fortgeschrieben)“
+lung-cancer-aftercare-pathway;next-interval;input;Aftercare;structuredFollowUpPlan;model;Datenobjekt „Nachsorgeplan (Intervallschema)“
+lung-cancer-aftercare-pathway;follow-up-appointment;input;Aftercare;followUpInterval;proposal;Ergebnis des Schritts „Nächsten Nachsorgetermin bestimmen“
+lung-cancer-diagnostic-pathway;history-examination;output;Entry;ecogPerformanceStatusInitialEntry;model;Anmerkung „Raucher-/Berufs-/Familienanamnese, ECOG (EK 6.1)“
+lung-cancer-diagnostic-pathway;history-examination;output;Screening;packYearsCalculated;model;Anmerkung „Raucher-/Berufs-/Familienanamnese, ECOG (EK 6.1)“
+lung-cancer-diagnostic-pathway;history-examination;output;Entry;familyHistoryOfCancer;model;Anmerkung „Raucher-/Berufs-/Familienanamnese, ECOG (EK 6.1)“
+lung-cancer-diagnostic-pathway;history-examination;output;Entry;occupationalHistory;model;Anmerkung „Raucher-/Berufs-/Familienanamnese, ECOG (EK 6.1)“
+lung-cancer-diagnostic-pathway;basic-laboratory;output;Entry;baselineLaboratoryPanel;model;Datenobjekt „Laborbefund“
+lung-cancer-diagnostic-pathway;ct-emergency;output;Entry;ctThoraxInitialEntry;model;Datenobjekt „CT Befund“
+lung-cancer-diagnostic-pathway;ct-emergency;output;Entry;initialChestImagingFinding;model;Datenobjekt „CT Befund“
+lung-cancer-diagnostic-pathway;assess-nodule;input;Entry;initialChestImagingFinding;model;Nachricht „CT-Bild/-Befund übergeben“
+lung-cancer-diagnostic-pathway;discuss-findings-emergency;input;Entry;initialChestImagingFinding;model;Bezeichnung des Schritts und Nachricht „Befund erhalten“
+lung-cancer-diagnostic-pathway;present-outpatient;input;PrimaryCare;referralOrder;model;Nachricht „Patient:in wird überwiesen (/Einweisung)“
+lung-cancer-diagnostic-pathway;ct-outpatient;output;Entry;ctThoraxInitialEntry;model;Datenobjekt „CT Befund“
+lung-cancer-diagnostic-pathway;ct-outpatient;output;Entry;initialChestImagingFinding;model;Datenobjekt „CT Befund“
+lung-cancer-diagnostic-pathway;tumour-board-first;input;Entry;initialChestImagingFinding;proposal;Ergebnis des CT im Schritt davor
+lung-cancer-diagnostic-pathway;tumour-board-first;output;PrimaryCare;tumorBoardDecision;model;Datenobjekt „Bericht [Diagnose, Verlauf, Nebendiagnose, TNM-Status etc.]“
+lung-cancer-diagnostic-pathway;plan-next-appointments;input;Entry;initialChestImagingFinding;model;Bezeichnung des Schritts („Befunde besprechen“)
+lung-cancer-diagnostic-pathway;imaging-nuclear-medicine;output;PrimaryCare;diagnosticReportDocument;model;Datenobjekt „nuklear-medizinischer Befund“
+lung-cancer-diagnostic-pathway;tumour-board-staging;input;PrimaryCare;tumorHistology;model;Datenobjekt „pathologischer Befund“
+lung-cancer-diagnostic-pathway;tumour-board-staging;input;PrimaryCare;diagnosticReportDocument;model;Datenobjekte „pathologischer Befund“, „nuklear-medizinischer Befund“ und „radiologischer Befund“
+lung-cancer-diagnostic-pathway;tumour-board-staging;output;PrimaryCare;comorbidity;model;Datenobjekt „Bericht [Diagnose, Verlauf, Nebendiagnose, cTNM-Status etc.]“
+lung-cancer-diagnostic-pathway;discuss-results;input;PrimaryCare;tumorBoardDecision;model;Nachricht aus dem Schritt „Patient:in im Lungentumorboard besprechen“
+lung-cancer-initial-entry-pathway;history-examination;output;Entry;pathwayEntryRoute;catalogue;Startereignis „Symptome bemerkt“ und Verzweigung „Notfall / akute Beschwerden?“
+lung-cancer-initial-entry-pathway;present-referral;input;PrimaryCare;referralOrder;model;Nachricht „Überweisung“ an die Radiologie
+lung-cancer-initial-entry-pathway;indication;input;PrimaryCare;referralOrder;model;Startereignis „Überweisung erhalten“ der Radiologie
+lung-cancer-initial-entry-pathway;normal-xray;input;Entry;initialChestImagingFinding;model;Datenobjekt „Röntgenbefund“
+lung-cancer-initial-entry-pathway;ct-thorax;input;Entry;initialChestImagingFinding;catalogue;Verzweigung „Auffälliger Befund?“
+lung-cancer-initial-entry-pathway;ct-thorax;output;Entry;initialChestImagingFinding;model;Datenobjekt „CT Befund“
+lung-cancer-initial-entry-pathway;normal-ct;input;Entry;initialChestImagingFinding;model;Datenobjekt „CT Befund“
+lung-cancer-initial-entry-pathway;order-nodule-workup;output;Entry;pathwayEntryRoute;catalogue;Startereignis „Zufallsbefund erhalten“
+lung-cancer-initial-entry-pathway;assess-nodule;input;Entry;initialChestImagingFinding;catalogue;Verzweigung „Rundherd vorhanden?“
+lung-cancer-initial-entry-pathway;assess-nodule;output;Screening;noduleSizeMeasurement;catalogue;Verzweigung „Rundherdgröße/ Risiko?“
+lung-cancer-initial-entry-pathway;discuss-nodule;input;Screening;pulmonaryNoduleFinding;proposal;Ergebnis des Schritts „Lungenrundherd bewerten“
+lung-cancer-initial-entry-pathway;discuss-nodule;input;Screening;noduleMalignancyProbability;proposal;Ergebnis des Schritts „Lungenrundherd bewerten“
+lung-cancer-initial-entry-pathway;discuss-nodule;output;Entry;initialEntryOutcome;catalogue;Verzweigung „Allgemeinzustand erlaubt Abklärung (EK 6.31) / Patient wünscht weitere Abklärung?“
+lung-cancer-initial-entry-pathway;ct-follow-up;input;Entry;ecogPerformanceStatusInitialEntry;catalogue;Verzweigung „Allgemeinzustand erlaubt Abklärung (EK 6.31) / Patient wünscht weitere Abklärung?“
+lung-cancer-initial-entry-pathway;ct-follow-up;input;Entry;initialEntryOutcome;catalogue;Verzweigung „Allgemeinzustand erlaubt Abklärung (EK 6.31) / Patient wünscht weitere Abklärung?“
+lung-cancer-initial-entry-pathway;ct-follow-up;input;Screening;noduleSizeMeasurement;catalogue;Verzweigung „Rundherdgröße/ Risiko?“
+lung-cancer-initial-entry-pathway;discharge-follow-up;input;Screening;noduleVolumeDoublingTime;catalogue;Verzweigung „Wachstum?“
+lung-cancer-initial-entry-pathway;discharge-follow-up;output;Entry;initialEntryOutcome;catalogue;Endereignis „Kontrolle beendet“
+lung-cancer-initial-entry-pathway;plan-pathology;input;Entry;ecogPerformanceStatusInitialEntry;catalogue;Verzweigung „Allgemeinzustand erlaubt Abklärung (EK 6.31) / Patient wünscht weitere Abklärung?“
+lung-cancer-initial-entry-pathway;plan-pathology;input;Entry;initialEntryOutcome;catalogue;Verzweigung „Allgemeinzustand erlaubt Abklärung (EK 6.31) / Patient wünscht weitere Abklärung?“
+lung-cancer-initial-entry-pathway;plan-pathology;input;Screening;noduleSizeMeasurement;catalogue;Verzweigung „Rundherdgröße/ Risiko?“
+lung-cancer-initial-entry-pathway;plan-pathology;input;Screening;noduleVolumeDoublingTime;catalogue;Verzweigung „Wachstum?“
+lung-cancer-initial-entry-pathway;discuss-findings;input;Entry;initialEntryOutcome;catalogue;Endereignisse „Keine Diagnostik AZ-bedingt gesendet / Patient lehnt Abklärung ab“ und „Abklärung nicht erforderlich gesendet“
+lung-cancer-initial-entry-pathway;discuss-findings;output;Entry;initialEntryOutcome;catalogue;Verzweigungen „Pat. wünscht weitere Behandlung?“ und „Überweisung erforderlich und gewünscht?“
+lung-cancer-initial-entry-pathway;transmit-referral;input;Entry;initialEntryOutcome;catalogue;Verzweigung „Überweisung erforderlich und gewünscht?“
+lung-cancer-initial-entry-pathway;transmit-referral;input;Entry;presentingSymptom;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-initial-entry-pathway;transmit-referral;input;Entry;familyHistoryOfCancer;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-initial-entry-pathway;transmit-referral;input;Entry;occupationalHistory;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-initial-entry-pathway;transmit-referral;input;Entry;occupationalCarcinogenExposure;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-initial-entry-pathway;transmit-referral;input;Entry;initialClinicalEvaluation;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-initial-entry-pathway;transmit-referral;input;Entry;baselineLaboratoryPanel;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-initial-entry-pathway;transmit-referral;input;Entry;initialChestImagingFinding;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-initial-entry-pathway;forward-feedback;input;Entry;initialEntryOutcome;model;Datenobjekt „Rückmeldung“
+lung-cancer-palliative-care-pathway;classify-complexity;input;Palliative;symptomAssessmentInstrument;model;Anmerkung „Bedürfnisse, Probleme und Belastungen (Patient:in und Angehörige)“
+lung-cancer-palliative-care-pathway;classify-complexity;input;Palliative;spiritualNeedsAssessment;model;Anmerkung „Bedürfnisse, Probleme und Belastungen (Patient:in und Angehörige)“
+lung-cancer-palliative-care-pathway;classify-complexity;output;Palliative;palliativeCareTier;catalogue;Verzweigung „Einbeziehung APV und/oder SPV indiziert?“
+lung-cancer-palliative-care-pathway;symptom-management;input;Palliative;symptomAssessmentInstrument;proposal;Ergebnis des Schritts „Symptom- und Bedürfniserhebung“
+lung-cancer-palliative-care-pathway;facilitate-goals;input;Palliative;complexityLevel;catalogue;Verzweigung „Komplexität der Gesamtsituation?“
+lung-cancer-palliative-care-pathway;facilitate-goals;input;Palliative;palliativeCareTier;catalogue;Verzweigung „Komplexität der Gesamtsituation?“
+lung-cancer-palliative-care-pathway;support-team;input;Palliative;complexityLevel;catalogue;Verzweigung „Komplexität der Gesamtsituation?“
+lung-cancer-palliative-care-pathway;support-team;input;Palliative;palliativeCareTier;catalogue;Verzweigung „Komplexität der Gesamtsituation?“
+lung-cancer-palliative-care-pathway;case-assessment;input;Palliative;complexityLevel;catalogue;Verzweigung „Komplexität der Gesamtsituation?“
+lung-cancer-palliative-care-pathway;case-assessment;input;Palliative;palliativeCareTier;catalogue;Verzweigung „Komplexität der Gesamtsituation?“
+lung-cancer-palliative-care-pathway;accompany-dying;input;Palliative;dyingPhaseDiagnosed;catalogue;Verzweigung „Sterbephase eingetreten?“
+lung-cancer-palliative-care-pathway;on-call-care;input;Palliative;dyingPhaseDiagnosed;catalogue;Verzweigung „Sterbephase eingetreten?“
+lung-cancer-overarching-pathway;entry;output;Entry;presentingSymptom;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-overarching-pathway;entry;output;Entry;familyHistoryOfCancer;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-overarching-pathway;entry;output;Entry;occupationalHistory;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-overarching-pathway;entry;output;Entry;occupationalCarcinogenExposure;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-overarching-pathway;entry;output;Entry;initialClinicalEvaluation;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-overarching-pathway;entry;output;Entry;baselineLaboratoryPanel;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-overarching-pathway;entry;output;Entry;initialChestImagingFinding;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-overarching-pathway;entry;output;PrimaryCare;currentMedicationPlan;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-overarching-pathway;entry;output;PrimaryCare;referralOrder;model;Datenobjekt „Überweisung“
+lung-cancer-overarching-pathway;entry;output;Entry;pathwayEntryRoute;catalogue;Verzweigung „Zugangsweg?“
+lung-cancer-overarching-pathway;screening;output;Screening;structuredScreeningReport;model;Datenobjekt „Rückmeldung Radiologie“
+lung-cancer-overarching-pathway;screening;output;Screening;clarificationReferral;model;Datenobjekt „Überweisung“
+lung-cancer-overarching-pathway;diagnostic;input;Entry;presentingSymptom;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-overarching-pathway;diagnostic;input;Entry;familyHistoryOfCancer;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-overarching-pathway;diagnostic;input;Entry;occupationalHistory;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-overarching-pathway;diagnostic;input;Entry;occupationalCarcinogenExposure;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-overarching-pathway;diagnostic;input;Entry;initialClinicalEvaluation;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-overarching-pathway;diagnostic;input;Entry;baselineLaboratoryPanel;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-overarching-pathway;diagnostic;input;Entry;initialChestImagingFinding;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-overarching-pathway;diagnostic;input;PrimaryCare;currentMedicationPlan;model;Datenobjekt „Befunde (Anamnese, Labor, Radiologie, Medikationsplan)“
+lung-cancer-overarching-pathway;diagnostic;input;PrimaryCare;referralOrder;model;Datenobjekt „Überweisung“
+lung-cancer-overarching-pathway;diagnostic;input;Screening;structuredScreeningReport;model;Datenobjekt „Rückmeldung Radiologie“
+lung-cancer-overarching-pathway;diagnostic;input;Screening;clarificationReferral;model;Datenobjekt „Überweisung“
+lung-cancer-overarching-pathway;diagnostic;output;PrimaryCare;cancerDiagnosis;model;Datenobjekt „Bericht (Diagnose, Verlauf, Nebendiagnose, TNM-Status)“
+lung-cancer-overarching-pathway;diagnostic;output;PrimaryCare;comorbidity;model;Datenobjekt „Bericht (Diagnose, Verlauf, Nebendiagnose, TNM-Status)“
+lung-cancer-overarching-pathway;diagnostic;output;PrimaryCare;tnmStage;model;Datenobjekt „Bericht (Diagnose, Verlauf, Nebendiagnose, TNM-Status)“
+lung-cancer-overarching-pathway;diagnostic;output;PrimaryCare;diagnosticReportDocument;model;Datenobjekt „Bericht (Diagnose, Verlauf, Nebendiagnose, TNM-Status)“
+lung-cancer-overarching-pathway;diagnostic;output;Screening;workupOutcome;catalogue;Verzweigung „Lungenkarzinom gesichert?“
+lung-cancer-overarching-pathway;planning;input;PrimaryCare;cancerDiagnosis;model;Datenobjekt „Bericht (Diagnose, Verlauf, Nebendiagnose, TNM-Status)“
+lung-cancer-overarching-pathway;planning;input;PrimaryCare;comorbidity;model;Datenobjekt „Bericht (Diagnose, Verlauf, Nebendiagnose, TNM-Status)“
+lung-cancer-overarching-pathway;planning;input;PrimaryCare;tnmStage;model;Datenobjekt „Bericht (Diagnose, Verlauf, Nebendiagnose, TNM-Status)“
+lung-cancer-overarching-pathway;planning;input;PrimaryCare;diagnosticReportDocument;model;Datenobjekt „Bericht (Diagnose, Verlauf, Nebendiagnose, TNM-Status)“
+lung-cancer-overarching-pathway;planning;output;PrimaryCare;tumorBoardDecision;model;Datenobjekte „Tumorboard-Protokoll mit Therapieempfehlung“, „Empfehlungen des MTB“ und „Behandlungsplan“
+lung-cancer-overarching-pathway;treatment;input;PrimaryCare;tumorBoardDecision;model;Datenobjekt „Behandlungsplan“
+lung-cancer-overarching-pathway;aftercare;input;Aftercare;structuredFollowUpPlan;model;Datenobjekt „Nachsorgeplan“
+lung-cancer-overarching-pathway;aftercare;input;PrimaryCare;dischargeOrVisitReport;model;Datenobjekt „Entlassungsdokumentation“
+lung-cancer-treatment-planning-pathway;treat-comorbidities;input;PrimaryCare;comorbidity;proposal;Ergebnis des Schritts „Komorbiditäten klinisch bewerten“
+lung-cancer-treatment-planning-pathway;assess-resection-risk;input;PrimaryCare;comorbidity;proposal;Ergebnis des Schritts „Komorbiditäten klinisch bewerten“
+lung-cancer-treatment-planning-pathway;tumour-board;input;PrimaryCare;cancerDiagnosis;model;Gesamtpfad, Datenobjekt „Bericht (Diagnose, Verlauf, Nebendiagnose, TNM-Status)“
+lung-cancer-treatment-planning-pathway;tumour-board;input;PrimaryCare;tnmStage;model;Gesamtpfad, Datenobjekt „Bericht (Diagnose, Verlauf, Nebendiagnose, TNM-Status)“
+lung-cancer-treatment-planning-pathway;tumour-board;input;PrimaryCare;comorbidity;model;Gesamtpfad, Datenobjekt „Bericht (Diagnose, Verlauf, Nebendiagnose, TNM-Status)“
+lung-cancer-treatment-planning-pathway;patient-consultation;input;PrimaryCare;tumorBoardDecision;model;Datenobjekt „Tumorboardbefund(e)“
+lung-cancer-treatment-planning-pathway;patient-consultation;input;PrimaryCare;currentMedicationPlan;model;Datenobjekt „Medikationsplan“
+lung-cancer-treatment-planning-pathway;patient-consultation;input;PrimaryCare;diagnosticReportDocument;model;Datenobjekt „Staging/Diagnostik“
+lung-cancer-treatment-planning-pathway;patient-consultation;input;PrimaryCare;dischargeOrVisitReport;model;Datenobjekt „Arztbrief“
+lung-cancer-treatment-planning-pathway;treatment-decision;input;PrimaryCare;tumorBoardDecision;proposal;Ergebnis des Tumorboards, im Patientengespräch erläutert
+lung-cancer-treatment-planning-pathway;issue-referral;output;PrimaryCare;referralOrder;model;Bezeichnung des Schritts
+lung-cancer-screening-pathway;contact-practice;input;Screening;screeningInvitation;catalogue;Endereignis „Aufforderung versendet“
+lung-cancer-screening-pathway;counselling;input;Screening;eligibilityCheckResult;catalogue;Verzweigung „Voraussetzungen erfüllt?“
+lung-cancer-screening-pathway;counselling;input;Screening;symptomAndLungCancerCareStatus;catalogue;Verzweigung „Voraussetzungen erfüllt?“
+lung-cancer-screening-pathway;counselling;output;Screening;participationDecision;catalogue;Verzweigung „Versicherte Person möchte teilnehmen?“
+lung-cancer-screening-pathway;smoking-cessation;input;Screening;eligibilityCheckResult;catalogue;Verzweigung „Voraussetzungen erfüllt?“
+lung-cancer-screening-pathway;smoking-cessation;input;Screening;symptomAndLungCancerCareStatus;catalogue;Verzweigung „Voraussetzungen erfüllt?“
+lung-cancer-screening-pathway;result-consent;input;Screening;participationDecision;catalogue;Verzweigung „Versicherte Person möchte teilnehmen?“
+lung-cancer-screening-pathway;present-referral;input;Screening;ldctReferral;model;Datenobjekt „Überweisung“
+lung-cancer-screening-pathway;check-report;input;Screening;ldctReferral;catalogue;Startereignis „Überweisung erhalten“
+lung-cancer-screening-pathway;ct-consent;input;Screening;eligibilityCheckResult;catalogue;Verzweigung „Anforderungen erfüllt?“
+lung-cancer-screening-pathway;ldct;input;Screening;ldctInformedConsent;catalogue;Verzweigung „Teilnahme durch Versicherte bestätigt?“
+lung-cancer-screening-pathway;first-reading;input;Screening;ldctExamination;model;Datenobjekt „Bilddaten“, Ausgabe des Niedrigdosis-CT
+lung-cancer-screening-pathway;order-second-reading;input;Screening;readerAssessmentCategory;catalogue;Verzweigung „Kontroll- oder abklärungsbedürftiger Befund?“
+lung-cancer-screening-pathway;second-reading;input;Screening;ldctExamination;model;Datenobjekt „Bilddaten“
+lung-cancer-screening-pathway;second-reading;input;Screening;secondReadingRequest;proposal;Ergebnis des Schritts „Zweitbefundung anordnen“
+lung-cancer-screening-pathway;joint-assessment;input;Screening;readerAssessmentCategory;proposal;Bewertungen aus Erst- und Zweitbefundung
+lung-cancer-screening-pathway;recommend-interval;input;Screening;lungRadsCategory;catalogue;Verzweigung „Befundkategorie?“
+lung-cancer-screening-pathway;recommend-interval;input;Screening;screeningResultCategory;catalogue;Verzweigung „Befundkategorie?“
+lung-cancer-screening-pathway;initiate-workup;input;Screening;lungRadsCategory;catalogue;Verzweigung „Befundkategorie?“
+lung-cancer-screening-pathway;initiate-workup;input;Screening;screeningResultCategory;catalogue;Verzweigung „Befundkategorie?“
+lung-cancer-screening-pathway;discuss-result;input;Screening;resultCommunicationToPatient;catalogue;Zwischenereignis „Rückmeldung der Radiologie eingegangen“ der Praxis
+lung-cancer-screening-pathway;discuss-report;input;Screening;resultCommunicationToPatient;catalogue;Zwischenereignis „Rückmeldung der Radiologie eingegangen“ der versicherten Person
+lung-cancer-study-inclusion-pathway;request-analysis;output;PrimaryCare;dischargeOrVisitReport;model;Datenobjekt „Arztbrief“
+lung-cancer-study-inclusion-pathway;create-pseudonym;input;PrimaryCare;dischargeOrVisitReport;model;Datenobjekt „Arztbrief“
+lung-cancer-study-inclusion-pathway;check-eligibility;input;PrimaryCare;dischargeOrVisitReport;model;Datenobjekt „Arztbrief“
+lung-cancer-study-inclusion-pathway;consent;output;Entry;familyHistoryOfCancer;model;Datenobjekt „Stammbaum und Fragebogen (ausgefüllt)“
+lung-cancer-study-inclusion-pathway;human-genetics-evaluation;input;Entry;familyHistoryOfCancer;model;Datenobjekt „Stammbaum und Fragebogen (ausgefüllt)“
+lung-cancer-study-inclusion-pathway;send-updates;output;PrimaryCare;dischargeOrVisitReport;model;Datenobjekt „Arztbrief“
+lung-cancer-study-inclusion-pathway;send-updates;output;PrimaryCare;diagnosticReportDocument;model;Datenobjekt „Staging-Befund“
+lung-cancer-study-inclusion-pathway;record-updates;input;PrimaryCare;dischargeOrVisitReport;model;Datenobjekt „Arztbrief“
+lung-cancer-study-inclusion-pathway;record-updates;input;PrimaryCare;diagnosticReportDocument;model;Datenobjekt „Staging-Befund“
+lung-cancer-study-inclusion-pathway;therapy-recommendation;output;PrimaryCare;tumorBoardDecision;model;Bezeichnung des Schritts
+lung-cancer-study-inclusion-pathway;write-letter;input;PrimaryCare;tumorBoardDecision;model;Bezeichnung des Schritts („MTB-Empfehlungsschreiben“)
+lung-cancer-study-inclusion-pathway;send-letter;input;PrimaryCare;tumorBoardDecision;model;Bezeichnung des Schritts („MTB-Empfehlungsschreiben“)
+lung-cancer-study-inclusion-pathway;decide-therapy;input;PrimaryCare;tumorBoardDecision;proposal;Empfehlung des molekularen Tumorboards, Grundlage der Entscheidung
+lung-cancer-treatment-pathway;trial-enrolment;input;PrimaryCare;tumorBoardDecision;model;Datenobjekt „Behandlungsplan“
+lung-cancer-treatment-pathway;resection;input;PrimaryCare;tumorBoardDecision;model;Datenobjekt „Behandlungsplan“
+lung-cancer-treatment-pathway;resection;output;PrimaryCare;cancerTreatmentHistory;proposal;Im Gesamtpfad gehört das Element zum Schritt „Behandlung durchführen“. Dieser Schritt ist ein Teil davon
+lung-cancer-treatment-pathway;radiotherapy;input;PrimaryCare;tumorBoardDecision;model;Datenobjekt „Behandlungsplan“
+lung-cancer-treatment-pathway;radiotherapy;output;PrimaryCare;cancerTreatmentHistory;proposal;Im Gesamtpfad gehört das Element zum Schritt „Behandlung durchführen“. Dieser Schritt ist ein Teil davon
+lung-cancer-treatment-pathway;chemotherapy;input;PrimaryCare;tumorBoardDecision;model;Datenobjekt „Behandlungsplan“
+lung-cancer-treatment-pathway;chemotherapy;output;PrimaryCare;cancerTreatmentHistory;proposal;Im Gesamtpfad gehört das Element zum Schritt „Behandlung durchführen“. Dieser Schritt ist ein Teil davon
+lung-cancer-treatment-pathway;immunotherapy;input;PrimaryCare;tumorBoardDecision;model;Datenobjekt „Behandlungsplan“
+lung-cancer-treatment-pathway;immunotherapy;output;PrimaryCare;cancerTreatmentHistory;proposal;Im Gesamtpfad gehört das Element zum Schritt „Behandlung durchführen“. Dieser Schritt ist ein Teil davon
+lung-cancer-treatment-pathway;targeted-therapy;input;PrimaryCare;tumorBoardDecision;model;Datenobjekt „Behandlungsplan“
+lung-cancer-treatment-pathway;targeted-therapy;output;PrimaryCare;cancerTreatmentHistory;proposal;Im Gesamtpfad gehört das Element zum Schritt „Behandlung durchführen“. Dieser Schritt ist ein Teil davon
+lung-cancer-treatment-pathway;other-therapy;input;PrimaryCare;tumorBoardDecision;model;Datenobjekt „Behandlungsplan“
+lung-cancer-treatment-pathway;other-therapy;output;PrimaryCare;cancerTreatmentHistory;proposal;Im Gesamtpfad gehört das Element zum Schritt „Behandlung durchführen“. Dieser Schritt ist ein Teil davon
+lung-cancer-treatment-pathway;end-of-life-care;input;PrimaryCare;tumorBoardDecision;model;Datenobjekt „Behandlungsplan“
+lung-cancer-treatment-pathway;tumour-board;input;Treatment;recistResponse;model;Anmerkung „Bewertung der Ergebnisse und Anpassung des Behandlungsplans“
+lung-cancer-treatment-pathway;tumour-board;input;Treatment;molecularResistanceFinding;model;Anmerkung „Bewertung der Ergebnisse und Anpassung des Behandlungsplans“
+lung-cancer-treatment-pathway;patient-consultation;input;PrimaryCare;tumorBoardDecision;proposal;Ergebnis des Tumorboards im Schritt davor
+lung-cancer-treatment-pathway;patient-consultation;output;PrimaryCare;treatmentStatus;catalogue;Verzweigung „weitere Therapiephase / -linie?“ der Klinik
+lung-cancer-treatment-pathway;practice-co-treatment;input;PrimaryCare;reasonForEncounter;model;Nachricht „Beschwerden“
+lung-cancer-treatment-pathway;practice-coordination;output;PrimaryCare;treatmentStatus;catalogue;Verzweigung „weitere Therapiephase / -linie?“ der hausärztlichen Praxis

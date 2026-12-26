@@ -2,11 +2,11 @@
 // Basis: ISiKRaucherStatus of de.gematik.isik 6.0.0 for the status. ISiK has no
 // profile for pack-years, so the guide defines its own Observation profile.
 // The pack-years profile follows the element packYearsCalculated of the
-// catalogue of data elements, v0.3.0-rc.1: SNOMED CT 401201003 "Cigarette
-// pack-years". 782516008 covers all tobacco and is not used. LOINC 8664-5 is
-// an optional additional code. 401201003 and 230056004 were checked on
-// 2026-12-25 on tx.fhir.org and as active members of the Global Patient Set
-// release of 2025-07-01.
+// catalogue of data elements: SNOMED CT 401201003 "Cigarette pack-years".
+// 782516008 covers all tobacco and is not used. LOINC 8664-5 is an optional
+// additional code. 401201003 and 230056004 were checked on 2026-12-25 on
+// tx.fhir.org and as active members of the Global Patient Set release of
+// 2025-07-01.
 
 Profile: MiHUB_PR_Smoking_Status
 Parent: https://gematik.de/fhir/isik/StructureDefinition/ISiKRaucherStatus

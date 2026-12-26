@@ -79,7 +79,12 @@ Description: "Ablauf eines Patientenpfads oder Teilpfads. Jeder Schritt nennt se
 * action.documentation[model].url ^short = "Adresse des BPMN-Modells mit Version"
 * action.documentation[source] ^short = "Rechtsgrundlage oder Leitlinie"
 * action.documentation[source].type = #citation
+* action.documentation[source].display MS
+* action.documentation[source].display ^short = "Kennzeichnung einer Quelle, die das BPMN-Modell nicht nennt"
 * action.documentation[source].citation 1..1 MS
+* action.documentation[source].citation ^short = "Quelle mit Fassung und Stelle"
+* action.documentation[source].url MS
+* action.documentation[source].url ^short = "Adresse der Quelle"
 * action.participant MS
 * action.participant.role 1..1 MS
 * action.participant.role.text 1..1 MS

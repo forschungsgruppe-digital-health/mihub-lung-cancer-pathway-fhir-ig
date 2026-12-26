@@ -19,14 +19,25 @@ All data elements are author drafts and not clinically reviewed.
 
 ### Sequence
 
-Steps, participants and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. Inputs and outputs are data elements of the catalogue. Their labels are in German only. A test compares the sequence with the model on every change. The authors assigned the direction of the data, the conditions and the sources. A clinical review is pending.
+Steps, participants and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. A test compares the sequence with the model on every change. Inputs and outputs are data elements of the catalogue. Their labels are in German only. The page [Pathway frame](module-pathway.html#inputs-and-outputs) describes how they are assigned. The conditions and the direction of the data are a proposal made by the AI. A clinical review is pending.
 
 {% include steps-entry-en.md %}
 
+### Guidelines and regulations
+
+For each step the table names the places that the BPMN model states and further ones that the comparison with the source proposes. The page [Pathway frame](module-pathway.html#guidelines-and-regulations) names the versions and the method. A clinical review is pending.
+
+{% include sources-entry-en.md %}
+
+Findings of the comparison:
+
+- For a nodule the S3 guideline recommends follow-up CTs from 5 mm to below 8 mm (6.33) and the pathological clarification above 8 mm (6.42). It does not name exactly 8 mm. The model starts the clarification at 8 mm.
+- The model does not distinguish subsolid nodules (6.38 to 6.40). A PET-CT for a risk of malignancy above 10 percent (6.41) has no step of its own.
+- The model does not show the way to surgery or radiotherapy without a biopsy before (6.43, 6.44).
+
 ### Open points
 
-- The catalogue also names the date of the X-ray at the task "Order the chest X-ray". Here it is only at the step that takes the X-ray.
-- The catalogue has no document of its own for the feedback to the practice and for the recommendation to pulmonology or a centre.
+- The catalogue has no document of its own for the feedback to the practice and for the recommendation to pulmonology or a centre. The steps name the findings and the recommended management instead.
 - The way through the emergency department ends in the model without a further task.
 
 The list of all artifacts is under [Artifacts](artifacts.html).
