@@ -7,6 +7,20 @@ This version contains the division into [modules](modules.html), [logical models
 > [TODO: Describe the audience and the scope of the guide.]
 {: .ig-highlight .ig-highlight-grey}
 
+### AI generation and state of the review {#ai-notice}
+
+This guide was created with the AI agent Claude by Anthropic. Content, examples, scripts, texts and the English translation were generated largely autonomously. **The review by humans is pending.** Until then the guide is a working basis of the research group. It must not be used in production or in patient care.
+
+| Check | State |
+| --- | --- |
+| Automatic checks with SUSHI, the IG Publisher and own tests | with every change |
+| Technical review by humans | pending |
+| Domain and clinical review | pending |
+| Review of the English translation | pending |
+| Legal review of the disclaimer | pending |
+
+Details are in the [AI usage disclosure](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-fhir-ig/blob/main/AI_USAGE.md) and in the [disclaimer](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-fhir-ig/blob/main/DISCLAIMER.md).
+
 ### Structure
 
 | Page | Content |
