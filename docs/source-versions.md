@@ -7,9 +7,9 @@ This file records which version of each source the guide is built on. Change it 
 | Source | Version | Commit | Date of the commit | Licence |
 | --- | --- | --- | --- | --- |
 | [mihub-lung-cancer-pathway](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway) | v0.7.0-rc.3 | `288f678b7931006513eeee8de14090d0edfc09ff` | 2026-12-15 | models CC BY-SA 4.0, documentation CC BY 4.0 |
-| [mihub-lung-cancer-pathway-data-elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements) | v0.3.0-rc.1 | `5c05afc8b5c3899be120d4ac244cdd7b4b61ae27` | 2026-12-25 | content CC BY 4.0, scripts Apache 2.0, third-party content under the terms of its owners |
+| [mihub-lung-cancer-pathway-data-elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements) | branch `dev`, after v0.3.0-rc.1 | `5a1c64c128417afecfe3d8ef355b8d533964b5bf` | 2026-12-26 | content CC BY 4.0, scripts Apache 2.0, third-party content under the terms of its owners |
 
-Both are release candidates. No model has a final release yet. The guide does not copy files from these repositories. It refers to them. `mappings/bpmn-tasks.csv` and the workflow definitions take over ids, names, participants and order of the tasks from the models. The logical models take over the data elements of the catalogue.
+The models are at a release candidate. The catalogue is at a commit after its release candidate that has not been released yet, see `docs/logical-models.md`. No model has a final release yet. The guide does not copy files from these repositories. It refers to them. `mappings/bpmn-tasks.csv` and the workflow definitions take over ids, names, participants and order of the tasks from the models. The logical models take over the data elements of the catalogue.
 
 The workflow definitions and the questionnaire use these sources:
 
@@ -36,6 +36,11 @@ The versions of SUSHI, IG Publisher, validator and the publisher template are pi
 | `de.medizininformatikinitiative.kerndatensatz.base` | 2027.0.0 | open | 2027.0.0 needs packages that are served by the terminology server of the BfArM only. Until the maintainer has accepted its conditions, the version to use is 2026.0.1 |
 | `de.medizininformatikinitiative.kerndatensatz.bildgebung` | 2027.0.0 | base profiles for the examination, the findings and the recommendation of the screening | the maintainer decided on 2026-12-25 to wait for 2027.0.0 and not to use 2026.0.0. It needs `bfarm.terminologien.icdo3` 2019.0.0 and `kbv.all.terminology.allergyintolerance` 1.0.0, which https://packages.fhir.org and https://packages2.fhir.org did not serve on that day |
 | `de.medizininformatikinitiative.kerndatensatz.onkologie` | 2026.0.3 | mapping now, base profiles for the oncology modules later | see analysis A2 |
+| `de.medizininformatikinitiative.kerndatensatz.bildgebung` | 2027.0.0 | mapping, no dependency | as a dependency it needs `kerndatensatz.base` 2027.0.0, see above |
+| `de.medizininformatikinitiative.kerndatensatz.symptom` | 2027.0.0 | mapping, no dependency | as a dependency it needs `hl7.fhir.uv.crmi` 3.0.0-ballot |
+| `de.medizininformatikinitiative.kerndatensatz.pros` | 2026.7.0 | mapping, no dependency | as a dependency it needs `de.gematik.isik` 5.1.1 |
+| `de.medizininformatikinitiative.kerndatensatz.lungenfunktion` | 2027.0.0 | mapping, no dependency | as a dependency it needs `kerndatensatz.base` 2027.0.0, see above |
+| `de.medizininformatikinitiative.kerndatensatz.dokument` | 2027.0.1 | mapping, no dependency | as a dependency it needs `kerndatensatz.base` 2027.0.0, see above |
 | `hl7.fhir.uv.cpg` | 2.0.0 | mapping, no dependency | see analysis A1 |
 | `hl7.fhir.uv.crmi` | 2.0.0 | mapping, no dependency | see analysis A3 |
 | `xtehr.eu.ehds.models` | 1.0.0 | mapping, no dependency | R5 logical models, see analysis A2 |

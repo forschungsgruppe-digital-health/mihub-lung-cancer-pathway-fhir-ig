@@ -14,7 +14,7 @@ Das Modul **Behandlung** (Kürzel `treatment`) ist ein Entwurf. Es enthält den 
 | Artefakt | Art | Inhalt |
 | --- | --- | --- |
 | [Ablauf der Behandlung](PlanDefinition-mihub-pd-treatment-workflow.html) | Ablaufdefinition | Alle 22 Aufgaben des BPMN-Modells als Schritte. Jeder Schritt verweist auf seine Aktivitätsdefinition. |
-| [Datenelemente der Verlaufskontrolle unter Therapie](StructureDefinition-MiHUBTreatmentDataElements.html) | Logisches Modell | 20 Datenelemente der Phase `surveillance` aus dem [Katalog der Datenelemente Lungenkrebs](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements), Stand v0.3.0-rc.1. Das Modell wird aus dem Katalog erzeugt und enthält Name, Bezeichnung, Definition, Datentyp und Kardinalität. Codes sind noch nicht übernommen. |
+| [Datenelemente der Verlaufskontrolle unter Therapie](StructureDefinition-MiHUBTreatmentDataElements.html) | Logisches Modell | 20 Datenelemente der Phase `surveillance` aus dem [Katalog der Datenelemente Lungenkrebs](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements). Den Stand nennt die Seite [Logische Modelle](logical-models.html). Das Modell wird aus dem Katalog erzeugt und enthält Name, Bezeichnung, Definition, Datentyp und Kardinalität. Codes sind noch nicht übernommen. |
 
 Alle Datenelemente sind Autorenentwürfe und nicht klinisch geprüft. Die Phase `surveillance` des Katalogs beschreibt die Verlaufskontrolle unter Systemtherapie. Sie ist diesem Modul zugeordnet. Für Operation und Strahlentherapie hat der Katalog noch keine Datenelemente. Zur Systemtherapie selbst nennt er nur Regime und Therapielinie.
 

@@ -1,6 +1,6 @@
 This page places specifications that are related to the lung cancer patient pathway. For each specification it names the existing work, the delimitation from this guide and a possible point of contact. The point of contact is highlighted in green.
 
-The assessment is an author draft and not clinically reviewed. Versions and content were read from the published packages and sources on 25 December 2026. Statements on data elements refer to version v0.3.0-rc.1 of the [catalogue of data elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements).
+The assessment is an author draft and not clinically reviewed. Versions and content were read from the published packages and sources on 25 December 2026. Statements on data elements refer to the state of the [catalogue of data elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements) that the page [Logical models](logical-models.html) names.
 
 ### Levels of integration {#levels}
 
@@ -14,21 +14,21 @@ The [Guidance](guidance.html) lists the specifications this guide derives from o
 
 ### Overview {#overview}
 
-The column "Proposal" names the next useful step. It has not been implemented yet.
+The column "Integration" names the state of today. Where a further step is useful, it is given as a proposal and has not been implemented yet.
 
-| Specification | Version | Part of this guide | Proposal |
+| Specification | Version | Part of this guide | Integration |
 | --- | --- | --- | --- |
-| [Structured Data Capture](#sdc) | 4.0.0 | [Early detection](module-screening.html) | derive |
-| [MII Imaging](#mii-imaging) | 2027.0.0 | [Early detection](module-screening.html), [Aftercare](module-aftercare.html) | map |
-| [MII Symptom](#mii-symptom) | 2027.0.0 | [Initial entry](module-entry.html), [Early detection](module-screening.html), [Aftercare](module-aftercare.html) | map |
-| [MII Patient-Reported Outcomes](#mii-pro) | 2026.7.0 | [Palliative care](module-palliative.html), [Treatment](module-treatment.html), [Aftercare](module-aftercare.html) | map |
-| [MII Lung Function](#mii-lung-function) | 2027.0.0 | [Aftercare](module-aftercare.html), [Treatment planning](module-planning.html) | map |
-| [MII Document](#mii-document) | 2027.0.1 | all modules with reports and consents | map |
-| [MII Molecular Tumour Board, Pathology, Molecular Genetics](#mii-molecular) | 2026.0.1, 2026.0.2, 2026.0.4 | [Diagnostics](module-diagnostic.html), [Treatment planning](module-planning.html) | map as soon as the catalogue contains data elements for them |
-| [Therapieziele Onkologie](#therapy-goals) | 1.0.0-ballot | [Treatment planning](module-planning.html), [Treatment](module-treatment.html) | review after the first release |
-| [nNGM-Form](#nngm) | 1.1.0 | [Diagnostics](module-diagnostic.html) | place |
-| [Advance Care Planning (PZP)](#pzp) | 1.0.0 | [Palliative care](module-palliative.html) | place, model |
-| [Lung Cancer IG of Lithuania](#lt-lung) | 0.0.1 | [Early detection](module-screening.html) | place, model |
+| [Structured Data Capture](#sdc) | 4.0.0 | [Early detection](module-screening.html) | proposal: derive |
+| [MII Imaging](#mii-imaging) | 2027.0.0 | [Early detection](module-screening.html), [Aftercare](module-aftercare.html) | mapped |
+| [MII Symptom](#mii-symptom) | 2027.0.0 | [Initial entry](module-entry.html), [Early detection](module-screening.html), [Aftercare](module-aftercare.html) | mapped |
+| [MII Patient-Reported Outcomes](#mii-pro) | 2026.7.0 | [Palliative care](module-palliative.html), [Treatment](module-treatment.html), [Aftercare](module-aftercare.html) | mapped |
+| [MII Lung Function](#mii-lung-function) | 2027.0.0 | [Aftercare](module-aftercare.html), [Treatment planning](module-planning.html) | mapped |
+| [MII Document](#mii-document) | 2027.0.1 | all modules with reports and consents | mapped |
+| [MII Molecular Tumour Board, Pathology, Molecular Genetics](#mii-molecular) | 2026.0.1, 2026.0.2, 2026.0.4 | [Diagnostics](module-diagnostic.html), [Treatment planning](module-planning.html) | proposal: map as soon as the catalogue contains data elements for them |
+| [Therapieziele Onkologie](#therapy-goals) | 1.0.0-ballot | [Treatment planning](module-planning.html), [Treatment](module-treatment.html) | proposal: review after the first release |
+| [nNGM-Form](#nngm) | 1.1.0 | [Diagnostics](module-diagnostic.html) | placed |
+| [Advance Care Planning (PZP)](#pzp) | 1.0.0 | [Palliative care](module-palliative.html) | placed, model |
+| [Lung Cancer IG of Lithuania](#lt-lung) | 0.0.1 | [Early detection](module-screening.html) | placed, model |
 
 ### Assessment of each specification {#details}
 
@@ -49,10 +49,10 @@ The column "Proposal" names the next useful step. It has not been implemented ye
 
 **Delimitation:** The module describes radiology in general. This guide describes the rules of early detection of lung cancer, such as the category of the finding, the control interval and the second reading.
 
-> **Point of contact:** 35 data elements are mapped in the catalogue, most of them in early detection. Examples are nodule size, volume doubling time, CT dose index and the structured report.
+> **Point of contact:** 36 data elements are mapped, most of them in early detection. Examples are nodule size, volume doubling time, CT dose index and the structured report. The result of the first chest imaging is added from the initial entry.
 {: .ig-highlight .ig-highlight-green}
 
-**Integration:** A mapping is enough for now. Deriving would load the base data set 2027.0.0 and with it packages that only the terminology server of the BfArM provides.
+**Integration:** Mapped, see [Logical models](logical-models.html). Deriving would load the base data set 2027.0.0 and with it packages that only the terminology server of the BfArM provides.
 
 #### MII Symptom {#mii-symptom}
 
@@ -60,10 +60,10 @@ The column "Proposal" names the next useful step. It has not been implemented ye
 
 **Delimitation:** The module describes how a symptom is documented. This guide describes the role of symptoms at the entry into the pathway and in early detection.
 
-> **Point of contact:** symptoms before early detection and the interim history in aftercare are mapped in the catalogue. The data element "Symptoms at first presentation" at the initial entry fits as well, but has no mapping yet.
+> **Point of contact:** four data elements are mapped: symptoms at first presentation at the initial entry, absence of symptoms before early detection, the interim history in aftercare and the functional status in palliative care.
 {: .ig-highlight .ig-highlight-green}
 
-**Integration:** A mapping is enough for now. Deriving would load CRMI 3.0.0-ballot, a package that is not final yet.
+**Integration:** Mapped, see [Logical models](logical-models.html). Deriving would load CRMI 3.0.0-ballot, a package that is not final yet.
 
 #### MII Patient-Reported Outcomes (PRO) {#mii-pro}
 
@@ -71,10 +71,10 @@ The column "Proposal" names the next useful step. It has not been implemented ye
 
 **Delimitation:** The module provides instruments. This guide describes when an instrument is used in the pathway. The module does not contain the lung module EORTC QLQ-LC13 and the palliative instrument IPOS.
 
-> **Point of contact:** eleven data elements in the catalogue, for example the distress thermometer, the intensity of tumour pain, the anxiety score of HADS, PHQ-9 and quality of life.
+> **Point of contact:** Eleven data elements are mapped, for example the distress thermometer, the intensity of tumour pain, the anxiety score of HADS, PHQ-9 and quality of life.
 {: .ig-highlight .ig-highlight-green}
 
-**Integration:** A mapping is enough for now. The module builds on ISiK 5.1.1 and SDC 3.0.0, this guide on ISiK 6.0.0. The rights of use of each instrument have to be clarified separately.
+**Integration:** Mapped, see [Logical models](logical-models.html). The module builds on ISiK 5.1.1 and SDC 3.0.0, this guide on ISiK 6.0.0. The rights of use of each instrument have to be clarified separately.
 
 #### MII Lung Function {#mii-lung-function}
 
@@ -82,10 +82,10 @@ The column "Proposal" names the next useful step. It has not been implemented ye
 
 **Delimitation:** The module describes measurements. The assessment of operability belongs to treatment planning in this guide.
 
-> **Point of contact:** FEV1, diffusing capacity and the lung function test in aftercare, later the same values in treatment planning.
+> **Point of contact:** FEV1, diffusing capacity and the lung function test in aftercare are mapped. The same values can follow later in treatment planning.
 {: .ig-highlight .ig-highlight-green}
 
-**Integration:** A mapping is enough for now. For deriving, the same applies as for the module Imaging. The catalogue still names earlier addresses of the profiles.
+**Integration:** Mapped, see [Logical models](logical-models.html). For deriving, the same applies as for the module Imaging.
 
 #### MII Document {#mii-document}
 
@@ -93,10 +93,10 @@ The column "Proposal" names the next useful step. It has not been implemented ye
 
 **Delimitation:** The module describes the file and its kind. This guide describes the structure of a report, for example of the report of the referring practice.
 
-> **Point of contact:** eleven data elements in the catalogue, among them the report of the referring practice, the consent to the CT, the structured report, the tumour board decision and the advance directive.
+> **Point of contact:** Eleven data elements are mapped, among them the report of the referring practice, the consent to the CT, the structured report, the tumour board decision and the advance directive.
 {: .ig-highlight .ig-highlight-green}
 
-**Integration:** A mapping is enough for now. The module builds on ISiK 6.0.0 as well. For deriving, the same applies as for the module Imaging.
+**Integration:** Mapped, see [Logical models](logical-models.html). The module builds on ISiK 6.0.0 as well. For deriving, the same applies as for the module Imaging.
 
 #### MII Molecular Tumour Board, Pathology and Molecular Genetics {#mii-molecular}
 
@@ -155,7 +155,7 @@ The column "Proposal" names the next useful step. It has not been implemented ye
 
 ### Specifications already considered {#in-use}
 
-This guide already derives from, maps to or names these specifications. The kind of relationship is listed in the [Guidance](guidance.html).
+Besides the modules mapped above, this guide already derives from, maps to or names these specifications. The kind of relationship is listed in the [Guidance](guidance.html).
 
 | Specification | Delimitation | Point of contact |
 | --- | --- | --- |

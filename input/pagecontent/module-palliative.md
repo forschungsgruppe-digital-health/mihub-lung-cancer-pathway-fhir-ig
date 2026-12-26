@@ -14,7 +14,7 @@ Das Modul **Palliativversorgung** (Kürzel `palliative`) ist ein Entwurf. Es ent
 | Artefakt | Art | Inhalt |
 | --- | --- | --- |
 | [Ablauf der Palliativversorgung](PlanDefinition-mihub-pd-palliative-workflow.html) | Ablaufdefinition | Alle 17 Aufgaben des BPMN-Modells als Schritte. Jeder Schritt verweist auf seine Aktivitätsdefinition. |
-| [Datenelemente der Palliativversorgung](StructureDefinition-MiHUBPalliativeDataElements.html) | Logisches Modell | 20 Datenelemente der Phase `palliative` aus dem [Katalog der Datenelemente Lungenkrebs](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements), Stand v0.3.0-rc.1. Das Modell wird aus dem Katalog erzeugt und enthält Name, Bezeichnung, Definition, Datentyp und Kardinalität. Codes sind noch nicht übernommen. |
+| [Datenelemente der Palliativversorgung](StructureDefinition-MiHUBPalliativeDataElements.html) | Logisches Modell | 20 Datenelemente der Phase `palliative` aus dem [Katalog der Datenelemente Lungenkrebs](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements). Den Stand nennt die Seite [Logische Modelle](logical-models.html). Das Modell wird aus dem Katalog erzeugt und enthält Name, Bezeichnung, Definition, Datentyp und Kardinalität. Codes sind noch nicht übernommen. |
 
 Alle Datenelemente sind Autorenentwürfe und nicht klinisch geprüft.
 
