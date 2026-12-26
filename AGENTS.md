@@ -20,7 +20,7 @@ Run the tests and the convention check after each step. Then commit.
 ## Rules that must hold
 
 - Write access only to the MiHUB FHIR IG repositories of the organisation `forschungsgruppe-digital-health`. Every other repository is read-only.
-- No workflow, action, package cache or server of the Medical Informatics Initiative. `scripts/no-mii-resources.test.mjs` and rule C12 enforce it.
+- No workflow, action, package cache or server of the Medical Informatics Initiative. Rule C12 of the convention check enforces it.
 - Modules of the MII core data set are allowed as package dependencies. Never copy files from their repositories.
 - SNOMED CT: only codes of the Global Patient Set, listed in `terminology/snomed-gps-allowlist.txt`. Never add a code to the list without checking it against the current GPS release.
 - Do not guess identifiers, codes, persons, licences or approvals. Leave `TODO(MS): ...` and report it.

@@ -20,3 +20,14 @@ SPDX-FileCopyrightText = [
   "Derived in part from: Medical Informatics Initiative, mii-kds-module-template v1.0.3, CC BY 4.0",
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
+
+# Copy of a fragment of ig-template-mihub v0.1.0 (CC0-1.0) with the notice on AI
+# generation of this guide.
+[[annotations]]
+path = ["input/includes/fragment-header.html"]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2026 Forschungsgruppe Digital Health, Technische Universität Dresden",
+  "Derived in part from: Medical Informatics Initiative, ig-template-mii-kds v1.4.2, CC0 1.0",
+]
+SPDX-License-Identifier = "CC0-1.0 AND CC-BY-SA-4.0"

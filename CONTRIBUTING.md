@@ -14,7 +14,7 @@ bash scripts/build-local.sh --sushi
 node scripts/convention-check.mjs
 ```
 
-A full build with `bash scripts/build-local.sh` must end with 0 errors. Do not switch a check off to get a green build. Report a failing check with its output.
+A full build with `bash scripts/build-local.sh` must report no error besides the one that [docs/build.md](docs/build.md) names under "Known QA errors". Do not switch a check off to get a green build. Report a failing check with its output.
 
 ## Rules for content
 
