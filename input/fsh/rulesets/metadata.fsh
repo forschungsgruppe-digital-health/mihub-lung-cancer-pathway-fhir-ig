@@ -34,3 +34,13 @@ RuleSet: Translation(path, lang, text)
 * {path}.extension[=].extension[=].valueCode = #{lang}
 * {path}.extension[=].extension[+].url = "content"
 * {path}.extension[=].extension[=].valueString = {text}
+
+// Metadata of a profile, ValueSet or CodeSystem that is a draft. The text of title
+// and description is repeated in English, because the translation sits in an
+// extension of both.
+RuleSet: DraftArtifact(titleEn, descriptionEn)
+* insert Publisher
+* insert Translation(^title, en, [[{titleEn}]])
+* insert Translation(^description, en, [[{descriptionEn}]])
+* ^status = #draft
+* ^experimental = true

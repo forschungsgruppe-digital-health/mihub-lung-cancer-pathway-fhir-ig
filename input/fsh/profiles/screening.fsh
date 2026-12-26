@@ -15,7 +15,7 @@ Parent: Observation
 Id: mihub-pr-screening-smoking-duration
 Title: "Anrechenbare Rauchdauer"
 Description: "Dauer des Zigarettenrauchens in Jahren nach der Zählregel der Lungenkrebs-Früherkennungs-Verordnung."
-* insert ScreeningArtifact([["Creditable smoking duration"]], [["Duration of cigarette smoking in years according to the counting rule of the regulation on lung cancer screening."]])
+* insert DraftArtifact([["Creditable smoking duration"]], [["Duration of cigarette smoking in years according to the counting rule of the regulation on lung cancer screening."]])
 * insert SnomedLicense
 * status MS
 * category 1..* MS
@@ -49,7 +49,7 @@ Parent: Observation
 Id: mihub-pr-screening-symptom-status
 Title: "Symptomfreiheit und kein laufender Behandlungskontext"
 Description: "Angabe, ob die Person keine Symptome von Lungenkrebs hat und nicht wegen Lungenkrebs behandelt oder nachbehandelt wird."
-* insert ScreeningArtifact([["No symptoms and no ongoing care because of lung cancer"]], [["States whether the person has no symptoms of lung cancer and is not in treatment or aftercare because of it."]])
+* insert DraftArtifact([["No symptoms and no ongoing care because of lung cancer"]], [["States whether the person has no symptoms of lung cancer and is not in treatment or aftercare because of it."]])
 * insert ScreeningObservation(symptomAndLungCancerCareStatus, MiHUB_VS_Screening_SymptomStatus, required)
 
 Profile: MiHUB_PR_Screening_MedicalSuitability
@@ -57,7 +57,7 @@ Parent: Observation
 Id: mihub-pr-screening-medical-suitability
 Title: "Medizinisches Eignungsprofil"
 Description: "Ärztliche Beurteilung, ob die Person gesundheitlich für die Früherkennung und für eine mögliche Behandlung von Lungenkrebs geeignet ist. Die zugrunde liegenden Befunde stehen in derivedFrom oder als Text in note."
-* insert ScreeningArtifact([["Medical suitability profile"]], [["Assessment by a physician whether the person is medically suitable for the screening and for a possible treatment of lung cancer. The findings behind it are in derivedFrom or as text in note."]])
+* insert DraftArtifact([["Medical suitability profile"]], [["Assessment by a physician whether the person is medically suitable for the screening and for a possible treatment of lung cancer. The findings behind it are in derivedFrom or as text in note."]])
 * insert ScreeningObservation(medicalSuitabilityProfile, MiHUB_VS_Screening_MedicalSuitability, extensible)
 * note MS
 
@@ -68,7 +68,7 @@ Parent: Observation
 Id: mihub-pr-screening-eligibility-result
 Title: "Ergebnis der Zulässigkeitsprüfung"
 Description: "Ergebnis der Prüfung, ob alle Voraussetzungen für die Früherkennungsuntersuchung erfüllt sind, insgesamt und je Voraussetzung. Praxis und Radiologie halten ihr Ergebnis getrennt fest."
-* insert ScreeningArtifact([["Result of the eligibility check"]], [["Result of the check whether all requirements for the screening examination are met, in total and for each requirement. The practice and radiology each state their own result."]])
+* insert DraftArtifact([["Result of the eligibility check"]], [["Result of the check whether all requirements for the screening examination are met, in total and for each requirement. The practice and radiology each state their own result."]])
 * insert ScreeningObservation(eligibilityCheckResult, MiHUB_VS_Screening_EligibilityResult, extensible)
 * component MS
 * component ^short = "Ergebnis je Voraussetzung"
@@ -92,7 +92,7 @@ Parent: Observation
 Id: mihub-pr-screening-participation-decision
 Title: "Teilnahmeentscheidung"
 Description: "Entscheidung der Person nach der Information, ob sie an der Lungenkrebs-Früherkennung teilnehmen möchte. Eine geänderte Entscheidung ist ein neuer Eintrag."
-* insert ScreeningArtifact([["Decision on participation"]], [["Decision of the person after the information whether to take part in the lung cancer screening. A changed decision is a new entry."]])
+* insert DraftArtifact([["Decision on participation"]], [["Decision of the person after the information whether to take part in the lung cancer screening. A changed decision is a new entry."]])
 * insert ScreeningObservation(participationDecision, MiHUB_VS_Screening_ParticipationDecision, extensible)
 
 Profile: MiHUB_PR_Screening_Information
@@ -100,7 +100,7 @@ Parent: Procedure
 Id: mihub-pr-screening-information
 Title: "Information vor der Früherkennung"
 Description: "Informationsgespräch oder Aushändigung der Versicherteninformation vor der Früherkennung. Beides ist Voraussetzung der Untersuchung und je ein eigener Eintrag."
-* insert ScreeningArtifact([["Information before the screening"]], [["Information consultation or handover of the information for insured persons before the screening. Both are requirements of the examination and an entry of their own."]])
+* insert DraftArtifact([["Information before the screening"]], [["Information consultation or handover of the information for insured persons before the screening. Both are requirements of the examination and an entry of their own."]])
 * insert ScreeningProcedure
 * code from MiHUB_VS_Screening_InformationType (required)
 
@@ -112,7 +112,7 @@ Parent: Procedure
 Id: mihub-pr-screening-cessation-offer
 Title: "Tabakentwöhnung: Information und Angebot"
 Description: "Information der Person über die Möglichkeiten der Tabakentwöhnung oder ihre Reaktion auf ein Angebot. Information und Reaktion sind je ein eigener Eintrag."
-* insert ScreeningArtifact([["Tobacco cessation: information and offer"]], [["Information of the person about the options of tobacco cessation or the response to an offer. Information and response are an entry of their own."]])
+* insert DraftArtifact([["Tobacco cessation: information and offer"]], [["Information of the person about the options of tobacco cessation or the response to an offer. Information and response are an entry of their own."]])
 * insert ScreeningProcedure
 * code = MiHUB_CS_Screening_DataElement#tobaccoCessationOfferScreening
 * outcome 1..1 MS
@@ -125,7 +125,7 @@ Parent: Consent
 Id: mihub-pr-screening-transmission-consent
 Title: "Einwilligung in die Befundübermittlung an die Praxis"
 Description: "Einwilligung der Person, dass die Radiologie den Befundbericht auch an die berichtende Praxis schickt. Erteilt ist permit, verweigert ist deny, widerrufen ist der Status inactive."
-* insert ScreeningArtifact([["Consent to the transmission of the findings to the practice"]], [["Consent of the person that radiology also sends the report of the findings to the reporting practice. Given is permit, refused is deny, withdrawn is the status inactive."]])
+* insert DraftArtifact([["Consent to the transmission of the findings to the practice"]], [["Consent of the person that radiology also sends the report of the findings to the reporting practice. Given is permit, refused is deny, withdrawn is the status inactive."]])
 * insert LoincLicense
 * status MS
 * scope = http://terminology.hl7.org/CodeSystem/consentscope#patient-privacy
@@ -155,7 +155,7 @@ Parent: Composition
 Id: mihub-pr-screening-eligibility-report
 Title: "Bericht der zuweisenden Praxis"
 Description: "Ärztlicher Bericht vor der Früherkennung mit Zigarettenkonsum, medizinischem Eignungsprofil und Bestätigung der Information (LuKrFrühErkV, § 2 Abs. 1 Satz 1 Nr. 3 und KFE-RL, Paragrafen 39 und 40)."
-* insert ScreeningArtifact([["Report of the referring practice"]], [["Medical report before the screening with cigarette consumption, medical suitability profile and confirmation of the information (LuKrFrühErkV section 2 (1) sentence 1 no. 3 and KFE-RL sections 39 and 40)."]])
+* insert DraftArtifact([["Report of the referring practice"]], [["Medical report before the screening with cigarette consumption, medical suitability profile and confirmation of the information (LuKrFrühErkV section 2 (1) sentence 1 no. 3 and KFE-RL sections 39 and 40)."]])
 * insert LoincLicense
 * status MS
 * type MS
