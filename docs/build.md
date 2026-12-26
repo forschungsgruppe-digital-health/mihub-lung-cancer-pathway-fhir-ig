@@ -37,7 +37,7 @@ Tested on 2026-12-25 with the profile `mihub-pr-smoking-status`, which derives f
 
 ## Known QA errors
 
-`de.gematik.isik` 6.0.0 depends on `hl7.fhir.uv.subscriptions-backport.r4` 1.1.0. That package declares FHIR 4.0.0. The IG Publisher 3.0.11 reports one error for it: "This IG is for FHIR version 4.0.1, while the package 'hl7.fhir.uv.subscriptions-backport.r4#1.1.0' is for FHIR version 4.0.0". The guide cannot remove it. `ig-build.yml` therefore allows one error with `max-qa-errors: 1`. `scripts/build-local.sh` still ends with exit code 1 on this error. Found on 2026-12-25.
+`de.gematik.isik` 6.0.0 depends on `hl7.fhir.uv.subscriptions-backport.r4` 1.1.0. That package declares FHIR 4.0.0. The IG Publisher 3.0.11 reports one error for it: "This IG is for FHIR version 4.0.1, while the package 'hl7.fhir.uv.subscriptions-backport.r4#1.1.0' is for FHIR version 4.0.0". The guide cannot remove it. `ig-build.yml` and `release.yml` therefore allow one error with `max-qa-errors: 1`. `scripts/build-local.sh` still ends with exit code 1 on this error. Found on 2026-12-25.
 
 ## Packages from the BfArM server
 
