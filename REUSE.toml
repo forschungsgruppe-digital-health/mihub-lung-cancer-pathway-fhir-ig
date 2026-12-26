@@ -31,3 +31,14 @@ SPDX-FileCopyrightText = [
   "Derived in part from: Medical Informatics Initiative, ig-template-mii-kds v1.4.2, CC0 1.0",
 ]
 SPDX-License-Identifier = "CC0-1.0 AND CC-BY-SA-4.0"
+
+# Changed copy of a file of fhir2.base.template 1.1.1 (CC0-1.0), see
+# docs/conventions.md.
+[[annotations]]
+path = ["input/liquid/plandefinition-action.html"]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2026 Forschungsgruppe Digital Health, Technische Universität Dresden",
+  "Derived in part from: HL7, fhir2.base.template 1.1.1, CC0 1.0",
+]
+SPDX-License-Identifier = "CC0-1.0"

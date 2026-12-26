@@ -43,13 +43,23 @@ Every PlanDefinition and ActivityDefinition carries `url`, `version`, `title` an
 
 ## Order of the steps of a pathway (C14)
 
-`relatedAction` with the relationship `before-start` states the order of the steps. The ids of the steps are unique, every `actionId` names an existing step, and the order has no cycle. The FHIR validator 6.5.7 reports a repeated id, but accepts an unknown `actionId` and a cycle. Tested on 2026-12-25. Describe a repetition in the text of the step or as its timing, not as a way back.
+`relatedAction` states the order of the steps, branchings and branches. `before-start` leads on to the named action. `before-end` stands for a message to a step that begins in another way. [ADR 0005](adr/0005-branchings-in-the-workflow-definitions.md) holds the reasons and the rules for reading. The ids are unique, every `actionId` names an existing action, and the order has no cycle, neither through a branch nor through a message. The FHIR validator 6.5.7 reports a repeated id, but accepts an unknown `actionId` and a cycle. Tested on 2026-12-25. Describe a repetition in the text of the step or branch or as the timing of the step, not as a way back.
 
 ## Pathway definitions and BPMN models
 
-`mappings/bpmn-tasks.csv` lists the tasks of all nine BPMN models with name, participant, following tasks and ways back. `scripts/extract-bpmn-tasks.mjs` writes it from a checkout of the models. Do not edit it by hand.
+`scripts/extract-bpmn-tasks.mjs` writes two tables from a checkout of the models. Do not edit them by hand.
 
-`scripts/bpmn-coverage.test.mjs` compares the workflow definitions with it. Every task is in exactly one step, title and participant of the step match the task, and the steps have the order of the tasks. The table `WAYS_BACK` in the extraction script names the flows that lead back. They are in the column `back` and not in the order. The text of the step that such a flow leaves or enters describes it. A sub-process is not a step. Its tasks are steps, and their text names the sub-process.
+- `mappings/bpmn-tasks.csv` lists the tasks of all nine BPMN models with name and participant.
+- `mappings/bpmn-branches.csv` has one row per way out of a gateway with more than one way out, and one per start event that no other participant triggers. `kind` is the type of the gateway or `start`. `label` is the text at the way out, `event` the event that chooses it and `end` the end event it leads to.
+
+Three columns of both tables name what follows. `next` holds the next tasks, gateways and awaited events. `message` holds tasks that receive a message but begin in another way. `back` holds the targets of the flows that lead back. The table `WAYS_BACK` in the script names these flows.
+
+`scripts/bpmn-coverage.test.mjs` compares the workflow definitions with both tables:
+
+- Every task is in exactly one step. Title and participant of the step match the task. A sub-process is not a step. Its tasks are steps, and their text names the sub-process.
+- Every gateway with more than one way out is one branching with the same choice, participant and label, and every way out is one branch. A gateway whose ways out all lead to one step is no branching. The constants `GATEWAYS` and `NO_LABEL` in the test hold the titles for a gateway or a way out without a label.
+- Steps, branchings and branches have the order, messages and events of the model. A time limit may name a later step than the next one.
+- The end of a branch has the name of the end event. A way back is text and not in the order. The text of the branch that goes back starts with "Rücksprung:". The way back of a task is in the text of the step that it leaves or enters.
 
 Every input and output needs a basis:
 
@@ -60,7 +70,7 @@ Every input and output needs a basis:
 
 `mappings/step-sources.csv` holds the places in guidelines and regulations at the steps. The column `origin` tells whether the model names the place (`model`) or the comparison with the source proposes it (`proposal`). A row can hold the grade, the status and the page. The remark of a proposal says in own words what the place is about. Do not copy the text of a guideline. After a change run `node scripts/step-sources.mjs`. It writes the lines `insert Source...` of the workflow definitions and the tables `input/includes/sources-*.md`. `scripts/step-sources.test.mjs` fails when they do not match the file.
 
-State the steps with the RuleSets in `input/fsh/rulesets/pathway-steps.fsh`. The tests read these calls. After a change run `node scripts/pathway-steps.mjs`. It writes the tables of the module pages to `input/includes/steps-*.md`.
+State the steps and branchings with the RuleSets in `input/fsh/rulesets/pathway-steps.fsh`. The tests read these calls. Place a branching after the last action that leads to it. The numbers in the tables follow this position. After a change run `node scripts/pathway-steps.mjs`. It writes the tables of the module pages to `input/includes/steps-*.md`, one for the steps and one for the branchings.
 
 ## Negative examples
 
@@ -105,6 +115,8 @@ German is the default language of the IG and the binding text. English is the tr
 `ig.ini` names `ig-template-mihub` by the URL of a release tag. The same URL is listed under `trustedTemplates` in `.github/fhir-settings.json`. No branch, no `#current`, no local copy.
 
 `input/includes/fragment-header.html` overrides the file of the same name in the template. It is an unchanged copy with the notice on AI generation and pending human review at the end. A new template version needs a new copy. Change the notice and the table on the start page when a review is finished.
+
+`input/liquid/plandefinition-action.html` overrides a file of the base template `fhir2.base.template` 1.1.1 (checked on 2026-12-26). The original prints every nested action twice and leaves out `relatedAction`. The copy prints each branch once and names what follows an action. Delete it when the template does the same.
 
 ## Terminology and licences (C10, C11)
 
