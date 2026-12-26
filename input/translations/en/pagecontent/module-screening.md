@@ -1,4 +1,4 @@
-The module **Early detection** (short name `screening`) is a draft. It contains the sequence of the sub-pathway with its activities and a questionnaire for the eligibility check. Profiles exist only for the smoking data so far, see [module Smoking history](module-smoking.html).
+The module **Early detection** (short name `screening`) is a draft. It contains the sequence of the sub-pathway with its activities and a questionnaire and profiles for the eligibility check. Profiles for the examination, the findings and the recommendation are still missing.
 
 | | |
 | --- | --- |
@@ -50,13 +50,39 @@ The questionnaire calculates and does not decide. The physician states whether a
 - The results have one decimal place and are never rounded up.
 - The form should warn about a gap or an overlap of the periods.
 
+### Profiles
+
+The profiles cover the information from the eligibility check to the report. The examples describe the same synthetic person as the completed questionnaire.
+
+| Data element | Profile | Example |
+| --- | --- | --- |
+| `smokingStatusScreening` | [Smoking status](StructureDefinition-mihub-pr-smoking-status.html) | [Observation](Observation-mihub-exa-smoking-status-former.html) |
+| `cigaretteConsumptionPeriod`, `cigarettesPerDayInPeriod`, `smokingInterruptionPeriod` | [Cigarette consumption period](StructureDefinition-mihub-pr-smoking-consumption-period.html) | [Observation](Observation-mihub-exa-smoking-consumption-1990-2004.html) |
+| `creditableSmokingDurationYears` | [Creditable smoking duration](StructureDefinition-mihub-pr-screening-smoking-duration.html) | [Observation](Observation-mihub-exa-screening-smoking-duration-28.html) |
+| `packYearsCalculated` | [Pack-years](StructureDefinition-mihub-pr-smoking-pack-years.html) | [Observation](Observation-mihub-exa-smoking-pack-years-30.html) |
+| `symptomAndLungCancerCareStatus` | [No symptoms and no ongoing care because of lung cancer](StructureDefinition-mihub-pr-screening-symptom-status.html) | [Observation](Observation-mihub-exa-screening-symptom-status.html) |
+| `medicalSuitabilityProfile` | [Medical suitability profile](StructureDefinition-mihub-pr-screening-medical-suitability.html) | [Observation](Observation-mihub-exa-screening-medical-suitability.html) |
+| `eligibilityCheckResult` | [Result of the eligibility check](StructureDefinition-mihub-pr-screening-eligibility-result.html) | [Observation](Observation-mihub-exa-screening-eligibility-result.html) |
+| `screeningInformationConsultation`, `patientInformationLeafletProvided` | [Information before the screening](StructureDefinition-mihub-pr-screening-information.html) | [Procedure](Procedure-mihub-exa-screening-consultation.html) |
+| `tobaccoCessationOfferScreening` | [Tobacco cessation: information and offer](StructureDefinition-mihub-pr-screening-cessation-offer.html) | [Procedure](Procedure-mihub-exa-screening-cessation-information.html) |
+| `participationDecision` | [Decision on participation](StructureDefinition-mihub-pr-screening-participation-decision.html) | [Observation](Observation-mihub-exa-screening-participation-decision.html) |
+| `resultTransmissionConsentReferrer` | [Consent to the transmission of the findings to the practice](StructureDefinition-mihub-pr-screening-transmission-consent.html) | [Consent](Consent-mihub-exa-screening-transmission-consent.html) |
+| `eligibilityReport` | [Report of the referring practice](StructureDefinition-mihub-pr-screening-eligibility-report.html) | [Composition](Composition-mihub-exa-screening-eligibility-report.html) |
+
+- The practice and radiology each record their own result of the eligibility check. The overall result is "met" only when every stated requirement is met.
+- The smoking duration always names the counting rule, because the code of SNOMED CT means only the time really smoked.
+- A refused consent is `deny`, a withdrawn consent has the status `inactive`.
+
 ### Open points
 
 - The sources do not say whether the time since a person stopped smoking less than ten years ago counts towards the duration. The questionnaire does not count it. This needs clinical confirmation.
 - The regulation does not settle the reference date and the treatment of incomplete years. The questionnaire counts up to the month before the check.
 - LOINC has no German translation for the answers on the smoking status. The display is therefore in English.
 - Other tobacco and nicotine products are free text until the SNOMED CT codes of the catalogue are checked against the Global Patient Set.
-- The answers are not turned into resources of their own yet. This follows with the profiles of the data elements.
+- The answers of the questionnaire are not turned into resources automatically. An extraction with SDC is missing.
+- Seven items carry only codes of this guide. Two have no standard code. For five the catalogue names codes of SNOMED CT that are not in the checked release of the Global Patient Set or cover only a part.
+- The report carries the LOINC code 75492-9. Which code of the KDL applies is open.
+- Profiles are missing for the invitation, the referral, the last suitable CT and other tobacco and nicotine products.
 - Seven data elements have no place in the model according to the catalogue: decision aid of the patient information, consent to central storage, registry matching and research, participation in the screening (episode), interdisciplinary case conference, invasive work-up procedure, result of the work-up and feedback of the participants.
 - The structured report of the findings is an input of the feedback. No task of the model writes it.
 - The catalogue has no data element for the images. The readings therefore have no input.

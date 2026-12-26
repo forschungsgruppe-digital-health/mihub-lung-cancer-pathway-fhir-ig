@@ -2,8 +2,10 @@ Diese Seite beschreibt Regeln, die für alle Profile dieses Leitfadens gelten.
 
 ### Must Support
 
-> [TODO: Bedeutung von Must Support für erzeugende und für verarbeitende Systeme festlegen.]
-{: .ig-highlight .ig-highlight-grey}
+Elemente mit der Kennzeichnung Must Support haben in diesem Leitfaden folgende Bedeutung. Die Festlegung ist ein Vorschlag und noch nicht abgestimmt.
+
+- **Erzeugende Systeme** liefern das Element, wenn die Angabe vorliegt. Fehlt sie und ist das Element nicht verpflichtend, bleibt es weg.
+- **Verarbeitende Systeme** nehmen das Element ohne Fehler an. Sie können es speichern oder anzeigen.
 
 ### Kennungen
 

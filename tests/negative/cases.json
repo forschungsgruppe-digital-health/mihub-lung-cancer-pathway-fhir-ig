@@ -118,5 +118,124 @@
     "base": "QuestionnaireResponse-mihub-exa-screening-eligibility-response",
     "set": { "item.1.item.0.answer.0.valueCoding": { "system": "http://loinc.org", "code": "LA18982-1", "display": "Light tobacco smoker" } },
     "expect": { "severity": "error", "text": "LA18982-1" }
+  },
+  {
+    "name": "smoking duration without the counting rule",
+    "base": "Observation-mihub-exa-screening-smoking-duration-28",
+    "remove": [
+      "method"
+    ],
+    "expect": {
+      "severity": "error",
+      "text": "Observation.method: minimum required = 1"
+    }
+  },
+  {
+    "name": "smoking duration in months",
+    "base": "Observation-mihub-exa-screening-smoking-duration-28",
+    "set": {
+      "valueQuantity.code": "mo"
+    },
+    "expect": {
+      "severity": "error",
+      "text": "fixed to 'a'"
+    }
+  },
+  {
+    "name": "symptom status with a code outside the value set",
+    "base": "Observation-mihub-exa-screening-symptom-status",
+    "set": {
+      "valueCodeableConcept.coding": [
+        {
+          "system": "https://mihub.digital/fhir/lung-cancer-pathway/CodeSystem/mihub-cs-screening-medical-suitability",
+          "code": "suitable"
+        }
+      ]
+    },
+    "expect": {
+      "severity": "error",
+      "text": "mihub-vs-screening-symptom-status"
+    }
+  },
+  {
+    "name": "medical suitability without the assessing person",
+    "base": "Observation-mihub-exa-screening-medical-suitability",
+    "remove": [
+      "performer"
+    ],
+    "expect": {
+      "severity": "error",
+      "text": "Observation.performer: minimum required = 1"
+    }
+  },
+  {
+    "name": "eligibility met although one requirement is not met (mihub-eligibility-1)",
+    "base": "Observation-mihub-exa-screening-eligibility-result",
+    "set": {
+      "component.2.valueCodeableConcept.coding.0.code": "criteria-not-met",
+      "component.2.valueCodeableConcept.coding.0.display": "Nicht erfüllt"
+    },
+    "expect": {
+      "severity": "error",
+      "text": "mihub-eligibility-1"
+    }
+  },
+  {
+    "name": "participation decision without a value",
+    "base": "Observation-mihub-exa-screening-participation-decision",
+    "remove": [
+      "valueCodeableConcept"
+    ],
+    "expect": {
+      "severity": "error",
+      "text": "Observation.value[x]: minimum required = 1"
+    }
+  },
+  {
+    "name": "information with a code of another procedure",
+    "base": "Procedure-mihub-exa-screening-consultation",
+    "set": {
+      "code.coding.0.code": "tobaccoCessationOfferScreening",
+      "code.coding.0.display": "Information und Angebot zur Tabakentwöhnung"
+    },
+    "expect": {
+      "severity": "error",
+      "text": "mihub-vs-screening-information-type"
+    }
+  },
+  {
+    "name": "cessation offer without an outcome",
+    "base": "Procedure-mihub-exa-screening-cessation-information",
+    "remove": [
+      "outcome"
+    ],
+    "expect": {
+      "severity": "error",
+      "text": "Procedure.outcome: minimum required = 1"
+    }
+  },
+  {
+    "name": "transmission consent without the receiving practice",
+    "base": "Consent-mihub-exa-screening-transmission-consent",
+    "remove": [
+      "provision.actor"
+    ],
+    "expect": {
+      "severity": "error",
+      "text": "Consent.provision.actor: minimum required = 1"
+    }
+  },
+  {
+    "name": "report without the confirmation of the information",
+    "base": "Composition-mihub-exa-screening-eligibility-report",
+    "set": {
+      "section.2.code": {
+        "text": "Anderer Abschnitt"
+      }
+    },
+    "expect": {
+      "severity": "error",
+      "text": "Composition.section:information"
+    }
   }
 ]

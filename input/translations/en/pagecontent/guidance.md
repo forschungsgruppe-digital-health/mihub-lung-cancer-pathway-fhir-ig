@@ -2,8 +2,10 @@ This page describes rules that apply to all profiles of this guide.
 
 ### Must Support
 
-> [TODO: Define what Must Support means for producing and for consuming systems.]
-{: .ig-highlight .ig-highlight-grey}
+Elements marked as Must Support have the following meaning in this guide. The rule is a proposal and not yet agreed.
+
+- **Producing systems** supply the element when the information is available. When it is missing and the element is not mandatory, it is left out.
+- **Consuming systems** accept the element without an error. They can store or display it.
 
 ### Identifiers
 
