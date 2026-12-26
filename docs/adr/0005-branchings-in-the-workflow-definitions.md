@@ -53,4 +53,5 @@ FHIR R4 has `PlanDefinition.action.selectionBehavior` for the choice among neste
   - Where a model joins branches that run at the same time without a parallel gateway, BPMN runs the next task once per branch. The sequence runs it once. This applies to one task of the diagnostic work-up and to 20 tasks of the study inclusion.
   - In two places a model waits for something that never comes, see points 1 and 7 of [issue 177](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/issues/177) of the models. The sequence goes on there.
   - `Gateway_1drmrlk` of the screening is no branching. Both ways out lead to tasks that the guide joins in one step.
+- The model of the study inclusion marks the results of the drug screening as optional for the molecular tumour board. `relatedAction` cannot say this. The sequence waits for them, as the joining gateway of the model does. The text of the step says that the board does not have to wait.
 - The data elements that the catalogue names at a gateway stay at the step next to it. They could move to the branching later.

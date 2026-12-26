@@ -46,7 +46,7 @@
 | 44 | Zuweiser:in über MTB informieren und um aktualisierte Patienteninformationen bitten | 43 | Study Nurse / Dokumentation (Team Dresden) |  |  |  |
 | 45 | Aktualisierte Patienteninformationen sammeln und senden (falls vorhanden) | V15 (Ja) | Zuweiser:in | Bedingung: Es gibt neue Informationen zur Person. |  | Entlassbrief / Arztbrief<br/>Befundbericht Diagnostik (Bildgebung, Endoskopie, Biopsie) |
 | 46 | Aktualisierungen in Onkostar dokumentieren | 45 | Study Nurse / Dokumentation (Team Dresden) |  | Entlassbrief / Arztbrief<br/>Befundbericht Diagnostik (Bildgebung, Endoskopie, Biopsie) |  |
-| 47 | Fall im MTB besprechen | 39, 41, 42 | MASTER Dresden | Zum Termin des molekularen Tumorboards. |  |  |
+| 47 | Fall im MTB besprechen | 39, 41, 42 | MASTER Dresden | Zum Termin des molekularen Tumorboards. Auf die Ergebnisse des Wirkstoffscreenings wartet es laut Modell nicht. |  |  |
 | 48 | An MTB-Besprechung teilnehmen | V15 (Nein) | Zuweiser:in | Zum Termin des molekularen Tumorboards. |  |  |
 | 49 | Therapieempfehlung erstellen | V16 | MASTER Dresden | Parallel zur humangenetischen Empfehlung. |  | Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung) |
 | 50 | Humangenetische Empfehlung erstellen | V16 | MASTER Dresden | Parallel zur Therapieempfehlung. |  |  |

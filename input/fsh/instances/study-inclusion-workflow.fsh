@@ -344,7 +344,7 @@ Description: "Ablauf des Studieneinschlusses in das MASTER-Programm von der Anfr
 * insert DataInput(PrimaryCare, dischargeOrVisitReport, DocumentReference, [["Entlassbrief / Arztbrief"]])
 * insert DataInput(PrimaryCare, diagnosticReportDocument, DocumentReference, [["Befundbericht Diagnostik (Bildgebung, Endoskopie, Biopsie)"]])
 * insert Step(discuss-tumour-board, [["Fall im MTB besprechen"]], [["Discuss the case in the MTB"]])
-* insert Note([["Zum Termin des molekularen Tumorboards."]], [["At the date of the molecular tumour board."]])
+* insert Note([["Zum Termin des molekularen Tumorboards. Auf die Ergebnisse des Wirkstoffscreenings wartet es laut Modell nicht."]], [["At the date of the molecular tumour board. According to the model it does not wait for the results of the drug screening."]])
 * insert BpmnTask(lung-cancer-study-inclusion-pathway, Task_1436472)
 * insert Actor(practitioner, [[MASTER Dresden]], [[MASTER Dresden]])
 * insert Before(recommendations)

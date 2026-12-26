@@ -273,7 +273,7 @@ Description: "Ablauf des Teilpfads Diagnostik von der Akuteinweisung oder Überw
 * insert Branch(inpatient-planned-no, [["Nein"]], [["No"]])
 * insert BranchBefore(discuss-results)
 * insert Step(attend-outpatient-examination, [["Zur ambulanten Untersuchung gehen"]], [["Attend the outpatient examination"]])
-* insert Note([["Bedingung: Ambulante Untersuchungen sind geplant."]], [["Condition: outpatient examinations are planned."]])
+* insert Note([["Bedingung: Ambulante Untersuchungen sind geplant. Der Schritt kann sich laut Modell wiederholen."]], [["Condition: outpatient examinations are planned. According to the model the step can repeat."]])
 * insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_1ejefv5)
 * insert Actor(patient, [[Patient:in]], [[Patient]])
 * insert Before(discuss-results)
@@ -319,7 +319,7 @@ Description: "Ablauf des Teilpfads Diagnostik von der Akuteinweisung oder Überw
 * insert Before(attend-invasive-examination)
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-diagnostic-hospital-admission"
 * insert Step(attend-invasive-examination, [["Zur invasiven Untersuchung gehen"]], [["Attend the invasive examination"]])
-* insert Note([["Bedingung: Stationäre oder invasive Untersuchungen sind geplant."]], [["Condition: inpatient or invasive examinations are planned."]])
+* insert Note([["Bedingung: Stationäre oder invasive Untersuchungen sind geplant. Der Schritt kann sich laut Modell wiederholen."]], [["Condition: inpatient or invasive examinations are planned. According to the model the step can repeat."]])
 * insert BpmnTask(lung-cancer-diagnostic-pathway, Activity_063i32n)
 * insert Actor(patient, [[Patient:in]], [[Patient]])
 * insert Before(discuss-results)

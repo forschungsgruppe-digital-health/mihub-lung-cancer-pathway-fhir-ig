@@ -46,7 +46,7 @@
 | 44 | Inform the referring physician about the MTB and ask for updated patient information | 43 | Study nurse / documentation (Dresden team) |  |  |  |
 | 45 | Collect and send updated patient information (if available) | V15 (Yes) | Referring physician | Condition: there is new information about the person. |  | Entlassbrief / Arztbrief<br/>Befundbericht Diagnostik (Bildgebung, Endoskopie, Biopsie) |
 | 46 | Document the updates in Onkostar | 45 | Study nurse / documentation (Dresden team) |  | Entlassbrief / Arztbrief<br/>Befundbericht Diagnostik (Bildgebung, Endoskopie, Biopsie) |  |
-| 47 | Discuss the case in the MTB | 39, 41, 42 | MASTER Dresden | At the date of the molecular tumour board. |  |  |
+| 47 | Discuss the case in the MTB | 39, 41, 42 | MASTER Dresden | At the date of the molecular tumour board. According to the model it does not wait for the results of the drug screening. |  |  |
 | 48 | Take part in the MTB meeting | V15 (No) | Referring physician | At the date of the molecular tumour board. |  |  |
 | 49 | Prepare the therapy recommendation | V16 | MASTER Dresden | In parallel with the recommendation in human genetics. |  | Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung) |
 | 50 | Prepare the recommendation in human genetics | V16 | MASTER Dresden | In parallel with the therapy recommendation. |  |  |

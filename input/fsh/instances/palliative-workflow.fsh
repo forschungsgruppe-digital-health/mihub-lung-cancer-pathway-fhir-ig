@@ -131,7 +131,7 @@ Description: "Ablauf des Teilpfads Palliativversorgung von der gesicherten, nich
 * insert DataOutput(Palliative, opioidDailyOmme, Observation, [["Opioid-Tagesdosis (oMME)"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-palliative-symptom-management"
 * insert Step(advance-care-planning, [["Vorausschauende Versorgungsplanung (ACP)"]], [["Advance care planning (ACP)"]])
-* insert Note([["Teil der palliativmedizinischen Basisversorgung. Das Modell lässt eine Auswahl der Maßnahmen zu. Rücksprung: Sind weitere Angebote der Palliativversorgung nicht angezeigt, folgt die erneute Symptom- und Bedürfniserhebung."]], [["Part of the basic palliative care. The model allows a selection of the measures. Return: if no further offers of palliative care are indicated, the assessment of symptoms and needs follows again."]])
+* insert Note([["Teil der palliativmedizinischen Basisversorgung. Das Modell lässt eine Auswahl der Maßnahmen zu. Der Schritt kann sich laut Modell wiederholen. Rücksprung: Sind weitere Angebote der Palliativversorgung nicht angezeigt, folgt die erneute Symptom- und Bedürfniserhebung."]], [["Part of the basic palliative care. The model allows a selection of the measures. According to the model the step can repeat. Return: if no further offers of palliative care are indicated, the assessment of symptoms and needs follows again."]])
 * insert BpmnTask(lung-cancer-palliative-care-pathway, Activity_0ee5z57)
 * insert SourceS3Palliative([[Empfehlungen 5.5, 6.11 und 6.12]])
 * insert SourceS3Lung([[Empfehlungen 7.7 und 7.8]])

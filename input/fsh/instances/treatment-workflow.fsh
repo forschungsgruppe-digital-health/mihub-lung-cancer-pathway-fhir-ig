@@ -261,7 +261,7 @@ Description: "Ablauf des Teilpfads Behandlung vom Beginn der Behandlungsphase bi
 * insert DataInput(PrimaryCare, tumorBoardDecision, CarePlan, [["Tumorboardbeschluss (inkl. Therapiebarkeit und Therapieplanung)"]])
 * action[=].definitionCanonical = "https://mihub.digital/fhir/lung-cancer-pathway/ActivityDefinition/mihub-ad-treatment-end-of-life-care"
 * insert Step(attend-treatment, [["An Behandlungstermin(en) teilnehmen"]], [["Attend the treatment appointment(s)"]])
-* insert Note([["Parallel zu den Kontroll- und Monitoringterminen."]], [["In parallel with the appointments for controls and monitoring."]])
+* insert Note([["Parallel zu den Kontroll- und Monitoringterminen. Der Schritt kann sich laut Modell wiederholen."]], [["In parallel with the appointments for controls and monitoring. According to the model the step can repeat."]])
 * insert BpmnTask(lung-cancer-treatment-pathway, Activity_10yzvbq)
 * insert Actor(patient, [[Patient:in]], [[Patient]])
 * insert Before(attend-consultation)
