@@ -2,10 +2,24 @@ Dies ist der **FHIR-Implementierungsleitfaden für den Patientenpfad Lungenkrebs
 
 Der Leitfaden überträgt den [Patientenpfad Lungenkrebs](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway), der im Projekt MiHUB als BPMN-Modell entsteht, in FHIR-R4-Artefakte. Die Datenelemente des Pfads stammen aus dem [Katalog der Datenelemente](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements). Der Leitfaden ist ein Referenzartefakt für Forschung, Lehre und Interoperabilität. Er ist nicht klinisch validiert.
 
-Diese Fassung enthält die Gliederung in [Module](modules.html), [logische Modelle](logical-models.html) aus dem Katalog der Datenelemente und erste Profile in den Modulen [Raucheranamnese](module-smoking.html) und [Pfadrahmen](module-pathway.html). Für die Teilpfade [Einstieg](module-entry.html) und [Früherkennung](module-screening.html) liegt der vollständige Ablauf vor. Die übrigen Teilpfade sind noch nicht ausgearbeitet.
+Diese Fassung enthält die Gliederung in [Module](modules.html), [logische Modelle](logical-models.html) aus dem Katalog der Datenelemente und erste Profile in den Modulen [Raucheranamnese](module-smoking.html) und [Pfadrahmen](module-pathway.html). Für alle acht Teilpfade liegt ein Entwurf des Ablaufs vor. Er ist aus den BPMN-Modellen abgeleitet. Nur die Modelle für [Einstieg](module-entry.html) und [Früherkennung](module-screening.html) sind bisher abgenommen, siehe [Stand der Teilpfade](module-pathway.html#stand-der-teilpfade).
 
 > [TODO: Zielgruppe und Geltungsbereich des Leitfadens beschreiben.]
 {: .ig-highlight .ig-highlight-grey}
+
+### KI-Erstellung und Stand der Prüfung {#ai-notice}
+
+Dieser Leitfaden wurde mit dem KI-Agenten Claude von Anthropic erstellt. Inhalte, Beispiele, Skripte, Texte und die englische Übersetzung sind weitgehend autonom entstanden. **Das Review durch Menschen steht aus.** Bis dahin ist der Leitfaden eine Arbeitsgrundlage der Forschungsgruppe. Er darf nicht produktiv und nicht in der Versorgung eingesetzt werden.
+
+| Prüfung | Stand |
+| --- | --- |
+| Automatische Prüfungen mit SUSHI, IG Publisher und eigenen Tests | bei jeder Änderung |
+| Technisches Review durch Menschen | steht aus |
+| Fachliches und klinisches Review | steht aus |
+| Review der englischen Übersetzung | steht aus |
+| Rechtliches Review des Haftungsausschlusses | steht aus |
+
+Einzelheiten stehen in der [Erklärung zur KI-Nutzung](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-fhir-ig/blob/main/AI_USAGE.md) und im [Haftungsausschluss](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-fhir-ig/blob/main/DISCLAIMER.md).
 
 ### Aufbau
 

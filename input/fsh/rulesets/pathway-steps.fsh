@@ -68,7 +68,8 @@ RuleSet: Before(id)
 * action[=].relatedAction[+].actionId = "{id}"
 * action[=].relatedAction[=].relationship = #before-start
 
-// The same with the longest time between the two steps.
+// The same with the time between the two steps. The comparator < or <= states the
+// longest time, >= the shortest.
 RuleSet: BeforeWithin(id, comparator, value, unit, code)
 * insert Before({id})
 * action[=].relatedAction[=].offsetDuration.comparator = #{comparator}
