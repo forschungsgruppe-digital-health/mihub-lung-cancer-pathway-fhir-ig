@@ -91,12 +91,13 @@ node scripts/questionnaire-calculation.mjs --validator validator_cli.jar --packa
 
 ## Language (C4, C7)
 
-German is the default language of the IG and the binding text. English is a complete translation.
+German is the default language of the IG and the binding text. English is the translation. The page `translationinfo.md` names what exists in German only.
 
 - German pages are in `input/pagecontent`. Every page has an English page of the same name in `input/translations/en/pagecontent`.
 - The menu exists twice: `input/includes/menu.xml` and `input/translations/en/includes/menu.xml`.
-- Titles of the IG and of the pages are translated in `input/translations/en/ImplementationGuide-<id>.po`. The `msgid` must equal the German text in `sushi-config.yaml`. The publisher finds the file by its name. A wrong name is not reported by the publisher, which is why the check looks for it.
-- Titles and descriptions of artifacts are German. The RuleSet `Translation` adds the English text.
+- Title and description of the IG and the titles of the pages are translated in `input/translations/en/ImplementationGuide-<id>.po`. The `msgid` must equal the German text in `sushi-config.yaml`. The publisher finds the file by its name. It reports neither a wrong name nor a text without a translation, which is why the check looks for both.
+- Titles and descriptions of artifacts are German. The RuleSet `Translation` adds the English text. The publisher does not use it for headings, breadcrumbs and the list of artifacts. It takes these from the `.po` file. Run `node scripts/ig-translations.mjs` after SUSHI when a title has changed. The script writes the English titles to the end of the file.
+- An example has no field for a translated title. Add title and description of an example to the upper part of the `.po` file.
 - Names of resources, ids and elements are English.
 
 ## Template (C6)

@@ -1,7 +1,9 @@
 # English translations of the fields of the ImplementationGuide resource.
 # Breadcrumbs, table of contents and captions render from
-# ImplementationGuide.definition.page.title.
-# msgid must equal the exact German text in sushi-config.yaml.
+# ImplementationGuide.definition.page.title. Headings of the artifact pages and
+# the list of artifacts render from ImplementationGuide.definition.resource.
+# msgid must equal the exact German text in sushi-config.yaml or in the example.
+# Every text needs an entry, also when both languages use the same word.
 # The publisher finds this file by the id of the IG. The file name must be
 # ImplementationGuide-<id>.po. scripts/new-ig.mjs renames it.
 
@@ -106,5 +108,1023 @@ msgid "Studieneinschluss"
 msgstr "Study inclusion"
 
 #: ImplementationGuide.description
-msgid "Entwurf eines FHIR-R4-Implementierungsleitfadens, der den Patientenpfad Lungenkrebs des Projekts MiHUB in FHIR-Artefakte überträgt. Nicht für den Einsatz in der Versorgung freigegeben."
-msgstr "Draft of a FHIR R4 implementation guide that transfers the lung cancer patient pathway of the MiHUB project into FHIR artifacts. Not approved for use in patient care."
+msgid "Entwurf eines FHIR-R4-Implementierungsleitfadens, der den Patientenpfad Lungenkrebs des Projekts MiHUB in FHIR-Artefakte überträgt. Mit KI erstellt, menschliches Review ausstehend. Nicht für den Einsatz in der Versorgung freigegeben."
+msgstr "Draft of a FHIR R4 implementation guide that transfers the lung cancer patient pathway of the MiHUB project into FHIR artifacts. Generated with AI, human review pending. Not approved for use in patient care."
+
+#: ImplementationGuide.definition.page.title
+msgid "Extensions"
+msgstr "Extensions"
+
+#: ImplementationGuide.definition.page.title
+msgid "Downloads"
+msgstr "Downloads"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Person der Beispiele"
+msgstr "Person of the examples"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetische Person, auf die sich alle Beispiele beziehen."
+msgstr "Synthetic person that all examples refer to."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Beispiel: Pfadinstanz"
+msgstr "Example: pathway instance"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel eines laufenden Pfads der Früherkennung mit einer Aufgabe."
+msgstr "Synthetic example of a running pathway of the screening with one task."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Beispiel: Pfadaufgabe"
+msgstr "Example: pathway task"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel einer erledigten Aufgabe, hier das Aufklärungsgespräch."
+msgstr "Synthetic example of a completed task, here the information consultation."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Raucherstatus: raucht nicht mehr"
+msgstr "Smoking status: former smoker"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel eines Raucherstatus."
+msgstr "Synthetic example of a smoking status."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Packungsjahre: 30, jahrweise berechnet"
+msgstr "Pack-years: 30, calculated year by year"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für 30 Packungsjahre, berechnet aus zwei Konsumabschnitten und einer Rauchunterbrechung."
+msgstr "Synthetic example of 30 pack-years, calculated from two consumption periods and one interruption of smoking."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Packungsjahre: 25, Selbstschätzung"
+msgstr "Pack-years: 25, self-estimate"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für eine Selbstschätzung der Person. Der zusätzliche Code aus LOINC steht für berichtete Werte."
+msgstr "Synthetic example of a self-estimate of the person. The additional code from LOINC stands for reported values."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Konsumabschnitt: 1990 bis 2004"
+msgstr "Consumption period: 1990 to 2004"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel: 15 Jahre mit 20 Zigaretten pro Tag."
+msgstr "Synthetic example: 15 years with 20 cigarettes per day."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Rauchunterbrechung: 2005 bis 2007"
+msgstr "Interruption of smoking: 2005 to 2007"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel: vollständige Unterbrechung von drei Jahren."
+msgstr "Synthetic example: complete interruption of three years."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Konsumabschnitt: 2008 bis 2017"
+msgstr "Consumption period: 2008 to 2017"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel: 10 Jahre mit 30 Zigaretten pro Tag."
+msgstr "Synthetic example: 10 years with 30 cigarettes per day."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Ausgefüllter Erhebungsbogen zur Früherkennung"
+msgstr "Completed questionnaire of the screening"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel: Alle Voraussetzungen der Früherkennung sind erfüllt."
+msgstr "Synthetic example: all requirements of the screening are met."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Anrechenbare Rauchdauer: 28 Jahre"
+msgstr "Creditable smoking duration: 28 years"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für 28 anrechenbare Jahre aus zwei Konsumabschnitten und einer kurzen Rauchunterbrechung."
+msgstr "Synthetic example of 28 creditable years from two consumption periods and one short interruption of smoking."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Keine Symptome, keine Behandlung wegen Lungenkrebs"
+msgstr "No symptoms, no treatment because of lung cancer"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel: Die Person kann an der Früherkennung teilnehmen."
+msgstr "Synthetic example: the person can take part in the screening."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Medizinisches Eignungsprofil: geeignet"
+msgstr "Medical suitability profile: suitable"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für das Urteil der Praxis."
+msgstr "Synthetic example of the assessment of the practice."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Zulässigkeitsprüfung: alle Voraussetzungen erfüllt"
+msgstr "Eligibility check: all requirements met"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für das Ergebnis der Praxis mit den sieben Voraussetzungen."
+msgstr "Synthetic example of the result of the practice with the seven requirements."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Teilnahmeentscheidung: Teilnahme"
+msgstr "Decision on participation: takes part"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel: Die Person möchte teilnehmen."
+msgstr "Synthetic example: the person wants to take part."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Informationsgespräch"
+msgstr "Information consultation"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für das mündliche Informationsgespräch."
+msgstr "Synthetic example of the oral information consultation."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Aushändigung der Versicherteninformation"
+msgstr "Handover of the information for insured persons"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für die Information in Textform."
+msgstr "Synthetic example of the information in text form."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Über Tabakentwöhnung informiert"
+msgstr "Informed about tobacco cessation"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für den Pflichtteil der Information. SNOMED CT ist als weiterer Code angegeben."
+msgstr "Synthetic example of the mandatory part of the information. SNOMED CT is given as a further code."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Einwilligung in die Befundübermittlung: erteilt"
+msgstr "Consent to the transmission of the findings: given"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel: Die Radiologie darf den Befundbericht an die Praxis schicken."
+msgstr "Synthetic example: radiology may send the report of the findings to the practice."
+
+#: ImplementationGuide.definition.resource.name
+msgid "Bericht vor der Niedrigdosis-CT"
+msgstr "Report before the low-dose CT"
+
+#: ImplementationGuide.definition.resource.description
+msgid "Synthetisches Beispiel für den Bericht vor der Niedrigdosis-CT."
+msgstr "Synthetic example of the report before the low-dose CT."
+
+# Written by scripts/ig-translations.mjs. Do not edit below this line.
+
+#: ImplementationGuide.definition.resource.name
+msgid "Abklärung des Rundherds veranlassen"
+msgstr "Order the work-up of the nodule"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Ablauf der Behandlung"
+msgstr "Sequence of the treatment"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Ablauf der Behandlungsplanung"
+msgstr "Sequence of the treatment planning"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Ablauf der Diagnostik"
+msgstr "Sequence of the diagnostic work-up"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Ablauf der Früherkennung"
+msgstr "Sequence of the screening"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Ablauf der Nachsorge"
+msgstr "Sequence of the aftercare"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Ablauf der Palliativversorgung"
+msgstr "Sequence of the palliative care"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Ablauf des Einstiegs"
+msgstr "Sequence of the initial entry"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Ablauf des Patientenpfads Lungenkrebs"
+msgstr "Sequence of the lung cancer patient pathway"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Ablauf des Studieneinschlusses"
+msgstr "Sequence of the study inclusion"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Ablaufdefinition"
+msgstr "Workflow definition"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Abschluss der Nachsorge dokumentieren"
+msgstr "Document the end of the aftercare"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Abschnitte des Berichts der zuweisenden Praxis"
+msgstr "Sections of the report of the referring practice"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Aktivitätsdefinition"
+msgstr "Activity definition"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Allgemeine ambulante Palliativversorgung durchführen"
+msgstr "Provide the general outpatient palliative care"
+
+#: ImplementationGuide.definition.resource.name
+msgid "An Behandlungstermin(en) teilnehmen"
+msgstr "Attend the treatment appointment(s)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "An Kontroll-/Monitoringtermin(en) teilnehmen"
+msgstr "Attend the appointment(s) for controls and monitoring"
+
+#: ImplementationGuide.definition.resource.name
+msgid "An Patientengespräch teilnehmen"
+msgstr "Take part in the patient consultation"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Anamnese & körperl. Untersuchung durchführen"
+msgstr "Take the history and perform the physical examination"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Anamnese & körperl. Untersuchung durchführen (Diagnostik)"
+msgstr "Take the history and perform the physical examination (diagnostic work-up)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Anamnese durchführen"
+msgstr "Take the history"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Angaben zur Zulässigkeitsprüfung der Früherkennung"
+msgstr "Items of the eligibility check of the screening"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Angebot externer Supervision"
+msgstr "Offer of external supervision"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Angebot von Palliativberatung und -versorgung"
+msgstr "Offer of palliative care counselling and palliative care"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Anrechenbare Rauchdauer"
+msgstr "Creditable smoking duration"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Arztpraxis kontaktieren"
+msgstr "Contact the medical practice"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Aufklärung Niedrigdosis-CT durchführen"
+msgstr "Inform about the low-dose CT"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Aufklärungsgespräch (§2 Abs.1 Nr.4)"
+msgstr "Information consultation (section 2 (1) no. 4)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Aus Kontrolle entlassen"
+msgstr "Discharge from follow-up"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Auswahl der Art der Information"
+msgstr "Selection of the kind of information"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Auswahl der Rechenwege für Packungsjahre"
+msgstr "Selection of methods for pack-years"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Auswahl der Voraussetzungen"
+msgstr "Selection of the requirements"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Auswahl zu Symptomen und Behandlung"
+msgstr "Selection for symptoms and treatment"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Auswahl zum Angebot der Tabakentwöhnung"
+msgstr "Selection for the offer on tobacco cessation"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Auswahl zum Ergebnis der Zulässigkeitsprüfung"
+msgstr "Selection for the result of the eligibility check"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Auswahl zur Teilnahmeentscheidung"
+msgstr "Selection for the decision on participation"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Auswahl zur medizinischen Eignung"
+msgstr "Selection for medical suitability"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Basislabor veranlassen"
+msgstr "Order the basic laboratory tests"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Basislabor veranlassen (Diagnostik)"
+msgstr "Order the basic laboratory tests (diagnostic work-up)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Befund / Rückmeldung mit Pat. besprechen"
+msgstr "Discuss the findings or the feedback with the patient"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Befund erstellen"
+msgstr "Write the report"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Befund mit Pat. besprechen"
+msgstr "Discuss the finding with the patient"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Befundbericht besprechen und Entscheidung treffen"
+msgstr "Discuss the report and decide"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Befundbesprechung mit Patient:in durchführen"
+msgstr "Discuss the findings with the patient"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Befunde besprechen"
+msgstr "Discuss the findings"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Befunde und Überweisung übermitteln"
+msgstr "Transmit the findings and the referral"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Befundergebnisse besprechen"
+msgstr "Discuss the results"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Behandlung der Komorbiditäten"
+msgstr "Treatment of the comorbidities"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Behandlungsentscheidung treffen"
+msgstr "Make the treatment decision"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Behandlungskoordination"
+msgstr "Coordination of the care"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Bericht der zuweisenden Praxis"
+msgstr "Report of the referring practice"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Bericht erstellen (§2 Abs.1 Nr.3)"
+msgstr "Write the report (section 2 (1) no. 3)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Bericht lesen und Zulässigkeit prüfen"
+msgstr "Read the report and check the eligibility"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Bestätigungsdiagnostik anfordern"
+msgstr "Request the confirmatory diagnostics"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Betreuung mit 24-Stunden-Bereitschaft"
+msgstr "Care with a 24-hour on-call service"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Bildgebende Staging-Untersuchungen, Nuklearmedizin"
+msgstr "Imaging for the staging, nuclear medicine"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Bildgebende Staging-Untersuchungen, Radiologie"
+msgstr "Imaging for the staging, radiology"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Bildgebung anfordern"
+msgstr "Request the imaging"
+
+#: ImplementationGuide.definition.resource.name
+msgid "CT durchführen Thorax + Oberbauch (EK 6.4)"
+msgstr "Perform the CT of chest and upper abdomen (expert consensus 6.4)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "CT durchführen Thorax + Oberbauch (EK 6.4), Ambulanz"
+msgstr "Perform the CT of thorax and upper abdomen (EK 6.4), outpatient clinic"
+
+#: ImplementationGuide.definition.resource.name
+msgid "CT durchführen Thorax + Oberbauch (EK 6.4), Notaufnahme"
+msgstr "Perform the CT of thorax and upper abdomen (EK 6.4), emergency department"
+
+#: ImplementationGuide.definition.resource.name
+msgid "CT-Verlaufskontrollen (3/6-12 bzw. 18-24 Monate) veranlassen"
+msgstr "Order CT follow-ups (3/6-12 or 18-24 months)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Chemotherapie durchführen"
+msgstr "Perform the chemotherapy"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Datenelement"
+msgstr "Data element"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Datenelemente der Früherkennung"
+msgstr "Data elements of early detection"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Datenelemente der Nachsorge"
+msgstr "Data elements of aftercare"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Datenelemente der Palliativversorgung"
+msgstr "Data elements of palliative care"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Datenelemente der Verlaufskontrolle unter Therapie"
+msgstr "Data elements of monitoring during therapy"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Datenelemente der hausärztlichen Versorgung"
+msgstr "Data elements of primary care"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Datenelemente des Einstiegs"
+msgstr "Data elements of the initial entry"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Diagnostik durchführen und befunden"
+msgstr "Perform the diagnostics and report the findings"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Diagnostizieren der Sterbephase"
+msgstr "Diagnosing the dying phase"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Dokumente (an Klinik/Zentrum) senden"
+msgstr "Send the documents (to the hospital or centre)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Dokumente bei hausärztlicher Praxis anfordern"
+msgstr "Request documents from the general practice"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Einweisung in Klinik"
+msgstr "Admission to the hospital"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Einwilligung in die Befundübermittlung an die Praxis"
+msgstr "Consent to the transmission of the findings to the practice"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Einwilligung zur Befundübermittlung einholen"
+msgstr "Obtain consent to the transmission of the findings"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Einwilligung zur Studienteilnahme erteilen"
+msgstr "Give the consent to the participation in the study"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Empfehlung Pneumologie / Zentrum ausstellen"
+msgstr "Issue the recommendation for pulmonology or a centre"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Empfehlung für (Zeitpunkt der) nächsten Untersuchung abgeben (§5 Abs.3)"
+msgstr "Recommend the (time of the) next examination (section 5 (3))"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Entscheidung zur Teilnahme an der Früherkennung"
+msgstr "Decision on taking part in the screening"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Ergebnis der Zulässigkeitsprüfung"
+msgstr "Result of the eligibility check"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Ergebnis je Voraussetzung der Früherkennung"
+msgstr "Result for each condition of the screening"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Erhebungsbogen zur Zulässigkeitsprüfung der Früherkennung"
+msgstr "Questionnaire for the eligibility check of the screening"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Erstbefundung mit CAD-Software (§5 Abs.1) durchführen"
+msgstr "First reading with CAD software (section 5 (1))"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Erstbefundung ohne CAD-Software (§5 Abs.1) durchführen"
+msgstr "First reading without CAD software (section 5 (1))"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Ersten Nachsorgetermin vereinbaren"
+msgstr "Arrange the first aftercare appointment"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Folgetermin vereinbaren"
+msgstr "Arrange the follow-up appointment"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Funktionelle Operabilität überprüfen"
+msgstr "Check the functional operability"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Gemeinsame Beurteilung vornehmen (§5 Abs.3)"
+msgstr "Joint assessment (section 5 (3))"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Gespräch mit hausärztlicher Praxis führen"
+msgstr "Talk to the general practice"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Gewebeentnahme durchführen, Pneumologie"
+msgstr "Take the tissue sample, pneumology"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Gewebeentnahme durchführen, Radiologie"
+msgstr "Take the tissue sample, radiology"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Hausärztliche Mitbetreuung durchführen"
+msgstr "Provide the co-treatment by the general practice"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Hausärztliche Praxis kontaktieren"
+msgstr "Contact the general practice"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Immuntherapie durchführen"
+msgstr "Perform the immunotherapy"
+
+#: ImplementationGuide.definition.resource.name
+msgid "In Ambulanz vorstellen"
+msgstr "Present to the outpatient clinic"
+
+#: ImplementationGuide.definition.resource.name
+msgid "In Notaufnahme vorstellen"
+msgstr "Present to the emergency department"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Information und Angebot zur Tabakentwöhnung"
+msgstr "Information on and offer of smoking cessation"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Information vor der Früherkennung"
+msgstr "Information before the screening"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Klinische Abklärung einleiten"
+msgstr "Initiate the clinical work-up"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Komorbiditäten abklären und behandeln"
+msgstr "Work up and treat the comorbidities"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Komorbiditäten klinisch bewerten"
+msgstr "Assess the comorbidities clinically"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Komplexität einstufen"
+msgstr "Classify the complexity"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Komplikation oder Toxizität behandeln"
+msgstr "Treat the complication or toxicity"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Konsumabschnitt Zigaretten"
+msgstr "Cigarette consumption period"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Körperliche Untersuchung durchführen"
+msgstr "Perform the physical examination"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Labordiagnostik anfordern"
+msgstr "Request the laboratory diagnostics"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Lebensstilberatung durchführen"
+msgstr "Provide the lifestyle counselling"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Lungenfunktionsdiagnostik durchführen"
+msgstr "Perform the lung function diagnostics"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Lungenfunktionsprüfung anfordern"
+msgstr "Request the lung function test"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Lungenrundherd bewerten"
+msgstr "Assess the pulmonary nodule"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Material untersuchen"
+msgstr "Examine the material"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Medizinische Eignung für die Früherkennung"
+msgstr "Medical suitability for the screening"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Medizinisches Eignungsprofil"
+msgstr "Medical suitability profile"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Mit Patient:in die nächsten Termine vereinbaren und Befunde besprechen"
+msgstr "Arrange the next appointments with the patient and discuss the findings"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Mitbegleitung in der Sterbephase"
+msgstr "Accompaniment during the dying phase"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Moderation einer differenzierten Therapiezielfindung"
+msgstr "Facilitation of a differentiated setting of the goals of care"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Molekulares Tumorboard"
+msgstr "Molecular tumour board"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Monitoring (während Immun-(Kombinations-)Therapie) durchführen"
+msgstr "Perform the monitoring (during immunotherapy, alone or in combination)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Multiprofessionelle Fallbewertung und -dokumentation"
+msgstr "Multiprofessional assessment and documentation of the case"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Nachsorge dokumentieren"
+msgstr "Document the aftercare"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Nachsorgetermin vereinbaren"
+msgstr "Arrange the aftercare appointment"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Niedrigdosis-CT durchführen (§4, 5)"
+msgstr "Perform the low-dose CT (sections 4 and 5)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Notaufnahme aufsuchen"
+msgstr "Go to the emergency department"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Nächsten Nachsorgetermin bestimmen"
+msgstr "Determine the next aftercare appointment"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Offene Aufgabe der Notaufnahme bei Verdacht"
+msgstr "Open task of the emergency department with a suspicion"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Offene Aufgabe der Notaufnahme bei möglichem Verdacht"
+msgstr "Open task of the emergency department with a possible suspicion"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Offene Aufgabe der Person bei möglichem Verdacht"
+msgstr "Open task of the person with a possible suspicion"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Packungsjahre"
+msgstr "Pack-years"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Partizipative Therapiezielfindung und -dokumentation"
+msgstr "Shared setting and documentation of the goals of care"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Pathologische Diagnosesicherung festlegen (EK 6.37)"
+msgstr "Plan the pathological confirmation of the diagnosis (expert consensus 6.37)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Patient:in aufklären (CT)"
+msgstr "Inform the patient (CT)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Patient:in im Lungentumorboard besprechen, nach dem Staging"
+msgstr "Discuss the patient in the lung tumour board, after the staging"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Patient:in im Lungentumorboard besprechen, vor dem Staging"
+msgstr "Discuss the patient in the lung tumour board, before the staging"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Patient:in in Nachsorge übernehmen"
+msgstr "Take the patient into the aftercare"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Patientenaufklärung (CT)"
+msgstr "Patient information (CT)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Patientenaufklärung (Gewebeentnahme), Pneumologie"
+msgstr "Patient information (tissue sampling), pneumology"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Patientenaufklärung (Gewebeentnahme), Radiologie"
+msgstr "Patient information (tissue sampling), radiology"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Patientenentscheidung dokumentieren"
+msgstr "Document the decision of the patient"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Patientengespräch (Diagnosestellung)"
+msgstr "Patient consultation (diagnosis)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Patientengespräch führen"
+msgstr "Hold the patient consultation"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Patientenpfad Lungenkrebs"
+msgstr "Lung cancer patient pathway"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Pfadaufgabe"
+msgstr "Pathway task"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Pfaddefinition"
+msgstr "Pathway definition"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Pfadinstanz"
+msgstr "Pathway instance"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Qualitätsdaten erheben und dokumentieren (§7)"
+msgstr "Collect and document quality data (section 7)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Radiologische Verlaufskontrolle durchführen"
+msgstr "Perform the radiological control"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Radiotherapie durchführen [LC SoS 6.1]"
+msgstr "Perform the radiotherapy [LC SoS 6.1]"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Raucherstatus"
+msgstr "Smoking status"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Rechenweg der Packungsjahre"
+msgstr "Method of calculating pack-years"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Rechtfertigende Indikation (§83 StrlSchG) stellen"
+msgstr "Establish the justifying indication (section 83 of the Radiation Protection Act)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und 4 Abs.2)"
+msgstr "Establish the justifying indication and check prior examinations (sections 3 and 4 (2))"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Resektion durchführen"
+msgstr "Perform the resection"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Risiko für Resektion bewerten"
+msgstr "Assess the risk of the resection"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Rituale des Abschiednehmens und Erinnerns"
+msgstr "Rituals of farewell and remembrance"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Rundherdabklärung durchführen"
+msgstr "Work up the pulmonary nodule"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Röntgen Thorax durchführen"
+msgstr "Perform the chest X-ray"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Röntgen-Thorax veranlassen"
+msgstr "Order the chest X-ray"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Rückmeldung mit Versichertem besprechen"
+msgstr "Discuss the feedback with the insured person"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Rückmeldung weiterleiten"
+msgstr "Forward the feedback"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Rückmeldung übermitteln"
+msgstr "Transmit the feedback"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Rückmeldung „unauffällig“ an Hausarzt übermitteln (CT)"
+msgstr "Send the feedback “no abnormality” to the general practitioner (CT)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Rückmeldung „unauffällig“ an Hausarzt übermitteln (Röntgen)"
+msgstr "Send the feedback “no abnormality” to the general practitioner (X-ray)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Sonstige Therapie durchführen"
+msgstr "Perform another therapy"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Studieneinschluss durchführen"
+msgstr "Perform the inclusion in the study"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Symptom- und Bedürfniserhebung"
+msgstr "Assessment of symptoms and needs"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Symptomanamnese durchführen"
+msgstr "Take the history of the symptoms"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Symptombezogene Diagnostik anfordern"
+msgstr "Request the diagnostics for the symptoms"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Symptombezogene Untersuchung durchführen"
+msgstr "Perform the examination of the symptoms"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Symptome behandeln"
+msgstr "Treat the symptoms"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Symptome und Behandlung wegen Lungenkrebs"
+msgstr "Symptoms and treatment because of lung cancer"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Symptomfreiheit und kein laufender Behandlungskontext"
+msgstr "No symptoms and no ongoing care because of lung cancer"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Symptommanagement"
+msgstr "Management of the symptoms"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Tabakentwöhnung: Information und Angebot"
+msgstr "Tobacco cessation: information and offer"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Teilnahmeentscheidung"
+msgstr "Decision on participation"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Termin und Ergebnis dokumentieren"
+msgstr "Document the appointment and the result"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Termin(e) für Lungenfunktionsdiagnostik vereinbaren"
+msgstr "Arrange the appointment(s) for the lung function diagnostics"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Termin(e) vereinbaren"
+msgstr "Arrange the appointment(s)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Termin(e) vereinbaren (Behandlungsplanung)"
+msgstr "Arrange the appointment(s) (treatment planning)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Therapie verordnen"
+msgstr "Prescribe a therapy"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Therapieplanung und -durchführung"
+msgstr "Planning and delivery of the therapy"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Thorax-Onkologisches Tumorboard durchführen"
+msgstr "Hold the thoracic oncology tumour board"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Tumorboard"
+msgstr "Tumour board"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Umfassende Resistenztestung durchführen"
+msgstr "Perform the comprehensive test for resistance"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Unterstützung der Primärbehandelnden"
+msgstr "Support for the primary treating team"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Untersuchungsumfang bestimmen"
+msgstr "Determine the scope of the examination"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Vermittlung von Trauerbegleitung"
+msgstr "Arrangement of bereavement support"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Versicherte Person zu LKS auffordern"
+msgstr "Ask the insured person to consider lung cancer screening"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Versorgung am Lebensende / Best Supportive Care durchführen"
+msgstr "Provide end-of-life care or best supportive care"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Vorausschauende Versorgungsplanung (ACP)"
+msgstr "Advance care planning (ACP)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Voraussetzungen der Früherkennung"
+msgstr "Requirements of the screening"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Vorgezogenen Termin vereinbaren"
+msgstr "Arrange an earlier appointment"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Weiterbehandlung anordnen"
+msgstr "Order the further treatment"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Weiterbetreuung abstimmen"
+msgstr "Coordinate the further care"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Zielgerichtete Therapie durchführen"
+msgstr "Perform the targeted therapy"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Zufallsbefund beim Hausarzt vorstellen"
+msgstr "Present the incidental finding to the general practitioner"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Zulässigkeitsvoraussetzungen prüfen (§2)"
+msgstr "Check the conditions for participation (section 2)"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Zur Lungenfunktionsdiagnostik gehen"
+msgstr "Attend the lung function diagnostics"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Zur Untersuchung von Komorbiditäten gehen"
+msgstr "Attend the examination of the comorbidities"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Zur ambulanten Untersuchung gehen"
+msgstr "Attend the outpatient examination"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Zur invasiven Untersuchung gehen"
+msgstr "Attend the invasive examination"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Zweitbefundung anordnen (§5 Abs.2)"
+msgstr "Order the second reading (section 5 (2))"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Zweitbefundung mit CAD-Software (§5 Abs.2) durchführen"
+msgstr "Second reading with CAD software (section 5 (2))"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Zweitbefundung ohne CAD (§5 Abs.2) durchführen"
+msgstr "Second reading without CAD (section 5 (2))"
+
+#: ImplementationGuide.definition.resource.name
+msgid "pTNM-Staging durchführen"
+msgstr "Perform the pTNM staging"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Über Rauchentwöhnungsprogramm aufklären"
+msgstr "Inform about a smoking cessation programme"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Überweisung ausstellen"
+msgstr "Issue the referral"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Überweisung der Radiologie vorlegen"
+msgstr "Present the referral to radiology"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Überweisung in der Radiologie vorlegen"
+msgstr "Present the referral to radiology"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Überweisung und Bericht übermitteln"
+msgstr "Transmit the referral and the report"
+
+#: ImplementationGuide.definition.resource.name
+msgid "Überweisungsschein ausstellen"
+msgstr "Issue the referral"

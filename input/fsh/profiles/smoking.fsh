@@ -76,6 +76,7 @@ Description: "Zigarettenkonsum einer Person in Packungsjahren mit Angabe des Rec
 // time gives the same sum, so a value without periods is not wrong.
 Invariant: mihub-pack-years-1
 Description: "Ein jahrweise berechneter Wert verweist auf die Konsumabschnitte, aus denen er berechnet ist."
+* insert Translation(human, en, [["A value calculated year by year points to the consumption periods that it is calculated from."]])
 * severity = #warning
 * expression = "method.coding.where(system = 'https://mihub.digital/fhir/lung-cancer-pathway/CodeSystem/mihub-cs-smoking-pack-years-method' and code = 'yearly').exists() implies derivedFrom.exists()"
 

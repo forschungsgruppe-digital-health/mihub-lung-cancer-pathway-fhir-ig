@@ -47,5 +47,5 @@ Id: mihub-vs-screening-information-type
 Title: "Auswahl der Art der Information"
 Description: "Informationsgespräch oder Aushändigung der Versicherteninformation."
 * insert ScreeningArtifact([["Selection of the kind of information"]], [["Information consultation or handover of the information for insured persons."]])
-* MiHUB_CS_Screening_DataElement#screeningInformationConsultation "Informationsgespräch (Erstberatung)"
-* MiHUB_CS_Screening_DataElement#patientInformationLeafletProvided "Aushändigung der Versicherteninformation"
+* MiHUB_CS_Screening_DataElement#screeningInformationConsultation
+* MiHUB_CS_Screening_DataElement#patientInformationLeafletProvided
