@@ -1,6 +1,6 @@
 This page places specifications that are related to the lung cancer patient pathway. For each specification it names the existing work, the delimitation from this guide and a possible point of contact. The point of contact is highlighted in green.
 
-The assessment is an author draft and not clinically reviewed. Versions and content were read from the published packages and sources on 25 December 2026. Statements on data elements refer to the state of the [catalogue of data elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements) that the page [Logical models](logical-models.html) names.
+The assessment is an author draft and not clinically reviewed. Versions and content were read from the published packages and sources on 25 December 2026 and checked again on 26 December 2026. Statements on data elements refer to the state of the [catalogue of data elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements) that the page [Logical models](logical-models.html) names.
 
 ### Levels of integration {#levels}
 

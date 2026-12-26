@@ -1,6 +1,6 @@
 Diese Seite ordnet Spezifikationen ein, die mit dem Patientenpfad Lungenkrebs verwandt sind. Sie nennt je Spezifikation die Vorarbeit, die Abgrenzung zu diesem Leitfaden und einen möglichen Anknüpfungspunkt. Der Anknüpfungspunkt ist grün hervorgehoben.
 
-Die Einordnung ist ein Autorenentwurf und nicht fachlich geprüft. Versionen und Inhalte wurden am 25. Dezember 2026 an den veröffentlichten Paketen und Quellen gelesen. Angaben zu Datenelementen beziehen sich auf den [Katalog der Datenelemente](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements) in dem Stand, den die Seite [Logische Modelle](logical-models.html) nennt.
+Die Einordnung ist ein Autorenentwurf und nicht fachlich geprüft. Versionen und Inhalte wurden am 25. Dezember 2026 an den veröffentlichten Paketen und Quellen gelesen und am 26. Dezember 2026 erneut geprüft. Angaben zu Datenelementen beziehen sich auf den [Katalog der Datenelemente](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements) in dem Stand, den die Seite [Logische Modelle](logical-models.html) nennt.
 
 ### Stufen der Einbindung {#levels}
 
