@@ -40,6 +40,7 @@ Findings of the comparison:
 
 - The model can select single measures from the basic care, the consultation and the dying phase. This selection is only text in the sequence.
 - The person and their relatives have no role of their own in the model.
+- The model establishes the dying phase only on the way with a high complexity. With a medium complexity, or without general and specialised palliative care, only the re-evaluation follows.
 - The offer in the first two months is text, because the model has no step for the diagnosis from which the time runs.
 
 The list of all artifacts is under [Artifacts](artifacts.html).

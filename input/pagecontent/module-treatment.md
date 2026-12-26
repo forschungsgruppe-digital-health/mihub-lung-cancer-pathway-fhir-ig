@@ -43,5 +43,6 @@ Beim Abgleich ist aufgefallen:
 - Eigene Datenelemente für Resektion, Radiotherapie und sonstige Therapie hat der Katalog nicht. Als Ausgabe schlägt der Ablauf „Erfolgte Tumortherapie“ vor.
 - Im Modell laufen Therapien und Kontrollen so lange im Kreis, bis die Systemtherapie endet. Auch jede weitere Therapielinie beginnt von vorn. Der Ablauf zeigt einen Durchgang und beschreibt die Rücksprünge als Text.
 - Das Modell fragt in seinen Anmerkungen, ob der Studieneinschluss hier entfällt, ob das molekulare Tumorboard erneut möglich ist und ob die Bezeichnung der ambulanten Palliativversorgung stimmt.
+- Das Modell endet immer mit dem Übergang in die Nachsorge. Das übergreifende Modell führt nach einer nicht kurativen Therapie dagegen in die Palliativversorgung, und das Modell der Nachsorge gilt nur nach kurativer Therapie. Der Widerspruch ist in den BPMN-Modellen zu klären.
 
 Die Liste aller Artefakte steht unter [Artefakte](artifacts.html).

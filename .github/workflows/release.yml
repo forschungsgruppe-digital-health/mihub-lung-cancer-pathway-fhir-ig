@@ -34,6 +34,8 @@ jobs:
     uses: forschungsgruppe-digital-health/mihub-fhir-ig-template/.github/workflows/ci_build.yml@a4ae7901188ad351d9b447c178b89bc72327ee46 # v0.1.0
     with:
       pre-sushi-command: bash scripts/prepare-build.sh
+      # The same limit as in ig-build.yml, see "Known QA errors" in docs/build.md.
+      max-qa-errors: 1
 
   attach:
     needs: [release-please, build]

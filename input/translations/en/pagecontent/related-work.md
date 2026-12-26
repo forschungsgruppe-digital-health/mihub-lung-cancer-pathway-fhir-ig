@@ -1,6 +1,6 @@
 This page places specifications that are related to the lung cancer patient pathway. For each specification it names the existing work, the delimitation from this guide and a possible point of contact. The point of contact is highlighted in green.
 
-The assessment is an author draft and not clinically reviewed. Versions and content were read from the published packages and sources on 25 December 2026. Statements on data elements refer to the state of the [catalogue of data elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements) that the page [Logical models](logical-models.html) names.
+The assessment is an author draft and not clinically reviewed. Versions and content were read from the published packages and sources on 25 December 2026 and checked again on 26 December 2026. Statements on data elements refer to the state of the [catalogue of data elements](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements) that the page [Logical models](logical-models.html) names.
 
 ### Levels of integration {#levels}
 
@@ -18,7 +18,7 @@ The column "Integration" names the state of today. Where a further step is usefu
 
 | Specification | Version | Part of this guide | Integration |
 | --- | --- | --- | --- |
-| [Structured Data Capture](#sdc) | 4.0.0 | [Early detection](module-screening.html) | proposal: derive |
+| [Structured Data Capture](#sdc) | 4.0.0 | [Early detection](module-screening.html) | dependency, the questionnaire follows two profiles |
 | [MII Imaging](#mii-imaging) | 2027.0.0 | [Early detection](module-screening.html), [Aftercare](module-aftercare.html) | mapped |
 | [MII Symptom](#mii-symptom) | 2027.0.0 | [Initial entry](module-entry.html), [Early detection](module-screening.html), [Aftercare](module-aftercare.html) | mapped |
 | [MII Patient-Reported Outcomes](#mii-pro) | 2026.7.0 | [Palliative care](module-palliative.html), [Treatment](module-treatment.html), [Aftercare](module-aftercare.html) | mapped |
@@ -52,7 +52,7 @@ The column "Integration" names the state of today. Where a further step is usefu
 > **Point of contact:** 36 data elements are mapped, most of them in early detection. Examples are nodule size, volume doubling time, CT dose index and the structured report. The result of the first chest imaging is added from the initial entry.
 {: .ig-highlight .ig-highlight-green}
 
-**Integration:** Mapped, see [Logical models](logical-models.html). Deriving would load the base data set 2027.0.0 and with it packages that only the terminology server of the BfArM provides.
+**Integration:** Mapped, see [Logical models](logical-models.html). Deriving would load the base data set 2027.0.0. It needs two packages that were not in the FHIR registry on 26 December 2026: `kbv.all.terminology.allergyintolerance` and `bfarm.terminologien.icdo3`.
 
 #### MII Symptom {#mii-symptom}
 

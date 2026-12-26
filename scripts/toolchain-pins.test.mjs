@@ -29,3 +29,8 @@ for (const wf of workflows) {
     for (const [key, value] of Object.entries(found)) assert.equal(value, local[key], key);
   });
 }
+
+test("a release accepts as many known QA errors as the continuous build", () => {
+  const limit = (wf) => read(`.github/workflows/${wf}`).match(/^\s*max-qa-errors:\s*(\d+)/m)?.[1];
+  assert.equal(limit("release.yml"), limit("ig-build.yml"));
+});

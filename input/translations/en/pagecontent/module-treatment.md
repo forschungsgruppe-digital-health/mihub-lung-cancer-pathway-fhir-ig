@@ -43,5 +43,6 @@ Findings of the comparison:
 - The catalogue has no data elements of its own for resection, radiotherapy and other therapy. As their output the sequence proposes "Erfolgte Tumortherapie" (tumour therapy given).
 - In the model therapies and controls repeat until the systemic therapy ends. Every further line of therapy also starts from the beginning. The sequence shows one pass and describes the ways back as text.
 - In its annotations the model asks whether the inclusion in a study is left out here, whether the molecular tumour board is possible again and whether the name of the outpatient palliative care is correct.
+- The model always ends with the transition to the aftercare. The overarching model leads to the palliative care after a therapy that is not curative, and the model of the aftercare applies after curative therapy only. The contradiction has to be settled in the BPMN models.
 
 The list of all artifacts is under [Artifacts](artifacts.html).

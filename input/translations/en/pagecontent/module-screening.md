@@ -6,7 +6,9 @@ The module **Early detection** (short name `screening`) is a draft. It contains 
 | Source | BPMN model [`lung-cancer-screening-pathway`](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-screening-pathway.bpmn) of the patient pathway, release v0.7.0-rc.3 |
 | Scope | From the invitation to lung cancer screening or own interest to the end of screening or referral for further treatment. |
 | Status of the artifacts | `draft` |
-| Planned status in version 1.0.0 | part 1 for trial use |
+| Planned status in version 1.0.0 | part 1 for trial use, part 2 draft |
+
+Part 1 is the eligibility check in the referring practice. It includes the [smoking history](module-smoking.html), the information, the consent and the report. Part 2 covers the examination with the low-dose CT, the findings and the recommendation.
 
 ### Artifacts
 

@@ -2,14 +2,21 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import test from "node:test";
+import test, { after } from "node:test";
 import { actionOrderErrors, check, readGps, readSushiConfig, snomedCodes } from "./convention-check.mjs";
 
 const TEMPLATE = "https://github.com/forschungsgruppe-digital-health/ig-template-mihub/tree/v0.1.0";
 const NOTICE = "This material includes SNOMED Clinical Terms® (SNOMED CT®) ...";
+// Invented numbers. Their check digit is wrong, so none of them is a code of SNOMED CT.
+const LISTED = "100000001";
+const NOT_LISTED = "100000002";
+
+const temporary = [];
+function tempDir() { temporary.push(fs.mkdtempSync(path.join(os.tmpdir(), "cc-"))); return temporary.at(-1); }
+after(() => temporary.forEach((dir) => fs.rmSync(dir, { recursive: true })));
 
 function repo(overrides = {}) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "cc-"));
+  const root = tempDir();
   const files = {
     "sushi-config.yaml": `id: de.mihub.demo\npackageId: de.mihub.demo\ncanonical: https://mihub.digital/fhir/demo\nversion: 0.1.0 # x-release-please-version\ndependencies:\n  de.basisprofil.r4: 1.6.0\nparameters:\n  i18n-default-lang: de\n  i18n-lang:\n    - en\n  translation-sources:\n    - input/translations/en\npages:\n  index.md:\n    title: Startseite\n`,
     "ig.ini": `[IG]\nig = fsh-generated/resources/ImplementationGuide-de.mihub.demo.json\ntemplate = ${TEMPLATE}\n`,
@@ -19,7 +26,7 @@ function repo(overrides = {}) {
     "input/translations/en/pagecontent/index.md": "Home\n",
     "input/translations/en/includes/menu.xml": "<ul/>\n",
     "input/translations/en/ImplementationGuide-de.mihub.demo.po": "",
-    "terminology/snomed-gps-allowlist.txt": "# list\n38341003 # hypertension\n",
+    "terminology/snomed-gps-allowlist.txt": `# list\n${LISTED} # term\n`,
     "fsh-generated/resources/StructureDefinition-mihub-pr-core-patient.json": JSON.stringify({ resourceType: "StructureDefinition", id: "mihub-pr-core-patient", url: "https://mihub.digital/fhir/demo/StructureDefinition/mihub-pr-core-patient", type: "Patient", kind: "resource" }),
     ...overrides,
   };
@@ -84,6 +91,32 @@ test("C7 requires an English page for every German page", () => {
   assert.ok(rules(repo({ "input/translations/en/ImplementationGuide-de.mihub.demo.po": null })).includes("C7"));
 });
 
+test("C7 requires an English text for every text of the guide", () => {
+  const translation = (content) => ({ extension: [{ url: "http://hl7.org/fhir/StructureDefinition/translation", extension: [{ url: "lang", valueCode: "en" }, { url: "content", valueString: content }] }] });
+  const vs = { resourceType: "ValueSet", id: "mihub-vs-core-v", url: "https://mihub.digital/fhir/demo/ValueSet/mihub-vs-core-v", title: "Auswahl", _title: translation("Selection") };
+  const ig = {
+    resourceType: "ImplementationGuide", title: "Leitfaden", description: "Entwurf.",
+    definition: {
+      page: { title: "Table of Contents", page: [{ title: "Startseite", page: [{ title: "Module" }] }] },
+      resource: [{ reference: { reference: "ValueSet/mihub-vs-core-v" }, name: "Auswahl", description: "Alle Codes." }, { reference: { reference: "Patient/mihub-exa-core-max" }, name: "Person", description: "Beispiel." }],
+    },
+  };
+  const texts = { Leitfaden: "Guide", "Entwurf.": "Draft.", Startseite: "Home", Module: "Modules", Auswahl: "Selection", Person: "Person", "Beispiel.": "Example." };
+  const c7 = (changes) => {
+    const po = Object.entries({ ...texts, ...changes }).filter(([, en]) => en).map(([de, en]) => `msgid "${de}"\nmsgstr "${en}"\n`).join("\n");
+    return check(repo({
+      "fsh-generated/resources/ImplementationGuide-de.mihub.demo.json": JSON.stringify(ig),
+      "fsh-generated/resources/ValueSet-mihub-vs-core-v.json": JSON.stringify(vs),
+      "input/translations/en/ImplementationGuide-de.mihub.demo.po": po,
+    })).errors.join("\n");
+  };
+  assert.equal(c7({}), "");
+  for (const text of ["Leitfaden", "Entwurf.", "Module", "Person", "Beispiel."]) assert.match(c7({ [text]: undefined }), new RegExp(`^C7 .*no English text for "${text}"$`), text);
+  assert.match(c7({ Auswahl: undefined }), /^C7 .*of 1 artifact.*"Auswahl"/);
+  assert.match(c7({ Auswahl: "Choice" }), /^C7 .*of 1 artifact.*"Auswahl"/);
+  assert.match(c7({ Alt: "Old" }), /^C7 .*no text "Alt" any more$/);
+});
+
 test("C8 rejects wrong ids", () => {
   const f = "fsh-generated/resources/StructureDefinition-x.json";
   const url = "https://mihub.digital/fhir/demo/StructureDefinition/x";
@@ -120,18 +153,18 @@ test("C9 rejects a canonical outside the IG unless it is a special-url", () => {
 test("C10 and C11 guard SNOMED CT", () => {
   const f = "fsh-generated/resources/ValueSet-v.json";
   const vs = (o, concept) => JSON.stringify({ resourceType: "ValueSet", id: "mihub-vs-core-v", url: "https://mihub.digital/fhir/demo/ValueSet/mihub-vs-core-v", compose: { include: [concept] }, ...o });
-  const listed = { system: "http://snomed.info/sct", concept: [{ code: "38341003" }] };
+  const listed = { system: "http://snomed.info/sct", concept: [{ code: LISTED }] };
   assert.deepEqual(check(repo({ [f]: vs({ copyright: NOTICE }, listed) })).errors, []);
   assert.deepEqual(rules(repo({ [f]: vs({}, listed) })), ["C10"]);
-  assert.deepEqual(rules(repo({ [f]: vs({ copyright: NOTICE }, { system: "http://snomed.info/sct", concept: [{ code: "254637007" }] }) })), ["C11"]);
-  assert.deepEqual(rules(repo({ [f]: vs({ copyright: NOTICE }, { system: "http://snomed.info/sct", filter: [{ property: "concept", op: "is-a", value: "38341003" }] }) })), ["C11"]);
+  assert.deepEqual(rules(repo({ [f]: vs({ copyright: NOTICE }, { system: "http://snomed.info/sct", concept: [{ code: NOT_LISTED }] }) })), ["C11"]);
+  assert.deepEqual(rules(repo({ [f]: vs({ copyright: NOTICE }, { system: "http://snomed.info/sct", filter: [{ property: "concept", op: "is-a", value: LISTED }] }) })), ["C11"]);
   assert.deepEqual(rules(repo({ [f]: vs({ copyright: NOTICE }, { system: "http://snomed.info/sct" }) })), ["C11"]);
-  assert.deepEqual(rules(repo({ "input/pagecontent/index.md": "Code `$sct#254637007`\n", "input/translations/en/pagecontent/index.md": "x\n" })), ["C11"]);
+  assert.deepEqual(rules(repo({ "input/pagecontent/index.md": `Code \`$sct#${NOT_LISTED}\`\n`, "input/translations/en/pagecontent/index.md": "x\n" })), ["C11"]);
 });
 
 test("snomedCodes finds pattern codings in profiles", () => {
-  const found = snomedCodes({ differential: { element: [{ patternCodeableConcept: { coding: [{ system: "http://snomed.info/sct", code: "38341003" }] } }] } });
-  assert.deepEqual([...found.codes], ["38341003"]);
+  const found = snomedCodes({ differential: { element: [{ patternCodeableConcept: { coding: [{ system: "http://snomed.info/sct", code: LISTED }] } }] } });
+  assert.deepEqual([...found.codes], [LISTED]);
   assert.equal(found.filters, 0);
 });
 
@@ -199,13 +232,13 @@ test("C10 asks for the source citation of the ICD-O-3", () => {
 });
 
 test("C11 checks the list against a Global Patient Set release when one is given", () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gps-"));
+  const dir = tempDir();
   const gps = path.join(dir, "der2_Refset_GPSSimpleSnapshot_INT_20250701.txt");
-  const row = (active, code) => ["id", "20250701", active, "890195008", "787778008", code].join("\t");
-  fs.writeFileSync(gps, ["id\teffectiveTime\tactive\tmoduleId\trefsetId\treferencedComponentId", row(1, "38341003"), row(0, "254637007")].join("\r\n") + "\r\n");
-  assert.deepEqual([...readGps(gps)], ["38341003"]);
+  const row = (active, code) => ["id", "20250701", active, "module", "refset", code].join("\t");
+  fs.writeFileSync(gps, ["id\teffectiveTime\tactive\tmoduleId\trefsetId\treferencedComponentId", row(1, LISTED), row(0, NOT_LISTED)].join("\r\n") + "\r\n");
+  assert.deepEqual([...readGps(gps)], [LISTED]);
   assert.deepEqual(check(repo(), { gpsFile: gps }).errors, []);
-  const inactive = repo({ "terminology/snomed-gps-allowlist.txt": "38341003\n254637007 # inactive member\n" });
+  const inactive = repo({ "terminology/snomed-gps-allowlist.txt": `${LISTED}\n${NOT_LISTED} # inactive member\n` });
   assert.deepEqual(check(inactive, { gpsFile: gps }).errors.map((e) => e.split(" ")[0]), ["C11"]);
   assert.match(check(repo(), { gpsFile: undefined }).skipped.join(" "), /SNOMED_GPS_FILE/);
   fs.writeFileSync(gps, "a\tb\n");

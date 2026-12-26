@@ -37,7 +37,7 @@ The second validation run reports and does not fail a pull request by default. `
 
 ## Settings a maintainer has to make
 
-- While `mihub-fhir-ig-template` is private: Settings, Actions, General, Access, "Accessible from repositories in the organisation". Otherwise an IG repository cannot call the reusable workflows.
+- `mihub-fhir-ig-template` must stay public, or allow access from the repositories of the organisation under Settings, Actions, General, Access. Otherwise an IG repository cannot call the reusable workflows. It is public since 2026-12-24.
 - `ig-template-mihub` must be public and carry the release tag named in `ig.ini`. The IG Publisher downloads the template without credentials.
 - Settings, Actions, General, Workflow permissions: allow GitHub Actions to create pull requests, for Release Please.
 

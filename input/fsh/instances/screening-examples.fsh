@@ -2,7 +2,7 @@
 // hold the answers of mihub-exa-screening-eligibility-response as single resources.
 RuleSet: ScreeningObservationExample(system, code, display)
 * status = #final
-* subject = Reference(mihub-exa-core-example-patient)
+* subject = Reference(mihub-exa-base-patient)
 * effectiveDateTime = "2026-11-02"
 * performer.display = "Ärztliche Praxis (synthetisch)"
 * valueCodeableConcept = {system}#{code} {display}
@@ -10,7 +10,7 @@ RuleSet: ScreeningObservationExample(system, code, display)
 
 RuleSet: ScreeningProcedureExample
 * status = #completed
-* subject = Reference(mihub-exa-core-example-patient)
+* subject = Reference(mihub-exa-base-patient)
 * performedDateTime = "2026-11-02T10:00:00+01:00"
 * performer.actor.display = "Ärztliche Praxis (synthetisch)"
 
@@ -27,7 +27,7 @@ Title: "Anrechenbare Rauchdauer: 28 Jahre"
 Description: "Synthetisches Beispiel für 28 anrechenbare Jahre aus zwei Konsumabschnitten und einer kurzen Rauchunterbrechung."
 * status = #final
 * code = $sct#228487000 "Total time smoked"
-* subject = Reference(mihub-exa-core-example-patient)
+* subject = Reference(mihub-exa-base-patient)
 * effectiveDateTime = "2026-11-02"
 * performer.display = "Ärztliche Praxis (synthetisch)"
 * valueQuantity = 28 'a' "Jahre"
@@ -109,7 +109,7 @@ Usage: #example
 Title: "Einwilligung in die Befundübermittlung: erteilt"
 Description: "Synthetisches Beispiel: Die Radiologie darf den Befundbericht an die Praxis schicken."
 * status = #active
-* patient = Reference(mihub-exa-core-example-patient)
+* patient = Reference(mihub-exa-base-patient)
 * dateTime = "2026-11-02T10:15:00+01:00"
 * organization.display = "Ärztliche Praxis (synthetisch)"
 * sourceReference = Reference(mihub-exa-screening-eligibility-response)
@@ -123,7 +123,7 @@ Usage: #example
 Title: "Bericht vor der Niedrigdosis-CT"
 Description: "Synthetisches Beispiel für den Bericht vor der Niedrigdosis-CT."
 * status = #final
-* subject = Reference(mihub-exa-core-example-patient)
+* subject = Reference(mihub-exa-base-patient)
 * date = "2026-11-02T10:30:00+01:00"
 * author.display = "Ärztliche Praxis (synthetisch)"
 * title = "Bericht zur Lungenkrebs-Früherkennung"

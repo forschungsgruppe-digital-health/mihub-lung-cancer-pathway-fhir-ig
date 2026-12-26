@@ -6,7 +6,7 @@ Der Leitfaden ist in Module gegliedert. Die Module folgen den Teilpfaden des [BP
 | [Pfadrahmen](module-pathway.html) | `pathway` | `lung-cancer-overarching-pathway` | verbindlich, wenn das Modell abgenommen ist |
 | [Raucheranamnese](module-smoking.html) | `smoking` | – | verbindlich |
 | [Einstieg](module-entry.html) | `entry` | `lung-cancer-initial-entry-pathway` | verbindlich, wenn das Modell abgenommen ist |
-| [Früherkennung](module-screening.html) | `screening` | `lung-cancer-screening-pathway` | Teil 1 verbindlich |
+| [Früherkennung](module-screening.html) | `screening` | `lung-cancer-screening-pathway` | Teil 1 verbindlich, Teil 2 Entwurf |
 | [Diagnostik](module-diagnostic.html) | `diagnostic` | `lung-cancer-diagnostic-pathway` | Entwurf |
 | [Behandlungsplanung](module-planning.html) | `planning` | `lung-cancer-treatment-planning-pathway` | Entwurf |
 | [Behandlung](module-treatment.html) | `treatment` | `lung-cancer-treatment-pathway` | Entwurf |
@@ -16,10 +16,15 @@ Der Leitfaden ist in Module gegliedert. Die Module folgen den Teilpfaden des [BP
 
 „Verbindlich“ bedeutet den Standards-Status `trial-use`. Alles andere bleibt `draft`. Ein Modul wird erst verbindlich, wenn seine fachliche Grundlage abgenommen ist.
 
+Die Früherkennung hat zwei Teile. Teil 1 ist die Zulässigkeitsprüfung in der zuweisenden Praxis mit Raucheranamnese, Information, Einwilligung und Bericht. Teil 2 umfasst die Untersuchung mit der Niedrigdosis-CT, den Befund und die Empfehlung.
+
+> [TODO: HL7 vergibt den Status `trial-use` erst nach einer Abstimmung (Ballot). Festzulegen ist, welches Verfahren im Projekt an diese Stelle tritt.]
+{: .ig-highlight .ig-highlight-grey}
+
 ### Studieneinschluss
 
 Der Teilpfad zum Studieneinschluss ist kein Modul dieses Leitfadens. Sein Ablauf liegt als Entwurf vor, siehe [Studieneinschluss](study-inclusion.html).
 
-### Lungengesundheitspass
+### Gesundheitspass
 
-Der Lungengesundheitspass wird in einem eigenen Leitfaden beschrieben. Dieser Leitfaden ist noch nicht veröffentlicht.
+Den Gesundheitspass beschreibt ein eigener [Leitfaden](https://github.com/forschungsgruppe-digital-health/mihub-health-pass-fhir-ig). Er enthält bisher nur das Gerüst und keine fachlichen Profile.

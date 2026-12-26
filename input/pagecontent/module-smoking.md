@@ -16,8 +16,11 @@ Das Modul **Raucheranamnese** (Kürzel `smoking`) ist ein Entwurf. Es enthält d
 | [Packungsjahre](StructureDefinition-mihub-pr-smoking-pack-years.html) | Profil auf `Observation` | Packungsjahre mit SNOMED CT 401201003 als Pflichtcode und LOINC 8664-5 als zusätzlichem Code für berichtete Werte. Der Wert ist eine Menge mit der UCUM-Annotation `{PackYears}` als Einheit, weil UCUM keine Einheit für Packungsjahre hat. Das Profil folgt dem Datenelement `packYearsCalculated` des Katalogs. |
 | [Konsumabschnitt Zigaretten](StructureDefinition-mihub-pr-smoking-consumption-period.html) | Profil auf `Observation` | Zeitraum mit der durchschnittlichen Zahl der Zigaretten pro Tag, SNOMED CT 230056004, Einheit `/d`. Der Wert 0 beschreibt eine vollständige Rauchunterbrechung. Das Profil fasst die Datenelemente `cigaretteConsumptionPeriod`, `cigarettesPerDayInPeriod` und `smokingInterruptionPeriod` zusammen. |
 | [Rechenweg der Packungsjahre](CodeSystem-mihub-cs-smoking-pack-years-method.html) | CodeSystem und [ValueSet](ValueSet-mihub-vs-smoking-pack-years-method.html) | Drei Rechenwege. Für sie gibt es keinen Standardcode. |
-| [Raucherstatus: ehemalige Raucherin](Observation-mihub-exa-smoking-status-former.html) | Beispiel | Synthetisch |
-| [Packungsjahre: 30, jahrweise berechnet](Observation-mihub-exa-smoking-pack-years-30.html) | Beispiel | Synthetisch, mit zwei Konsumabschnitten und einer Unterbrechung |
+| [Raucherstatus: raucht nicht mehr](Observation-mihub-exa-smoking-status-former.html) | Beispiel | Synthetisch |
+| [Packungsjahre: 30, jahrweise berechnet](Observation-mihub-exa-smoking-pack-years-30.html) | Beispiel | Synthetisch. Verweist auf die drei folgenden Abschnitte |
+| [Konsumabschnitt: 1990 bis 2004](Observation-mihub-exa-smoking-consumption-1990-2004.html) | Beispiel | Synthetisch, 20 Zigaretten pro Tag |
+| [Rauchunterbrechung: 2005 bis 2007](Observation-mihub-exa-smoking-interruption-2005-2007.html) | Beispiel | Synthetisch, 0 Zigaretten pro Tag |
+| [Konsumabschnitt: 2008 bis 2017](Observation-mihub-exa-smoking-consumption-2008-2017.html) | Beispiel | Synthetisch, 30 Zigaretten pro Tag |
 | [Packungsjahre: 25, Selbstschätzung](Observation-mihub-exa-smoking-pack-years-self-estimate.html) | Beispiel | Synthetisch |
 
 Die Datenelemente der Raucheranamnese stehen im logischen Modell [Datenelemente der Früherkennung](StructureDefinition-MiHUBScreeningDataElements.html), weil der Katalog sie in der Phase `screening` führt.
@@ -40,12 +43,14 @@ Das Beispiel rechnet so: 1990 bis 2004 sind 15 Jahre mit 20 Zigaretten pro Tag, 
 
 ### Offene Punkte
 
-Der Katalog der Datenelemente führt diese Punkte als offen. Das Profil legt sie nicht fest:
+Der Katalog der Datenelemente führt diese Punkte als offen. Die Profile legen sie nicht fest:
 
 - Stichtag der Berechnung und Umgang mit angebrochenen Jahren
-- Umrechnung selbst gedrehter Zigaretten
+- Umgang mit selbst gedrehten Zigaretten
 - Zählung eines andauernden Rauchstopps als Unterbrechung
 
-Für die anrechenbare Rauchdauer (`creditableSmokingDurationYears`) gibt es noch kein Profil. Sie ist ein eigenes Anspruchskriterium und gehört nicht zum Rechenweg der Packungsjahre.
+Der [Erhebungsbogen der Früherkennung](module-screening.html#erhebungsbogen) braucht für den ersten und den dritten Punkt eine Regel, um zu rechnen. Er behandelt einen andauernden Rauchstopp wie jede andere Unterbrechung. Das folgt der Auslegung des G-BA. Beide Regeln sind ein Vorschlag und fachlich zu bestätigen.
+
+Die anrechenbare Rauchdauer (`creditableSmokingDurationYears`) ist ein eigenes Anspruchskriterium und gehört nicht zum Rechenweg der Packungsjahre. Ihr [Profil](StructureDefinition-mihub-pr-screening-smoking-duration.html) steht im Modul [Früherkennung](module-screening.html#profile).
 
 Die Liste aller Artefakte steht unter [Artefakte](artifacts.html).

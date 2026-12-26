@@ -20,11 +20,11 @@ The rule of this guide applies: only final packages become dependencies, and a p
 | Laboratory Report | `hl7.fhir.eu.laboratory` 2.1.0 | R4 | laboratory report | diagnostics, only where laboratory results are profiled |
 | Imaging Report | `hl7.fhir.eu.imaging`, no final version, latest is 1.0.0-ballot | R4 | imaging report and study, includes a CarePlan profile | screening and diagnostics (low-dose CT) |
 | EHDS logical models (Xt-EHR) | `xtehr.eu.ehds.models` 1.0.0 | R5 | 82 logical models, among them EHDSCarePlan, EHDSCondition, EHDSProcedure, EHDSImagingReport, EHDSDischargeReport | reference for the logical models of this guide |
-| xShare Yellow Button | `hl7.eu.fhir.xshare-yb` 0.2.0 | R4 | two CapabilityStatements, no profiles. Depends on SMART Health Cards and Links | none for the pathway. A candidate for the interfaces of the lung health pass |
-| International Patient Summary | `hl7.fhir.uv.ips` 2.0.1 | R4 | 32 profiles and 36 value sets | Condition, Procedure, Observation. Already a transitive dependency of the European guides |
+| xShare Yellow Button | `hl7.eu.fhir.xshare-yb` 0.2.0. The [published guide](https://hl7.eu/fhir/ig/xshare-yb/) is at 0.3.0 of 2026-08-20, which the registry does not have | R4 | two CapabilityStatements, no profiles. Depends on SMART Health Cards and Links | none for the pathway. A candidate for the interfaces of the lung health pass |
+| International Patient Summary | `hl7.fhir.uv.ips` 2.0.1 | R4 | 29 profiles, 3 logical models and 36 value sets | Condition, Procedure, Observation. Already a transitive dependency of the European guides |
 | xShare Care Plan | not in the registry, repository [hl7-eu/xshare-careplan](https://github.com/hl7-eu/xshare-careplan) at `8286655`, version 0.1.0, QA preview | R4 | logical model `CarePlanXShare` and profiles for CarePlan and Goal. Depends on the EHDS models 1.0.0 and EU base 2.0.0 | aftercare plan |
 | HL7 Europe Common Cancer Model | not in the registry, repository [hl7-eu/cancer-common](https://github.com/hl7-eu/cancer-common) at `eea93cc`, version 1.0.0-ballot, licence CC0-1.0 | R4 | 11 logical models for diagnosis, stage, treatment, progression and follow-up. Informative mappings to FHIR and OMOP. The authors call the scope intentionally limited and name treatment planning, adverse events and biomarkers as missing | reference for the oncology elements |
-| mCODE | `hl7.fhir.us.mcode` 4.0.0 | R4 | 53 profiles, 25 of them on Observation, 103 value sets. Depends on US Core 6.1.0 and Genomics Reporting 2.0.0 | oncology content: staging, tumour markers, treatment |
+| mCODE | `hl7.fhir.us.mcode` 4.0.0 | R4 | 39 profiles, 25 of them on Observation, 14 extensions and 103 value sets. Depends on US Core 6.1.0 and Genomics Reporting 2.0.0 | oncology content: staging, tumour markers, treatment |
 
 No package with the name EEHRxF exists in the registry. The European guides above (base, patient summary, discharge report, laboratory, imaging, health data API) are the FHIR side of the European electronic health record exchange format.
 
@@ -38,7 +38,7 @@ No package with the name EEHRxF exists in the registry. The European guides abov
 | Laboratory Report | reference only | no laboratory profiles are planned for version 1.0.0 | link |
 | Imaging Report | reference only until a final version exists | ballot only. Relevant for the screening module later | link, review again when 1.0.0 is final |
 | EHDS logical models | mapping | R5 logical models cannot be a dependency of an R4 guide without cross-version handling. They are the European reference for data sets | `mapping` entries in the logical models of this guide, as the implementation plan foresees |
-| xShare Yellow Button | reference only | no profiles, version 0.2.0 | link, review for the pass guide |
+| xShare Yellow Button | reference only | no profiles | link, review for the pass guide |
 | International Patient Summary | no direct dependency | reached through the German and European profiles where needed | none |
 | mCODE | mapping, no dependency | US realm, built on US Core. The MII oncology module is the German counterpart | mapping table for staging and treatment elements in phase 4 |
 

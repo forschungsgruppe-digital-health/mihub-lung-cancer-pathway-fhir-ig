@@ -83,6 +83,7 @@ Description: "Ergebnis der Prüfung, ob alle Voraussetzungen für die Früherken
 
 Invariant: mihub-eligibility-1
 Description: "Das Gesamtergebnis ist nur dann „erfüllt“, wenn jede angegebene Voraussetzung erfüllt ist."
+* insert Translation(human, en, [["The overall result is met only when every stated requirement is met."]])
 * severity = #error
 * expression = "value.ofType(CodeableConcept).coding.where(system = 'https://mihub.digital/fhir/lung-cancer-pathway/CodeSystem/mihub-cs-screening-eligibility-result' and code = 'criteria-met').exists() implies component.all(value.ofType(CodeableConcept).coding.where(system = 'https://mihub.digital/fhir/lung-cancer-pathway/CodeSystem/mihub-cs-screening-eligibility-result' and code = 'criteria-met').exists())"
 

@@ -72,19 +72,26 @@ Description: "Ablauf eines Patientenpfads oder Teilpfads. Jeder Schritt nennt se
     model 1..* MS and
     source 0..* MS
 * action.documentation[model] ^short = "Aufgabe im BPMN-Modell"
+* insert Translation(action.documentation[model] ^short, en, "Task in the BPMN model")
 * action.documentation[model].type = #derived-from
 * action.documentation[model].label 1..1 MS
 * action.documentation[model].label ^short = "Kennung der Aufgabe im BPMN-Modell"
+* insert Translation(action.documentation[model].label ^short, en, "Id of the task in the BPMN model")
 * action.documentation[model].url 1..1 MS
 * action.documentation[model].url ^short = "Adresse des BPMN-Modells mit Version"
+* insert Translation(action.documentation[model].url ^short, en, "Address of the BPMN model with its version")
 * action.documentation[source] ^short = "Rechtsgrundlage oder Leitlinie"
+* insert Translation(action.documentation[source] ^short, en, "Regulation or guideline")
 * action.documentation[source].type = #citation
 * action.documentation[source].display MS
 * action.documentation[source].display ^short = "Kennzeichnung einer Quelle, die das BPMN-Modell nicht nennt"
+* insert Translation(action.documentation[source].display ^short, en, "Mark of a source that the BPMN model does not name")
 * action.documentation[source].citation 1..1 MS
 * action.documentation[source].citation ^short = "Quelle mit Fassung und Stelle"
+* insert Translation(action.documentation[source].citation ^short, en, "Source with version and place")
 * action.documentation[source].url MS
 * action.documentation[source].url ^short = "Adresse der Quelle"
+* insert Translation(action.documentation[source].url ^short, en, "Address of the source")
 * action.participant MS
 * action.participant.role 1..1 MS
 * action.participant.role.text 1..1 MS

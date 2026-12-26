@@ -63,7 +63,7 @@ The treatment plan and the recommendation of the molecular tumour board are cove
 
 ## Findings on the models
 
-Section 39.6 of the audit log of the catalogue lists places where a model seems to be incomplete or contradictory. In the aftercare model the two ways out of the gateway on further treatment look swapped, and the question about a recurrence is reached only after unremarkable imaging. The treatment model has a monitoring for immunotherapy only. In the palliative care model the dying phase follows only on a high complexity. The workflow definitions do not correct them.
+Section 39.6 of the audit log of the catalogue lists places where a model seems to be incomplete or contradictory. In the aftercare model the two ways out of the gateway on further treatment look swapped, and the question about a recurrence is reached only after unremarkable imaging. The treatment model has a monitoring for immunotherapy only. It always ends with the transition to the aftercare, while the overarching model leads to the palliative care after a therapy that is not curative. In the palliative care model the dying phase follows only on a high complexity. The workflow definitions do not correct them.
 
 ## Open points
 

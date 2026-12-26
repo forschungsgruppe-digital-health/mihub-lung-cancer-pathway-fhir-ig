@@ -1,15 +1,15 @@
 [
   {
-    "name": "patient without a name",
-    "base": "Patient-mihub-exa-core-example-patient",
-    "remove": ["name"],
-    "expect": { "severity": "error", "text": "Patient.name: minimum required = 1" }
-  },
-  {
     "name": "pack-years without a method",
     "base": "Observation-mihub-exa-smoking-pack-years-30",
     "remove": ["method"],
     "expect": { "severity": "error", "text": "Observation.method: minimum required = 1" }
+  },
+  {
+    "name": "pack-years without a number",
+    "base": "Observation-mihub-exa-smoking-pack-years-30",
+    "remove": ["valueQuantity.value"],
+    "expect": { "severity": "error", "text": "value: minimum required = 1" }
   },
   {
     "name": "pack-years with the unit per year",

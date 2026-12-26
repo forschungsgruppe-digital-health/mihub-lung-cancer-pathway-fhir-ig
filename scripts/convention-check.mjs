@@ -15,8 +15,9 @@
 //   C5  no floating dependency versions
 //   C6  ig.ini names ig-template-mihub at a release tag, and
 //       .github/fhir-settings.json trusts exactly that URL
-//   C7  every German page has an English page of the same name, and the
-//       .po file is named after the id of the IG
+//   C7  every German page has an English page of the same name, the .po file
+//       is named after the id of the IG and holds an English text for the title,
+//       the description, every page, every artifact and every example
 //   C8  resource ids follow mihub-<kind>-<module>-<name>, at most 64 characters.
 //       Logical models follow MiHUB<Module><Name> without hyphens, and name,
 //       url and type end with the id
@@ -37,6 +38,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { guideTexts, readPo } from "./ig-translations.mjs";
 
 export const CANONICAL_BASE = "https://mihub.digital/fhir/";
 export const TEMPLATE_URL = /^https:\/\/github\.com\/forschungsgruppe-digital-health\/ig-template-mihub\/tree\/v\d+\.\d+\.\d+$/;
@@ -243,7 +245,17 @@ export function check(root, { gpsFile = process.env.SNOMED_GPS_FILE } = {}) {
   for (const page of enPages) if (!dePages.includes(page)) err("C7", `input/translations/en/pagecontent/${page} has no German page`);
   for (const page of cfg.pages.filter((f) => f.endsWith(".md"))) if (!dePages.includes(page)) err("C7", `page ${page} of sushi-config.yaml is not in input/pagecontent`);
   if (!exists("input/translations/en/includes/menu.xml")) err("C7", "input/translations/en/includes/menu.xml is missing");
-  if (cfg.id && !exists(`input/translations/en/ImplementationGuide-${cfg.id}.po`)) err("C7", `input/translations/en/ImplementationGuide-${cfg.id}.po is missing`);
+  const poFile = `input/translations/en/ImplementationGuide-${cfg.id}.po`;
+  if (cfg.id && !exists(poFile)) err("C7", `${poFile} is missing`);
+  else if (exists(`fsh-generated/resources/ImplementationGuide-${cfg.id}.json`)) {
+    const po = readPo(read(poFile)); const { texts, titles } = guideTexts(root, cfg.id);
+    for (const text of texts) if (!titles.has(text) && !po.get(text)) err("C7", `${poFile}: no English text for "${text}"`);
+    // One message for the block that a script writes.
+    const old = [...titles].filter(([de, en]) => po.get(de) !== en).map(([de]) => de);
+    const gone = [...po.keys()].filter((text) => !texts.has(text));
+    if (old.length) err("C7", `${poFile}: the English title of ${old.length} artifact(s) is missing or differs from the artifact, for example "${old[0]}". Run node scripts/ig-translations.mjs`);
+    for (const text of gone) err("C7", `${poFile}: the guide has no text "${text}" any more`);
+  }
 
   // C8 to C11, C13 and C14 on generated resources
   const allow = readAllowlist(path.join(root, "terminology/snomed-gps-allowlist.txt"));
@@ -265,7 +277,7 @@ export function check(root, { gpsFile = process.env.SNOMED_GPS_FILE } = {}) {
     }
   };
   const generated = "fsh-generated/resources";
-  if (!exists(generated)) skipped.push("C8, C9, C10, C11, C13, C14 on generated resources: run SUSHI first");
+  if (!exists(generated)) skipped.push("C7 on the .po file and C8, C9, C10, C11, C13, C14 on generated resources: run SUSHI first");
   else {
     for (const file of listFiles(root, (f) => f.endsWith(".json"), generated)) {
       let json;

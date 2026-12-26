@@ -11,7 +11,7 @@ Description: "Synthetisches Beispiel eines laufenden Pfads der Früherkennung mi
 * intent = #plan
 * category.text = "Patientenpfad"
 * title = "Beispiel: Früherkennung"
-* subject = Reference(mihub-exa-core-example-patient)
+* subject = Reference(mihub-exa-base-patient)
 * period.start = "2026-11-02"
 * activity.reference = Reference(mihub-exa-pathway-task)
 
@@ -25,6 +25,6 @@ Description: "Synthetisches Beispiel einer erledigten Aufgabe, hier das Aufklär
 * status = #completed
 * intent = #order
 * code.text = "Aufklärungsgespräch (§2 Abs.1 Nr.4)"
-* for = Reference(mihub-exa-core-example-patient)
+* for = Reference(mihub-exa-base-patient)
 * executionPeriod.start = "2026-11-02"
 * executionPeriod.end = "2026-11-02"

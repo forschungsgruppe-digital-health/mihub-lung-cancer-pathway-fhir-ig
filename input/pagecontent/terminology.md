@@ -3,26 +3,40 @@ Diese Seite nennt die Codesysteme, die der Leitfaden verwendet, und die Bedingun
 ### Grundsätze
 
 - Der Leitfaden verweist auf Codes externer Codesysteme. Er enthält keine vollständigen Inhalte lizenzpflichtiger Codesysteme.
-- Artefakte mit Codes aus SNOMED CT tragen den Hinweis von SNOMED International im Wortlaut.
+- Profile, Fragebögen und ValueSets mit Codes aus SNOMED CT oder LOINC tragen den Hinweis des Herausgebers im Wortlaut. Beispiele haben dafür kein Feld.
 - Aus SNOMED CT verwendet der Leitfaden nur Codes des Global Patient Set.
 - Wer den Leitfaden umsetzt, braucht die Lizenzen, die die Herausgeber verlangen.
 
 ### Verwendete Codesysteme
 
+Diese Codesysteme kommen in den Artefakten dieser Fassung vor:
+
 | Codesystem | Herausgeber | Lizenz und Quelle | Was Umsetzende brauchen |
 | --- | --- | --- | --- |
 | SNOMED CT | SNOMED International | Affiliate-Lizenz. Deutschland ist Mitglied, die Lizenz vergibt das BfArM als nationales Release Center. Global Patient Set: [snomed.org/gps](https://www.snomed.org/gps), Creative Commons Attribution-NoDerivatives 4.0, Bezug nach Registrierung. Geprüft gegen die Ausgabe vom 01.07.2025 (Paket vom 15.10.2025) | Affiliate-Lizenz für SNOMED CT |
 | LOINC | Regenstrief Institute, Inc. und LOINC Committee | kostenfrei unter der [LOINC License](https://loinc.org/kb/license) | Annahme der LOINC License. Der Hinweis unten muss mitgeführt werden |
+| UCUM (Einheiten) | Regenstrief Institute, Inc. | kostenfrei unter der [UCUM Copyright Notice and License](https://ucum.org/license), Version 1.2. Abgeleitete Werke sind nicht erlaubt | nichts für die Verwendung von Einheiten. Wer UCUM als Ganzes weitergibt, muss den Hinweis des Herausgebers mitführen |
+| Codesysteme von HL7 (Kategorie, Art der Definition, Rolle, Geltungsbereich der Einwilligung) | Health Level Seven International | [CC0](https://terminology.hl7.org/license) | nichts |
+| Eigene Codesysteme | MiHUB | `CC-BY-SA-4.0` | Namensnennung nach der Lizenz |
+
+SNOMED CT steht für Konsumabschnitte, Packungsjahre, Rauchdauer und Tabakentwöhnung. LOINC steht für den Raucherstatus, berichtete Packungsjahre, die Einwilligung und den Bericht.
+
+### Vorgesehen, noch nicht verwendet
+
+Diese Codesysteme braucht der Pfad später. Bisher enthält der Leitfaden keine Codes daraus. Die Bedingungen der Herausgeber stehen hier schon, damit sie vor der Verwendung bekannt sind:
+
+| Codesystem | Herausgeber | Lizenz und Quelle | Was Umsetzende brauchen |
+| --- | --- | --- | --- |
 | ICD-10-GM | Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM) im Auftrag des BMG | amtliches Werk nach § 5 Abs. 2 UrhG, Nutzung mit Änderungsverbot und Quellenangabe laut [Downloadbedingungen](https://www.bfarm.de/SharedDocs/Downloads/DE/Kodiersysteme/klassifikationen/icd-10-gm/_config/Downloadbedingungen_Anhang.html) | Bezug beim BfArM unter dessen Downloadbedingungen |
 | OPS | BfArM im Auftrag des BMG | Quellenangabe laut [Anhang zu den Downloadbedingungen](https://www.bfarm.de/SharedDocs/Downloads/DE/Kodiersysteme/klassifikationen/ops/_config/Downloadbedingungen_Anhang.html) | Bezug beim BfArM unter dessen Downloadbedingungen |
 | ICD-O-3 | Weltgesundheitsorganisation (WHO). Deutsche Ausgabe: BfArM im Auftrag des BMG | © WHO. Rechte an der deutschen Ausgabe beim BfArM. Quellenangabe laut [Anhang zu den Downloadbedingungen](https://www.bfarm.de/SharedDocs/Downloads/DE/Kodiersysteme/klassifikationen/icd-o-3/_config/Downloadbedingungen_Anhang.html) | Bezug beim BfArM unter dessen Downloadbedingungen |
-| TNM-Klassifikation maligner Tumoren | Union for International Cancer Control (UICC), verlegt bei Wiley | urheberrechtlich geschützt, keine offene Lizenz. Die UICC bietet keinen Hinweistext an. Wiedergabe von Inhalten nur mit Genehmigung ([Veröffentlichungen der UICC](https://www.uicc.org/what-we-do/sharing-knowledge/tnm/publications-and-resources), [Nutzungsbedingungen der UICC](https://www.uicc.org/terms-and-conditions)) | die gültige Auflage der Klassifikation. Der Leitfaden nennt nur Kategorien, keine Definitionen |
-| Lung-RADS® | American College of Radiology (ACR) | © ACR, alle Rechte vorbehalten, keine offene Lizenz. Nutzung über den Eigengebrauch hinaus nur mit Genehmigung des ACR ([Lung-RADS](https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/Lung-RADS), [Copyright and Trademark Information](https://www.acr.org/Legal)) | die Lung-RADS-Dokumente des ACR. Der Leitfaden nennt nur Kategorien, keine Kriterien |
+| TNM-Klassifikation maligner Tumoren | Union for International Cancer Control (UICC), verlegt bei Wiley | urheberrechtlich geschützt, keine offene Lizenz. Die UICC bietet keinen Hinweistext an. Wiedergabe von Inhalten nur mit Genehmigung ([Veröffentlichungen der UICC](https://www.uicc.org/what-we-do/sharing-knowledge/tnm/publications-and-resources), [Nutzungsbedingungen der UICC](https://www.uicc.org/terms-and-conditions)) | die gültige Auflage der Klassifikation. Der Leitfaden wird nur Kategorien nennen, keine Definitionen |
+| Lung-RADS® | American College of Radiology (ACR) | © ACR, alle Rechte vorbehalten, keine offene Lizenz. Nutzung über den Eigengebrauch hinaus nur mit Genehmigung des ACR ([Lung-RADS](https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/Lung-RADS), [Copyright and Trademark Information](https://www.acr.org/Legal)) | die Lung-RADS-Dokumente des ACR. Der Leitfaden wird nur Kategorien nennen, keine Kriterien |
 
-Stand der Angaben: 25.12.2026.
-
-> [TODO: Nicht verwendete Codesysteme streichen, weitere ergänzen. Lizenz und Quelle beim Herausgeber nachlesen und nicht aus dem Gedächtnis eintragen. Für TNM und Lung-RADS liegt keine Genehmigung der Herausgeber vor. ATC und Alpha-ID-SE sind noch nicht geprüft.]
+> [TODO: Für TNM und Lung-RADS liegt keine Genehmigung der Herausgeber vor. ATC und Alpha-ID-SE sind noch nicht geprüft.]
 {: .ig-highlight .ig-highlight-grey}
+
+Stand der Angaben auf dieser Seite: 26.12.2026 für UCUM und HL7, 25.12.2026 für die übrigen.
 
 ### Hinweise der Herausgeber
 
@@ -31,6 +45,8 @@ Die folgenden Hinweise stehen im Wortlaut der Herausgeber.
 > This material includes SNOMED Clinical Terms® (SNOMED CT®) which is used by permission of SNOMED International. All rights reserved. SNOMED CT®, was originally created by The College of American Pathologists. SNOMED and SNOMED CT are registered trademarks of SNOMED International. Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license.
 
 > This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
+
+Die drei folgenden Hinweise gelten für vorgesehene Codesysteme.
 
 ICD-10-GM:
 

@@ -2,9 +2,9 @@
 // Basis: ISiKRaucherStatus of de.gematik.isik 6.0.0 for the status. ISiK has no
 // profile for pack-years, so the guide defines its own Observation profile.
 // The pack-years profile follows the element packYearsCalculated of the
-// catalogue of data elements: SNOMED CT 401201003 "Cigarette pack-years".
-// 782516008 covers all tobacco and is not used. LOINC 8664-5 is an optional
-// additional code. 401201003 and 230056004 were checked on 2026-12-25 on
+// catalogue of data elements: SNOMED CT 401201003 "Cigarette pack-years". The
+// concept for pack-years of all tobacco products is not used. LOINC 8664-5 is an
+// optional additional code. 401201003 and 230056004 were checked on 2026-12-25 on
 // tx.fhir.org and as active members of the Global Patient Set release of
 // 2025-07-01.
 
@@ -50,6 +50,7 @@ Description: "Zigarettenkonsum einer Person in Packungsjahren mit Angabe des Rec
 * effective[x] only dateTime
 * value[x] 1..1 MS
 * value[x] only Quantity
+* valueQuantity.value 1..1 MS
 // Unit: UCUM has no unit for pack-years. The maintainer decided on 2026-12-25
 // for the annotation {PackYears}, as the catalogue of data elements proposes it
 // (issue I4 of packYearsCalculated). LOINC names {#}/a as example unit of
@@ -66,7 +67,7 @@ Description: "Zigarettenkonsum einer Person in Packungsjahren mit Angabe des Rec
 * method 1..1 MS
 * method from MiHUB_VS_Smoking_PackYearsMethod (extensible)
 * performer MS
-* performer only Reference(Patient or Practitioner or PractitionerRole)
+* performer only Reference(Patient or Practitioner or PractitionerRole or Organization)
 * derivedFrom MS
 * derivedFrom only Reference(MiHUB_PR_Smoking_ConsumptionPeriod)
 * obeys mihub-pack-years-1
@@ -75,6 +76,7 @@ Description: "Zigarettenkonsum einer Person in Packungsjahren mit Angabe des Rec
 // time gives the same sum, so a value without periods is not wrong.
 Invariant: mihub-pack-years-1
 Description: "Ein jahrweise berechneter Wert verweist auf die Konsumabschnitte, aus denen er berechnet ist."
+* insert Translation(human, en, [["A value calculated year by year points to the consumption periods that it is calculated from."]])
 * severity = #warning
 * expression = "method.coding.where(system = 'https://mihub.digital/fhir/lung-cancer-pathway/CodeSystem/mihub-cs-smoking-pack-years-method' and code = 'yearly').exists() implies derivedFrom.exists()"
 
@@ -108,7 +110,7 @@ Description: "Zeitraum, in dem eine Person annähernd gleich viele Zigaretten ge
 * effectivePeriod.end ^short = "Ende des Abschnitts. Fehlt es, dauert der Abschnitt an"
 * insert Translation(effectivePeriod.end ^short, en, "End of the period. Without it the period is ongoing")
 * performer MS
-* performer only Reference(Patient or Practitioner or PractitionerRole)
+* performer only Reference(Patient or Practitioner or PractitionerRole or Organization)
 * value[x] 1..1 MS
 * value[x] only Quantity
 * valueQuantity.value 1..1 MS
