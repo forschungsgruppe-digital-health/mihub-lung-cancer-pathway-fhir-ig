@@ -12,7 +12,7 @@ Title: "Ausgefüllter Erhebungsbogen zur Früherkennung"
 Description: "Synthetisches Beispiel: Alle Voraussetzungen der Früherkennung sind erfüllt."
 * questionnaire = "https://mihub.digital/fhir/lung-cancer-pathway/Questionnaire/mihub-qst-screening-eligibility"
 * status = #completed
-* subject = Reference(mihub-exa-core-example-patient)
+* subject = Reference(mihub-exa-base-patient)
 * authored = "2026-11-02T10:15:00+01:00"
 * author.display = "Ärztliche Praxis (synthetisch)"
 * item[+]
