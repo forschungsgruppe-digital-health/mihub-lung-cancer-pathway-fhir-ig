@@ -15,13 +15,10 @@ const tasks = lines.map((l) => Object.fromEntries(l.split(";").map((v, i) => [he
 const models = new Map();
 for (const t of tasks) models.set(t.model, [...(models.get(t.model) ?? []), t]);
 
-// The way back of a model has no place in the order of the steps (rule C14). It
-// is text in the description of the step it leads to.
-const RETURNS = {
-  "lung-cancer-overarching-pathway": [
-    ["Activity_07ykmjo", "Activity_16oze6f"], // planning needs further diagnostics
-    ["Activity_1lzf9md", "Activity_16oze6f"], // aftercare suspects metastases or a recurrence
-  ],
+// Names that a step does not repeat, with the title it has instead.
+const RENAMED = {
+  Activity_16dcpgg: "Angebot von Palliativberatung und -versorgung", // spelling mistake in the model
+  Task_0piaoow: "Rückmeldung an MASTER Dresden senden", // the model names an e-mail address
 };
 // The overarching model names only the network as a whole, no participant.
 const NETWORK = "Versorgungsnetzwerk Lungenkrebs (CCCN)";
@@ -57,18 +54,28 @@ for (const { model, steps } of workflows) {
   test(`${model}: title and participants of a step match its tasks`, () => {
     for (const s of steps) {
       const own = s.tasks.map((t) => byId.get(t.id));
-      for (const t of own) assert.ok(letters(s.title.de).startsWith(letters(t.name)), `${s.id}: "${s.title.de}" is not "${t.name}"`);
+      for (const t of own) assert.ok(letters(s.title.de).startsWith(letters(RENAMED[t.element_id] ?? t.name)), `${s.id}: "${s.title.de}" is not "${t.name}"`);
       assert.deepEqual(s.actors.map((x) => x.de).toSorted(), own.map((t) => t.participant).filter((p) => p !== NETWORK).toSorted(), s.id);
     }
   });
 
   test(`${model}: the steps have the order of the tasks`, () => {
     const step = new Map(steps.flatMap((s) => s.tasks.map((t) => [t.id, s.id])));
-    const returns = (RETURNS[model] ?? []).map(String);
     const edges = [...byId.values()].flatMap((t) => t.next.split(" ").filter(Boolean).map((n) => [t.element_id, n]));
-    for (const r of returns) assert.ok(edges.some((e) => String(e) === r), `${r} is not in the model`);
-    const expected = edges.filter((e) => !returns.includes(String(e))).map((e) => e.map((id) => step.get(id)));
+    const expected = edges.map((e) => e.map((id) => step.get(id)));
     assert.deepEqual(pairs(steps.flatMap((s) => s.next.map((n) => [s.id, n]))), pairs(expected));
+  });
+
+  // A way back has no place in the order of the steps (rule C14). It is text in
+  // the description of the step it leaves or of the step it leads to.
+  test(`${model}: every way back is in the description of a step`, () => {
+    const step = new Map(steps.flatMap((s) => s.tasks.map((t) => [t.id, s])));
+    for (const t of byId.values()) {
+      for (const target of t.back.split(" ").filter(Boolean)) {
+        const both = [step.get(t.element_id), step.get(target)];
+        assert.ok(both.some((s) => /Rücksprung|wechselseitig/.test(s.note.de) && /[Rr]eturn|mutual/.test(s.note.en)), `${both.map((s) => s.id).join(" > ")}: no description of the way back`);
+      }
+    }
   });
 }
 
@@ -96,13 +103,29 @@ test("tasksOf skips gateways, follows messages and links and reads names", () =>
     <sequenceFlow id="f1" sourceRef="t1" targetRef="g" /><sequenceFlow id="f2" sourceRef="g" targetRef="t2" /><sequenceFlow id="f3" sourceRef="g" targetRef="e1" /><sequenceFlow id="f4" sourceRef="e2" targetRef="t4" />
     <task id="t4" name="D" /></process><process id="B"><callActivity id="t3" name="E" /></process></definitions>`;
   assert.deepEqual(tasksOf(xml), [
-    { id: "t1", name: "A & B", participant: "Erst befunder", next: ["t2", "t4"] },
-    { id: "t2", name: "C", participant: "Praxis", next: ["t3"] },
-    { id: "t4", name: "D", participant: "Praxis", next: [] },
-    { id: "t3", name: "E", participant: "Radiologie", next: [] },
+    { id: "t1", name: "A & B", participant: "Erst befunder", next: ["t2", "t4"], back: [] },
+    { id: "t2", name: "C", participant: "Praxis", next: ["t3"], back: [] },
+    { id: "t4", name: "D", participant: "Praxis", next: [], back: [] },
+    { id: "t3", name: "E", participant: "Radiologie", next: [], back: [] },
   ]);
 });
 
+test("tasksOf goes through a sub-process, stops at an empty pool and separates the ways back", () => {
+  const xml = `<definitions><collaboration><participant id="P1" name="Praxis" processRef="A" /><participant id="P2" name="Klinik" />
+    <messageFlow id="m1" sourceRef="t1" targetRef="P2" /><messageFlow id="m2" sourceRef="P2" targetRef="t4" /></collaboration>
+    <process id="A"><laneSet><lane id="l" name="Labor"><flowNodeRef>sub</flowNodeRef></lane></laneSet>
+    <task id="t1" name="A" /><subProcess id="sub" name="S"><startEvent id="s" /><task id="t2" name="B" /><task id="t3" name="C" /><endEvent id="e" />
+    <sequenceFlow id="f1" sourceRef="s" targetRef="t2" /><sequenceFlow id="f2" sourceRef="t2" targetRef="t3" /><sequenceFlow id="f3" sourceRef="t3" targetRef="e" /></subProcess>
+    <task id="t4" name="D" /><sequenceFlow id="f4" sourceRef="t1" targetRef="sub" /><sequenceFlow id="f5" sourceRef="sub" targetRef="t4" /><sequenceFlow id="f6" sourceRef="t4" targetRef="t1" /></process></definitions>`;
+  assert.deepEqual(tasksOf(xml, ["t4 > t1"]), [
+    { id: "t1", name: "A", participant: "Praxis", next: ["t2"], back: [] },
+    { id: "t2", name: "B", participant: "Labor", next: ["t3"], back: [] },
+    { id: "t3", name: "C", participant: "Labor", next: ["t4"], back: [] },
+    { id: "t4", name: "D", participant: "Praxis", next: [], back: ["t1"] },
+  ]);
+  assert.throws(() => tasksOf(xml, ["t2 > t1"]), /t2 > t1/);
+});
+
 test("toCsv refuses a field with a separator", () => {
-  assert.throws(() => toCsv([{ model: "m", version: "v", id: "t", name: "a;b", participant: "p", next: [] }]), /separator/);
+  assert.throws(() => toCsv([{ model: "m", version: "v", id: "t", name: "a;b", participant: "p", next: [], back: [] }]), /separator/);
 });

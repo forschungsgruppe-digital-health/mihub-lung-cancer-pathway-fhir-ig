@@ -1,1 +1,26 @@
-Study inclusion is described as a sub-pathway of its own in the pathway model: [`lung-cancer-study-inclusion-pathway`](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-study-inclusion-pathway.bpmn), release v0.7.0-rc.3. This guide contains no profiles for it. This page only refers to the model.
+Study inclusion is described as a sub-pathway of its own in the pathway model. It is not a module of this guide. This page shows its sequence as a draft.
+
+| | |
+| --- | --- |
+| Source | BPMN model [`lung-cancer-study-inclusion-pathway`](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-study-inclusion-pathway.bpmn) of the patient pathway, release v0.7.0-rc.3 |
+| Scope | Inclusion in the MASTER programme from the request to the end of the follow-up. |
+| State of the model | from the earlier project MiHUBx, an acceptance is not intended |
+| Status of the artifacts | `draft` |
+
+### Classification
+
+The model describes one programme at two sites with the systems used there. It is not a general sequence for every study. The sequence in FHIR therefore takes over the tasks of the model, but there are no activity definitions, no data elements and no profiles for it. The overarching sequence of the [pathway frame](module-pathway.html) points to it.
+
+### Sequence
+
+The steps are in [Sequence of the study inclusion](PlanDefinition-mihub-pd-study-inclusion-workflow.html). All 67 tasks of the model, the participants and the order come from the BPMN model. The column "Follows" holds the numbers of the steps before. A test compares the sequence with the model on every change. The AI put the conditions of the model into words. A clinical review is pending.
+
+{% include steps-study-en.md %}
+
+### Open points
+
+- Whether the guide needs a general sequence for studies is open.
+- The catalogue of data elements has no data elements for the study inclusion.
+- One task carries an e-mail address in its name in the model. The sequence leaves it out.
+
+The list of all artifacts is under [Artifacts](artifacts.html).

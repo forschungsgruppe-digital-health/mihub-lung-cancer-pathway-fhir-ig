@@ -18,7 +18,7 @@ The guide is divided into modules. The modules follow the sub-pathways of the [B
 
 ### Study inclusion
 
-The sub-pathway for study inclusion is not a module of this guide, see [Study inclusion](study-inclusion.html).
+The sub-pathway for study inclusion is not a module of this guide. Its sequence exists as a draft, see [Study inclusion](study-inclusion.html).
 
 ### Lung health pass
 
