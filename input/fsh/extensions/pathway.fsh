@@ -1,0 +1,23 @@
+// Module pathway. Points from an input or output of a step to the data element
+// of a logical model of this guide. A DataRequirement of FHIR R4 states the type
+// of a resource and has no place for the meaning of the data.
+Extension: MiHUB_EXT_Pathway_DataElement
+Id: mihub-ext-pathway-data-element
+Title: "Datenelement"
+Description: "Datenelement eines logischen Modells dieses Leitfadens, das ein Schritt des Pfads braucht oder erzeugt."
+* insert Publisher
+* insert Translation(^title, en, "Data element")
+* insert Translation(^description, en, "Data element of a logical model of this guide that a step of the pathway needs or produces.")
+* ^status = #draft
+* ^experimental = true
+* ^context.type = #element
+* ^context.expression = "DataRequirement"
+* extension contains
+    element 1..1 MS and
+    label 1..1 MS
+* extension[element] ^short = "Adresse des Datenelements im logischen Modell"
+* extension[element].value[x] only uri
+* extension[element].value[x] 1..1
+* extension[label] ^short = "Bezeichnung des Datenelements im logischen Modell"
+* extension[label].value[x] only string
+* extension[label].value[x] 1..1

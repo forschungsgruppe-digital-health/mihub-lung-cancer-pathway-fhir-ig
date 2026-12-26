@@ -1,4 +1,5 @@
 Diese Seite beschreibt die Extensions des Leitfadens.
 
-> [TODO: Extensions beschreiben oder die Seite entfernen, wenn der Leitfaden keine definiert.]
-{: .ig-highlight .ig-highlight-grey}
+| Extension | Kontext | Zweck |
+| --- | --- | --- |
+| [Datenelement](StructureDefinition-mihub-ext-pathway-data-element.html) | `DataRequirement` | Eine Eingabe oder Ausgabe eines Schritts verweist auf ein Datenelement der [logischen Modelle](logical-models.html). FHIR R4 nennt an dieser Stelle nur den Typ der Ressource. |

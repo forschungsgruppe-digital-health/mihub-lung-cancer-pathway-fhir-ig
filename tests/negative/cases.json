@@ -20,7 +20,7 @@
   {
     "name": "pack-years with the LOINC code only",
     "base": "Observation-mihub-exa-smoking-pack-years-30",
-    "set": { "code.coding": [{ "system": "http://loinc.org", "code": "8664-5" }] },
+    "set": { "code.coding": [{"system": "http://loinc.org", "code": "8664-5"}] },
     "expect": { "severity": "error", "text": "Observation.code.coding:snomed-ct" }
   },
   {
@@ -55,19 +55,43 @@
   },
   {
     "name": "pathway definition without a type",
-    "base": "PlanDefinition-mihub-pd-pathway-example",
+    "base": "PlanDefinition-mihub-pd-pathway-lung-cancer",
     "remove": ["type"],
     "expect": { "severity": "error", "text": "PlanDefinition.type: minimum required = 1" }
   },
   {
-    "name": "pathway definition with another relationship than before-start",
-    "base": "PlanDefinition-mihub-pd-pathway-example",
+    "name": "pathway definition with an order of its sub-pathways",
+    "base": "PlanDefinition-mihub-pd-pathway-lung-cancer",
+    "set": { "action.0.relatedAction": [{"actionId": "diagnostic", "relationship": "before-start"}] },
+    "expect": { "severity": "error", "text": "PlanDefinition.action.relatedAction: max allowed = 0" }
+  },
+  {
+    "name": "workflow definition with another relationship than before-start",
+    "base": "PlanDefinition-mihub-pd-screening-workflow",
     "set": { "action.0.relatedAction.0.relationship": "after-end" },
     "expect": { "severity": "error", "text": "fixed to 'before-start'" }
   },
   {
+    "name": "workflow definition with a step without its BPMN task",
+    "base": "PlanDefinition-mihub-pd-screening-workflow",
+    "remove": ["action.0.documentation"],
+    "expect": { "severity": "error", "text": "PlanDefinition.action.documentation" }
+  },
+  {
+    "name": "workflow definition with an output without a data element",
+    "base": "PlanDefinition-mihub-pd-screening-workflow",
+    "remove": ["action.0.output.0.extension"],
+    "expect": { "severity": "error", "text": "action.output.extension" }
+  },
+  {
+    "name": "workflow definition with a participant without a name",
+    "base": "PlanDefinition-mihub-pd-screening-workflow",
+    "set": { "action.0.participant.0.role": {"coding": [{"display": "Praxis"}]} },
+    "expect": { "severity": "error", "text": "participant.role.text" }
+  },
+  {
     "name": "activity definition without a kind",
-    "base": "ActivityDefinition-mihub-ad-pathway-example-consultation",
+    "base": "ActivityDefinition-mihub-ad-screening-counselling",
     "remove": ["kind"],
     "expect": { "severity": "error", "text": "ActivityDefinition.kind: minimum required = 1" }
   },
@@ -80,7 +104,7 @@
   {
     "name": "pathway task for a group instead of a patient",
     "base": "Task-mihub-exa-pathway-task",
-    "set": { "contained": [{ "resourceType": "Group", "id": "group", "type": "person", "actual": true }], "for": { "reference": "#group" } },
+    "set": { "contained": [{"resourceType": "Group", "id": "group", "type": "person", "actual": true}], "for": {"reference": "#group"} },
     "expect": { "severity": "error", "text": "Invalid Resource target type. Found Group" }
   }
 ]
