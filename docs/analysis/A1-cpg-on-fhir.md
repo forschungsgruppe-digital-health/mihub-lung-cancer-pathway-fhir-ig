@@ -2,7 +2,7 @@
 
 - Status: provisional decision of the maintainer of 2026-12-25: minimal and a mapping, one open point
 - Date: 2026-12-25
-- Source: package `hl7.fhir.uv.cpg` 2.0.0 from https://packages.fhir.org (package date 2024-11-26, licence CC0-1.0), differentials of the StructureDefinitions. The narrative pages of the guide have not been read yet.
+- Source: package `hl7.fhir.uv.cpg` 2.0.0 from https://packages.fhir.org (package date 2024-11-26, licence CC0-1.0), differentials of the StructureDefinitions. Of the narrative pages, the one on the methodology was read on 2026-12-26, see the update below.
 
 ## Question
 
@@ -43,7 +43,7 @@ Define lean R4 profiles of the guide for PlanDefinition, ActivityDefinition, Car
 
 Formal conformance is not required for now (decision of 2026-12-25). [Issue 5](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-fhir-ig/issues/5) keeps the question open. The recommendation becomes final after this open point:
 
-- read the narrative pages of CPG on the intended use of pathway, strategy and workflow definitions.
+- read the narrative pages of CPG on the intended use of pathway, strategy and workflow definitions. The page on the methodology is done.
 
 ## Decision and implementation
 
@@ -59,6 +59,8 @@ The maintainer decided on 2026-12-25: minimal and a mapping, provisional. The mo
 `action.relatedAction.relationship` is fixed to `before-start` and `action.id` is required. Both follow the subset of ADR 0008 of `workflow-on-fhir` (concept, section 7.1), which is accepted there and not built yet.
 
 Update of 2026-12-25: `mihub-pr-pathway-plan-definition` is replaced by `mihub-pr-pathway-pathway-definition` and `mihub-pr-pathway-workflow-definition`. The split into pathway and workflow definitions is now taken over from CPG, see [ADR 0002](../adr/0002-structure-of-the-pathway-definitions.md). The strategy definition is not taken over.
+
+Update of 2026-12-26: The [methodology page](https://hl7.org/fhir/uv/cpg/documentation-methodology.html) of CPG 2.0.0 maps a parallel and an exclusive split of BPMN to a group of actions with `selectionBehavior`. It does not say which of the CPG profiles such a plan definition conforms to, and `cpg-workflowdefinition` forbids the element. The workflow definitions of this guide now use `selectionBehavior` for the gateways and the relationship `before-end` for messages, see [ADR 0005](../adr/0005-branchings-in-the-workflow-definitions.md). That answers point 2 above: a workflow definition holds sequence flows and gateways, and conditions stay text.
 
 The mapping is in `input/fsh/mappings/pathway.fsh` and appears on the mapping tab of each profile.
 

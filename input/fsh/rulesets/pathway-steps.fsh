@@ -125,7 +125,7 @@ RuleSet: Branch(id, title, titleEn)
 RuleSet: UnnamedBranch(id)
 * action[=].action[+].id = "{id}"
 
-// Where a branch ends or what it goes back to. The text starts with "Ende:" or
+// Where a branch ends or what it goes back to. The text starts with "Ende" or
 // with "Rücksprung:".
 RuleSet: BranchNote(text, textEn)
 * action[=].action[=].description = {text}

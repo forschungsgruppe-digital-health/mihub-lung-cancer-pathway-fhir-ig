@@ -26,9 +26,12 @@ Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CPG ab."
 * action -> "cpg-workflowdefinition: PlanDefinition.action" "In CPG verpflichtend."
 * action.title -> "cpg-workflowdefinition: PlanDefinition.action.title" "In CPG verpflichtend."
 * action.description -> "cpg-workflowdefinition: PlanDefinition.action.description" "In CPG verpflichtend, hier optional."
+* action.trigger -> "cpg-workflowdefinition: PlanDefinition.action.trigger"
 * action.relatedAction -> "cpg-workflowdefinition: PlanDefinition.action.relatedAction"
+* action.selectionBehavior -> "cpg-strategydefinition: PlanDefinition.action.selectionBehavior" "cpg-workflowdefinition lässt das Element nicht zu. Die Methodikseite von CPG stellt Verzweigungen aus BPMN trotzdem damit dar."
 * action.input -> "cpg-workflowdefinition: PlanDefinition.action.input" "Die Extension mit dem Datenelement gehört nicht zu CPG."
 * action.output -> "cpg-workflowdefinition: PlanDefinition.action.output" "Die Extension mit dem Datenelement gehört nicht zu CPG."
+* action.action -> "cpg-workflowdefinition: PlanDefinition.action.action" "Hier nur die Zweige einer Verzweigung."
 
 Mapping: PathwayDefinitionToCRMI
 Source: MiHUB_PR_Pathway_PathwayDefinition

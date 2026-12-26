@@ -13,7 +13,7 @@ The model describes one programme at two sites with the systems used there. It i
 
 ### Sequence
 
-The steps are in [Sequence of the study inclusion](PlanDefinition-mihub-pd-study-inclusion-workflow.html). All 67 tasks of the model, the participants and the order come from the BPMN model. The column "Follows" holds the numbers of the steps before. A test compares the sequence with the model on every change. Inputs and outputs are data elements of other phases of the catalogue. Their labels are in German only. The page [Pathway frame](module-pathway.html#inputs-and-outputs) describes how they are assigned. The conditions and the direction of the data are a proposal made by the AI. A clinical review is pending. The model names no guideline and no regulation.
+The steps are in [Sequence of the study inclusion](PlanDefinition-mihub-pd-study-inclusion-workflow.html). All 67 tasks of the model, the branchings, the participants and the order come from the BPMN model. A test compares the sequence with the model on every change. The column "Follows" holds the numbers of the steps and branchings before. The page [Pathway frame](module-pathway.html#order-and-branchings) explains how to read the branchings. Inputs and outputs are data elements of other phases of the catalogue. Their labels are in German only. The page [Pathway frame](module-pathway.html#inputs-and-outputs) describes how they are assigned. The conditions and the direction of the data are a proposal made by the AI. A clinical review is pending. The model names no guideline and no regulation.
 
 {% include steps-study-en.md %}
 

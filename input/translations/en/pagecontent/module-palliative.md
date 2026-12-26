@@ -20,7 +20,7 @@ All data elements are author drafts and not clinically reviewed.
 
 ### Sequence
 
-Steps, participants and order come from the BPMN model. The column "Follows" holds the numbers of the steps before. A test compares the sequence with the model on every change. Inputs and outputs are data elements of the catalogue. Their labels are in German only. The page [Pathway frame](module-pathway.html#inputs-and-outputs) describes how they are assigned. The conditions and the direction of the data are a proposal made by the AI. A clinical review is pending.
+Steps, branchings, participants and order come from the BPMN model. A test compares the sequence with the model on every change. The column "Follows" holds the numbers of the steps and branchings before. The page [Pathway frame](module-pathway.html#order-and-branchings) explains how to read the branchings. Inputs and outputs are data elements of the catalogue. Their labels are in German only. The page [Pathway frame](module-pathway.html#inputs-and-outputs) describes how they are assigned. The conditions and the direction of the data are a proposal made by the AI. A clinical review is pending.
 
 {% include steps-palliative-en.md %}
 
@@ -38,7 +38,7 @@ Findings of the comparison:
 
 ### Open points
 
-- The model can select single measures from the basic care, the consultation and the dying phase. This selection is only text in the sequence.
+- The model can select single measures from the basic care, the consultation and the dying phase. The sequence says "one or more branches" there. The model does not say what the selection depends on.
 - The person and their relatives have no role of their own in the model.
 - The model establishes the dying phase only on the way with a high complexity. With a medium complexity, or without general and specialised palliative care, only the re-evaluation follows.
 - The offer in the first two months is text, because the model has no step for the diagnosis from which the time runs.

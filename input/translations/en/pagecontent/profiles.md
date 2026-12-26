@@ -5,7 +5,7 @@ This page assigns the profiles of the guide to the modules and shows how they re
 | Profile | Resource | Purpose |
 | --- | --- | --- |
 | [Pathway definition](StructureDefinition-mihub-pr-pathway-pathway-definition.html) | `PlanDefinition` | list of the sub-pathways |
-| [Workflow definition](StructureDefinition-mihub-pr-pathway-workflow-definition.html) | `PlanDefinition` | steps of a pathway or sub-pathway with order, participants, inputs, outputs and sources |
+| [Workflow definition](StructureDefinition-mihub-pr-pathway-workflow-definition.html) | `PlanDefinition` | steps and branchings of a pathway or sub-pathway with order, participants, inputs, outputs and sources |
 | [Activity definition](StructureDefinition-mihub-pr-pathway-activity-definition.html) | `ActivityDefinition` | a single activity that a step points to |
 | [Pathway instance](StructureDefinition-mihub-pr-pathway-care-plan.html) | `CarePlan` | patient pathway of a person |
 | [Pathway task](StructureDefinition-mihub-pr-pathway-task.html) | `Task` | one task in the patient pathway of a person |
