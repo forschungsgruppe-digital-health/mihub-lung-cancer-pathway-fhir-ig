@@ -6,10 +6,17 @@
 
 # The IG Publisher does not look up addresses outside of FHIR packages. The
 # addresses are the BPMN models and the sources of the steps. All of them were
-# opened on 2026-12-25.
+# opened on 2026-12-25. For the six models added on 2026-12-26 the file was found
+# at the tag v0.7.0-rc.3.
+%'https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-aftercare-pathway.bpmn' löst nicht auf%
+%'https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-diagnostic-pathway.bpmn' löst nicht auf%
 %'https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-initial-entry-pathway.bpmn' löst nicht auf%
 %'https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-overarching-pathway.bpmn' löst nicht auf%
+%'https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-palliative-care-pathway.bpmn' löst nicht auf%
 %'https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-screening-pathway.bpmn' löst nicht auf%
+%'https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-study-inclusion-pathway.bpmn' löst nicht auf%
+%'https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-treatment-pathway.bpmn' löst nicht auf%
+%'https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/models/lung-cancer-treatment-planning-pathway.bpmn' löst nicht auf%
 %'https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf' löst nicht auf%
 %'https://www.gesetze-im-internet.de/lukrfr_herkv/__2.html' löst nicht auf%
 %'https://www.gesetze-im-internet.de/lukrfr_herkv/__3.html' löst nicht auf%

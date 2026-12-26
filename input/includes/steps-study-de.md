@@ -56,7 +56,7 @@
 | 54 | MTB-Empfehlungsschreiben versenden | 53 | Study Nurse / Dokumentation (Team Dresden) |  |
 | 55 | Mit behandelnder Ärztin / behandelndem Arzt beraten | 48, 54 | MASTER-Patient:in | Das Empfehlungsschreiben liegt vor. |
 | 56 | Über weiteren Therapieverlauf entscheiden | 55 | MASTER-Patient:in |  |
-| 57 | MDK-Antrag stellen | 56 | Zuweiser:in | Bedingung: Ein Antrag beim Medizinischen Dienst ist nötig. Der Ablauf wartet auf die endgültige Entscheidung. |
+| 57 | MDK-Antrag stellen | 56 | Zuweiser:in | Bedingung: Ein MDK-Antrag ist nötig. Der Ablauf wartet auf die endgültige Entscheidung. |
 | 58 | Beim Verfassen des MDK-Antrags unterstützen | 51, 52, 56 | MASTER Dresden | Bedingung: Die Unterstützung durch das NCT ist nötig. |
 | 59 | Therapie umsetzen | 56, 57, 58 | Zuweiser:in | Parallel zu Fragebogen und Follow-up-Unterlagen. 24 Monate nach dem molekularen Tumorboard endet das Follow-up. |
 | 60 | Fragebogen zur Lebensqualität ausfüllen | 56, 57, 58 | MASTER-Patient:in | 3, 6, 12 und 24 Monate nach dem molekularen Tumorboard oder wann immer die Person ihn senden möchte. |

@@ -18,7 +18,7 @@ The module **Pathway frame** (short name `pathway`) is a draft.
 | [Data element](StructureDefinition-mihub-ext-pathway-data-element.html) | Extension on `DataRequirement` | Reference of an input or output to an element of the logical models |
 | [Pathway instance](StructureDefinition-mihub-pr-pathway-care-plan.html) | Profile on `CarePlan` | Pathway of a person |
 | [Pathway task](StructureDefinition-mihub-pr-pathway-task.html) | Profile on `Task` | Task in the pathway of a person |
-| [Lung cancer patient pathway](PlanDefinition-mihub-pd-pathway-lung-cancer.html) | Pathway definition | The eight sub-pathways. Initial entry and screening are specified. |
+| [Lung cancer patient pathway](PlanDefinition-mihub-pd-pathway-lung-cancer.html) | Pathway definition | The eight sub-pathways with a reference to their sequence |
 | [Sequence of the patient pathway](PlanDefinition-mihub-pd-pathway-lung-cancer-workflow.html) | Workflow definition | The 13 tasks of the overarching model as steps |
 | [Pathway instance](CarePlan-mihub-exa-pathway-care-plan.html) and [Pathway task](Task-mihub-exa-pathway-task.html) | Examples | Synthetic, a person in the screening |
 
@@ -31,6 +31,21 @@ The pathway, its sequence and its activities are separate artifacts. The separat
 3. The **activity definition** describes what is to be done in a step. In the pathway of a person it becomes a [pathway task](StructureDefinition-mihub-pr-pathway-task.html).
 
 Only `relatedAction` with the relationship `before-start` states the order. Conditions and ways back are text in the description of the step and not machine-readable.
+
+### State of the sub-pathways
+
+The frame covers all sub-pathways of the pathway model. Their sequences are drafts, even where the model is accepted. The acceptance applies to the BPMN model and not to its implementation in FHIR.
+
+| Sub-pathway | Steps | Activity definitions | State of the BPMN model |
+| --- | --- | --- | --- |
+| [Initial entry](module-entry.html) | 23 | yes | accepted on 16 November 2026 |
+| [Early detection](module-screening.html) | 27 | yes | accepted on 16 November 2026 |
+| [Diagnostics](module-diagnostic.html) | 28 | yes | under acceptance, version of 3 December 2026 |
+| [Treatment planning](module-planning.html) | 18 | yes | under acceptance, version of 3 December 2026 |
+| [Treatment](module-treatment.html) | 22 | yes | under acceptance, version of 3 December 2026 |
+| [Study inclusion](study-inclusion.html) | 67 | no | from the earlier project MiHUBx, no acceptance intended |
+| [Aftercare](module-aftercare.html) | 25 | yes | under review, no acceptance yet, version of 15 December 2026 |
+| [Palliative care](module-palliative.html) | 17 | yes | unfinished draft without acceptance |
 
 ### Overarching sequence
 

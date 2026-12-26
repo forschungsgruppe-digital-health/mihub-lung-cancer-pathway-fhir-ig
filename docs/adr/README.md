@@ -9,3 +9,4 @@ Each record states context, decision and consequences. An accepted record is not
 | [0001](0001-scope-of-the-first-validated-draft.md) | Scope of the first validated draft |
 | [0002](0002-structure-of-the-pathway-definitions.md) | Structure of the pathway definitions |
 | [0003](0003-calculation-in-the-questionnaire.md) | Calculation in the questionnaire of the screening (proposed) |
+| [0004](0004-draft-of-all-sub-pathways.md) | Draft of all sub-pathways, extends 0001 |

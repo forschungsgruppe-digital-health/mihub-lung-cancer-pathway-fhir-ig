@@ -47,9 +47,9 @@ Every PlanDefinition and ActivityDefinition carries `url`, `version`, `title` an
 
 ## Pathway definitions and BPMN models
 
-`mappings/bpmn-tasks.csv` lists the tasks of the implemented BPMN models with name, participant and following tasks. `scripts/extract-bpmn-tasks.mjs` writes it from a checkout of the models. Do not edit it by hand.
+`mappings/bpmn-tasks.csv` lists the tasks of all nine BPMN models with name, participant, following tasks and ways back. `scripts/extract-bpmn-tasks.mjs` writes it from a checkout of the models. Do not edit it by hand.
 
-`scripts/bpmn-coverage.test.mjs` compares the workflow definitions with it. Every task is in exactly one step, title and participant of the step match the task, and the steps have the order of the tasks. A way back of a model is listed in the test and described in the text of the step.
+`scripts/bpmn-coverage.test.mjs` compares the workflow definitions with it. Every task is in exactly one step, title and participant of the step match the task, and the steps have the order of the tasks. The table `WAYS_BACK` in the extraction script names the flows that lead back. They are in the column `back` and not in the order. The text of the step that such a flow leaves or enters describes it. A sub-process is not a step. Its tasks are steps, and their text names the sub-process.
 
 `scripts/pathway-data-elements.test.mjs` checks that every input and output is an element of a logical model.
 

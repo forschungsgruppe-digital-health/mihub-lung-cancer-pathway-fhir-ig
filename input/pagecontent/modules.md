@@ -18,7 +18,7 @@ Der Leitfaden ist in Module gegliedert. Die Module folgen den Teilpfaden des [BP
 
 ### Studieneinschluss
 
-Der Teilpfad zum Studieneinschluss ist kein Modul dieses Leitfadens, siehe [Studieneinschluss](study-inclusion.html).
+Der Teilpfad zum Studieneinschluss ist kein Modul dieses Leitfadens. Sein Ablauf liegt als Entwurf vor, siehe [Studieneinschluss](study-inclusion.html).
 
 ### Lungengesundheitspass
 

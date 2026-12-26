@@ -292,7 +292,7 @@ Description: "Ablauf des Studieneinschlusses in das MASTER-Programm von der Anfr
 * insert Before(send-follow-up)
 * insert Before(support-application)
 * insert Step(apply-coverage, [["MDK-Antrag stellen"]], [["Submit the application to the MDK"]])
-* insert Note([["Bedingung: Ein Antrag beim Medizinischen Dienst ist nötig. Der Ablauf wartet auf die endgültige Entscheidung."]], [["Condition: an application to the medical service of the health insurance funds is necessary. The sequence waits for the final decision."]])
+* insert Note([["Bedingung: Ein MDK-Antrag ist nötig. Der Ablauf wartet auf die endgültige Entscheidung."]], [["Condition: an application to the MDK is necessary. The sequence waits for the final decision."]])
 * insert BpmnTask(lung-cancer-study-inclusion-pathway, Activity_1i2sypv)
 * insert Actor(practitioner, [[Zuweiser:in]], [[Referring physician]])
 * insert Before(implement-therapy)

@@ -56,7 +56,7 @@
 | 54 | Send the letter with the MTB recommendation | 53 | Study nurse / documentation (Dresden team) |  |
 | 55 | Consult with the treating physician | 48, 54 | MASTER patient | The letter with the recommendation is available. |
 | 56 | Decide on the further course of the therapy | 55 | MASTER patient |  |
-| 57 | Submit the application to the MDK | 56 | Referring physician | Condition: an application to the medical service of the health insurance funds is necessary. The sequence waits for the final decision. |
+| 57 | Submit the application to the MDK | 56 | Referring physician | Condition: an application to the MDK is necessary. The sequence waits for the final decision. |
 | 58 | Support the writing of the application to the MDK | 51, 52, 56 | MASTER Dresden | Condition: the support by the NCT is necessary. |
 | 59 | Implement the therapy | 56, 57, 58 | Referring physician | In parallel with the questionnaire and the follow-up documents. The follow-up ends 24 months after the molecular tumour board. |
 | 60 | Fill in the questionnaire on the quality of life | 56, 57, 58 | MASTER patient | 3, 6, 12 and 24 months after the molecular tumour board or whenever the person wants to send it. |

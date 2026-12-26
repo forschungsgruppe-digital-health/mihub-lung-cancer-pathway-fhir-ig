@@ -18,7 +18,7 @@ Das Modul **Pfadrahmen** (Kürzel `pathway`) ist ein Entwurf.
 | [Datenelement](StructureDefinition-mihub-ext-pathway-data-element.html) | Extension auf `DataRequirement` | Verweis einer Eingabe oder Ausgabe auf ein Element der logischen Modelle |
 | [Pfadinstanz](StructureDefinition-mihub-pr-pathway-care-plan.html) | Profil auf `CarePlan` | Pfad einer Person |
 | [Pfadaufgabe](StructureDefinition-mihub-pr-pathway-task.html) | Profil auf `Task` | Aufgabe im Pfad einer Person |
-| [Patientenpfad Lungenkrebs](PlanDefinition-mihub-pd-pathway-lung-cancer.html) | Pfaddefinition | Die acht Teilpfade. Ausgearbeitet sind Einstieg und Früherkennung. |
+| [Patientenpfad Lungenkrebs](PlanDefinition-mihub-pd-pathway-lung-cancer.html) | Pfaddefinition | Die acht Teilpfade mit Verweis auf ihren Ablauf |
 | [Ablauf des Patientenpfads](PlanDefinition-mihub-pd-pathway-lung-cancer-workflow.html) | Ablaufdefinition | Die 13 Aufgaben des übergreifenden Modells als Schritte |
 | [Pfadinstanz](CarePlan-mihub-exa-pathway-care-plan.html) und [Pfadaufgabe](Task-mihub-exa-pathway-task.html) | Beispiele | Synthetisch, eine Person in der Früherkennung |
 
@@ -31,6 +31,21 @@ Der Pfad, sein Ablauf und seine Aktivitäten sind getrennte Artefakte. Die Trenn
 3. Die **Aktivitätsdefinition** beschreibt, was in einem Schritt zu tun ist. Im Pfad einer Person wird daraus eine [Pfadaufgabe](StructureDefinition-mihub-pr-pathway-task.html).
 
 Die Reihenfolge steht nur in `relatedAction` mit der Beziehung `before-start`. Bedingungen und Rücksprünge stehen als Text in der Beschreibung des Schritts und sind nicht maschinenlesbar.
+
+### Stand der Teilpfade
+
+Der Rahmen umfasst alle Teilpfade des Pfadmodells. Ihre Abläufe sind Entwürfe, auch wenn das Modell abgenommen ist. Die Abnahme gilt dem BPMN-Modell und nicht seiner Umsetzung in FHIR.
+
+| Teilpfad | Schritte | Aktivitätsdefinitionen | Stand des BPMN-Modells |
+| --- | --- | --- | --- |
+| [Einstieg](module-entry.html) | 23 | ja | abgenommen am 16.11.2026 |
+| [Früherkennung](module-screening.html) | 27 | ja | abgenommen am 16.11.2026 |
+| [Diagnostik](module-diagnostic.html) | 28 | ja | in Abnahme, Fassung vom 03.12.2026 |
+| [Behandlungsplanung](module-planning.html) | 18 | ja | in Abnahme, Fassung vom 03.12.2026 |
+| [Behandlung](module-treatment.html) | 22 | ja | in Abnahme, Fassung vom 03.12.2026 |
+| [Studieneinschluss](study-inclusion.html) | 67 | nein | aus dem Vorprojekt MiHUBx, keine Abnahme vorgesehen |
+| [Nachsorge](module-aftercare.html) | 25 | ja | in Sichtung, noch keine Abnahme, Fassung vom 15.12.2026 |
+| [Palliativversorgung](module-palliative.html) | 17 | ja | unfertiger Entwurf ohne Abnahme |
 
 ### Übergreifender Ablauf
 
