@@ -3,22 +3,51 @@
 // read from the packages hl7.fhir.uv.cpg 2.0.0, hl7.fhir.uv.crmi 2.0.0 and
 // hl7.fhir.eu.hdr 1.0.0 on 2026-12-25. None of them is a dependency. Targets under
 // hl7.org use https, see scripts/generate-logical-models.mjs.
-Mapping: PlanDefinitionToCPG
-Source: MiHUB_PR_Pathway_PlanDefinition
+Mapping: PathwayDefinitionToCPG
+Source: MiHUB_PR_Pathway_PathwayDefinition
 Target: "https://hl7.org/fhir/uv/cpg"
 Id: cpg
 Title: "CPG-on-FHIR 2.0.0"
 Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CPG ab."
-* -> "cpg-computableplandefinition"
-* type -> "cpg-computableplandefinition: PlanDefinition.type" "In CPG verpflichtend."
-* action -> "cpg-computableplandefinition: PlanDefinition.action" "In CPG verpflichtend."
-* action.title -> "cpg-workflowdefinition: PlanDefinition.action.title" "In cpg-pathwaydefinition, cpg-strategydefinition und cpg-workflowdefinition verpflichtend."
-* action.description -> "cpg-workflowdefinition: PlanDefinition.action.description" "In cpg-pathwaydefinition, cpg-strategydefinition und cpg-workflowdefinition verpflichtend, hier optional."
-* action.relatedAction -> "cpg-workflowdefinition: PlanDefinition.action.relatedAction" "In cpg-pathwaydefinition nicht erlaubt."
-* action.selectionBehavior -> "cpg-strategydefinition: PlanDefinition.action.selectionBehavior" "In cpg-pathwaydefinition und cpg-workflowdefinition nicht erlaubt."
+* -> "cpg-pathwaydefinition"
+* type -> "cpg-pathwaydefinition: PlanDefinition.type" "In CPG verpflichtend."
+* action -> "cpg-pathwaydefinition: PlanDefinition.action" "In CPG verpflichtend. CPG erlaubt hier ebenfalls keine Reihenfolge, Eingaben und Ausgaben."
+* action.title -> "cpg-pathwaydefinition: PlanDefinition.action.title" "In CPG verpflichtend."
+* action.description -> "cpg-pathwaydefinition: PlanDefinition.action.description" "In CPG verpflichtend, hier optional."
 
-Mapping: PlanDefinitionToCRMI
-Source: MiHUB_PR_Pathway_PlanDefinition
+Mapping: WorkflowDefinitionToCPG
+Source: MiHUB_PR_Pathway_WorkflowDefinition
+Target: "https://hl7.org/fhir/uv/cpg"
+Id: cpg
+Title: "CPG-on-FHIR 2.0.0"
+Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CPG ab."
+* -> "cpg-workflowdefinition"
+* type -> "cpg-workflowdefinition: PlanDefinition.type" "In CPG verpflichtend."
+* action -> "cpg-workflowdefinition: PlanDefinition.action" "In CPG verpflichtend."
+* action.title -> "cpg-workflowdefinition: PlanDefinition.action.title" "In CPG verpflichtend."
+* action.description -> "cpg-workflowdefinition: PlanDefinition.action.description" "In CPG verpflichtend, hier optional."
+* action.relatedAction -> "cpg-workflowdefinition: PlanDefinition.action.relatedAction"
+* action.input -> "cpg-workflowdefinition: PlanDefinition.action.input" "Die Extension mit dem Datenelement gehört nicht zu CPG."
+* action.output -> "cpg-workflowdefinition: PlanDefinition.action.output" "Die Extension mit dem Datenelement gehört nicht zu CPG."
+
+Mapping: PathwayDefinitionToCRMI
+Source: MiHUB_PR_Pathway_PathwayDefinition
+Target: "https://hl7.org/fhir/uv/crmi"
+Id: crmi
+Title: "CRMI 2.0.0"
+Description: "Vorläufige Zuordnung. Das Profil leitet nicht von CRMI ab."
+* -> "crmi-shareableplandefinition"
+* extension -> "crmi-shareableplandefinition: PlanDefinition.extension:versionAlgorithm"
+* url -> "crmi-shareableplandefinition: PlanDefinition.url"
+* version -> "crmi-shareableplandefinition: PlanDefinition.version"
+* title -> "crmi-shareableplandefinition: PlanDefinition.title"
+* description -> "crmi-shareableplandefinition: PlanDefinition.description"
+* approvalDate -> "crmi-publishableplandefinition: PlanDefinition.approvalDate"
+* lastReviewDate -> "crmi-publishableplandefinition: PlanDefinition.lastReviewDate"
+* effectivePeriod -> "crmi-publishableplandefinition: PlanDefinition.effectivePeriod"
+
+Mapping: WorkflowDefinitionToCRMI
+Source: MiHUB_PR_Pathway_WorkflowDefinition
 Target: "https://hl7.org/fhir/uv/crmi"
 Id: crmi
 Title: "CRMI 2.0.0"

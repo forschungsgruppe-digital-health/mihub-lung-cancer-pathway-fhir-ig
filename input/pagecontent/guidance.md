@@ -2,8 +2,10 @@ Diese Seite beschreibt Regeln, die für alle Profile dieses Leitfadens gelten.
 
 ### Must Support
 
-> [TODO: Bedeutung von Must Support für erzeugende und für verarbeitende Systeme festlegen.]
-{: .ig-highlight .ig-highlight-grey}
+Elemente mit der Kennzeichnung Must Support haben in diesem Leitfaden folgende Bedeutung. Die Festlegung ist ein Vorschlag und noch nicht abgestimmt.
+
+- **Erzeugende Systeme** liefern das Element, wenn die Angabe vorliegt. Fehlt sie und ist das Element nicht verpflichtend, bleibt es weg.
+- **Verarbeitende Systeme** nehmen das Element ohne Fehler an. Sie können es speichern oder anzeigen.
 
 ### Kennungen
 
@@ -11,11 +13,12 @@ Ressourcen dieses Leitfadens tragen Kennungen der Form `mihub-<art>-<modul>-<nam
 
 ### Bezug zu anderen Spezifikationen
 
-Dieser Leitfaden leitet nur von Profilen aus ISiK 6.0.0 ab. Ein Paket wird erst dann eine Abhängigkeit, wenn ein Profil dieses Leitfadens von einem seiner Profile ableitet. Alle anderen Spezifikationen sind zugeordnet oder nur genannt. Die Zuordnungen sind vorläufig und nicht fachlich geprüft. Sie nennen die verwandte Stelle und behaupten keine Gleichheit.
+Dieser Leitfaden leitet nur von Profilen aus ISiK 6.0.0 ab. Der Erhebungsbogen folgt zwei Profilen aus SDC 4.0.0. Ein Paket wird erst dann eine Abhängigkeit, wenn ein Profil dieses Leitfadens von einem seiner Profile ableitet oder ein Artefakt einem davon folgt. Alle anderen Spezifikationen sind zugeordnet oder nur genannt. Die Zuordnungen sind vorläufig und nicht fachlich geprüft. Sie nennen die verwandte Stelle und behaupten keine Gleichheit.
 
 | Spezifikation | Version | Bezug | Wo |
 | --- | --- | --- | --- |
 | ISiK (gematik) | 6.0.0 | abgeleitet | [Raucherstatus](StructureDefinition-mihub-pr-smoking-status.html) |
+| [SDC (HL7)](https://hl7.org/fhir/uv/sdc/) | 4.0.0 | verwendet | [Erhebungsbogen zur Zulässigkeitsprüfung](Questionnaire-mihub-qst-screening-eligibility.html) |
 | [Logische Modelle des EHDS (Xt-EHR)](http://www.xt-ehr.eu/fhir/models/) | 1.0.0 | zugeordnet | [Logische Modelle](logical-models.html), [Pfadinstanz](StructureDefinition-mihub-pr-pathway-care-plan.html) |
 | HL7 Europe Hospital Discharge Report | 1.0.0 | zugeordnet | [Pfadinstanz](StructureDefinition-mihub-pr-pathway-care-plan.html) |
 | HL7 Europe Imaging Report | 1.0.0-ballot | zugeordnet | [Logische Modelle](logical-models.html) |

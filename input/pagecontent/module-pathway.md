@@ -12,18 +12,38 @@ Das Modul **Pfadrahmen** (Kürzel `pathway`) ist ein Entwurf.
 
 | Artefakt | Art | Inhalt |
 | --- | --- | --- |
-| [Pfaddefinition](StructureDefinition-mihub-pr-pathway-plan-definition.html) | Profil auf `PlanDefinition` | Pfad oder Teilpfad. Die Reihenfolge der Schritte steht nur in `relatedAction` mit der Beziehung `before-start`. |
+| [Pfaddefinition](StructureDefinition-mihub-pr-pathway-pathway-definition.html) | Profil auf `PlanDefinition` | Pfad als Liste seiner Teilpfade, ohne Reihenfolge |
+| [Ablaufdefinition](StructureDefinition-mihub-pr-pathway-workflow-definition.html) | Profil auf `PlanDefinition` | Schritte eines Pfads oder Teilpfads mit Reihenfolge, Beteiligten, Fristen, Eingaben, Ausgaben und Quellen |
 | [Aktivitätsdefinition](StructureDefinition-mihub-pr-pathway-activity-definition.html) | Profil auf `ActivityDefinition` | Einzelne Aktivität des Pfads |
+| [Datenelement](StructureDefinition-mihub-ext-pathway-data-element.html) | Extension auf `DataRequirement` | Verweis einer Eingabe oder Ausgabe auf ein Element der logischen Modelle |
 | [Pfadinstanz](StructureDefinition-mihub-pr-pathway-care-plan.html) | Profil auf `CarePlan` | Pfad einer Person |
 | [Pfadaufgabe](StructureDefinition-mihub-pr-pathway-task.html) | Profil auf `Task` | Aufgabe im Pfad einer Person |
-| [Pfad mit zwei Schritten](PlanDefinition-mihub-pd-pathway-example.html) | Beispiel | Synthetisch, zeigt nur die Struktur |
-| [Pfadinstanz](CarePlan-mihub-exa-pathway-care-plan.html) und [Pfadaufgabe](Task-mihub-exa-pathway-task.html) | Beispiele | Synthetisch |
+| [Patientenpfad Lungenkrebs](PlanDefinition-mihub-pd-pathway-lung-cancer.html) | Pfaddefinition | Die acht Teilpfade. Ausgearbeitet sind Einstieg und Früherkennung. |
+| [Ablauf des Patientenpfads](PlanDefinition-mihub-pd-pathway-lung-cancer-workflow.html) | Ablaufdefinition | Die 13 Aufgaben des übergreifenden Modells als Schritte |
+| [Pfadinstanz](CarePlan-mihub-exa-pathway-care-plan.html) und [Pfadaufgabe](Task-mihub-exa-pathway-task.html) | Beispiele | Synthetisch, eine Person in der Früherkennung |
+
+### Aufbau
+
+Der Pfad, sein Ablauf und seine Aktivitäten sind getrennte Artefakte. Die Trennung folgt CPG-on-FHIR.
+
+1. Die **Pfaddefinition** nennt die Teilpfade und verweist auf ihren Ablauf.
+2. Die **Ablaufdefinition** enthält die Schritte. Jeder Schritt trägt in `action.documentation` die Kennung seiner Aufgabe im BPMN-Modell und, soweit bekannt, die Rechtsgrundlage oder Leitlinie.
+3. Die **Aktivitätsdefinition** beschreibt, was in einem Schritt zu tun ist. Im Pfad einer Person wird daraus eine [Pfadaufgabe](StructureDefinition-mihub-pr-pathway-task.html).
+
+Die Reihenfolge steht nur in `relatedAction` mit der Beziehung `before-start`. Bedingungen und Rücksprünge stehen als Text in der Beschreibung des Schritts und sind nicht maschinenlesbar.
+
+### Übergreifender Ablauf
+
+Schritte, Beteiligte und Reihenfolge stammen aus dem BPMN-Modell. Die Spalte „Folgt auf“ nennt die Nummern der Schritte davor. Eingaben und Ausgaben sind Datenelemente des Katalogs. Sie stehen hier nur, wo das Modell ein passendes Datenobjekt nennt. Ein Test vergleicht den Ablauf bei jeder Änderung mit dem Modell. Die Richtung der Daten, die Bedingungen und die Quellen haben die Autoren zugeordnet. Eine fachliche Prüfung steht aus. Das Modell nennt als Beteiligten nur das Versorgungsnetzwerk, deshalb fehlen die Beteiligten.
+
+{% include steps-pathway-de.md %}
+
+Die Wartezeit auf die Diagnostik von unter zwei Wochen steht als Frist im Ablauf. Sie stammt aus dem Modell.
+
+Folgende Datenobjekte des Modells haben im Katalog kein Datenelement: Behandlungsplan, Strukturierter Versorgungsplan, Empfehlungen des molekularen Tumorboards und Patienteninformationsmaterialien. Beim Nachsorgeplan sagt das Datenelement nur, ob ein Plan vorliegt.
 
 ### Bezug zu CPG-on-FHIR und CRMI
 
-Die Profile sind bewusst schlank. Sie übernehmen die Pflichtangaben der berechenbaren Profile von CPG-on-FHIR 2.0.0 und die Mindestangaben der teilbaren Profile von CRMI 2.0.0. Sie leiten nicht von ihnen ab, und der Leitfaden hängt von keinem der beiden Pakete ab. Die Zuordnung steht im Reiter „Mappings“ der Profile. Diese Festlegung ist vorläufig.
-
-> [TODO: Pfaddefinitionen der Teilpfade und ihre Aktivitäten beschreiben, sobald sie vorliegen.]
-{: .ig-highlight .ig-highlight-grey}
+Die Profile sind bewusst schlank. Sie übernehmen die Trennung und die meisten Pflichtangaben von CPG-on-FHIR 2.0.0 und die Mindestangaben der teilbaren Profile von CRMI 2.0.0. Sie leiten nicht von ihnen ab, und der Leitfaden hängt von keinem der beiden Pakete ab. Die Zuordnung steht im Reiter „Mappings“ der Profile. Diese Festlegung ist vorläufig.
 
 Die Liste aller Artefakte steht unter [Artefakte](artifacts.html).

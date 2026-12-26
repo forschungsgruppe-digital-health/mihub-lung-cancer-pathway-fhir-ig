@@ -31,6 +31,9 @@
 //       action of the Medical Informatics Initiative
 //   C13 every PlanDefinition and ActivityDefinition states url, version, title
 //       and description, and its version equals the version of the IG
+//   C14 the steps of a PlanDefinition have unique ids, relatedAction points
+//       to an existing step and the order has no cycle. The FHIR validator
+//       reports only the repeated id
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -69,6 +72,36 @@ export function logicalModelErrors(json) {
   if (!LOGICAL_ID.test(id)) out.push(`id "${id}" of a logical model does not follow MiHUB<Module><Name>`);
   if (json.name !== id) out.push(`name "${json.name}" of the logical model must equal the id "${id}"`);
   for (const key of ["url", "type"]) if ((json[key] ?? "").split("/").pop() !== id) out.push(`${key} "${json[key]}" of the logical model must end with the id "${id}"`);
+  return out;
+}
+
+/** Problems of the order of steps in a PlanDefinition. Empty when it is sound. */
+export function actionOrderErrors(plan) {
+  const out = []; const next = new Map(); const related = [];
+  const visit = (actions) => {
+    for (const a of actions ?? []) {
+      if (a.id && next.has(a.id)) out.push(`action id "${a.id}" is used more than once`);
+      else if (a.id) next.set(a.id, []);
+      for (const r of a.relatedAction ?? []) related.push([a.id, r]);
+      visit(a.action);
+    }
+  };
+  visit(plan.action);
+  for (const [from, r] of related) {
+    if (!next.has(r.actionId)) { out.push(`action "${from}" refers to the unknown action "${r.actionId}"`); continue; }
+    // before-* puts this action first, after-* the related one. concurrent-* states no order.
+    if (r.relationship?.startsWith("before")) next.get(from)?.push(r.actionId);
+    else if (r.relationship?.startsWith("after") && from) next.get(r.actionId).push(from);
+  }
+  // Depth-first search. A step met again on the current path closes a cycle.
+  const done = new Set(); const onPath = [];
+  const walk = (id) => {
+    if (done.has(id)) return;
+    const at = onPath.indexOf(id);
+    if (at >= 0) { out.push(`the order of the steps has a cycle: ${[...onPath.slice(at), id].join(" > ")}`); return; }
+    onPath.push(id); next.get(id).forEach(walk); onPath.pop(); done.add(id);
+  };
+  [...next.keys()].forEach(walk);
   return out;
 }
 
@@ -212,7 +245,7 @@ export function check(root, { gpsFile = process.env.SNOMED_GPS_FILE } = {}) {
   if (!exists("input/translations/en/includes/menu.xml")) err("C7", "input/translations/en/includes/menu.xml is missing");
   if (cfg.id && !exists(`input/translations/en/ImplementationGuide-${cfg.id}.po`)) err("C7", `input/translations/en/ImplementationGuide-${cfg.id}.po is missing`);
 
-  // C8 to C11 and C13 on generated resources
+  // C8 to C11, C13 and C14 on generated resources
   const allow = readAllowlist(path.join(root, "terminology/snomed-gps-allowlist.txt"));
   if (gpsFile) {
     const gps = readGps(gpsFile);
@@ -232,7 +265,7 @@ export function check(root, { gpsFile = process.env.SNOMED_GPS_FILE } = {}) {
     }
   };
   const generated = "fsh-generated/resources";
-  if (!exists(generated)) skipped.push("C8, C9, C10, C11, C13 on generated resources: run SUSHI first");
+  if (!exists(generated)) skipped.push("C8, C9, C10, C11, C13, C14 on generated resources: run SUSHI first");
   else {
     for (const file of listFiles(root, (f) => f.endsWith(".json"), generated)) {
       let json;
@@ -263,6 +296,7 @@ export function check(root, { gpsFile = process.env.SNOMED_GPS_FILE } = {}) {
         for (const key of ["url", "version", "title", "description"]) if (!json[key]) err("C13", `${file}: ${key} is missing`);
         if (json.version && json.version !== cfg.version) err("C13", `${file}: version "${json.version}" differs from the version "${cfg.version}" of the IG (insert DefinitionVersion)`);
       }
+      if (type === "PlanDefinition") actionOrderErrors(json).forEach((e) => err("C14", `${file}: ${e}`));
     }
   }
   for (const file of listFiles(root, (f) => f.endsWith(".json"), "input/resources")) {

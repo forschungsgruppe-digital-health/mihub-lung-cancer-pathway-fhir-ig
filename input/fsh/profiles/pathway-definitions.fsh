@@ -17,29 +17,82 @@ RuleSet: ShareableMinimum
 * lastReviewDate MS
 * effectivePeriod MS
 
-Profile: MiHUB_PR_Pathway_PlanDefinition
+// A pathway, its sequence and its activities are three kinds of artifacts, as in
+// CPG-on-FHIR. docs/adr/0002 holds the reasons.
+Profile: MiHUB_PR_Pathway_PathwayDefinition
 Parent: PlanDefinition
-Id: mihub-pr-pathway-plan-definition
+Id: mihub-pr-pathway-pathway-definition
 Title: "Pfaddefinition"
-Description: "Definition eines Patientenpfads oder Teilpfads als PlanDefinition. Die Reihenfolge der Schritte steht nur in relatedAction mit der Beziehung before-start."
+Description: "Ein Patientenpfad als Liste seiner Teilpfade. Sie enthält keine Reihenfolge und keine Daten. Beides steht in der Ablaufdefinition."
 * insert Publisher
 * insert Translation(^title, en, "Pathway definition")
-* insert Translation(^description, en, [["Definition of a patient pathway or sub-pathway as a PlanDefinition. Only relatedAction with the relationship before-start states the order of the steps."]])
+* insert Translation(^description, en, [["A patient pathway as the list of its sub-pathways. It holds neither an order nor data. Both are in the workflow definition."]])
 * ^status = #draft
 * ^experimental = true
 * insert ShareableMinimum
 * type 1..1 MS
+* type = http://terminology.hl7.org/CodeSystem/plan-definition-type#clinical-protocol
+* relatedArtifact MS
+* action 1..* MS
+* action.id 1..1
+* action.title 1..1 MS
+* action.description MS
+* action.relatedAction 0..0
+* action.input 0..0
+* action.output 0..0
+* action.definition[x] MS
+
+Profile: MiHUB_PR_Pathway_WorkflowDefinition
+Parent: PlanDefinition
+Id: mihub-pr-pathway-workflow-definition
+Title: "Ablaufdefinition"
+Description: "Ablauf eines Patientenpfads oder Teilpfads. Jeder Schritt nennt seine Aufgabe im BPMN-Modell. Die Reihenfolge steht nur in relatedAction mit der Beziehung before-start. Eingaben und Ausgaben verweisen auf Datenelemente der logischen Modelle. Bedingungen stehen als Text in der Beschreibung des Schritts."
+* insert Publisher
+* insert Translation(^title, en, "Workflow definition")
+* insert Translation(^description, en, [["Sequence of a patient pathway or sub-pathway. Every step names its task in the BPMN model. Only relatedAction with the relationship before-start states the order. Inputs and outputs point to data elements of the logical models. Conditions are text in the description of the step."]])
+* ^status = #draft
+* ^experimental = true
+* insert ShareableMinimum
+* type 1..1 MS
+* type = http://terminology.hl7.org/CodeSystem/plan-definition-type#workflow-definition
+* relatedArtifact 1..* MS
 * action 1..* MS
 // The id addresses the action from relatedAction. The subset with before-start
 // as the only relationship follows ADR 0008 of workflow-on-fhir.
 * action.id 1..1
 * action.title 1..1 MS
 * action.description MS
-* action.condition MS
+// Where the step comes from: the task of the BPMN model and, where known, the
+// legal basis or the guideline.
+* action.documentation 1..* MS
+* action.documentation ^slicing.discriminator.type = #value
+* action.documentation ^slicing.discriminator.path = "type"
+* action.documentation ^slicing.rules = #open
+* action.documentation contains
+    model 1..* MS and
+    source 0..* MS
+* action.documentation[model] ^short = "Aufgabe im BPMN-Modell"
+* action.documentation[model].type = #derived-from
+* action.documentation[model].label 1..1 MS
+* action.documentation[model].label ^short = "Kennung der Aufgabe im BPMN-Modell"
+* action.documentation[model].url 1..1 MS
+* action.documentation[model].url ^short = "Adresse des BPMN-Modells mit Version"
+* action.documentation[source] ^short = "Rechtsgrundlage oder Leitlinie"
+* action.documentation[source].type = #citation
+* action.documentation[source].citation 1..1 MS
+* action.participant MS
+* action.participant.role 1..1 MS
+* action.participant.role.text 1..1 MS
+* action.timing[x] MS
 * action.relatedAction MS
 * action.relatedAction.relationship = #before-start
-* action.selectionBehavior MS
+* action.relatedAction.offset[x] only Duration
+* action.relatedAction.offset[x] MS
 * action.definition[x] MS
+* action.input MS
+* action.input.extension contains MiHUB_EXT_Pathway_DataElement named dataElement 1..1 MS
+* action.output MS
+* action.output.extension contains MiHUB_EXT_Pathway_DataElement named dataElement 1..1 MS
 
 Profile: MiHUB_PR_Pathway_ActivityDefinition
 Parent: ActivityDefinition
