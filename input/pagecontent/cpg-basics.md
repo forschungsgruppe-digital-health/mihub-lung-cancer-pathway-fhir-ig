@@ -99,7 +99,27 @@ Ein Leitfaden darf CPG als Vorbild nehmen, ohne konform zu sein. Wer Konformitä
 | Artefakte, Terminologie und Logik nach den teilbaren Profilen von CRMI | Mindestangaben übernommen, keine Ableitung |
 | Erklärung zu Must Support | vorhanden, siehe [Umsetzungshinweise](guidance.html) |
 
-Die Abstimmungsfassung [3.0.0-ballot](https://github.com/HL7/cqf-recommendations/tree/3.0.0-ballot) vom November 2026 empfiehlt die Profile von CRMI nur noch und stellt klar, dass CQL keine Pflicht ist. Die Einschränkungen an Pfad und Ablauf bleiben gleich.
+### Was Version 3.0.0 ändert {#version-3}
+
+Die Abstimmungsfassung [3.0.0-ballot](https://github.com/HL7/cqf-recommendations/tree/3.0.0-ballot) kommt diesem Leitfaden in mehreren Punkten entgegen.
+
+| Thema | 2.0.0 | 3.0.0-ballot | Folge für diesen Leitfaden |
+| --- | --- | --- | --- |
+| Verzweigungen | im Ablauf nicht unterscheidbar | Die Extension `cqf-applicabilityBehavior` sagt, ob alle zutreffenden Zweige gelten oder nur der erste. Sie ist auch im Ablauf erlaubt | Parallele und exklusive Gateways sind abbildbar. Dafür braucht es Bedingungen, die ein System auswerten kann. `selectionBehavior` bleibt im Ablauf verboten |
+| Beziehungen zwischen Schritten | nur `before-start` | alle Beziehungen aus FHIR | `before-end` für Nachrichten, wie auf `main`, ist zulässig |
+| Rücksprünge | Kreise sind erlaubt | Kreise sind erlaubt, mit dem Hinweis, dass die Bedingungen jedes Schritts weiter gelten | Rücksprünge sind abbildbar, sobald Bedingungen auswertbar sind |
+| Pflichtangaben zu Personen und Einrichtungen | zum Beispiel Name der Person, Art des Kontakts, Kategorie der Diagnose | entfallen | Deutsche Profile passen leichter |
+| Profile von CRMI | Pflicht | empfohlen | weniger Aufwand |
+| Logik in CQL | nicht eindeutig geregelt | ausdrücklich keine Pflicht | Bedingungen als Text schließen Konformität nicht aus |
+| Fragebögen | eigene Extensions für Bilder | SDC 4.0.0 | gleiche Version wie auf `main` |
+
+Unverändert bleiben die Pflicht zu Empfehlungsgrad und Evidenzqualität, die Codes für allgemeine Prozesse, die Profile von CPG für Aufträge und Ereignisse und die Einschränkungen am Pfad.
+
+**Stand der Umsetzung am 28. Dezember 2026:**
+
+- **Standard:** Die Abstimmungsfassung vom 20. November 2026 gehört zur Abstimmungsrunde im Januar 2027. Eine endgültige Fassung gibt es nicht. Bei 2.0.0 lagen zwischen Abstimmungsfassung und Veröffentlichung elf Monate.
+- **Software:** Die Referenz-Engine [clinical-reasoning](https://github.com/cqframework/clinical-reasoning) wertet `cqf-applicabilityBehavior` seit Version 3.21.0 vom Mai 2025 aus. HAPI FHIR 9.0.0 enthält Version 3.23.0. Für die neuen Codes zu Präferenzen und Kennzahlen fand sich in Version 4.19.0 vom 23. Dezember 2026 kein Quelltext.
+- **Leitfäden:** Die unten genannten Leitfäden der WHO nutzen 2.0.0.
 
 ### Eignung für D3.2 {#suitability}
 
@@ -110,12 +130,12 @@ Die Kriterien sind ein Vorschlag des Autorenentwurfs.
 | Leitlinien nachvollziehbar abbilden | gut | Die Empfehlung mit Quelle, Grad und Evidenz ist der Kern von CPG. |
 | Pfad, Ablauf und Aktivität trennen | gut | Die Teile lassen sich einzeln prüfen und wiederverwenden. `main` hat die Trennung übernommen. |
 | Daten je Schritt benennen | gut | Fallmerkmale entsprechen den Datenelementen des Katalogs. Für den Verweis auf ein einzelnes Element braucht es eine eigene Extension. |
-| BPMN-Modelle übertragen | teilweise | Reihenfolge, Beteiligte, Eingaben und Ausgaben gehen. Das Ablaufprofil verbietet aber `selectionBehavior`. Damit fehlt die Angabe, ob Zweige gleichzeitig oder alternativ laufen. Rücksprünge fehlen auch ohne CPG. |
+| BPMN-Modelle übertragen | teilweise | Reihenfolge, Beteiligte, Eingaben und Ausgaben gehen. Das Ablaufprofil von 2.0.0 verbietet aber `selectionBehavior`. Damit fehlt die Angabe, ob Zweige gleichzeitig oder alternativ laufen. [Version 3.0.0](#version-3) schließt diese Lücke. Rücksprünge erlaubt CPG, sie fehlen bisher in diesem Leitfaden. |
 | Den Pfad maschinell auswerten | teilweise | CPG sieht Bedingungen in CQL vor. Unsere Bedingungen sind Text und müssten erst fachlich geprüft und übersetzt werden. |
 | Deutsche Profile nutzen | teilweise | Patient, Aufgabe und Auftrag müssten zu zwei Profilfamilien zugleich passen. Zwei Beispielpatienten aus ISiK 6.0.0 erfüllen das Patientenprofil von CPG. Für Aufgaben und Aufträge fehlt ein solcher Test. |
 | An andere Vorhaben anschließen | teilweise | Die SMART Guidelines der WHO bauen auf CPG 2.0.0 auf. Das digitale Leitlinienregister der AWMF nutzt dagegen EBMonFHIR und eine Vorabversion von FHIR 6. |
 | Rechtsgrundlagen der Früherkennung abbilden | gering | Von 61 Quellenverweisen der Früherkennung tragen nur zwei einen Empfehlungsgrad. Die übrigen verweisen auf Verordnung und Richtlinie oder auf Aussagen und Expertenkonsens der S3-Leitlinie. |
-| Übergänge zwischen Einrichtungen abbilden | gering | Beteiligte sind Rollen. Für Einrichtungen und Sektoren gibt es keinen Baustein. Für vier der acht Teilpfade passt nur der Sammelcode `guideline-based-care`. |
+| Übergänge zwischen Einrichtungen abbilden | gering | Beteiligte sind Rollen, und Versorgungsorte lassen sich mit Codes benennen. Für die Übergabe zwischen Einrichtungen gibt es keinen Baustein. Für vier der acht Teilpfade passt nur der Sammelcode `guideline-based-care`. |
 
 Die Lücke bei Gateways, Beteiligten und Rücksprüngen haben auch andere gefunden. [Helm und andere](https://ebooks.iospress.nl/pdf/doi/10.3233/SHTI220311) übertrugen 2022 Pfade zwischen `PlanDefinition` und BPMN. Die Reihenfolge gelang. Entscheidungen, Swimlanes und Schleifen blieben offen.
 
@@ -126,7 +146,7 @@ Die Lücke bei Gateways, Beteiligten und Rücksprüngen haben auch andere gefund
 
 1. **Jetzt:** Begriffe, Trennung und Mindestangaben von CPG behalten und die Zuordnung dokumentieren. Das ist auf `main` umgesetzt.
 2. **Später möglich:** Einzelne Empfehlungen der S3-Leitlinie mit Grad und Evidenz als Empfehlung nach CPG abbilden. Dafür eignen sich Teilpfade mit vielen Empfehlungsgraden besser als die Früherkennung. Voraussetzung sind eine fachliche Prüfung und die Erlaubnis, die Inhalte zu nutzen.
-3. **Neu bewerten,** sobald Version 3.0.0 veröffentlicht ist, ein Partner Konformität verlangt oder ein Zielsystem `$apply` und CQL ausführt.
+3. **Neu bewerten,** sobald [Version 3.0.0](#version-3) veröffentlicht ist. Dann entfällt der Einwand zu den Verzweigungen, der zu Empfehlungsgrad und Evidenz bleibt. Ebenso neu bewerten, wenn ein Partner Konformität verlangt oder ein Zielsystem `$apply` und CQL ausführt.
 
 > [TODO(MS): Entscheiden, ob D3.2 formale Konformität zu CPG braucht, siehe [Issue 5](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-fhir-ig/issues/5).]
 {: .ig-highlight .ig-highlight-grey}
@@ -136,7 +156,8 @@ Die Lücke bei Gateways, Beteiligten und Rücksprüngen haben auch andere gefund
 Alle Quellen wurden am 28. Dezember 2026 gelesen.
 
 - HL7 International: [Clinical Practice Guidelines 2.0.0](https://hl7.org/fhir/uv/cpg/STU2/), STU 2 vom 26. November 2024, FHIR R4, gelesen am [Tag 2.0.0](https://github.com/HL7/cqf-recommendations/tree/2.0.0) des Quellrepositorys
-- HL7 International: [3.0.0-ballot](https://github.com/HL7/cqf-recommendations/tree/3.0.0-ballot), Abstimmungsfassung vom November 2026
+- HL7 International: [3.0.0-ballot](https://github.com/HL7/cqf-recommendations/tree/3.0.0-ballot), Abstimmungsfassung vom 20. November 2026, mit [Änderungsprotokoll](https://github.com/HL7/cqf-recommendations/blob/3.0.0-ballot/input/pagecontent/changes.md)
+- Referenz-Engine: [Version 4.19.0](https://github.com/cqframework/clinical-reasoning/tree/v4.19.0) und die [Abhängigkeiten von HAPI FHIR 9.0.0](https://github.com/hapifhir/hapi-fhir/blob/v9.0.0/pom.xml)
 - WHO: Abhängigkeiten von [smart-base](https://github.com/WorldHealthOrganization/smart-base/blob/main/sushi-config.yaml) und [smart-immunizations](https://github.com/WorldHealthOrganization/smart-immunizations/blob/main/sushi-config.yaml)
 - AWMF, Projekt Dissolve-E: [Leitfaden zum Leitlinienregister](https://fhir.awmf.org), Entwurf 0.3.0, Abhängigkeiten im [Quellrepository](https://github.com/Dissolve-E/awmf-ig)
 - Helm und andere: [FHIR2BPMN](https://ebooks.iospress.nl/pdf/doi/10.3233/SHTI220311), 2022

@@ -50,7 +50,7 @@ The preview is of 25 December 2026. The column `main` shows the state of 28 Dece
 
 1. **One BPMN model becomes two resources.** The pathway definition of CPG forbids order and selection. The sequence needs a workflow definition of its own.
 2. **Gateways can be represented only in part.** A selection is allowed only in the strategy and the recommendation. Conditions require a computable expression, for example in CQL. Here they are text in the description. The artifact does not tell whether a step waits for all of its predecessors or for one of them.
-3. **Loops are missing.** Further diagnostics after the treatment planning and the way from the aftercare back to the diagnostics cannot be represented with `before-start`. This applies to `main` as well.
+3. **Loops are missing.** Further diagnostics after the treatment planning and the way from the aftercare back to the diagnostics are not part of the artifact, neither in the preview nor on `main`. CPG allows cycles, but they need conditions that a system can evaluate.
 4. **The process codes are coarse.** For four of the eight sub-pathways only the general code `guideline-based-care` fits. None fits the study inclusion, which has text instead.
 5. **The kinds of activity of CPG cover the workflow only in part.** A kind fits six of the 27 steps of the screening, namely orders and messages. The other activities have no code. CPG always requires a questionnaire for collecting data.
 6. **Inputs and outputs need an extension.** FHIR R4 states only the type of a resource per input and output. The extension [data element](StructureDefinition-mihub-ext-pathway-data-element.html) states which data element is meant.

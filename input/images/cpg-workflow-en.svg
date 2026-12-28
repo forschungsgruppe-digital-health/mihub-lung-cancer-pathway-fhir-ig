@@ -57,4 +57,4 @@
 <rect x="920" y="380" width="142" height="44" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/>
 <text x="991" y="399" text-anchor="middle" fill="#1a1a1a">Perform</text>
 <text x="991" y="414" text-anchor="middle" fill="#1a1a1a">palliative care</text>
-<path d="M12 18H44" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/><text x="52" y="22" fill="#1a1a1a">part of the FHIR artifact (before-start)</text><path d="M400 18H432" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#b)"/><text x="440" y="22" fill="#1a1a1a">in the BPMN model, not representable this way</text></svg>
+<path d="M12 18H44" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/><text x="52" y="22" fill="#1a1a1a">part of the FHIR artifact (before-start)</text><path d="M400 18H432" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#b)"/><text x="440" y="22" fill="#1a1a1a">in the BPMN model, missing in the FHIR artifact</text></svg>

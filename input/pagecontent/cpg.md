@@ -50,7 +50,7 @@ Die Vorschau hat den Stand vom 25. Dezember 2026. Die Spalte `main` zeigt den St
 
 1. **Aus einem BPMN-Modell werden zwei Ressourcen.** Die Pfaddefinition von CPG verbietet Reihenfolge und Auswahl. Der Ablauf braucht deshalb eine eigene Ablaufdefinition.
 2. **Gateways lassen sich nur teilweise abbilden.** Eine Auswahl ist nur in der Strategie und der Empfehlung erlaubt. Bedingungen verlangen einen berechenbaren Ausdruck, zum Beispiel in CQL. Hier stehen sie als Text in der Beschreibung. Ob ein Schritt auf alle Vorgänger wartet oder nur auf einen, geht aus dem Artefakt nicht hervor.
-3. **Rücksprünge fehlen.** Weitere Diagnostik nach der Behandlungsplanung und der Weg von der Nachsorge zurück zur Diagnostik sind mit `before-start` nicht darstellbar. Das gilt auch für `main`.
+3. **Rücksprünge fehlen.** Weitere Diagnostik nach der Behandlungsplanung und der Weg von der Nachsorge zurück zur Diagnostik stehen in der Vorschau und auf `main` nicht im Artefakt. CPG erlaubt Kreise, sie brauchen aber Bedingungen, die ein System auswerten kann.
 4. **Die Prozesscodes sind grob.** Für vier der acht Teilpfade passt nur der Sammelcode `guideline-based-care`. Für den Studieneinschluss passt keiner, dort steht Text.
 5. **Die Aktivitätsarten von CPG decken den Ablauf nur zum Teil ab.** Eine Art passt für sechs der 27 Schritte der Früherkennung, nämlich für Aufträge und Mitteilungen. Die übrigen Aktivitäten haben keinen Code. Zur Datenerhebung verlangt CPG immer einen Fragebogen.
 6. **Eingaben und Ausgaben brauchen eine Extension.** FHIR R4 nennt je Eingabe und Ausgabe nur den Typ einer Ressource. Welches Datenelement gemeint ist, steht in der Extension [Datenelement](StructureDefinition-mihub-ext-pathway-data-element.html).

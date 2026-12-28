@@ -99,7 +99,27 @@ A guide may use CPG as a model without conforming to it. A guide that declares c
 | Artifacts, terminology and logic that follow the shareable profiles of CRMI | minimum elements taken over, no derivation |
 | Statement on Must Support | present, see [Guidance](guidance.html) |
 
-The ballot version [3.0.0-ballot](https://github.com/HL7/cqf-recommendations/tree/3.0.0-ballot) of November 2026 only recommends the profiles of CRMI and clarifies that CQL is not mandatory. The restrictions on pathway and workflow stay the same.
+### What version 3.0.0 changes {#version-3}
+
+The ballot version [3.0.0-ballot](https://github.com/HL7/cqf-recommendations/tree/3.0.0-ballot) helps this guide in several points.
+
+| Topic | 2.0.0 | 3.0.0-ballot | Consequence for this guide |
+| --- | --- | --- | --- |
+| Branchings | not distinguishable in the workflow | The extension `cqf-applicabilityBehavior` says whether all applicable branches count or only the first one. It is allowed in the workflow as well | Parallel and exclusive gateways can be represented. This needs conditions that a system can evaluate. `selectionBehavior` remains forbidden in the workflow |
+| Relationships between steps | `before-start` only | all relationships of FHIR | `before-end` for messages, as on `main`, is allowed |
+| Loops | cycles are allowed | cycles are allowed, with the note that the conditions of each step still apply | Loops can be represented as soon as conditions can be evaluated |
+| Mandatory elements on persons and organisations | for example name of the person, type of encounter, category of the diagnosis | dropped | German profiles fit more easily |
+| Profiles of CRMI | mandatory | recommended | less effort |
+| Logic in CQL | not clearly regulated | explicitly not mandatory | Conditions as text do not rule out conformance |
+| Questionnaires | own extensions for images | SDC 4.0.0 | same version as on `main` |
+
+Unchanged are the mandatory strength of recommendation and quality of evidence, the codes for common processes, the profiles of CPG for requests and events and the restrictions on the pathway.
+
+**State of implementation on 28 December 2026:**
+
+- **Standard:** The ballot version of 20 November 2026 belongs to the ballot cycle of January 2027. There is no final version. For 2.0.0, eleven months passed between ballot version and publication.
+- **Software:** The reference engine [clinical-reasoning](https://github.com/cqframework/clinical-reasoning) evaluates `cqf-applicabilityBehavior` since version 3.21.0 of May 2025. HAPI FHIR 9.0.0 contains version 3.23.0. No source code for the new codes on preferences and metrics was found in version 4.19.0 of 23 December 2026.
+- **Guides:** The guides of the WHO named below use 2.0.0.
 
 ### Suitability for D3.2 {#suitability}
 
@@ -110,12 +130,12 @@ The criteria are a proposal of the author's draft.
 | Represent guidelines in a traceable way | good | The recommendation with source, strength and evidence is the core of CPG. |
 | Separate pathway, workflow and activity | good | The parts can be reviewed and reused one by one. `main` has taken over the separation. |
 | Name the data of each step | good | Case features correspond to the data elements of the catalogue. The reference to a single element needs an extension of our own. |
-| Transfer BPMN models | partial | Order, participants, inputs and outputs work. But the workflow profile forbids `selectionBehavior`. So nothing says whether branches run at the same time or alternatively. Loops back are missing without CPG as well. |
+| Transfer BPMN models | partial | Order, participants, inputs and outputs work. But the workflow profile of 2.0.0 forbids `selectionBehavior`. So nothing says whether branches run at the same time or alternatively. [Version 3.0.0](#version-3) closes this gap. CPG allows loops, they are still missing in this guide. |
 | Evaluate the pathway by machine | partial | CPG intends conditions in CQL. Our conditions are text. They would have to be clinically reviewed and translated first. |
 | Use German profiles | partial | Patient, task and request would have to fit two families of profiles at once. Two example patients of ISiK 6.0.0 meet the patient profile of CPG. Such a test is missing for tasks and requests. |
 | Connect to other initiatives | partial | The SMART Guidelines of the WHO build on CPG 2.0.0. The digital guideline registry of the AWMF uses EBMonFHIR and a preview version of FHIR 6 instead. |
 | Represent the legal basis of the screening | low | Of the 61 source references of the screening only two carry a grade of recommendation. The others point to the ordinance and the directive or to statements and expert consensus of the S3 guideline. |
-| Represent transitions between organisations | low | Participants are roles. There is no building block for organisations and sectors. For four of the eight sub-pathways only the generic code `guideline-based-care` fits. |
+| Represent transitions between organisations | low | Participants are roles, and settings of care can be named with codes. There is no building block for the handover between organisations. For four of the eight sub-pathways only the generic code `guideline-based-care` fits. |
 
 Others have found the same gap for gateways, participants and loops. [Helm and others](https://ebooks.iospress.nl/pdf/doi/10.3233/SHTI220311) transferred pathways between `PlanDefinition` and BPMN in 2022. The order worked. Decisions, swimlanes and loops remained open.
 
@@ -126,7 +146,7 @@ Others have found the same gap for gateways, participants and loops. [Helm and o
 
 1. **Now:** Keep the terms, the separation and the minimum elements of CPG and document the mapping. This is implemented on `main`.
 2. **Possible later:** Represent single recommendations of the S3 guideline with strength and evidence as recommendations of CPG. Sub-pathways with many graded recommendations suit this better than the screening. This requires a clinical review and the permission to use the content.
-3. **Reassess** as soon as version 3.0.0 is published, a partner requires conformance or a target system runs `$apply` and CQL.
+3. **Reassess** as soon as [version 3.0.0](#version-3) is published. The objection on branchings is then gone, the one on strength and evidence remains. Reassess as well when a partner requires conformance or a target system runs `$apply` and CQL.
 
 > [TODO(MS): Decide whether D3.2 needs formal conformance to CPG, see [issue 5](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-fhir-ig/issues/5).]
 {: .ig-highlight .ig-highlight-grey}
@@ -136,7 +156,8 @@ Others have found the same gap for gateways, participants and loops. [Helm and o
 All sources were read on 28 December 2026.
 
 - HL7 International: [Clinical Practice Guidelines 2.0.0](https://hl7.org/fhir/uv/cpg/STU2/), STU 2 of 26 November 2024, FHIR R4, read at the [tag 2.0.0](https://github.com/HL7/cqf-recommendations/tree/2.0.0) of the source repository
-- HL7 International: [3.0.0-ballot](https://github.com/HL7/cqf-recommendations/tree/3.0.0-ballot), ballot version of November 2026
+- HL7 International: [3.0.0-ballot](https://github.com/HL7/cqf-recommendations/tree/3.0.0-ballot), ballot version of 20 November 2026, with [change log](https://github.com/HL7/cqf-recommendations/blob/3.0.0-ballot/input/pagecontent/changes.md)
+- Reference engine: [version 4.19.0](https://github.com/cqframework/clinical-reasoning/tree/v4.19.0) and the [dependencies of HAPI FHIR 9.0.0](https://github.com/hapifhir/hapi-fhir/blob/v9.0.0/pom.xml)
 - WHO: dependencies of [smart-base](https://github.com/WorldHealthOrganization/smart-base/blob/main/sushi-config.yaml) and [smart-immunizations](https://github.com/WorldHealthOrganization/smart-immunizations/blob/main/sushi-config.yaml)
 - AWMF, project Dissolve-E: [guide of the guideline registry](https://fhir.awmf.org), draft 0.3.0, dependencies in the [source repository](https://github.com/Dissolve-E/awmf-ig)
 - Helm and others: [FHIR2BPMN](https://ebooks.iospress.nl/pdf/doi/10.3233/SHTI220311), 2022

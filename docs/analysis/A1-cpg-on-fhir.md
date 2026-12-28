@@ -86,6 +86,9 @@ The page `cpg-basics.md` explains CPG and assesses its suitability. Summary of 2
 - CPG suits the guide as a blueprint and a common language. Formal conformance is not recommended for now.
 - 294 of the 663 source references on `main` are expert consensus without a grade, 106 have no grade at all. In the screening, 2 of 61 references carry a grade. The mandatory rating of CPG 2.0.0 therefore has no source for most steps.
 - The guide of the AWMF guideline registry (Dissolve-E, draft 0.3.0, repository `Dissolve-E/awmf-ig` read on 2026-12-28) depends on EBMonFHIR and FHIR 6.0.0-snapshot1 and not on CPG. The WHO guides `smart-base`, `smart-immunizations` and `smart-hiv` depend on CPG 2.0.0.
+- Correction of 2026-12-28: CPG 2.0.0 allows cycles among related actions, but only the relationship `before-start` (processing rules 7 and 8). The loops are missing in this guide, not in CPG.
+- The ballot version 3.0.0 adds `cqf-applicabilityBehavior` to `cpg-computableplandefinition`. `cpg-workflowdefinition` inherits it, and the example `cpg-common-registration` uses it. It also allows all relationships, drops content constraints such as `Patient.name` and turns the CRMI profiles into a recommendation. Strength of recommendation and quality of evidence stay mandatory.
+- Support in software: the engine `cqframework/clinical-reasoning` evaluates the extension since 3.21.0, and HAPI FHIR 9.0.0 ships 3.23.0.
 - Reassess when 3.0.0 is published, when a partner requires conformance or when a target system runs `$apply` and CQL.
 
 ## Question that remains
