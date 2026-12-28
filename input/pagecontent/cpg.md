@@ -1,6 +1,8 @@
 > Diese Seite gehört zu einer **Vorschau** auf dem Branch `claude/cpg-preview`. Sie zeigt, wie der Leitfaden aussieht, wenn er formal auf [CPG-on-FHIR 2.0.0](http://hl7.org/fhir/uv/cpg/STU2) aufbaut. Der Stand auf `main` hängt nicht von CPG ab. Es ist nichts entschieden und nichts klinisch geprüft.
 {: .ig-highlight .ig-highlight-grey}
 
+**Neu bei CPG?** Die Seite [CPG erklärt](cpg-basics.html) erläutert Bestandteile und Begriffe und bewertet, ob sich CPG für D3.2 eignet.
+
 ### Vom Modell zur Aufgabe
 
 CPG trennt, was ein Pfad empfiehlt, von der Reihenfolge der Arbeit. Daraus entstehen zwei Stränge, die beide am Pfad beginnen und bei Aktivitäten enden.
@@ -31,15 +33,18 @@ Die Seite der [Ablaufdefinition](PlanDefinition-mihub-pd-pathway-lung-cancer-wor
 
 ### Was sich gegenüber main ändert
 
+Die Vorschau hat den Stand vom 25. Dezember 2026. Die Spalte `main` zeigt den Stand vom 28. Dezember 2026. Inzwischen enthält `main` alle Teilpfade als Ablauf, dazu Verzweigungen, Ein- und Ausgaben und weitere Datenprofile. Die Vorschau führt das nicht nach.
+
 | Thema | `main` | Vorschau |
 | --- | --- | --- |
-| Abhängigkeiten | ISiK 6.0.0 | ISiK 6.0.0 und CPG 2.0.0 |
+| Abhängigkeiten | ISiK 6.0.0 und SDC 4.0.0 | ISiK 6.0.0 und CPG 2.0.0 |
 | Leitfaden | allgemeiner Leitfaden | erklärt sich als berechenbare Leitlinie (`cpg-computableguideline`) |
-| Pfaddefinition | ein Profil auf `PlanDefinition` | vier Profile: Pfad, Ablauf, Strategie, Empfehlung |
+| Pfaddefinition | zwei Profile: Pfad und Ablauf | vier Profile: Pfad, Ablauf, Strategie, Empfehlung |
+| Verzweigungen | `selectionBehavior` sagt, ob Zweige gleichzeitig oder alternativ laufen | nicht möglich, CPG verbietet das Element im Ablauf |
 | Aktivität, Pfadinstanz, Aufgabe | schlanke Profile mit Zuordnung zu CPG | abgeleitet von den Profilen aus CPG |
 | Bezug auf Personen | `Patient` | `Patient` nach CPG, verlangt zusätzlich nur einen Namen |
 | Prozesscodes | keine | Pfad und übergreifender Ablauf tragen Prozesscodes aus CPG |
-| Eingaben und Ausgaben | keine | Datenelemente der logischen Modelle je Schritt des Ablaufs |
+| Eingaben und Ausgaben | Datenelemente der logischen Modelle, in allen Abläufen | Datenelemente der logischen Modelle, übergreifender Ablauf und Früherkennung |
 
 ### Was die Vorschau zeigt
 

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1072 420" font-family="Verdana, Arial, sans-serif" font-size="13" role="img"><title>Bausteine von CPG: Vorlagen für alle Personen und der Plan einer Person</title>
+<defs><marker id="a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="#516b81"/></marker></defs><rect width="1072" height="420" fill="#fff"/>
+<rect x="8" y="8" width="1056" height="204" rx="6" fill="#f6f8fa" stroke="#c9d3dc"/><text x="24" y="32" font-weight="bold" fill="#1a1a1a">Vorlage, für alle Personen gleich</text>
+<rect x="8" y="256" width="1056" height="156" rx="6" fill="#f6f8fa" stroke="#c9d3dc"/><text x="24" y="280" font-weight="bold" fill="#1a1a1a">Eine Person</text>
+<path d="M236 121C265.5 121 265.5 81 295 81" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M508 81C537.5 81 537.5 81 567 81" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M780 81C807.5 81 807.5 121 835 121" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M236 121C333.5 121 333.5 169 431 169" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M644 169C739.5 169 739.5 121 835 121" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M236 325C265.5 325 265.5 325 295 325" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M508 325C537.5 325 537.5 325 567 325" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M780 325C807.5 325 807.5 325 835 325" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M402 212V299" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="414" y="239" fill="#1a1a1a">$apply passt die Vorlage an die Person an</text>
+<path d="M942 350V384H130V351" fill="none" stroke="#516b81" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="536" y="402" text-anchor="middle" fill="#1a1a1a">Das Ergebnis ist eine neue Angabe im Fall</text>
+<rect x="24" y="96" width="212" height="50" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/><text x="130" y="117" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Pfad</text><text x="130" y="135" text-anchor="middle" font-size="12" fill="#3b4650">PlanDefinition</text>
+<rect x="296" y="56" width="212" height="50" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/><text x="402" y="77" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Strategie</text><text x="402" y="95" text-anchor="middle" font-size="12" fill="#3b4650">PlanDefinition</text>
+<rect x="568" y="56" width="212" height="50" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/><text x="674" y="77" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Empfehlung</text><text x="674" y="95" text-anchor="middle" font-size="12" fill="#3b4650">PlanDefinition</text>
+<rect x="432" y="144" width="212" height="50" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/><text x="538" y="165" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Ablauf</text><text x="538" y="183" text-anchor="middle" font-size="12" fill="#3b4650">PlanDefinition</text>
+<rect x="836" y="96" width="212" height="50" rx="4" fill="#eaf2f8" stroke="#1f6fa8"/><text x="942" y="117" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Aktivität</text><text x="942" y="135" text-anchor="middle" font-size="12" fill="#3b4650">ActivityDefinition</text>
+<rect x="24" y="300" width="212" height="50" rx="4" fill="#eaf5ee" stroke="#2e7d4f"/><text x="130" y="321" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Fall</text><text x="130" y="339" text-anchor="middle" font-size="12" fill="#3b4650">EpisodeOfCare, Observation</text>
+<rect x="296" y="300" width="212" height="50" rx="4" fill="#eaf5ee" stroke="#2e7d4f"/><text x="402" y="321" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Plan der Person</text><text x="402" y="339" text-anchor="middle" font-size="12" fill="#3b4650">CarePlan</text>
+<rect x="568" y="300" width="212" height="50" rx="4" fill="#eaf5ee" stroke="#2e7d4f"/><text x="674" y="321" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Aufgabe</text><text x="674" y="339" text-anchor="middle" font-size="12" fill="#3b4650">Task</text>
+<rect x="836" y="300" width="212" height="50" rx="4" fill="#eaf5ee" stroke="#2e7d4f"/><text x="942" y="321" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Ergebnis</text><text x="942" y="339" text-anchor="middle" font-size="12" fill="#3b4650">Observation, Procedure</text>
+</svg>

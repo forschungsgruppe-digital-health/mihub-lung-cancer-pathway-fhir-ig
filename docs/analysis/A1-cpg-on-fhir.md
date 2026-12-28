@@ -2,7 +2,7 @@
 
 - Status: provisional decision of the maintainer of 2026-12-25: minimal and a mapping, one open point
 - Date: 2026-12-25
-- Source: package `hl7.fhir.uv.cpg` 2.0.0 from https://packages.fhir.org (package date 2024-11-26, licence CC0-1.0), differentials of the StructureDefinitions. The narrative pages of the guide have not been read yet.
+- Source: package `hl7.fhir.uv.cpg` 2.0.0 from https://packages.fhir.org (package date 2024-11-26, licence CC0-1.0), differentials of the StructureDefinitions. The narrative pages were read on 2026-12-28 at the tag 2.0.0 of https://github.com/HL7/cqf-recommendations.
 
 ## Question
 
@@ -76,6 +76,17 @@ The maintainer asked for a preview on a separate branch on 2026-12-25. The branc
 | `cpg-patient` requires `name` only | the example patients of ISiK 6.0.0 `PatientinNormal` and `PatientinMusterfrau` meet the profile. The only error of the test concerns a German extension whose package was not loaded |
 
 The narrative pages on plan, common pathway and conformance were read in the repository `HL7/cqf-recommendations` on 2026-12-25, state of its main branch, which is newer than 2.0.0. They describe a pathway as a grouping of strategies and recommendations and leave the order of the work to the workflow. That confirms the first finding. The page on plan states in the caption of its model that a pathway can reference strategy and workflow definitions, and that workflow definitions describe activities, their relationships, participants, inputs and outputs. The published version 2.0.0 does not contain this sentence. Its methodology requires the profiles for recommendation, strategy and pathway and does not mention the workflow definition. They recommend the CRMI shareable profiles and do not require CRMI or CQL.
+
+Correction of 2026-12-28: that last statement holds for the main branch and for the ballot version 3.0.0-ballot of 2026-11-19 only. Version 2.0.0 was read at its tag. Its page on conformance requires knowledge artifacts, terminology and logic to conform to at least the shareable profiles of CRMI, although the package does not list CRMI as a dependency. It also requires strength of recommendation and quality of evidence for each recommendation. The definition profiles for pathway and workflow have the same restrictions in both versions.
+
+## Suitability for D3.2
+
+The page `cpg-basics.md` explains CPG and assesses its suitability. Summary of 2026-12-28, proposal of the author's draft:
+
+- CPG suits the guide as a blueprint and a common language. Formal conformance is not recommended for now.
+- 294 of the 663 source references on `main` are expert consensus without a grade, 106 have no grade at all. In the screening, 2 of 61 references carry a grade. The mandatory rating of CPG 2.0.0 therefore has no source for most steps.
+- The guide of the AWMF guideline registry (Dissolve-E, draft 0.3.0, repository `Dissolve-E/awmf-ig` read on 2026-12-28) depends on EBMonFHIR and FHIR 6.0.0-snapshot1 and not on CPG. The WHO guides `smart-base`, `smart-immunizations` and `smart-hiv` depend on CPG 2.0.0.
+- Reassess when 3.0.0 is published, when a partner requires conformance or when a target system runs `$apply` and CQL.
 
 ## Question that remains
 

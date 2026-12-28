@@ -1,6 +1,8 @@
 > This page belongs to a **preview** on the branch `claude/cpg-preview`. It shows what the guide looks like when it formally builds on [CPG-on-FHIR 2.0.0](http://hl7.org/fhir/uv/cpg/STU2). The branch `main` does not depend on CPG. Nothing is decided and nothing is clinically reviewed.
 {: .ig-highlight .ig-highlight-grey}
 
+**New to CPG?** The page [CPG explained](cpg-basics.html) describes its parts and terms and assesses whether CPG suits D3.2.
+
 ### From the model to the task
 
 CPG separates what a pathway recommends from the order of the work. This results in two strands. Both start at the pathway and end at activities.
@@ -31,15 +33,18 @@ The page of the [workflow definition](PlanDefinition-mihub-pd-pathway-lung-cance
 
 ### What changes compared to main
 
+The preview is of 25 December 2026. The column `main` shows the state of 28 December 2026. Since then, `main` contains all sub-pathways as workflows, with branchings, inputs and outputs and more data profiles. The preview does not follow these changes.
+
 | Topic | `main` | Preview |
 | --- | --- | --- |
-| Dependencies | ISiK 6.0.0 | ISiK 6.0.0 and CPG 2.0.0 |
+| Dependencies | ISiK 6.0.0 and SDC 4.0.0 | ISiK 6.0.0 and CPG 2.0.0 |
 | Guide | general guide | declares itself a computable guideline (`cpg-computableguideline`) |
-| Pathway definition | one profile on `PlanDefinition` | four profiles: pathway, workflow, strategy, recommendation |
+| Pathway definition | two profiles: pathway and workflow | four profiles: pathway, workflow, strategy, recommendation |
+| Branchings | `selectionBehavior` says whether branches run at the same time or alternatively | not possible, CPG forbids the element in the workflow |
 | Activity, pathway instance, task | lean profiles with a mapping to CPG | derived from the profiles of CPG |
 | Reference to persons | `Patient` | `Patient` of CPG, additionally requires a name only |
 | Process codes | none | pathway and overarching workflow carry process codes of CPG |
-| Inputs and outputs | none | data elements of the logical models per step of the workflow |
+| Inputs and outputs | data elements of the logical models, in all workflows | data elements of the logical models, overarching workflow and screening |
 
 ### What the preview shows
 

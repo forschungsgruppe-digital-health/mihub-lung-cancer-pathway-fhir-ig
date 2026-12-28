@@ -2,7 +2,14 @@
      input/translations/en/includes/menu.xml. Keep both in step. -->
 <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
   <li><a href="index.html">Startseite</a></li>
-  <li><a href="cpg.html">CPG-Vorschau</a></li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="cpg.html" class="dropdown-toggle">CPG-Vorschau<b class="caret"></b></a>
+    <ul class="dropdown-menu">
+      <li><a href="cpg.html">Übersicht</a></li>
+      <li><a href="cpg-basics.html">CPG erklärt</a></li>
+      <li><a href="cpg-data.html">Eingaben und Ausgaben</a></li>
+    </ul>
+  </li>
   <li><a href="guidance.html">Umsetzungshinweise</a></li>
   <li class="dropdown">
     <a data-toggle="dropdown" href="modules.html" class="dropdown-toggle">Module<b class="caret"></b></a>
