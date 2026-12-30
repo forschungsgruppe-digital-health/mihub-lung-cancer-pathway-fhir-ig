@@ -115,11 +115,30 @@ Die Abstimmungsfassung [3.0.0-ballot](https://github.com/HL7/cqf-recommendations
 
 Unverändert bleiben die Pflicht zu Empfehlungsgrad und Evidenzqualität, die Codes für allgemeine Prozesse, die Profile von CPG für Aufträge und Ereignisse und die Einschränkungen am Pfad.
 
-**Stand der Umsetzung am 28. Dezember 2026:**
+**Stand der Umsetzung am 30. Dezember 2026:**
 
-- **Standard:** Die Abstimmungsfassung vom 20. November 2026 gehört zur Abstimmungsrunde im Januar 2027. Eine endgültige Fassung gibt es nicht. Bei 2.0.0 lagen zwischen Abstimmungsfassung und Veröffentlichung elf Monate.
+- **Standard:** Über die Abstimmungsfassung vom 20. November 2026 wird [seit dem 1. Dezember abgestimmt](https://jira.hl7.org/browse/BALDEF-2566). Die Frist endet am 13. Januar 2027 um 05:59 Uhr deutscher Zeit. Bis zum 29. Dezember gab es zehn Ja-Stimmen, 28 Enthaltungen und keine Nein-Stimme bei 133 Stimmberechtigten. Eine endgültige Fassung gibt es nicht. Bei 2.0.0 lagen zwischen Abstimmungsfassung und Veröffentlichung elf Monate.
 - **Software:** Die Referenz-Engine [clinical-reasoning](https://github.com/cqframework/clinical-reasoning) wertet `cqf-applicabilityBehavior` seit Version 3.21.0 vom Mai 2025 aus. HAPI FHIR 9.0.0 enthält Version 3.23.0. Für die neuen Codes zu Präferenzen und Kennzahlen fand sich in Version 4.19.0 vom 23. Dezember 2026 kein Quelltext.
 - **Leitfäden:** Die unten genannten Leitfäden der WHO nutzen 2.0.0.
+
+#### Diskussion bei HL7 {#hl7-discussion}
+
+HL7 sammelt Änderungswünsche und Beschlüsse zu CPG in einem öffentlichen Vorgangssystem. Diese Vorgänge betreffen den Leitfaden:
+
+| Vorgang | Stand | Folge für diesen Leitfaden |
+| --- | --- | --- |
+| [FHIR-50150](https://jira.hl7.org/browse/FHIR-50150): der erste zutreffende Zweig | in 3.0.0-ballot umgesetzt | Bisher fehlt CPG ein „sonst“. Jeder Zweig muss seine Bedingung vollständig ausschreiben. Mit `any` gilt der erste zutreffende Zweig. Dann zählt die Reihenfolge der Zweige |
+| [FHIR-58945](https://jira.hl7.org/browse/FHIR-58945): Bedingung nicht auswertbar | für FHIR R6 beschlossen | Fehlen Daten, soll die Auswertung anhalten und nicht den nächsten Zweig nehmen. Die Beschreibung von `$apply` in 3.0.0-ballot nennt diesen Fall nicht |
+| [FHIR-49942](https://jira.hl7.org/browse/FHIR-49942): Pflicht zum Namen der Person | in 3.0.0-ballot umgesetzt | Auslöser waren anonymisierte Personen. CPG soll nur regeln, was die Infrastruktur braucht |
+| [FHIR-27922](https://jira.hl7.org/browse/FHIR-27922): Lanes und Pools aus BPMN | 2024 beschlossen, in 3.0.0-ballot nicht umgesetzt | Eine feste Zuordnung von Lanes zu Beteiligten fehlt weiter. Der Leitfaden behält seine eigene |
+| [FHIR-27161](https://jira.hl7.org/browse/FHIR-27161): Datenfluss zwischen Schritten | im Oktober 2026 abgelehnt | HL7 verweist auf die neue interaktive Entscheidungsunterstützung. Die Verweise auf Datenelemente in dieser Vorschau bleiben eine eigene Lösung |
+
+Zu zwei Hindernissen fand sich am 30. Dezember 2026 kein Vorgang:
+
+- Das Ablaufprofil verbietet `selectionBehavior`. Die Seite zur Methodik beschreibt exklusive und parallele Gateways aber genau damit.
+- Empfehlungsgrad und Evidenzqualität sind Pflicht. Für Aussagen und Expertenkonsens ohne Grad fehlt eine Regel.
+
+HL7 arbeitet außerdem an der Verbindung zu BPMN. Der [Field Guide to Sharable Clinical Pathways](https://www.hl7.org/implement/standards/product_brief.cfm?product_id=701) erschien am 27. August 2026 als informatives Dokument. Ein [Projekt zum Austausch des Prozesszustands](https://jira.hl7.org/browse/PSS-2435) zwischen BPMN-Systemen und CPG ist angenommen. Ein Ergebnis dazu fand sich nicht.
 
 ### Eignung für D3.2 {#suitability}
 
@@ -153,10 +172,11 @@ Die Lücke bei Gateways, Beteiligten und Rücksprüngen haben auch andere gefund
 
 ### Quellen {#sources}
 
-Alle Quellen wurden am 28. Dezember 2026 gelesen.
+Die Quellen wurden am 28. Dezember 2026 gelesen, das Vorgangssystem von HL7 am 30. Dezember 2026.
 
 - HL7 International: [Clinical Practice Guidelines 2.0.0](https://hl7.org/fhir/uv/cpg/STU2/), STU 2 vom 26. November 2024, FHIR R4, gelesen am [Tag 2.0.0](https://github.com/HL7/cqf-recommendations/tree/2.0.0) des Quellrepositorys
 - HL7 International: [3.0.0-ballot](https://github.com/HL7/cqf-recommendations/tree/3.0.0-ballot), Abstimmungsfassung vom 20. November 2026, mit [Änderungsprotokoll](https://github.com/HL7/cqf-recommendations/blob/3.0.0-ballot/input/pagecontent/changes.md)
+- HL7 International: [Vorgänge zu CPG](https://jira.hl7.org/issues/?jql=project%20%3D%20FHIR%20AND%20Specification%20%3D%20%22FHIR-cpg%22) im öffentlichen Vorgangssystem. Die Protokolle der Arbeitsgruppe im HL7 Confluence verlangen eine Anmeldung und wurden nicht gelesen.
 - Referenz-Engine: [Version 4.19.0](https://github.com/cqframework/clinical-reasoning/tree/v4.19.0) und die [Abhängigkeiten von HAPI FHIR 9.0.0](https://github.com/hapifhir/hapi-fhir/blob/v9.0.0/pom.xml)
 - WHO: Abhängigkeiten von [smart-base](https://github.com/WorldHealthOrganization/smart-base/blob/main/sushi-config.yaml) und [smart-immunizations](https://github.com/WorldHealthOrganization/smart-immunizations/blob/main/sushi-config.yaml)
 - AWMF, Projekt Dissolve-E: [Leitfaden zum Leitlinienregister](https://fhir.awmf.org), Entwurf 0.3.0, Abhängigkeiten im [Quellrepository](https://github.com/Dissolve-E/awmf-ig)

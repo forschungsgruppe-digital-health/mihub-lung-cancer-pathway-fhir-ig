@@ -89,6 +89,8 @@ The page `cpg-basics.md` explains CPG and assesses its suitability. Summary of 2
 - Correction of 2026-12-28: CPG 2.0.0 allows cycles among related actions, but only the relationship `before-start` (processing rules 7 and 8). The loops are missing in this guide, not in CPG.
 - The ballot version 3.0.0 adds `cqf-applicabilityBehavior` to `cpg-computableplandefinition`. `cpg-workflowdefinition` inherits it, and the example `cpg-common-registration` uses it. It also allows all relationships, drops content constraints such as `Patient.name` and turns the CRMI profiles into a recommendation. Strength of recommendation and quality of evidence stay mandatory.
 - Support in software: the engine `cqframework/clinical-reasoning` evaluates the extension since 3.21.0, and HAPI FHIR 9.0.0 ships 3.23.0.
+- Issue tracker of HL7, read on 2026-12-30 (specification `FHIR-cpg`, 259 issues): the ballot BALDEF-2566 runs from 2026-12-01 to 2027-01-13, 04:59 UTC. FHIR-27922 (mapping of BPMN lanes and pools) was agreed in 2024 and is not applied in 3.0.0-ballot. FHIR-27161 (data flow in the workflow) was rejected on 2026-10-14. FHIR-58945 decides for FHIR R6 that an unknown condition stops the evaluation. No issue covers the ban on `selectionBehavior` in `cpg-workflowdefinition` or a recommendation without a grade.
+- With `cqf-applicabilityBehavior` set to `any`, the order of the branches has a meaning. ADR 0005 on `main` says that the position of an action has none.
 - Reassess when 3.0.0 is published, when a partner requires conformance or when a target system runs `$apply` and CQL.
 
 ## Question that remains

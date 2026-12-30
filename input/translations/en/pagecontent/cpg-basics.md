@@ -115,11 +115,30 @@ The ballot version [3.0.0-ballot](https://github.com/HL7/cqf-recommendations/tre
 
 Unchanged are the mandatory strength of recommendation and quality of evidence, the codes for common processes, the profiles of CPG for requests and events and the restrictions on the pathway.
 
-**State of implementation on 28 December 2026:**
+**State of implementation on 30 December 2026:**
 
-- **Standard:** The ballot version of 20 November 2026 belongs to the ballot cycle of January 2027. There is no final version. For 2.0.0, eleven months passed between ballot version and publication.
+- **Standard:** The ballot version of 20 November 2026 has been [under ballot since 1 December](https://jira.hl7.org/browse/BALDEF-2566). The ballot closes on 13 January 2027 at 05:59 German time. By 29 December there were ten affirmative votes, 28 abstentions and no negative vote among 133 eligible voters. There is no final version. For 2.0.0, eleven months passed between ballot version and publication.
 - **Software:** The reference engine [clinical-reasoning](https://github.com/cqframework/clinical-reasoning) evaluates `cqf-applicabilityBehavior` since version 3.21.0 of May 2025. HAPI FHIR 9.0.0 contains version 3.23.0. No source code for the new codes on preferences and metrics was found in version 4.19.0 of 23 December 2026.
 - **Guides:** The guides of the WHO named below use 2.0.0.
+
+#### Discussion at HL7 {#hl7-discussion}
+
+HL7 collects change requests and decisions on CPG in a public issue tracker. These issues concern the guide:
+
+| Issue | State | Consequence for this guide |
+| --- | --- | --- |
+| [FHIR-50150](https://jira.hl7.org/browse/FHIR-50150): the first applicable branch | applied in 3.0.0-ballot | So far CPG has no "else". Every branch has to state its condition in full. With `any` the first applicable branch counts. The order of the branches then matters |
+| [FHIR-58945](https://jira.hl7.org/browse/FHIR-58945): condition cannot be evaluated | decided for FHIR R6 | If data are missing, processing should stop and not take the next branch. The description of `$apply` in 3.0.0-ballot does not mention this case |
+| [FHIR-49942](https://jira.hl7.org/browse/FHIR-49942): mandatory name of the person | applied in 3.0.0-ballot | The reason was anonymised persons. CPG should regulate only what the infrastructure needs |
+| [FHIR-27922](https://jira.hl7.org/browse/FHIR-27922): lanes and pools of BPMN | decided in 2024, not applied in 3.0.0-ballot | A fixed mapping from lanes to participants is still missing. The guide keeps its own |
+| [FHIR-27161](https://jira.hl7.org/browse/FHIR-27161): data flow between steps | rejected in October 2026 | HL7 points to the new interactive decision support. The references to data elements in this preview remain a solution of our own |
+
+For two obstacles no issue was found on 30 December 2026:
+
+- The workflow profile forbids `selectionBehavior`. The page on methodology describes exclusive and parallel gateways with exactly this element.
+- Strength of recommendation and quality of evidence are mandatory. A rule for statements and expert consensus without a grade is missing.
+
+HL7 also works on the link to BPMN. The [Field Guide to Sharable Clinical Pathways](https://www.hl7.org/implement/standards/product_brief.cfm?product_id=701) was published as an informative document on 27 August 2026. A [project on the exchange of process state](https://jira.hl7.org/browse/PSS-2435) between BPMN systems and CPG is accepted. No result of it was found.
 
 ### Suitability for D3.2 {#suitability}
 
@@ -153,10 +172,11 @@ Others have found the same gap for gateways, participants and loops. [Helm and o
 
 ### Sources {#sources}
 
-All sources were read on 28 December 2026.
+The sources were read on 28 December 2026, the issue tracker of HL7 on 30 December 2026.
 
 - HL7 International: [Clinical Practice Guidelines 2.0.0](https://hl7.org/fhir/uv/cpg/STU2/), STU 2 of 26 November 2024, FHIR R4, read at the [tag 2.0.0](https://github.com/HL7/cqf-recommendations/tree/2.0.0) of the source repository
 - HL7 International: [3.0.0-ballot](https://github.com/HL7/cqf-recommendations/tree/3.0.0-ballot), ballot version of 20 November 2026, with [change log](https://github.com/HL7/cqf-recommendations/blob/3.0.0-ballot/input/pagecontent/changes.md)
+- HL7 International: [issues on CPG](https://jira.hl7.org/issues/?jql=project%20%3D%20FHIR%20AND%20Specification%20%3D%20%22FHIR-cpg%22) in the public issue tracker. The minutes of the work group in the HL7 Confluence require a login and were not read.
 - Reference engine: [version 4.19.0](https://github.com/cqframework/clinical-reasoning/tree/v4.19.0) and the [dependencies of HAPI FHIR 9.0.0](https://github.com/hapifhir/hapi-fhir/blob/v9.0.0/pom.xml)
 - WHO: dependencies of [smart-base](https://github.com/WorldHealthOrganization/smart-base/blob/main/sushi-config.yaml) and [smart-immunizations](https://github.com/WorldHealthOrganization/smart-immunizations/blob/main/sushi-config.yaml)
 - AWMF, project Dissolve-E: [guide of the guideline registry](https://fhir.awmf.org), draft 0.3.0, dependencies in the [source repository](https://github.com/Dissolve-E/awmf-ig)
